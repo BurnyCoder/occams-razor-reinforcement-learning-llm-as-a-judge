@@ -14818,6 +14818,7 @@
       "dependency, license or repository mechanics"
     ],
     "README.md": [
+      "C39",
       "C01",
       "C02",
       "C03",
@@ -15205,9 +15206,13 @@
       "C24"
     ],
     "site/figures/architecture.png": [
+      "C39",
+      "C02",
       "C23"
     ],
     "site/figures/occam-seed17-pilot.png": [
+      "C39",
+      "C02",
       "C23"
     ],
     "site/index.html": [
@@ -15283,6 +15288,11 @@
       "C06",
       "C24"
     ],
+    "src/occam_rl/readme_assets.py": [
+      "C39",
+      "C02",
+      "C23"
+    ],
     "src/occam_rl/reference_replay.py": [
       "C37"
     ],
@@ -15353,6 +15363,10 @@
       "C34"
     ],
     "tests/test_qualification.py": [
+      "C34"
+    ],
+    "tests/test_readme_assets.py": [
+      "C23",
       "C34"
     ],
     "tests/test_sandbox.py": [
