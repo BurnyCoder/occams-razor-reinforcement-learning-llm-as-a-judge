@@ -2,7 +2,7 @@
 
 Libor “Burny” Burian
 
-2026-12-08. Living research report with a preserved preregistration and dated amendments. Artifact regeneration: 2026-12-08T01:01:53.720+00:00.
+2026-12-08. Living research report with a preserved preregistration and dated amendments. Artifact regeneration: 2026-12-08T14:37:38.568+00:00.
 
 ## Abstract
 
