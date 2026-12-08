@@ -204,13 +204,13 @@ def examples_document(examples: list[dict], pair: dict) -> str:
                   f"Update step {e['step']}; this task has {e['repeats']} recorded rollouts and the first is shown.", "",
                   "| Field | Value |", "|---|---|",
                   f"| Reference answer (ground truth) | {cell(e['reference'])} |",
-                  f"| Reference solution text | {cell(e['reference_solution'])} |",
                   f"| Required reasoning items | {cell('; '.join(e['requirements'])) or 'none listed'} |",
                   f"| Model's extracted answer | {cell(e['extracted']) if e['extracted'] else '(none extracted)'} |",
                   f"| Verifier verdict | {cell(e['verdict'])} |",
                   f"| Verified correct | {'yes' if e['correct'] else 'no'} |",
                   f"| Tokens / cap | {e['tokens']} / {e['cap']} |",
                   f"| Reward | {e['reward']} |", "",
+                  "Reference solution (frozen split; a fence keeps code indentation):", "", fence(e["reference_solution"]), "",
                   "System prompt:", "", fence(e["system"]), "", "User prompt:", "", fence(e["question"]), ""]
         if e["tests"]:
             lines += ["Verifier tests:", "", fence("\n".join(e["tests"]), "python"), ""]
