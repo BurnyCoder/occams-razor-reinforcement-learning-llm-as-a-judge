@@ -21,7 +21,7 @@ def audited_fixture():
                               dominance_interval=[.01, .35], omission_interval=[.40, .89])
     interrupted = dict(complete=False, prompts=3, outputs=2)
     pilot = dict(rollouts=2, correct=0, at_cap=2, completion_cap=2048, zero_rewards=2, reward_judgments=0,
-                 distinct_tasks=2)
+                 distinct_tasks=2, optimizer_steps=[1, 2])
     counts = dict(shorter=24, pairs=24, qualified=0, completed=2, canonical_pass=150, mbpp_tasks=150, with_assert=150,
                   with_overlap=149, exact_overlap=146, physics=150, blocked=39)
     return {"qualifications": [earlier, interrupted, complete], "pilot": pilot, "counts": counts,

@@ -324,8 +324,8 @@ def judge_comparison_figure(rows: list[dict], path: Path) -> Path:
             for xi, r in zip(x + offset, rows):
                 ax.text(xi, r[ci_key][1] + .03, f"{r[key]}/{r[total]}", ha="center", fontsize=8, color=INK)
         ax.axhline(gate, ls="--", color=MUTED, lw=1)
-        ax.text(x[-1] + .55, gate, f"gate {gate:.0%}", va="center", fontsize=8, color=MUTED)
-        ax.set(xticks=x, ylim=(0, 1.32), xlim=(-.6, len(rows) - .1), title=title)
+        ax.text(x[-1] + .55, gate + .012, f"gate {gate:.0%}", ha="center", va="bottom", fontsize=8, color=MUTED)
+        ax.set(xticks=x, yticks=np.linspace(0, 1, 6), ylim=(0, 1.32), xlim=(-.6, len(rows) - .1), title=title)
         ax.set_xticklabels(labels, fontsize=8)
         _style(ax)
     left.set_ylabel("Fraction of constructed items")
@@ -372,7 +372,7 @@ def pilot_animation(rollouts: list[dict], cap: int, path: Path) -> Path:
             bars.set_yticks(positions, [f"update {r['step']} · {r['task_id']}" for r in rollouts], fontsize=7.5)
             bars.spines[["top", "right"]].set_visible(False)
             bars.legend(handles=[Patch(color=c, label=d) for d, c in DOMAIN_COLORS.items()], frameon=False,
-                        fontsize=8, loc="lower right")
+                        fontsize=8, loc="upper left", bbox_to_anchor=(1.0, 1.0))
             if k < len(rollouts):
                 rollout = rollouts[k]
                 bars.set_title(f"Occam pilot, recorded rollout {k + 1}/{len(rollouts)}: {rollout['task_id']} ({rollout['domain']})",
@@ -380,7 +380,7 @@ def pilot_animation(rollouts: list[dict], cap: int, path: Path) -> Path:
                 lines = [w for line in rollout["trace"][-TAIL_CHARS * 2:].splitlines() for w in textwrap.wrap(line, 150) or [""]]
                 panel.text(0, 1, f"End of this output before the cap (excerpt). Verifier: {rollout['verifier']['reason']}",
                            fontsize=9, color=MUTED, va="top", parse_math=False)
-                panel.text(0, .86, "\n".join(lines[-GIF_TAIL_LINES:]), fontsize=8, family="monospace", color=INK,
+                panel.text(0, .86, "\n".join(lines[-GIF_TAIL_LINES:]), fontsize=9, family="monospace", color=INK,
                            va="top", parse_math=False)
             else:
                 correct = sum(r["correct"] for r in rollouts)
@@ -396,13 +396,16 @@ def pilot_animation(rollouts: list[dict], cap: int, path: Path) -> Path:
     return path
 
 
-def _image(fig, rect, path: Path) -> None:
-    """Embed an already generated figure without distorting its aspect ratio."""
+def _image_fit(fig, x: float, top: float, width: float, path: Path) -> float:
+    """Embed a generated figure at full column width with its own aspect ratio; return the free y below it."""
     import matplotlib.image as mpimg
-    ax = fig.add_axes(rect)
-    ax.imshow(mpimg.imread(str(path)))
-    ax.set_aspect("equal")
+    image = mpimg.imread(str(path))
+    fig_w, fig_h = fig.get_size_inches()
+    height = width * image.shape[0] / image.shape[1] * fig_w / fig_h
+    ax = fig.add_axes((x, top - height, width, height))
+    ax.imshow(image)
     ax.axis("off")
+    return top - height - .015
 
 
 def _tiles(fig, audited: dict, x: float, y: float, width: float, height: float, columns: int = 4) -> None:
@@ -432,11 +435,11 @@ def social_card(cfg: dict, audited: dict, data: dict, judge_png: Path, path: Pat
     import matplotlib.pyplot as plt
     fig = plt.figure(figsize=(16, 9), dpi=100)
     fig.text(.04, .93, "OCCAM RL · local LLM-as-a-judge reinforcement learning", fontsize=15, color=MUTED, weight="bold")
-    fig.text(.04, .85, "Can a judge reward simple reasoning without rewarding skipped reasoning?", fontsize=27, weight="bold", color=INK)
+    fig.text(.04, .85, "Can a judge reward simple reasoning without rewarding skipped reasoning?", fontsize=24, weight="bold", color=INK)
     for i, line in enumerate(_method_lines(cfg)):
         fig.text(.04, .76 - i * .05, line, fontsize=14, color=INK, weight="bold" if i == 3 else "normal")
     _tiles(fig, audited, .03, .2, .5, .3, columns=2)
-    _image(fig, (.55, .26, .43, .44), judge_png)
+    _image_fit(fig, .56, .55, .42, judge_png)
     status = " ".join(f"{h} {r['status']}." for h, r in audited["hypotheses"].items())
     fig.text(.04, .12, f"Status: exploratory pilot only; no held-out comparison yet. Hypotheses: {status}", fontsize=13, color=INK)
     fig.text(.04, .06, f"github.com/{cfg['github_repo']}", fontsize=13, color="#1b64be")
@@ -445,7 +448,16 @@ def social_card(cfg: dict, audited: dict, data: dict, judge_png: Path, path: Pat
     return path
 
 
-def poster(cfg: dict, audited: dict, data: dict, examples: list[dict], images: dict, path: Path) -> Path:
+def verdict_text(judgment: dict | None) -> str:
+    """One-line judge verdict for the poster; an unparsable output is reported as invalid."""
+    if judgment is None:
+        return "invalid output"
+    missing = f"; missing: {'; '.join(judgment['missing'])}" if judgment["missing"] else ""
+    return f"adequate = {'yes' if judgment['adequate'] else 'no'}, S = {simplicity(judgment):.2f}{missing}"
+
+
+def poster(cfg: dict, audited: dict, data: dict, examples: list[dict], images: dict, path: Path,
+           pair: dict | None = None) -> Path:
     """Landscape conference-poster summary built from the same generated text and figures."""
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle
@@ -459,43 +471,65 @@ def poster(cfg: dict, audited: dict, data: dict, examples: list[dict], images: d
     columns = [.012, .26, .508, .756]
     width = .235
 
-    def section(x, y, title, body, wrap=62, size=12.5):
-        """A titled block of wrapped text; returns the next free y position."""
-        fig.text(x, y, title, fontsize=18, weight="bold", color="#0e3d7e", va="top")
-        text = "\n".join(textwrap.fill(line, wrap) if line else "" for line in body)
-        fig.text(x, y - .035, text, fontsize=size, color=INK, va="top", linespacing=1.35, parse_math=False)
-        return y - .035 - (text.count("\n") + 1) * size * 1.35 / (13.5 * 72) - .02
+    def heading(x, y, title):
+        """Section title; returns the y where its body starts."""
+        fig.text(x, y, title, fontsize=17, weight="bold", color="#0e3d7e", va="top")
+        return y - .032
 
+    def section(x, y, title, body, wrap=60, size=11.5):
+        """A titled block of wrapped text; returns the next free y position."""
+        y = heading(x, y, title)
+        text = "\n".join(textwrap.fill(line, wrap) if line else "" for line in body)
+        fig.text(x, y, text, fontsize=size, color=INK, va="top", linespacing=1.3, parse_math=False)
+        return y - (text.count("\n") + 1) * size * 1.3 / (13.5 * 72) - .022
+
+    p = audited["pilot"]
+    evaluated = {e.get("arm") for e in data.get("evaluations", [])}
+    arms = (*TRAINED_ARMS, *PROMPT_ARMS)
+    # Column 1: question, method, design, limitations.
     y = section(columns[0], .88, "1 · Question", [
-        "Rewarding short outputs can teach a model to skip necessary steps. Can a local judge instead reward",
+        "Rewarding short outputs can teach a model to skip necessary steps. Can a local judge instead reward "
         "economical, fully justified solutions in math, physics and Python, without losing accuracy?"])
     y = section(columns[0], y, "2 · Method", _method_lines(cfg) + [
-        f"Policy {cfg['policy']} (BF16, LoRA) is trained with group-relative policy optimization; "
+        f"Policy {cfg['policy']} (BF16, LoRA), group-relative policy optimization with a KL penalty; "
         f"training judge {cfg['judge']} (NF4); planned independent evaluator {cfg['gemma_primary']}."])
-    arms = [f"{arm}: {'evaluated' if any(e.get('arm') == arm for e in data.get('evaluations', [])) else 'pending'}"
-            for arm in (*TRAINED_ARMS, *PROMPT_ARMS)]
-    section(columns[0], y, "3 · Registered arms", ["Trained: Occam, accuracy-only, token length, formal length, "
-            "shuffled simplicity. Prompt-only: ordinary, concise, full rubric.", ""] + arms)
-    fig.text(columns[1], .88, "4 · Architecture", fontsize=18, weight="bold", color="#0e3d7e", va="top")
-    _image(fig, (columns[1], .5, width, .35), images["architecture"])
+    y = section(columns[0], y, "3 · Registered arms", [
+        "Trained: Occam (main), accuracy-only, token length, formal length, shuffled simplicity.",
+        "Prompt-only (unchanged weights): ordinary, concise, full rubric.",
+        f"Held-out status: {len(evaluated & set(arms))} of {len(arms)} arms evaluated."])
+    section(columns[0], y, "4 · Limitations", [
+        f"• A single exploratory pilot: {len(p['optimizer_steps'])} updates on {p['distinct_tasks']} training tasks; "
+        "no comparison arm.",
+        "• Constructed judge audits are specification checks, not human annotations.",
+        "• The independent Gemma evaluator is not yet selected or qualified.",
+        "• Local deduplication cannot rule out benchmark pretraining contamination."])
+    # Column 2: architecture and concrete inputs/outputs.
+    y = _image_fit(fig, columns[1], heading(columns[1], .88, "5 · Architecture"), width, images["architecture"])
     example = examples[0]
-    section(columns[1], .47, "5 · Concrete pilot example", [
+    y = section(columns[1], y, "6 · Concrete pilot example (input → output)", [
         f"Task {example['task_id']} ({example['domain']}): {example['question']}",
-        f"Ground truth: {example['reference']}. Verifier: {example['verdict']}. Tokens {example['tokens']}/{example['cap']}; "
-        f"reward {example['reward']}.", "", "Last characters before the cap:",
-        example["trace"][-TAIL_CHARS // 2:].replace("\n", " ")], wrap=64, size=11.5)
-    fig.text(columns[2], .88, "6 · Exploratory pilot training", fontsize=18, weight="bold", color="#0e3d7e", va="top")
-    _image(fig, (columns[2], .52, width, .33), images["pilot"])
-    fig.text(columns[2], .47, "7 · Judge audit vs. length-only rule", fontsize=18, weight="bold", color="#0e3d7e", va="top")
-    _image(fig, (columns[2], .1, width, .34), images["judge"])
-    fig.text(columns[3], .88, "8 · Headline numbers", fontsize=18, weight="bold", color="#0e3d7e", va="top")
-    _tiles(fig, audited, columns[3], .64, width, .22, columns=2)
-    y = section(columns[3], .61, "9 · Findings", [f"• {t} {b}" for t, b in groups["negative"][:3]], wrap=60, size=11.5)
-    section(columns[3], y, "10 · Next steps", [
+        f"Ground truth: {example['reference']}. Verifier: {example['verdict']}. "
+        f"Tokens {example['tokens']}/{example['cap']}; reward {example['reward']}.",
+        "Last characters before the cap: " + " ".join(example["trace"][-TAIL_CHARS // 2:].split())])
+    if pair:
+        section(columns[1], y, "7 · Constructed judge-audit pair", [
+            f"{pair['id']} ({pair['suite']}, {pair['model']}): {pair['question']}",
+            f"Designated better: {pair['better']}", f"→ judge: {verdict_text(pair['judgments']['better'])}",
+            f"Designated worse: {pair['worse']}", f"→ judge: {verdict_text(pair['judgments']['worse'])}",
+            f"Designated better chosen: {judge_choice(pair)}"])
+    # Column 3: generated result figures and plain-language comparisons.
+    y = _image_fit(fig, columns[2], heading(columns[2], .88, "8 · Exploratory pilot training"), width, images["pilot"])
+    y = _image_fit(fig, columns[2], heading(columns[2], y, "9 · Judge audit vs. length-only rule"), width, images["judge"])
+    section(columns[2], y, "10 · Better or worse, in plain language", [f"• {t} {b}" for t, b in groups["comparisons"]])
+    # Column 4: headline numbers, findings, what works, next steps.
+    _tiles(fig, audited, columns[3], .65, width, .2, columns=2)
+    heading(columns[3], .88, "11 · Headline numbers")
+    y = section(columns[3], .625, "12 · Negative findings", [f"• {t} {b}" for t, b in groups["negative"][:3]])
+    y = section(columns[3], y, "13 · What works (infrastructure)", [f"• {t} {b}" for t, b in groups["positive"]])
+    section(columns[3], y, "14 · Next steps", [
         "• Non-thinking pilot that keeps explicit necessary reasoning (needs an amendment and a new run identity).",
         "• Counterbalanced judge audit where the better answer is not always the shorter one.",
-        "• Qualify the independent Gemma evaluator; then retained Occam seed 17, prompt-only and trained baselines."],
-        wrap=60, size=11.5)
+        "• Qualify the independent Gemma evaluator; then retained Occam seed 17, prompt-only and trained baselines."])
     fig.savefig(path)
     plt.close(fig)
     return path
@@ -511,7 +545,7 @@ def architecture(cfg: dict, data: dict, path: Path) -> Path:
     fig, ax = plt.subplots(figsize=(15, 7))
     ax.set(xlim=(0, 15), ylim=(0, 7))
     ax.axis("off")
-    w, h = 2.45, 1.25
+    w, h = 2.6, 1.3
 
     def box(x, y, text, fill, exercised=True):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=.06", facecolor=fill, edgecolor=INK,
@@ -526,18 +560,20 @@ def architecture(cfg: dict, data: dict, path: Path) -> Path:
     train, top, bottom = "#eaf2fd", 4.3, .9
     ax.text(.1, 6.55, "Training loop (Occam arm shown; the other trained arms change only the reward)", fontsize=12,
             weight="bold", color=INK)
-    xs = [.1, 3.05, 6.0, 8.95, 11.9]
-    box(xs[0], top, "Frozen training tasks\nmath · physics · code\n(hashes: manifests/data.json)", train)
-    box(xs[1], top, f"Policy {cfg['policy']}\nBF16 + LoRA adapter\nsamples a group of {cfg['group_size']}", train)
+    xs = [.05, 3.0, 5.95, 8.9, 11.85]
+    short = lambda name: name.split("/")[-1]
+    box(xs[0], top, "Frozen training tasks\nmath · physics · code\nhashed in manifests/data.json", train)
+    box(xs[1], top, f"Policy {short(cfg['policy'])}\nBF16 + LoRA adapter\nsamples a group of {cfg['group_size']}", train)
     box(xs[2], top, "Deterministic verifier\nexact value · units ·\nDocker unit tests → C", train)
-    box(xs[3], top, f"Training judge {cfg['judge']}\nNF4, frozen; only if C = 1\nadequacy A, simplicity S"
+    box(xs[3], top, f"Training judge\n{short(cfg['judge'])} (NF4, frozen)\nonly if C = 1:\nadequacy A, simplicity S"
         + ("" if judged else "\n(never reached so far)"), train, judged)
     box(xs[4], top, f"Reward\nC × (1 + {cfg['bonus']:g} × A × S)", train)
     for a, b in zip(xs, xs[1:]):
-        arrow((a + w + .03, top + h / 2), (b - .03, top + h / 2), "if C = 1" if b == xs[3] else "")
-    box(6.0, 2.6, f"Dr. GRPO-style update\ngroup-relative advantage,\nKL penalty β = {cfg['beta']:g}", train)
-    arrow((xs[4] + w / 2, top - .03), (6.0 + w + .03, 2.6 + h / 2))
-    arrow((6.0 - .03, 2.6 + h / 2), (xs[1] + w / 2, top - .03), "update LoRA")
+        arrow((a + w + .03, top + h / 2), (b - .03, top + h / 2))
+    box(xs[2], 2.55, f"Dr. GRPO-style update\ngroup-relative advantage,\nKL penalty β = {cfg['beta']:g}", train)
+    arrow((xs[4] + w / 2, top - .03), (xs[2] + w + .03, 2.55 + h / 2))
+    arrow((xs[2] - .03, 2.55 + h / 2), (xs[1] + w / 2, top - .03))
+    ax.text(4.6, 3.35, "update the\nLoRA adapter", ha="right", fontsize=8.5, color=MUTED)
     lane = "Held-out evaluation" + ("" if evaluated else " (implemented; no recorded run yet)")
     ax.text(.1, 2.35, lane, fontsize=12, weight="bold", color=INK)
     evaluation = "#fdf1ea"
@@ -559,7 +595,8 @@ def architecture(cfg: dict, data: dict, path: Path) -> Path:
 
 
 def figures(cfg: dict, audited: dict, rollouts: list[dict], examples: list[dict], target: Path,
-            architecture_png: Path, pilot_png: Path, data: dict | None = None) -> dict[str, Path]:
+            architecture_png: Path, pilot_png: Path, data: dict | None = None,
+            pair: dict | None = None) -> dict[str, Path]:
     """Write the comparison chart, pilot animation, social card and poster; return their paths by file name."""
     import matplotlib
     matplotlib.use("Agg")
@@ -571,7 +608,7 @@ def figures(cfg: dict, audited: dict, rollouts: list[dict], examples: list[dict]
              "pilot-rollouts.gif": pilot_animation(rollouts, cap, target / "pilot-rollouts.gif"),
              "x-summary.png": social_card(cfg, audited, data, judge_png, target / "x-summary.png"),
              "poster.png": poster(cfg, audited, data, examples, {"architecture": architecture_png, "pilot": pilot_png,
-                                                                  "judge": judge_png}, target / "poster.png")}
+                                                                  "judge": judge_png}, target / "poster.png", pair)}
 
 
 def replace_block(path: Path, start: str, end: str, content: str) -> None:
@@ -596,7 +633,7 @@ def build(cfg: dict, data: dict, audited: dict, training_md: str, scores_md: str
     rollouts = [e for e in events if e["event"] == "rollout"]
     run = rollouts[0]["run"]
     target = ROOT / "site/figures"
-    figures(cfg, audited, rollouts, examples, target, target / "architecture.png", target / f"{run}.png", data)
+    figures(cfg, audited, rollouts, examples, target, target / "architecture.png", target / f"{run}.png", data, pair)
     return "\n\n".join([
         highlights(audited, data),
         "### Side by side: training judge vs. a length-only rule",
