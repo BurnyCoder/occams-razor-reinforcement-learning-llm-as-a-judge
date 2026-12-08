@@ -43,7 +43,10 @@ def code_cell(value: str) -> str:
 
 
 def fence(text: str, info: str = "text") -> str:
-    """Wrap text in a fence longer than any backtick run inside it, so model output cannot close the block early."""
+    """Wrap text in a fence longer than any backtick run inside it, so model output cannot close the block early.
+
+    CRLF from source records (some frozen MBPP references) becomes LF, matching the repository's eol=lf rule."""
+    text = text.replace("\r\n", "\n")
     longest = max((len(run) for run in re.findall(r"`+", text)), default=0)
     marks = "`" * max(3, longest + 1)
     return f"{marks}{info}\n{text}\n{marks}"
