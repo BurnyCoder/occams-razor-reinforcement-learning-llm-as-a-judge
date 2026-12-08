@@ -2,7 +2,7 @@
 
 Libor “Burny” Burian
 
-2026-12-08. Living research report with a preserved preregistration and dated amendments. Artifact regeneration: 2026-12-08T14:37:38.568+00:00.
+2026-12-08. Living research report with a preserved preregistration and dated amendments. Artifact regeneration: 2026-12-08T15:02:21.222+00:00.
 
 ## Abstract
 
@@ -157,4 +157,4 @@ The original preregistration specifies the primary metric, falsification criteri
 
 ## AI statement
 
-Codex wrote this codebase and paper from the exact specification provided by a human. Human cleanup and rewriting are in progress.
+Codex wrote this codebase and paper from the exact specification provided by a human; Claude Code (Anthropic) later added the generated README highlights, examples, comparison chart, pilot animation, social card and poster (`src/occam_rl/readme_assets.py`) from the same specification. Human cleanup and rewriting are in progress.

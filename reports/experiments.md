@@ -1,6 +1,6 @@
 # Experiment summary
 
-Generated from run artifacts at 2026-12-08T14:37:38.568+00:00.
+Generated from run artifacts at 2026-12-08T15:02:21.222+00:00.
 
 | Run | Split | N | Accuracy | Adequacy | C × A × S | Tokens | Status |
 |---|---|---:|---:|---:|---:|---:|---|
