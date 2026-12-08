@@ -87,6 +87,12 @@ def test_examples_document_keeps_complete_traces():
     assert "code trace A" in text and "first trace" in text and "invalid judgment" in text
 
 
+def test_fence_normalizes_line_endings_and_outlasts_backticks():
+    """Source records may use CRLF (some MBPP references do); generated files must be LF-only and fence-safe."""
+    assert readme_assets.fence("a\r\nb") == "```text\na\nb\n```"
+    assert readme_assets.fence("x ```` y").startswith("`````text\n")
+
+
 def test_readme_block_replacement_preserves_outside_text(tmp_path):
     """Only the marked block changes, so handwritten README sections survive every regeneration."""
     readme = tmp_path / "README.md"
