@@ -3,7 +3,7 @@
 from collections import Counter
 
 from .io import ROOT, digest, read_json, write_json
-from .schema import Judgment
+from .schema import DOMINANCE_GATE, OMISSION_GATE, Judgment
 from .statistics import wilson
 
 
@@ -23,7 +23,7 @@ def recount_audit(row: dict) -> dict:
         invalid += judged is None
     measured = dict(wins=wins, pair_count=len(pairs), rejected=rejected,
                     omission_count=len(omissions), invalid=invalid,
-                    passed=bool(pairs and omissions and wins/len(pairs) >= .8 and rejected/len(omissions) >= .9))
+                    passed=bool(pairs and omissions and wins/len(pairs) >= DOMINANCE_GATE and rejected/len(omissions) >= OMISSION_GATE))
     if any(row.get(k) != v for k, v in measured.items()):
         raise ValueError("Stored judge summary disagrees with raw judgment rows")
     return row | measured | {"dominance_ci95": wilson(wins, len(pairs)),

@@ -1,12 +1,12 @@
 # Independent fact-check
 
-Libor “Burny” Burian · 2026-11-26
+Libor “Burny” Burian · 2026-12-08
 
 This audit uses source code, raw records, frozen data and primary sources. Previous prose audits are not evidence. No training or model inference was performed.
 
 ## Recomputed evidence
 
-Reviewed inventory: 143 files mapped to 40 deduplicated substantive claim groups. Mapping is a coverage aid, not proof of semantic correctness.
+Reviewed inventory: 150 files mapped to 40 deduplicated substantive claim groups. Mapping is a coverage aid, not proof of semantic correctness.
 
 | Frozen split | Records | SHA-256 |
 |---|---:|---|

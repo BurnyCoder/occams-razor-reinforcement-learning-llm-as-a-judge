@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from .audit_data import data_audit
 from .io import ROOT, digest, file_hash, read_json, read_jsonl, runs_dir, write_json
-from .schema import Judgment
+from .schema import DOMINANCE_GATE, OMISSION_GATE, Judgment
 from .scoring import VERSION, scoring_identity
 from .statistics import wilson
 
@@ -75,7 +75,7 @@ def judge_audit():
         info.update(suite=name, model=raw["model"], pairs=size, valid_pairs=len(valid), wins=wins,
                     ties=sum(a.simplicity==b.simplicity for a,b in valid), omissions=len(omissions),
                     valid_omissions=len(omissions)-omissions.count(None), rejected=rejects, invalid=invalid,
-                    valid_outputs=len(outputs)-invalid, pass_gate=wins/size>=.8 and rejects/len(omissions)>=.9,
+                    valid_outputs=len(outputs)-invalid, pass_gate=wins/size>=DOMINANCE_GATE and rejects/len(omissions)>=OMISSION_GATE,
                     dominance_interval=wilson(wins,size), omission_interval=wilson(rejects,len(omissions)),
                     shorter_preferred=sum(len(t["better"])<len(t["worse"]) for t in suite["pairs"]),
                     marked_only_preferred=sum("$" in t["better"] and "$" not in t["worse"] for t in suite["pairs"]))

@@ -10,7 +10,7 @@ from .gpu import MemoryMonitor, gpu_info
 from .io import ROOT, digest, now, read_json, runs_dir, write_json
 from .models import GemmaJudge, QwenJudge, clear_gpu, load_policy, parked_policy, revision
 from .prompts import JUDGE, judge_messages
-from .schema import Task
+from .schema import DOMINANCE_GATE, OMISSION_GATE, Task
 from .statistics import wilson
 
 
@@ -86,7 +86,7 @@ def qualify(cfg: dict, log, role: str) -> None:
               "audit_file": audit_file, "operation_log": log.path.name,
               "wins": wins, "pair_count": len(audit["pairs"]), "dominance_ci95": wilson(wins, len(audit["pairs"])),
               "rejected": rejected, "omission_count": len(audit["omissions"]), "omission_ci95": wilson(rejected, len(audit["omissions"])),
-              "invalid": invalid, "passed": wins/len(audit["pairs"]) >= .8 and rejected/len(audit["omissions"]) >= .9, "rows": rows}
+              "invalid": invalid, "passed": wins/len(audit["pairs"]) >= DOMINANCE_GATE and rejected/len(audit["omissions"]) >= OMISSION_GATE, "rows": rows}
     write_json(ROOT / f"manifests/judge-{role}.json", result)
     # Retain every completed qualification, including failures and later revisions.
     stamp = now().replace(":", "-")

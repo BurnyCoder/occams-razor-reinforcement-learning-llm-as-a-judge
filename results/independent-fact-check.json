@@ -273,6 +273,7 @@
       "C29"
     ],
     "README.md": [
+      "C39",
       "C01",
       "C02",
       "C03",
@@ -321,6 +322,10 @@
       "C16",
       "C18",
       "C19"
+    ],
+    "docs/examples.md": [
+      "C39",
+      "C02"
     ],
     "docs/hf-artifacts.md": [
       "C15",
@@ -660,9 +665,32 @@
       "C24"
     ],
     "site/figures/architecture.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
+    "site/figures/judge-comparison.png": [
+      "C39",
+      "C02",
       "C23"
     ],
     "site/figures/occam-seed17-pilot.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
+    "site/figures/pilot-rollouts.gif": [
+      "C02",
+      "C23"
+    ],
+    "site/figures/poster.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
+    "site/figures/x-summary.png": [
+      "C39",
+      "C02",
       "C23"
     ],
     "site/index.html": [
@@ -738,6 +766,11 @@
       "C06",
       "C24"
     ],
+    "src/occam_rl/readme_assets.py": [
+      "C39",
+      "C02",
+      "C23"
+    ],
     "src/occam_rl/reference_replay.py": [
       "C37"
     ],
@@ -810,6 +843,10 @@
     "tests/test_qualification.py": [
       "C34"
     ],
+    "tests/test_readme_assets.py": [
+      "C23",
+      "C34"
+    ],
     "tests/test_sandbox.py": [
       "C34"
     ],
@@ -825,5 +862,5 @@
     ]
   },
   "claims": 40,
-  "generated_at": "2026-11-26T12:47:27.100+00:00"
+  "generated_at": "2026-12-08T01:01:53.720+00:00"
 }
