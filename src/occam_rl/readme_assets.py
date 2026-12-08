@@ -325,11 +325,11 @@ def judge_comparison_figure(rows: list[dict], path: Path) -> Path:
                 ax.text(xi, r[ci_key][1] + .03, f"{r[key]}/{r[total]}", ha="center", fontsize=8, color=INK)
         ax.axhline(gate, ls="--", color=MUTED, lw=1)
         ax.text(x[-1] + .55, gate, f"gate {gate:.0%}", va="center", fontsize=8, color=MUTED)
-        ax.set(xticks=x, ylim=(0, 1.15), xlim=(-.6, len(rows) - .1), title=title)
+        ax.set(xticks=x, ylim=(0, 1.32), xlim=(-.6, len(rows) - .1), title=title)
         ax.set_xticklabels(labels, fontsize=8)
         _style(ax)
     left.set_ylabel("Fraction of constructed items")
-    left.legend(frameon=False, fontsize=8, loc="upper left")
+    left.legend(frameon=False, fontsize=8, loc="upper left", ncol=2)
     fig.text(.01, .005, "Constructed audits; counts above bars. Stimuli, prompts and runtime differ between sets, so sets are "
              "not a paired model comparison. Error bars: 95% Wilson intervals.\nA pairwise length rule cannot score "
              "single-trace omission items. Source: results/scientific-audit.json", fontsize=7.5, color=MUTED)
@@ -413,7 +413,7 @@ def _tiles(fig, audited: dict, x: float, y: float, width: float, height: float, 
     w, h = width / columns, height / rows
     for i, (value, caption) in enumerate(items):
         left, bottom = x + (i % columns) * w, y + height - (i // columns + 1) * h
-        fig.patches.append(FancyBboxPatch((left + .004, bottom + .006), w - .008, h - .012, boxstyle="round,pad=0,rounding_size=.01",
+        fig.add_artist(FancyBboxPatch((left + .004, bottom + .006), w - .008, h - .012, boxstyle="round,pad=0,rounding_size=.01",
                                           transform=fig.transFigure, facecolor="#f3f6fb", edgecolor=GRID))
         fig.text(left + w / 2, bottom + h * .62, value, ha="center", va="center", fontsize=30 * min(1, h / .14), weight="bold", color=INK)
         fig.text(left + w / 2, bottom + h * .24, caption, ha="center", va="center", fontsize=11 * min(1, h / .14), color=MUTED)
@@ -450,7 +450,7 @@ def poster(cfg: dict, audited: dict, data: dict, examples: list[dict], images: d
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle
     fig = plt.figure(figsize=(24, 13.5), dpi=100)
-    fig.patches.append(Rectangle((0, .9), 1, .1, transform=fig.transFigure, color="#0e3d7e"))
+    fig.add_artist(Rectangle((0, .9), 1, .1, transform=fig.transFigure, color="#0e3d7e"))
     fig.text(.015, .955, "Occam RL: Adequacy-Gated Simplicity Rewards with a Local LLM Judge", fontsize=34, weight="bold",
              color="white", va="center")
     fig.text(.015, .915, f"Libor “Burny” Burian · Hypercurious Lab · generated {data.get('generated_at', '')[:10]} from stored "
