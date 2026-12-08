@@ -570,10 +570,11 @@ def architecture(cfg: dict, data: dict, path: Path) -> Path:
     box(xs[4], top, f"Reward\nC × (1 + {cfg['bonus']:g} × A × S)", train)
     for a, b in zip(xs, xs[1:]):
         arrow((a + w + .03, top + h / 2), (b - .03, top + h / 2))
-    box(xs[2], 2.55, f"Dr. GRPO-style update\ngroup-relative advantage,\nKL penalty β = {cfg['beta']:g}", train)
-    arrow((xs[4] + w / 2, top - .03), (xs[2] + w + .03, 2.55 + h / 2))
-    arrow((xs[2] - .03, 2.55 + h / 2), (xs[1] + w / 2, top - .03))
-    ax.text(4.6, 3.35, "update the\nLoRA adapter", ha="right", fontsize=8.5, color=MUTED)
+    update = 2.75  # bottom of the update box: clear of the top row above and the evaluation-lane title below
+    box(xs[2], update, f"Dr. GRPO-style update\ngroup-relative advantage,\nKL penalty β = {cfg['beta']:g}", train)
+    arrow((xs[4] + w / 2, top - .03), (xs[2] + w + .03, update + h / 2))
+    arrow((xs[2] - .03, update + h / 2), (xs[1] + w / 2, top - .03))
+    ax.text(4.6, update + .75, "update the\nLoRA adapter", ha="right", fontsize=8.5, color=MUTED)
     lane = "Held-out evaluation" + ("" if evaluated else " (implemented; no recorded run yet)")
     ax.text(.1, 2.35, lane, fontsize=12, weight="bold", color=INK)
     evaluation = "#fdf1ea"
