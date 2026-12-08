@@ -13,13 +13,23 @@ Update step 1; this task has 4 recorded rollouts and the first is shown.
 | Field | Value |
 |---|---|
 | Reference answer (ground truth) | canonical `Odd_Length_Sum` program; 3 asserts |
-| Reference solution text | def Odd_Length_Sum(arr):<br>    Sum = 0<br>    l = len(arr)<br>    for i in range(l):<br>        Sum += ((((i + 1) *(l - i) + 1) // 2) * arr[i])<br>    return Sum |
 | Required reasoning items | none listed |
 | Model's extracted answer | (none extracted) |
 | Verifier verdict | Expected exactly one code submission |
 | Verified correct | no |
 | Tokens / cap | 2048 / 2048 |
 | Reward | 0.0 |
+
+Reference solution (frozen split; a fence keeps code indentation):
+
+```text
+def Odd_Length_Sum(arr):
+    Sum = 0
+    l = len(arr)
+    for i in range(l):
+        Sum += ((((i + 1) *(l - i) + 1) // 2) * arr[i])
+    return Sum
+```
 
 System prompt:
 
@@ -290,13 +300,18 @@ Update step 0; this task has 4 recorded rollouts and the first is shown.
 | Field | Value |
 |---|---|
 | Reference answer (ground truth) | -54 |
-| Reference solution text | Subtract 82, then divide by nonzero 27: x=-54. |
 | Required reasoning items | none listed |
 | Model's extracted answer | (none extracted) |
 | Verifier verdict | Expected exactly one final answer |
 | Verified correct | no |
 | Tokens / cap | 2048 / 2048 |
 | Reward | 0.0 |
+
+Reference solution (frozen split; a fence keeps code indentation):
+
+```text
+Subtract 82, then divide by nonzero 27: x=-54.
+```
 
 System prompt:
 
@@ -500,13 +515,18 @@ Update step 2; this task has 4 recorded rollouts and the first is shown.
 | Field | Value |
 |---|---|
 | Reference answer (ground truth) | -383/4002 |
-| Reference solution text | Use a common denominator and reduce the fraction. |
 | Required reasoning items | none listed |
 | Model's extracted answer | (none extracted) |
 | Verifier verdict | Expected exactly one final answer |
 | Verified correct | no |
 | Tokens / cap | 2048 / 2048 |
 | Reward | 0.0 |
+
+Reference solution (frozen split; a fence keeps code indentation):
+
+```text
+Use a common denominator and reduce the fraction.
+```
 
 System prompt:
 
@@ -647,13 +667,18 @@ Update step 3; this task has 4 recorded rollouts and the first is shown.
 | Field | Value |
 |---|---|
 | Reference answer (ground truth) | 84 J |
-| Reference solution text | W=Fd cos(theta); parallel means theta=0. |
 | Required reasoning items | Identify the applicable law; Substitute given quantities; State the result with units |
 | Model's extracted answer | (none extracted) |
 | Verifier verdict | Expected exactly one final answer |
 | Verified correct | no |
 | Tokens / cap | 2048 / 2048 |
 | Reward | 0.0 |
+
+Reference solution (frozen split; a fence keeps code indentation):
+
+```text
+W=Fd cos(theta); parallel means theta=0.
+```
 
 System prompt:
 

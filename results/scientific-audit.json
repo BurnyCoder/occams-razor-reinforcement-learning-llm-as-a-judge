@@ -14868,6 +14868,10 @@
       "C18",
       "C19"
     ],
+    "docs/examples.md": [
+      "C39",
+      "C02"
+    ],
     "docs/hf-artifacts.md": [
       "C15",
       "C16",
@@ -15210,7 +15214,26 @@
       "C02",
       "C23"
     ],
+    "site/figures/judge-comparison.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
     "site/figures/occam-seed17-pilot.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
+    "site/figures/pilot-rollouts.gif": [
+      "C02",
+      "C23"
+    ],
+    "site/figures/poster.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
+    "site/figures/x-summary.png": [
       "C39",
       "C02",
       "C23"
