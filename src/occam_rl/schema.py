@@ -11,6 +11,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, model_
 DOMAINS = ("math", "physics", "code")
 TRAINED_ARMS = ("occam", "accuracy", "token", "formal", "shuffled")
 PROMPT_ARMS = ("prompt_ordinary", "prompt_concise", "prompt_occam")
+# Preregistered judge qualification gate: strict-dominance agreement and omission rejection (reports/preregistration.md).
+DOMINANCE_GATE, OMISSION_GATE = .8, .9
 
 
 class Task(BaseModel):

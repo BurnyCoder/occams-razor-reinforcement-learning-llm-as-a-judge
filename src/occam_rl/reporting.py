@@ -171,31 +171,16 @@ Completion denotes finished scheduled updates, not successful learning. Paramete
     return text
 
 
-def figures(data: dict) -> list[Path]:
+def figures(cfg: dict, data: dict) -> list[Path]:
     """Use zero-based accuracy axes; never synthesize points or silently smooth curves."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from .readme_assets import architecture
     target = ROOT / "site/figures"
     target.mkdir(parents=True, exist_ok=True)
-    from matplotlib.patches import FancyBboxPatch
-    fig, ax = plt.subplots(figsize=(10, 4.8))
-    ax.set(xlim=(0, 10), ylim=(0, 4.8))
-    ax.axis("off")
-    blocks = [(0.2, 2.9, "Frozen task\n+ local policy"), (3.7, 2.9, "Verify answer; judge\nreasoning if correct"),
-              (7.2, 2.9, "Occam or length\nsimplicity score"), (7.2, .7, "Correctness +\ngated bonus"),
-              (3.7, .7, "GRPO update\nLoRA policy"), (.2, .7, "Planned held-out\nGemma evaluation")]
-    for x,y,label in blocks:
-        ax.add_patch(FancyBboxPatch((x,y), 2.5, 1.1, boxstyle="round,pad=.08", edgecolor="#286b52", facecolor="#eef3e9"))
-        ax.text(x+1.25, y+.55, label, ha="center", va="center", fontsize=11)
-    for start,end in [((2.8,3.45),(3.55,3.45)),((6.3,3.45),(7.05,3.45)),((8.45,2.75),(8.45,1.95)),((7.05,1.25),(6.35,1.25)),((3.55,1.25),(2.8,1.25))]:
-        ax.annotate("",xy=end,xytext=start,arrowprops={"arrowstyle":"->","color":"#286b52"})
-    ax.text(5,4.45,"Intended research flow; held-out evaluation remains pending",ha="center",fontsize=12)
-    ax.text(5,.15,"Incorrect: reward 0. Correct but inadequate: reward 1. Adequate: add the bonus.",ha="center",fontsize=10)
-    architecture = target / "architecture.png"
-    fig.savefig(architecture, dpi=180, bbox_inches="tight")
-    plt.close(fig)
-    paths = [architecture]
+    # Paper-style system diagram; components no recorded run has exercised are drawn dashed.
+    paths = [architecture(cfg, data, target / "architecture.png")]
     for run in data["runs"]:
         if not run["curve"]:
             continue
@@ -339,13 +324,12 @@ def report(cfg: dict, log) -> None:
             card_path = ROOT / "docs/model-cards" / f"{run['name']}.md"
             card_path.parent.mkdir(parents=True, exist_ok=True)
             card_path.write_text(model_card(cfg, run, [r for r in data["evaluations"] if r["run"] == run["name"]], audit_text), encoding="utf-8")
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    generated = START + "\n\n" + audit_text + " [Scientific audit](reports/reviews/2026-11-26-scientific-audit.md)\n\n### Training diagnostics\n\n" + training + "\n\n### Held-out evaluation\n\n" + table + "\n\n" + END
-    if START in readme:
-        readme = readme[:readme.index(START)] + generated + readme[readme.index(END)+len(END):]
-    else:
-        readme += "\n\n## Generated results\n\n" + generated + "\n"
-    (ROOT / "README.md").write_text(readme, encoding="utf-8")
+    # Figures first: the README block and poster embed the architecture and per-run plots.
+    paths = figures(cfg, data)
+    from . import readme_assets
+    block = readme_assets.build(cfg, data, audited, training, table)
+    readme_assets.replace_block(ROOT / "README.md", START, END, block)
+    paths.append(ROOT / "site/figures/judge-comparison.png")
     paper = (ROOT / "paper/template.md").read_text(encoding="utf-8").replace("{{RESULTS}}", table)
     paper = paper.replace("{{ANALYSIS_STATUS}}", data["analysis"]["status"]).replace("{{GENERATED_AT}}", data["generated_at"])
     paper = paper.replace("{{READINESS}}", readiness_table)
@@ -353,7 +337,6 @@ def report(cfg: dict, log) -> None:
     paper = paper.replace("{{TRAINING}}", training)
     paper = paper.replace("{{REPORT_DATE}}", data["generated_at"][:10])
     (ROOT / "paper/paper.md").write_text(paper, encoding="utf-8")
-    paths = figures(data)
     build_pdf(paper, paths)
     from shutil import copyfile
     copyfile(ROOT / "output/pdf/paper.pdf", ROOT / "reports/paper.pdf")

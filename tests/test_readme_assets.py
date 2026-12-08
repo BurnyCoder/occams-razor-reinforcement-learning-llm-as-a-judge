@@ -81,7 +81,8 @@ def test_examples_document_keeps_complete_traces():
     events, tasks = pilot_fixture()
     examples = readme_assets.pilot_examples(events, tasks, cap=2048)
     pair = {"id": "audit/pair/0", "question": "Q", "reference": "R", "better": "short", "worse": "long",
-            "judgments": {"better": None, "worse": None}, "suite": "judge-audit-v3.json", "model": "M"}
+            "judgments": {"better": None, "worse": None}, "suite": "judge-audit-v3.json", "model": "M",
+            "audit_file": "configs/judge-audit-v3.json", "record": "results/judge-audits/x.json"}
     text = readme_assets.examples_document(examples, pair)
     assert "code trace A" in text and "first trace" in text and "invalid judgment" in text
 
