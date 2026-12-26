@@ -210,6 +210,18 @@ def run_progress(cfg, data):
                       "CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled "
                       "device-wide minimum during optimization or evaluation. No rented GPU or hosted inference "
                       "was used. Electricity cost was not measured."])
+    sampled = [r for r in data["resources"] if r.get("device")]
+    if sampled:
+        table = ["| Policy and phase | Samples | Mean GPU busy | Peak used MiB | Mean W | Max °C | Max gap (s) |",
+                 "|---|---:|---:|---:|---:|---:|---:|"]
+        for r in sorted(sampled, key=lambda x:x["started"]):
+            d = r["device"]
+            table.append(f"| {NAMES[r['arm']]} {r['phase']} | {d['n']} | {d['utilization']:.1f}% | "
+                         f"{d['peak_used_mib']} | {d['mean_watts']:.1f} | {d['max_c']} | {d['max_gap_seconds']:.1f} |")
+        lines.extend(["\n".join(table), "Device readings include other applications. Each utilization sample "
+                      "covers a short driver window. Means use the recorded samples. The maximum gap includes "
+                      "the phase boundaries. Memory peaks between samples can be missed. Unobserved phases "
+                      "are omitted here. See [NVIDIA's definitions](https://docs.nvidia.com/deploy/nvidia-smi/index.html)."])
     return "\n\n".join(lines)
 
 
