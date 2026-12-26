@@ -65,6 +65,7 @@ test('Chain Sum filters compare paired outcomes and retain failures and ties',as
   const scores = {correct:2,n:3,ci:[.21,.94],tokens:8,proof:2,submitted:3};
   const examples = {occam:[row('A',1),row('B',0),row('C',1)],
                     prompt_ordinary:[row('A',0),row('B',1),row('C',1)]};
+  examples.prompt_ordinary[0].continued=true;
   const payload = {training:{},names:{pilot:'Pilot',occam:'Occam',prompt_ordinary:'Unchanged'},
     panels:{test:{occam:scores,prompt_ordinary:scores},transfer:{}},
     comparisons:{test:{prompt_ordinary:{wins:1,losses:1,difference:0,ci:[-.67,.67],p:1,
@@ -82,11 +83,12 @@ test('Chain Sum filters compare paired outcomes and retain failures and ties',as
   assert.match(get('contrast').text,/wrong integer on 1.*no valid submission on 0/);
   assert.equal(get('question').children.length,3);
   assert.equal(get('pair').children[0].children.at(-1).textContent,examples.occam[0].trace);
-  for(const [filter,target] of [['loss','B'],['win','A'],['both','C'],['wrong','A'],['missing','B']]){
+  for(const [filter,target] of [['loss','B'],['win','A'],['both','C'],['wrong','A'],['missing','B'],['continued','A']]){
     get('outcome').value=filter;get('outcome').events.change();
     assert.equal(get('question').children.length,1);
     assert.ok(get('oracle').textContent.startsWith(target));
   }
+  assert.match(get('pair').children[0].text,/Unchanged.*Extra operation after correct total/);
   get('outcome').value='neither';get('outcome').events.change();
   assert.equal(get('pair').children.length,0);
   assert.match(get('oracle').textContent,/No questions/);

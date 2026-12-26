@@ -1,6 +1,20 @@
 """Verify that the first table compares like with like and never fills in missing data."""
 
 from occam_rl.chain.overview import overview, highlights, follow_up
+from occam_rl.chain.report import continued_after_total
+
+
+def test_additional_operation_requires_correct_work_then_wrong_submission():
+    prefix = "$40 + 57 = 97$\n$97 - 72 = 25$\n$25 - 59 = -34$\n"
+    extra = "$-34 + 40 = 6$\n"
+    row = dict(question="40 + 57 - 72 - 59", target="-34", correct=0, submitted=1,
+               trace=prefix + extra + "<answer>6</answer>")
+    assert continued_after_total(row)
+    assert not continued_after_total(dict(row, submitted=0))
+    assert not continued_after_total(dict(row, correct=1))
+    for bad in (prefix, prefix + "$40 + 57 = 97$\n", prefix.replace("25", "26") + extra,
+                prefix + "$-340 + 40 = 6$\n", prefix + "$-34 + 40 = $\n"):
+        assert not continued_after_total(dict(row, trace=bad + "<answer>6</answer>"))
 
 
 def example():
