@@ -1,5 +1,17 @@
 # Occam RL: rewarding simple *and* complete reasoning with a local LLM judge
 
+## Can the model learn to show its arithmetic?
+
+The new [Chain Sum experiment](reports/amendment-005-chain-sum.md) asks a small model to add and subtract a sequence of numbers, showing each running total. We can check both the answer and every required equation with integer arithmetic. This gives us a way to test learning even while independent semantic judging remains unresolved.
+
+The [run matrix](reports/runs.md) compares Occam training with the unchanged model under ordinary, concise and full-rubric prompts, as well as correctness-only, length and shuffled-reward training. Every arm faces the same unseen expressions. The original three-domain study and its failed thinking-mode pilot are preserved below.
+
+<!-- CHAIN:START -->
+The protocol is frozen before training. No Chain Sum scores are available yet.
+<!-- CHAIN:END -->
+
+## Original three-domain study
+
 Can a local language-model judge reward **simpler, fully justified solutions** better than merely rewarding short outputs? This project studies that question with Qwen3.5, group-relative reinforcement learning and deterministic correctness checks across mathematics, introductory physics and Python programming. Independent Gemma 4 evaluation is planned and has not run.
 
 [Paper PDF](output/pdf/paper.pdf) · [Interactive explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/) · [Hugging Face collection](https://huggingface.co/collections/BurnyCoder/occam-rl-adequate-and-parsimonious-reasoning-6afbab26f5969584c8f781e5) · [Pilot adapter and checkpoint (negative result)](https://huggingface.co/BurnyCoder/occam-rl-occam-seed17-pilot) · [Artifacts dataset](https://huggingface.co/datasets/BurnyCoder/occam-rl-artifacts) · [Preregistration](reports/preregistration.md) · [Scientific audit](reports/reviews/2026-11-26-scientific-audit.md)
@@ -49,7 +61,7 @@ A shuffled-simplicity control and held-out scoring by an independent [Gemma 4](h
 
 **Candidate explanation (untested).** [Qwen's model card](https://huggingface.co/Qwen/Qwen3.5-0.8B#thinking-mode) documents that this small model is prone to thinking loops. The selected code-task output in [docs/examples.md](docs/examples.md) ends inside a repeated paragraph, which is one observed example, not a tested cause. The next proposed experiment disables thinking mode while keeping explicit necessary reasoning and the other pilot settings. It requires a published amendment and a separate run identity, and it has not been implemented or run.
 
-**Paused work.** Further model experiments are paused; the independent audit uses existing artifacts only. The [resume instructions](reports/resume.md) record the next proposed experiment and the publication order. The [pilot adapter and checkpoint files](https://huggingface.co/BurnyCoder/occam-rl-occam-seed17-pilot) are published as a negative research artifact, with no claim of improved performance.
+**Historical pause.** The [resume instructions](reports/resume.md) preserve the earlier proposal for a controlled multitask restart. The separate arithmetic study changes several factors at once. The [pilot adapter and checkpoint files](https://huggingface.co/BurnyCoder/occam-rl-occam-seed17-pilot) remain available as a negative research artifact.
 
 ## Key results
 

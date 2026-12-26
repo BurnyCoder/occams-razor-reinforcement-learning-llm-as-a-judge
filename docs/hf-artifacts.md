@@ -12,6 +12,8 @@ tags:
 ---
 # Occam RL research artifacts
 
+The [Chain Sum follow-up](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md) is a separate arithmetic experiment. See the [research README](research-README.md) for its status and paired comparisons. It uses [Reasoning Gym](https://github.com/open-thought/reasoning-gym) expressions with an explicit equation requirement and independent integer checks.
+
 H1, H2 and H3 await retained, independently judged held-out comparisons. The prospective scoring amendment records prompt-visible code examples, corrected physics units and unresolved references. The stored training and qualification evidence retains its original scoring history. [Scientific audit](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-11-26-scientific-audit.md)
 
 Research author: Libor “Burny” Burian. This dataset repository mirrors published source, frozen task splits, complete model outputs and evaluation records for the [research repository](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge). Uploads do not imply that training or evaluation succeeded. Inspect run status and raw records.

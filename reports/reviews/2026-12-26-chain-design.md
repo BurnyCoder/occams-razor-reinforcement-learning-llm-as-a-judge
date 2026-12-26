@@ -1,0 +1,5 @@
+# Prospective review of the arithmetic experiment
+
+The failed [pilot](../experiment-occam-seed17-pilot.md) cannot identify the cause of the loops. This follow-up changes workload, prompt, optimizer settings, decoding and budget together. Its valid contrast is within the new benchmark. A single generator and training seed limit generalization. Counter length effects by keeping completion limits and grading fixed and reporting missing tags and equation coverage alongside strict accuracy.
+
+The [judge](../readiness.md) failed qualification. Deterministic reference checks can test the result and explicit intermediate arithmetic independently. They cannot certify the judge's concept of simplicity. Even a nonzero bonus might amount only to rescaling the correctness reward. Count variation among correct samples and check matched correctness-only training. Additional text or a fluent rationale does not establish mathematical validity. Preserve unparseable traces, duplicate generations and zero-variance groups. Verify paired panels before drawing conclusions. See [amendment 005](../amendment-005-chain-sum.md).
