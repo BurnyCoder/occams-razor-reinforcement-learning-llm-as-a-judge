@@ -342,4 +342,8 @@ def report(cfg: dict, log) -> None:
     copyfile(ROOT / "output/pdf/paper.pdf", ROOT / "reports/paper.pdf")
     from .factcheck import build_factcheck
     build_factcheck(data)
+    if (ROOT / "configs/chain.json").exists():
+        from .chain.data import settings
+        from .chain.report import report as chain_report
+        chain_report(settings())
     log.emit("report_built", evaluations=len(data["evaluations"]), runs=len(data["runs"]), analysis=data["analysis"]["status"])

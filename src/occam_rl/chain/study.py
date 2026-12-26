@@ -35,7 +35,7 @@ def check_receipt(record, arm, cfg_hash):
 
 def published(cfg, arm):
     """Check that the actual evaluation weights still match the published adapter."""
-    receipt = read_json(MANIFEST / f"published-{arm}.json")
+    receipt = read_json(MANIFEST / arm / "published.json")
     check_receipt(receipt, arm, digest(cfg))
     path = directory(arm) / "adapter"
     if (file_hash(path / "adapter_model.safetensors") != receipt["adapter_hash"]
