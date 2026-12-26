@@ -69827,6 +69827,132 @@
     "formal",
     "shuffled"
   ],
+  "extra_pairs": {
+    "test": {
+      "occam": {
+        "steps": {
+          "wins": 3,
+          "losses": 1,
+          "difference": 0.0078125,
+          "discordant": {
+            "same_text": 252,
+            "wins_wrong": 3,
+            "wins_missing": 0,
+            "wins_loose": 0,
+            "losses_wrong": 1,
+            "losses_missing": 0,
+            "losses_loose": 0
+          }
+        }
+      },
+      "occam_29": {
+        "prompt_ordinary": {
+          "wins": 0,
+          "losses": 55,
+          "difference": -0.21484375,
+          "discordant": {
+            "same_text": 2,
+            "wins_wrong": 0,
+            "wins_missing": 0,
+            "wins_loose": 0,
+            "losses_wrong": 55,
+            "losses_missing": 0,
+            "losses_loose": 0
+          }
+        },
+        "accuracy_29": {
+          "wins": 1,
+          "losses": 54,
+          "difference": -0.20703125,
+          "discordant": {
+            "same_text": 2,
+            "wins_wrong": 1,
+            "wins_missing": 0,
+            "wins_loose": 0,
+            "losses_wrong": 54,
+            "losses_missing": 0,
+            "losses_loose": 0
+          }
+        },
+        "steps_29": {
+          "wins": 9,
+          "losses": 50,
+          "difference": -0.16015625,
+          "discordant": {
+            "same_text": 0,
+            "wins_wrong": 9,
+            "wins_missing": 0,
+            "wins_loose": 0,
+            "losses_wrong": 50,
+            "losses_missing": 0,
+            "losses_loose": 0
+          }
+        }
+      }
+    },
+    "transfer": {
+      "occam": {
+        "steps": {
+          "wins": 5,
+          "losses": 0,
+          "difference": 0.078125,
+          "discordant": {
+            "same_text": 59,
+            "wins_wrong": 5,
+            "wins_missing": 0,
+            "wins_loose": 0,
+            "losses_wrong": 0,
+            "losses_missing": 0,
+            "losses_loose": 0
+          }
+        }
+      },
+      "occam_29": {
+        "prompt_ordinary": {
+          "wins": 6,
+          "losses": 2,
+          "difference": 0.0625,
+          "discordant": {
+            "same_text": 14,
+            "wins_wrong": 2,
+            "wins_missing": 4,
+            "wins_loose": 4,
+            "losses_wrong": 2,
+            "losses_missing": 0,
+            "losses_loose": 0
+          }
+        },
+        "accuracy_29": {
+          "wins": 4,
+          "losses": 2,
+          "difference": 0.03125,
+          "discordant": {
+            "same_text": 15,
+            "wins_wrong": 4,
+            "wins_missing": 0,
+            "wins_loose": 0,
+            "losses_wrong": 2,
+            "losses_missing": 0,
+            "losses_loose": 0
+          }
+        },
+        "steps_29": {
+          "wins": 3,
+          "losses": 2,
+          "difference": 0.015625,
+          "discordant": {
+            "same_text": 0,
+            "wins_wrong": 3,
+            "wins_missing": 0,
+            "wins_loose": 0,
+            "losses_wrong": 2,
+            "losses_missing": 0,
+            "losses_loose": 0
+          }
+        }
+      }
+    }
+  },
   "training_pairs": [
     {
       "left": "occam",
