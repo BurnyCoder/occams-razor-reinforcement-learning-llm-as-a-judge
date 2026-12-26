@@ -55,3 +55,20 @@ GPU/state prerequisite measurements (synthetic inputs; not learning results):
 
 
 See [readiness evidence](readiness.md) for data counts and individual audit reports.
+
+
+## Generated results
+
+<!-- CHAIN:START -->
+
+### Chain Sum
+
+The primary comparison with the unchanged policy is pending. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+
+No completed Chain Sum training runs yet.
+
+
+
+[Paired comparisons](experiments/chain/experiment.md)
+
+<!-- CHAIN:END -->

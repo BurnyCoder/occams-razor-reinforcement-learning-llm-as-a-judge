@@ -9,7 +9,13 @@ The new [Chain Sum experiment](reports/amendment-005-chain-sum.md) asks a small 
 The [run matrix](reports/runs.md) compares Occam training with the unchanged model under ordinary, concise and full-rubric prompts, as well as correctness-only, length and shuffled-reward training. Every arm faces the same unseen expressions. The original three-domain study and its failed thinking-mode pilot are preserved below.
 
 <!-- CHAIN:START -->
-The protocol is frozen before training. No Chain Sum scores are available yet.
+
+The primary comparison with the unchanged policy is pending. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+
+No completed Chain Sum training runs yet.
+
+[All paired results and examples](reports/experiments/chain/experiment.md) · [Raw records](results/chain)
+
 <!-- CHAIN:END -->
 
 ## Original three-domain study

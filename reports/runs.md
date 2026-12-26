@@ -16,3 +16,20 @@ All rows use the same local Qwen3.5-0.8B base, explicit equations and non-thinki
 | 9 | Shuffled | Permute eligible scores within prompt | Last |
 
 No hosted provider or rental charge. Local electricity cost is unknown. Timing and resource projections await measured pilot data. Original three-domain runs remain separate and pending.
+
+
+## Generated results
+
+<!-- CHAIN:START -->
+
+### Chain Sum
+
+The primary comparison with the unchanged policy is pending. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+
+No completed Chain Sum training runs yet.
+
+
+
+[Paired comparisons](experiments/chain/experiment.md)
+
+<!-- CHAIN:END -->

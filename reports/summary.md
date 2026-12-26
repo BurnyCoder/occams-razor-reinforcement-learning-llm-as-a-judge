@@ -15,3 +15,20 @@ occam-seed17-pilot: 16 recorded rollouts across 4 distinct tasks. Repeated rollo
 | Expected exactly one final answer | 10 |
 
 [Methods, scoring defects and qualification replay](reviews/2026-11-26-scientific-audit.md)
+
+
+## Generated results
+
+<!-- CHAIN:START -->
+
+### Chain Sum
+
+The primary comparison with the unchanged policy is pending. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+
+No completed Chain Sum training runs yet.
+
+
+
+[Paired comparisons](experiments/chain/experiment.md)
+
+<!-- CHAIN:END -->
