@@ -2,6 +2,10 @@
 
 **2026-12-26 update.** The user resumed model experiments for a direct benchmark comparison. The [Chain Sum amendment](amendment-005-chain-sum.md) and [run matrix](runs.md) govern that separate study. Preserve the earlier plan and evidence below as history.
 
+The timing pilot established an optimizer signal. The [additional controls](amendment-006-step-control.md) were specified during retained training before any held-out policy scores were collected. Complete the original arithmetic matrix first, then isolate the deterministic step bonus and check seed sensitivity. The user's current usage allowance applies throughout this benchmark.
+
+## Historical plan
+
 Updated 2026-11-19. Preserve the preregistration; record deviations separately. Model experiments remain paused. The active task is the independent evidence audit below; it authorizes no training or inference.
 
 The user explicitly overrides the weekly usage reserve for this audit. The ordinary reserve instruction still applies to future model work. Scientific success criteria are unchanged.

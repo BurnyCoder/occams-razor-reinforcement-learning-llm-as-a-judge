@@ -8,6 +8,8 @@ The new [Chain Sum experiment](reports/amendment-005-chain-sum.md) asks a small 
 
 The [run matrix](reports/runs.md) compares Occam training with the unchanged model under ordinary, concise and full-rubric prompts, as well as correctness-only, length and shuffled-reward training. Every arm faces the same unseen expressions. The original three-domain study and its failed thinking-mode pilot are preserved below.
 
+A separate [step check and seed comparison](reports/amendment-006-step-control.md) asks whether the judge adds anything beyond checking every equation by program. It also checks how much the result changes when training starts from another random seed. These comparisons are descriptive.
+
 <!-- CHAIN:START -->
 
 The primary comparison with the unchanged policy is pending. The pilot passed the optimization check. The bonus differed among correct answers in 1/8 groups. Scores differed between two eligible answers in 0/8 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.

@@ -17,6 +17,18 @@ All rows use the same local Qwen3.5-0.8B base, explicit equations and non-thinki
 
 This table preserves the initial schedule. The [generated results](#generated-results) below give the current state, including observed resource use. Original three-domain runs remain separate and pending.
 
+## Additional controls after the original matrix
+
+The [prospective extension](amendment-006-step-control.md) uses the [same update budget](../manifests/chain/budget.json) and frozen panels. It leaves the original seed 17 analysis in place.
+
+| Order | Training seed | Policy | Reason |
+|---|---|---|---|
+| 10 | 17 | Deterministic step bonus | Remove the training judge but keep a step bonus |
+| 11–13 | 29 | Occam, correctness only, deterministic step bonus | Repeat the closest comparisons with a new seed |
+| 14–16 | 43 | Occam, correctness only, deterministic step bonus | Check the direction under another new seed |
+
+These are planned workload identifiers. Timings for judged runs depend on the number of eligible outputs. Correctness-only and deterministic step training skip judgment. Each added run is trained and evaluated once, with its own publication receipt. The unchanged prompt is shared across the seed comparisons.
+
 
 ## Generated results
 
