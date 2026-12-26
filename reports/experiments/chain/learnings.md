@@ -35,6 +35,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Step bonus 29 | 244 | 2 | 2 | 3 | 3 |
 | Occam 43 | 240 | 1 | 1 | 3 | 1 |
 | Correctness 43 | 245 | 1 | 0 | 0 | 1 |
+| Step bonus 43 | 245 | 1 | 1 | 0 | 1 |
 
 ### When did training samples first differ?
 
@@ -50,6 +51,8 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Occam 29 | Step bonus 29 | 21/256 | 4 | 2 | 0.000192 / 0.000192 |
 | Correctness 29 | Step bonus 29 | 200/256 | 11 | 8 | 0.0001983 / 0.000192 |
 | Occam 43 | Correctness 43 | 237/256 | 23 | 1 | 0.01849 / 0.01465 |
+| Occam 43 | Step bonus 43 | 237/256 | 23 | 15 | 0.01849 / 0.01761 |
+| Correctness 43 | Step bonus 43 | 254/256 | 47 | 1 | 0.01465 / 0.01761 |
 
 Post hoc diagnostic. Rows match initial adapter tensors, seed, questions and sample positions. Same text counts all identical completions. Group numbers start at one. Prior credit change gives the first group with different centered rewards among consecutive identical groups at the start. A constant reward offset cancels. Once any text differs we stop this credit comparison. The first gradient norms include the reference penalty. Matching the seed does not guarantee identical updates. An early difference cannot be explained by a later bonus.
 
