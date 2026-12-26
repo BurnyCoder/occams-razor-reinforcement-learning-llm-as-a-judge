@@ -1,0 +1,15 @@
+{
+  "arm": "occam",
+  "seed": 17,
+  "split": "test",
+  "config_hash": "400c46e14e852473c3bb08bc529f425a800d27e6198a8a96fb09ae678976f57d",
+  "data": "8d00d7838dfac70cdaf93ca2f2cb232722232e36c855bbbb196b2c9e0f0be18d",
+  "model": "a8ecd4b79b87f3b97ed34280426e5513242f658c6ff744643585297431de1645",
+  "prompt_hash": "8ed28857a80cb42833aec18062ed519468867011f6c28d77ca6f82ed2ff630e8",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "git_commit": "c3fee67f9526935fcf693da55885e9b98990510b",
+  "n": 256,
+  "seconds_elapsed": 135.3680854840004,
+  "minimum_free_mib": 5696,
+  "rows_hash": "c8dbe63e58780e3bcdf9108ade17bf5167d212db27e2f51e9a8bb570b49486d1"
+}

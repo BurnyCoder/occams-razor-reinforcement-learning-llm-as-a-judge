@@ -6,7 +6,7 @@ The primary comparison with the unchanged policy is pending. The retained Occam 
 
 | Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Occam | Pending | — | — | — | — | — | — |
+| Occam | 252/256 | 98.4% | 96.1% to 99.4% | 252/256 | 256/256 | 252/256 | 50.3 |
 | Unchanged | Pending | — | — | — | — | — | — |
 | Concise | Pending | — | — | — | — | — | — |
 | Full rubric | Pending | — | — | — | — | — | — |
@@ -21,7 +21,7 @@ No complete pair yet.
 
 | Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Occam | Pending | — | — | — | — | — | — |
+| Occam | 63/64 | 98.4% | 91.7% to 99.7% | 63/64 | 64/64 | 63/64 | 79.5 |
 | Unchanged | Pending | — | — | — | — | — | — |
 | Concise | Pending | — | — | — | — | — | — |
 | Full rubric | Pending | — | — | — | — | — | — |
@@ -58,7 +58,7 @@ Occam completed 64 updates in 60.2 training minutes. Minimum sampled free GPU me
 
 ### Run progress and resources
 
-1/16 runs complete, 15 remaining. Completed training phases total 2. Policies evaluated on both panels total 0. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
+2/16 runs complete, 14 remaining. Completed training phases total 2. Policies evaluated on both panels total 1. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -66,6 +66,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 |---|---:|---:|---:|---:|
 | Pilot train | 11.9 | 701.9 | 10680 | 3848 |
 | Occam train | 61.4 | 3818.8 | 12039 | 4124 |
+| Occam evaluate | 2.5 | 144.5 | 3353 | 5696 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
@@ -73,4 +74,15 @@ Wall time includes loading the models within each phase. CPU seconds and peak re
 
 ## First held-out example per arm
 
-Pending evaluation.
+### Occam
+
+Input: 51 - 11 + 37 + 14
+
+Reference: 91
+
+~~~text
+$51 - 11 = 40$
+$40 + 37 = 77$
+$77 + 14 = 91$
+<answer>91</answer><|im_end|>
+~~~

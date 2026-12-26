@@ -107,7 +107,7 @@ The primary comparison with the unchanged policy is pending. The retained Occam 
 
 | Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Occam | Pending | — | — | — | — | — | — |
+| Occam | 252/256 | 98.4% | 96.1% to 99.4% | 252/256 | 256/256 | 252/256 | 50.3 |
 | Unchanged | Pending | — | — | — | — | — | — |
 | Concise | Pending | — | — | — | — | — | — |
 | Full rubric | Pending | — | — | — | — | — | — |
@@ -122,7 +122,7 @@ No complete pair yet.
 
 | Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Occam | Pending | — | — | — | — | — | — |
+| Occam | 63/64 | 98.4% | 91.7% to 99.7% | 63/64 | 64/64 | 63/64 | 79.5 |
 | Unchanged | Pending | — | — | — | — | — | — |
 | Concise | Pending | — | — | — | — | — | — |
 | Full rubric | Pending | — | — | — | — | — | — |
