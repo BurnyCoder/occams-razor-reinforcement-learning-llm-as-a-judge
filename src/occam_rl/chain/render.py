@@ -25,6 +25,18 @@ def training_table(training):
     return "\n".join(lines) if training else "No completed Chain Sum training runs yet."
 
 
+def signal_table(training):
+    """Distinguish a changed reward scale from a new preference within a question."""
+    header = ["| Groups | All right | Mixed | All failed | No change | Rescaled | Separated | Max rating |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for arm, run in training.items():
+        d = run["effects"]
+        rating = f"{d['maximal_calls']}/{d['adequate_calls']}" if d["adequate_calls"] else "—"
+        header.append(f"| {NAMES[arm]} | {d['all_correct']} | {run['mixed']} | {d['all_failed']} | "
+                      f"{d['canceled']} | {d['rescaled']} | {d['separated']} | {rating} |")
+    return "\n".join(header)
+
+
 def score_table(data, split):
     """Keep the one-draw batch intervals distinct from the original Wilson intervals."""
     sampled = split == "sampled"
@@ -88,6 +100,9 @@ def headline(data):
                 decision = ("Improvement is unresolved" if r["p"] >= .05 else
                             "Accuracy increased" if r["difference"] > 0 else "Accuracy decreased")
                 text.append(f"{decision} for this run (two-sided exact McNemar p = {r['p']:.3g}).")
+            elif r["difference"] <= 0:
+                text.append("Correctness alone " + ("matched" if r["difference"] == 0 else "exceeded")
+                            + " the observed Occam accuracy. A tie cannot establish equivalence.")
     if not text:
         text.append("The primary comparison with the unchanged policy is pending.")
     run = data["training"].get("occam", data["training"].get("pilot"))
@@ -95,9 +110,11 @@ def headline(data):
         status = run["status"]
         label = "pilot" if status["pilot"] else "retained Occam run"
         result = "passed" if status["optimization"] else "failed"
-        text.append(f"The {label} {result} the optimization check. The bonus differed among correct answers in "
-                    f"{run['among_correct']}/{status['steps']} groups. "
-                    f"Scores differed between two eligible answers in {run['among_eligible']}/{status['steps']} groups.")
+        effect = run["effects"]
+        text.append(f"The {label} {result} the optimization check. Of {status['steps']} groups, the extra reward "
+                    f"rescaled the correctness signal in {effect['rescaled']} and distinguished correct answers "
+                    f"in {effect['separated']}. Scores differed between eligible answers in "
+                    f"{run['among_eligible']}/{status['steps']} groups.")
     text.append("The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.")
     return " ".join(text)
 
@@ -280,6 +297,15 @@ def render(cfg, data):
     details.append("Training counts use sampled completions for correctness and bonus payments. Other counts use groups "
                    "or updates. Among correct counts groups where two correct samples earned different rewards. "
                    "Grad > 0 counts positive gradient norms, including possible KL contributions.")
+    if training:
+        details.extend(["### What changed the training signal?", signal_table(training),
+            "The first three counts classify groups by final correctness. The next three compare the assigned "
+            "reward with correctness alone on those same outputs. No change means the bonus vanishes after "
+            "subtracting the group mean. Rescaled means it increases the gap between right and wrong without "
+            "separating correct answers. Separated means correct answers received different rewards. Max rating "
+            "counts adequate judge calls that received the highest score, excluding repeated uses of each call. "
+            "The two partitions each sum to the update count. This replay holds responses fixed and cannot predict "
+            "the trajectory from retraining."])
     sensitivity = seed_comparison(data)
     sample_check = sampled_results(data)
     section = "\n\n".join(part for part in [*details, sensitivity, sample_check] if part)
@@ -329,7 +355,9 @@ def render(cfg, data):
         f"\n\n[Protocol]({url}) · [Raw records](../../../results/chain)\n\n## First held-out example per arm\n\n"
         + ("\n\n".join(samples) or "Pending evaluation.") + "\n", encoding="utf-8")
     (report / "learnings.md").write_text("# What the experiment shows\n\n" + short +
-        "\n\n[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n", encoding="utf-8")
+        "\n\n[Group counts and examples](experiment.md) · "
+        "[Interpretation](../../reviews/2026-12-26-chain-signal.md) · "
+        "[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n", encoding="utf-8")
     compact = short + "\n\n" + (score_table(data, "test") if data["panels"]["test"] else training_table(training))
     if data["comparisons"]["test"]:
         compact += ("\n\n**Four-term paired comparison.** A win means only Occam got the question right. "
