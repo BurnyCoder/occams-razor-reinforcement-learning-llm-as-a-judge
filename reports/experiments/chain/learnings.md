@@ -15,6 +15,7 @@ Post hoc replay on the same sampled answers. Compare Occam with paying the full 
 | Pilot | 4 | 0 | 0 | 0/8 | 0 | 0 | 0 |
 | Occam | 52 | 0 | 0 | 4/64 | 4 | 0 | 0 |
 | Occam 29 | 27 | 0 | 0 | 3/64 | 3 | 0 | 0 |
+| Occam 43 | 50 | 0 | 0 | 2/64 | 2 | 0 | 0 |
 
 ### Can a length reward distinguish correct calculations?
 
@@ -32,6 +33,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Occam 29 | 243 | 1 | 1 | 2 | 2 |
 | Correctness 29 | 236 | 1 | 0 | 2 | 2 |
 | Step bonus 29 | 244 | 2 | 2 | 3 | 3 |
+| Occam 43 | 240 | 1 | 1 | 3 | 1 |
 
 ### When did training samples first differ?
 
