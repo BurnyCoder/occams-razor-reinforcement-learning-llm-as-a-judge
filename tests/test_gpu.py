@@ -121,3 +121,49 @@ def test_one_stream_per_monitor_and_failure_on_late_low_reading(monkeypatch):
                 saved.result(timeout=5)
     assert len(calls) == 1 and "--loop-ms=250" in calls[0]
     assert closed.is_set() and log.emit.call_args.kwargs["minimum_free_mib"] == 749
+
+
+def test_training_and_nested_judging_share_one_stream_but_have_local_minima(monkeypatch):
+    """A distinct judge request must not open another driver client or inherit old lows."""
+    starts, sample, free = [], Event(), [3000]
+    initial = Mock(return_value={"free_mib": 4000})
+
+    def read():
+        value = free[0]
+        sample.set()
+        return value
+
+    @contextmanager
+    def reader():
+        starts.append(True)
+        yield read, 0.002
+
+    def observe(value):
+        free[0] = value
+        sample.clear()
+        assert sample.wait(3)
+
+    monkeypatch.setattr(gpu, "gpu_info", initial)
+    monkeypatch.setattr(gpu, "use_stream", lambda: True)
+    monkeypatch.setattr(gpu, "memory_reader", reader)
+    log = Mock()
+    with gpu.MemoryMonitor(750, log, "training") as outer:
+        observe(3000)
+        with gpu.MemoryMonitor(750, log, "judge_load"):
+            observe(1000)
+        observe(2800)
+        outer.check()
+        with gpu.MemoryMonitor(750, log, "judge"):
+            observe(2100)
+        with pytest.raises(RuntimeError, match="2100 MiB"):
+            with gpu.MemoryMonitor(2200, log, "stricter"):
+                observe(2100)
+    assert len(starts) == initial.call_count == 1
+    windows = {c.kwargs["label"]: c.kwargs for c in log.emit.call_args_list}
+    assert windows["training"]["minimum_free_mib"] == windows["judge_load"]["minimum_free_mib"] == 1000
+    assert windows["judge"]["minimum_free_mib"] == 2100
+    assert windows["judge"]["samples"] > 0 and windows["judge"]["backend"] == "shared"
+    assert not outer.worker.is_alive()
+    with gpu.MemoryMonitor(750, log, "next"):
+        observe(1500)
+    assert len(starts) == initial.call_count == 2
