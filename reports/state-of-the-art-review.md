@@ -1,5 +1,9 @@
 # State of the art and gap
 
+## Bounded arithmetic follow-up · 2026-12-26
+
+[TinyZero](https://github.com/Jiayi-Pan/TinyZero) demonstrates a compact verifiable-reward setup for Countdown. [Reasoning Gym](https://github.com/open-thought/reasoning-gym) lets us freeze a narrower difficulty band and check each operation without searching over equivalent expression trees. The new comparison targets small-model trainability on this task. It makes no leaderboard or general reasoning claim. [TRL](https://huggingface.co/docs/trl/grpo_trainer) supplies the optimizer loop, constant-denominator loss, reference-policy term and reward centering. The project keeps its failed judge qualification visible. Exact arithmetic offers a separate evaluation endpoint while independent semantic evaluation remains blocked.
+
 2026-11-19 independent update: the model choices below are pinned candidates, not a verified newest/best ranking. Their runtime suitability is empirical and Gemma qualification remains pending. See [source verification](source-verification.md) for source revisions and limits.
 
 Update before model results: [ConciseRL](https://aclanthology.org/2025.findings-emnlp.927/) already combines judged semantic conciseness with correctness and discourages missing reasoning. Treat this project as a controlled extension and evaluation study; direct replication is additional roadmap work.
