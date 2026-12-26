@@ -107,7 +107,7 @@ On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote 
 
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|
-| Occam | 60.2 | 252/256 | 63/64 | Pending | Pending | Pending |
+| Occam | 60.2 | 252/256 | 63/64 | 1979/2048 | Pending | Pending |
 | Unchanged | — | 256/256 | 58/64 | Pending | Pending | Pending |
 | Concise | — | 256/256 | 63/64 | — | Pending | Pending |
 | Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
@@ -323,13 +323,28 @@ Against step bonus, Occam was strictly higher on four terms in 1/3 available see
 
 These are descriptive ranges. Changing the training seed can change both the initial adapter and which training expressions are selected. No questions are pooled across seeds.
 
+### One sampled answer on fresh four-term questions
+
+Each policy gets one draw using the training sampler on each new question. The paired intervals use the variation across batches of questions with shared random seeds. SE is the standard error in percentage points. The greedy and sampled panels use different questions. This descriptive check cannot isolate the effect of decoding. Context exhaustion counts are Occam 0/2048.
+
+| Policy | Strict | Accuracy | 95% batch | With steps | Submitted | Last integer | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Occam | 1979/2048 | 96.6% | 95.8% to 97.5% | 1976/2048 | 2045/2048 | 1980/2048 | 50.3 |
+| Unchanged | Pending | — | — | — | — | — | — |
+| Correctness | Pending | — | — | — | — | — | — |
+| Step bonus | Pending | — | — | — | — | — | — |
+
+No complete pair yet.
+
+
+
 ### Wrong answers after an extra operation
 
 Post hoc after inspecting Occam seed 29. Each count gives matches out of strict final-answer errors. The response starts with the exact reference equations in dollar signs, then immediately writes another marked binary equation starting at the right total and submits a wrong integer. Alternative renderings may escape this check. Dashes mean no observation. A correct prefix does not establish the effect of an earlier stop. Compare https://arxiv.org/abs/2606.02835.
 
 | Policy | Four | Six | Four, sampled | Eight |
 |---|---:|---:|---:|---:|
-| Occam | 0/4 | 0/1 | — | — |
+| Occam | 0/4 | 0/1 | 0/69 | — |
 | Unchanged | No errors | 0/6 | — | — |
 | Concise | No errors | 0/1 | — | — |
 | Full rubric | No errors | 0/4 | — | — |
@@ -384,6 +399,10 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Occam 43 | 5 | 0 | 0 | 0 | 3 | 2 | 0 |
 | Correctness 43 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
 | Step bonus 43 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
+
+| One draw | Failed | Missing | Extra | Arithmetic | Omitted | Flipped | Other |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Occam | 69 | 3 | 0 | 61 | 0 | 0 | 5 |
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
