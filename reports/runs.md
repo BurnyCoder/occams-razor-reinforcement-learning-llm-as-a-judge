@@ -53,7 +53,11 @@ This adds three training and nine evaluation phases. Longer answers take more ti
 
 ### Chain Sum
 
-29/44 model phases complete (66%), 15 remaining. Training and each evaluation count separately. Durations vary.
+**Chain Sum progress** · 29/44 model phases complete (66%), 15 remaining. Training and each evaluation count separately. Durations vary.
+
+Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 1/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
+
+Last completed at 2026-12-26 10:50 UTC — Occam, one sampled answer per question. Next outstanding phase — Unchanged, one sampled answer per question. At 2026-12-26 11:18 UTC, 752/2048 answers saved. Partial results are excluded from comparisons.
 
 On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
