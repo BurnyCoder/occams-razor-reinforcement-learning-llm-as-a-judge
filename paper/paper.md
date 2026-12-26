@@ -113,7 +113,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 | Token length | 61.3 | 255/256 | 62/64 | — | — | — |
 | Formal length | 56.3 | 236/256 | 57/64 | — | — | — |
 | Shuffled | 55.1 | 250/256 | 59/64 | — | — | — |
-| Step bonus | 6.7 | Pending | Pending | Pending | Pending | Pending |
+| Step bonus | 6.7 | 250/256 | 58/64 | Pending | Pending | Pending |
 | Occam (8 terms) | Pending | — | — | — | Pending | Pending |
 | Correctness (8 terms) | Pending | — | — | — | Pending | Pending |
 | Step bonus (8 terms) | Pending | — | — | — | Pending | Pending |
@@ -263,7 +263,7 @@ The step bonus pays the full extra reward for a correct answer with all verified
 | 17 | Occam | 252/256 | 252/256 | 63/64 | 63/64 | — | — |
 | 17 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | -1.6 | +7.8 |
 | 17 | Correctness | 234/256 | 234/256 | 61/64 | 61/64 | +7.0 | +3.1 |
-| 17 | Step bonus | Pending | Pending | Pending | Pending | — | — |
+| 17 | Step bonus | 250/256 | 250/256 | 58/64 | 58/64 | +0.8 | +7.8 |
 | 29 | Occam | Pending | Pending | Pending | Pending | — | — |
 | 29 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | — | — |
 | 29 | Correctness | Pending | Pending | Pending | Pending | — | — |
@@ -276,6 +276,8 @@ The step bonus pays the full extra reward for a correct answer with all verified
 Against unchanged, Occam was strictly higher on four terms in 0/1 available seed comparisons. Observed differences ranged from -1.6 to -1.6 pp.
 
 Against correctness, Occam was strictly higher on four terms in 1/1 available seed comparisons. Observed differences ranged from +7.0 to +7.0 pp.
+
+Against step bonus, Occam was strictly higher on four terms in 1/1 available seed comparisons. Observed differences ranged from +0.8 to +0.8 pp.
 
 These are descriptive ranges. Changing the training seed can change both the initial adapter and which training expressions are selected. No questions are pooled across seeds.
 

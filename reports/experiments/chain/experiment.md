@@ -12,7 +12,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 | Token length | 61.3 | 255/256 | 62/64 | — | — | — |
 | Formal length | 56.3 | 236/256 | 57/64 | — | — | — |
 | Shuffled | 55.1 | 250/256 | 59/64 | — | — | — |
-| Step bonus | 6.7 | Pending | Pending | Pending | Pending | Pending |
+| Step bonus | 6.7 | 250/256 | 58/64 | Pending | Pending | Pending |
 | Occam (8 terms) | Pending | — | — | — | Pending | Pending |
 | Correctness (8 terms) | Pending | — | — | — | Pending | Pending |
 | Step bonus (8 terms) | Pending | — | — | — | Pending | Pending |
@@ -162,7 +162,7 @@ The step bonus pays the full extra reward for a correct answer with all verified
 | 17 | Occam | 252/256 | 252/256 | 63/64 | 63/64 | — | — |
 | 17 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | -1.6 | +7.8 |
 | 17 | Correctness | 234/256 | 234/256 | 61/64 | 61/64 | +7.0 | +3.1 |
-| 17 | Step bonus | Pending | Pending | Pending | Pending | — | — |
+| 17 | Step bonus | 250/256 | 250/256 | 58/64 | 58/64 | +0.8 | +7.8 |
 | 29 | Occam | Pending | Pending | Pending | Pending | — | — |
 | 29 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | — | — |
 | 29 | Correctness | Pending | Pending | Pending | Pending | — | — |
@@ -175,6 +175,8 @@ The step bonus pays the full extra reward for a correct answer with all verified
 Against unchanged, Occam was strictly higher on four terms in 0/1 available seed comparisons. Observed differences ranged from -1.6 to -1.6 pp.
 
 Against correctness, Occam was strictly higher on four terms in 1/1 available seed comparisons. Observed differences ranged from +7.0 to +7.0 pp.
+
+Against step bonus, Occam was strictly higher on four terms in 1/1 available seed comparisons. Observed differences ranged from +0.8 to +0.8 pp.
 
 These are descriptive ranges. Changing the training seed can change both the initial adapter and which training expressions are selected. No questions are pooled across seeds.
 
@@ -194,7 +196,7 @@ Step bonus completed 64 updates in 6.7 training minutes. Minimum sampled free GP
 
 ### Run progress and resources
 
-9/16 initial runs complete, 7 remaining in that matrix. Completed training phases total 7. Policies evaluated on both panels total 8. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+10/16 initial runs complete, 6 remaining in that matrix. Completed training phases total 7. Policies evaluated on both panels total 9. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -217,6 +219,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Shuffled train | 56.4 | 3418.5 | 10068 | 4126 |
 | Shuffled evaluate | 2.4 | 129.6 | 3320 | 5652 |
 | Step bonus train | 7.7 | 424.6 | 3976 | 4426 |
+| Step bonus evaluate | 2.4 | 129.0 | 3329 | 5652 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
@@ -326,6 +329,19 @@ $77 + 14 = 89$
 ~~~
 
 ### Shuffled
+
+Input: 51 - 11 + 37 + 14
+
+Reference: 91
+
+~~~text
+$51 - 11 = 40$
+$40 + 37 = 77$
+$77 + 14 = 91$
+<answer>91</answer><|im_end|>
+~~~
+
+### Step bonus
 
 Input: 51 - 11 + 37 + 14
 
