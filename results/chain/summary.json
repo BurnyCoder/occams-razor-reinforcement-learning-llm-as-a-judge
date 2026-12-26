@@ -180822,7 +180822,7 @@
     "compute": "Successful phases used 8.49 wall hours and 7.75 CPU hours (0.91 cores on average). Peak process RAM was 11.76 GiB. Across 32/32 phases with device samples, mean reported GPU utilization was 8.9% (5029/5031 readings available) and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.",
     "stages": "Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 4/4 · Eight-term training 0/3 · Eight-term evaluations 0/9",
     "last": "Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question.",
-    "next": "Next outstanding phase — Occam (8 terms), training."
+    "next": "Next outstanding phase — Occam (8 terms), training. At 2026-12-26 13:09 UTC, 12/64 updates logged. Partial results are excluded from comparisons."
   },
   "training_pairs": [
     {
