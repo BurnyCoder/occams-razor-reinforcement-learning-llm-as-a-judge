@@ -4,6 +4,54 @@ import math
 from itertools import combinations
 import numpy as np
 
+from ..rewards import formal_length
+
+
+def step_counterfactual(samples, size, bonus):
+    """Hold Occam samples fixed and replace judgments with the registered step rule.
+
+    The difference of mean-centered rewards is the centered difference. A
+    uniform withheld amount therefore changes no group-relative advantage.
+    """
+    if not samples or size < 2 or len(samples) % size:
+        raise ValueError("Incomplete groups for step replay")
+    counts = dict(groups=len(samples)//size, changed=0, invalid_only=0, valid_only=0, mixed=0,
+                  invalid=0, denied=0, discounted=0)
+    for i in range(0, len(samples), size):
+        withheld, reasons = [], set()
+        for r in samples[i:i+size]:
+            delta = r["correct"] + bonus*r["proof"] - r["reward"]
+            if (r["judged"] != bool(r["proof"]) or not -1e-12 <= delta <= bonus+1e-12
+                    or (r["proof"] and not r["judgment"] and abs(delta-bonus) > 1e-12)):
+                raise ValueError("Invalid Occam evidence for step comparison")
+            withheld.append(delta)
+            if delta > 1e-12:
+                reason = ("invalid" if not r["judgment"] else "denied" if not r["judgment"]["adequate"]
+                          else "discounted")
+                counts[reason] += 1
+                reasons.add("invalid" if reason == "invalid" else "valid")
+        if max(withheld) - min(withheld) > 1e-12:
+            counts["changed"] += 1
+            counts["mixed" if len(reasons) > 1 else reasons.pop()+"_only"] += 1
+    return counts
+
+
+def length_check(samples, tasks, size):
+    """Detect possible undercounting of formal length, keeping frozen grading unchanged."""
+    counts = dict(verified=0, shorter=0, paid_shorter=0, varied_tokens=0, varied_symbols=0)
+    for i in range(0, len(samples), size):
+        verified = [s for s in samples[i:i+size] if s["proof"]]
+        if not verified:
+            continue
+        reference = tasks[verified[0]["task_id"]].reference
+        canonical = formal_length("\n".join(f"${eq}$" for eq in reference.splitlines()))
+        counts["verified"] += len(verified)
+        counts["shorter"] += sum(s["formal_length"] < canonical for s in verified)
+        counts["paid_shorter"] += sum(s["formal_length"] < canonical and s["reward"] > 1 for s in verified)
+        counts["varied_tokens"] += int(len({s["tokens"] for s in verified}) > 1)
+        counts["varied_symbols"] += int(len({s["formal_length"] for s in verified}) > 1)
+    return counts
+
 
 def trajectory(left, right, size):
     """Compare relative rewards only up to the first nonidentical group.
