@@ -99,7 +99,7 @@ No claim should be inferred from an unfilled cell. Complete comparisons, when av
 
 ## Chain Sum follow-up
 
-This exploratory experiment uses Reasoning Gym expressions with two-digit operands, explicit equations and exact answer checks. Qwen3.5-0.8B uses non-thinking mode and greedy evaluation on the same held-out items. The bonus requires correct steps as well as a positive adequacy verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. Source and design details appear at https://arxiv.org/abs/2505.24760 and https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md
+This exploratory experiment uses Reasoning Gym expressions with two-digit operands, explicit equations and exact answer checks. Qwen3.5-0.8B uses non-thinking mode and greedy evaluation on the same held-out items. The Occam bonus requires correct steps and a positive adequacy verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. Source and design details appear at https://arxiv.org/abs/2505.24760 and https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md with additional controls at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-006-step-control.md
 
 The primary comparison with the unchanged policy is pending. The pilot passed the optimization check. The bonus differed among correct answers in 1/8 groups. Scores differed between two eligible answers in 0/8 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
