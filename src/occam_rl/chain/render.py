@@ -5,7 +5,8 @@ import shutil
 from ..io import ROOT, now
 from ..readme_assets import replace_block
 from ..reporting import build_pdf
-from .report import NAMES, RESULTS
+from .design import SEEDS, label_for
+from .report import NAMES, PRIMARY, RESULTS
 
 
 def training_table(training):
@@ -24,7 +25,7 @@ def score_table(data, split):
     """Show denominators explicitly, with Wilson intervals and the two diagnostic readouts."""
     lines = ["| Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |",
              "|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for arm, name in NAMES.items():
+    for arm, name in PRIMARY.items():
         if arm == "pilot":
             continue
         r = data["panels"][split].get(arm)
@@ -118,7 +119,8 @@ def figures(data):
     if data["panels"]["test"]:
         fig, axes = plt.subplots(1, 2, figsize=(11, 5), sharey=True, layout="constrained")
         for ax, split, label in zip(axes, ("test", "transfer"), ("Four terms", "Six terms")):
-            for i, (arm, r) in enumerate(data["panels"][split].items()):
+            panel = [(k, r) for k, r in data["panels"][split].items() if k in PRIMARY]
+            for i, (arm, r) in enumerate(panel):
                 y, p = -i, 100*r["correct"]/r["n"]
                 color = "#c05630" if arm == "occam" else "#116754"
                 ax.hlines(y, 100*r["ci"][0], 100*r["ci"][1], color=color, lw=2)
@@ -126,7 +128,7 @@ def figures(data):
                 ax.text(p, y+.21, f"{p:.1f}%", ha="center", color=color, fontsize=9)
             ax.set(title=label, xlabel="Strict accuracy (%)", xlim=(0, 100))
             ax.grid(axis="x", alpha=.2)
-        labels = [NAMES[a] for a in data["panels"]["test"]]
+        labels = [NAMES[a] for a in data["panels"]["test"] if a in PRIMARY]
         axes[0].set_yticks([-i for i in range(len(labels))], labels)
         axes[0].set_ylim(.4-len(labels), .65)
         fig.suptitle("Chain Sum  /  exact answers with 95% Wilson intervals")
@@ -141,12 +143,48 @@ def example(row):
     return f"Input: {row['question']}\n\nReference: {row['target']}\n\n~~~text\n{row['trace']}\n~~~"
 
 
+def seed_comparison(data):
+    """Each seed gets its own matched controls and a shared frozen comparator."""
+    if "steps" not in data["training"]:
+        return ""
+    table = ["| Seed | Method | Four | With steps | Six | With steps | Gap four | Gap six |",
+             "|---|---|---:|---:|---:|---:|---:|---:|"]
+    def show(score, field):
+        return f"{score[field]}/{score['n']}" if score else "Pending"
+    controls = ("prompt_ordinary", "accuracy", "steps")
+    for seed in SEEDS:
+        pairs = data["sensitivity"].get(str(seed), {})
+        for control in ("occam", *controls):
+            label = control if control == "prompt_ordinary" else label_for(control, seed)
+            cells = []
+            for split in ("test", "transfer"):
+                r = data["panels"][split].get(label)
+                cells.extend([show(r, "correct"), show(r, "proof")])
+            cells.extend(f"{100*pairs[control][s]:+.1f}" if control in pairs else "—"
+                         for s in ("test", "transfer"))
+            table.append(f"| {seed} | {NAMES[control]} | " + " | ".join(cells) + " |")
+    result = ["### Step bonus and seed sensitivity",
+              "The step bonus pays the full extra reward for a correct answer with all verified equations. "
+              "It skips the judge. Four and Six give strict counts for each question length. With steps "
+              "also requires every equation. Gaps are Occam minus the row in percentage points within "
+              "that seed. Unchanged is a single shared greedy baseline. All seeds reuse the same test items.",
+              "\n".join(table)]
+    for control in controls:
+        values = [v[control]["test"] for v in data["sensitivity"].values() if control in v]
+        if values:
+            result.append(f"Against {NAMES[control].lower()}, Occam was strictly higher on four terms in "
+                          f"{sum(x > 0 for x in values)}/{len(values)} available seed comparisons. "
+                          f"Observed differences ranged from {min(values)*100:+.1f} to {max(values)*100:+.1f} pp.")
+    result.append("These are descriptive ranges. Changing the training seed can change both the initial "
+                  "adapter and which training expressions are selected. No questions are pooled across seeds.")
+    return "\n\n".join(result)
+
+
 def run_progress(cfg, data):
     """Report separate optimization and evaluation counts and measured local costs."""
     from ..io import read_json
     from .data import MANIFEST
-    from ..schema import TRAINED_ARMS, PROMPT_ARMS
-    planned = 1 + len(TRAINED_ARMS) + len(PROMPT_ARMS)
+    planned = len(NAMES)
     evaluated = set(data["panels"]["test"]) & set(data["panels"]["transfer"])
     complete = int("pilot" in data["training"]) + len(evaluated)
     remaining = planned - complete
@@ -201,7 +239,8 @@ def render(cfg, data):
     details.append("Training counts use sampled completions for correctness and bonus payments. Other counts use groups "
                    "or updates. Among correct counts groups where two correct samples earned different rewards. "
                    "Grad > 0 counts positive gradient norms, including possible KL contributions.")
-    section = "\n\n".join(details)
+    sensitivity = seed_comparison(data)
+    section = "\n\n".join(part for part in [*details, sensitivity] if part)
     url = base + "reports/amendment-005-chain-sum.md"
     report = ROOT / "reports/experiments/chain"
     report.mkdir(parents=True, exist_ok=True)
@@ -233,7 +272,7 @@ def render(cfg, data):
         kind = "held-out" if rows else "training"
         card = (f"---\nbase_model: {cfg['policy']}\nlibrary_name: peft\nlicense: apache-2.0\n"
                 f"tags:\n- reinforcement-learning\n- lora\n---\n# Chain Sum · {NAMES[arm]}\n\n"
-                f"Exploratory seed 17 adapter. {note} The training judge did not qualify. "
+                f"Exploratory seed {s['seed']} adapter. {note} The training judge did not qualify. "
                 f"[Protocol]({url}) · [All comparisons]({base}reports/experiments/chain/experiment.md)\n\n"
                 f"{training_table({arm:r})}\n\n")
         if rows:
@@ -246,6 +285,8 @@ def render(cfg, data):
     (report / "learnings.md").write_text("# What the experiment shows\n\n" + short +
         "\n\n[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n", encoding="utf-8")
     compact = short + "\n\n" + (score_table(data, "test") if data["panels"]["test"] else training_table(training))
+    if sensitivity:
+        compact += "\n\n" + sensitivity
     for path in reversed(paths):
         compact += f"\n\n![Chain Sum {path.stem.split('-')[-1]}](site/figures/{path.name})"
     compact += "\n\n[All paired results and examples](reports/experiments/chain/experiment.md) · [Raw records](results/chain)"
@@ -261,9 +302,10 @@ def render(cfg, data):
     after = text.split("\n## Claims, implications", 1)[1]
     method = ("## Chain Sum follow-up\n\nThis exploratory experiment uses Reasoning Gym expressions with two-digit "
               "operands, explicit equations and exact answer checks. Qwen3.5-0.8B uses non-thinking mode and greedy "
-              "evaluation on the same held-out items. The bonus requires correct steps as well as a positive adequacy "
+              "evaluation on the same held-out items. The Occam bonus requires correct steps and a positive adequacy "
               "verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. "
-              "Source and design details appear at https://arxiv.org/abs/2505.24760 and " + url)
+              "Source and design details appear at https://arxiv.org/abs/2505.24760 and " + url +
+              " with additional controls at " + base + "reports/amendment-006-step-control.md")
     # Keep the abstract and the originally pending semantic table separate.
     before = before.replace("### Policy comparisons", "### Original three-domain policy comparisons")
     intro = "\n## Context, motivation, and introduction"
