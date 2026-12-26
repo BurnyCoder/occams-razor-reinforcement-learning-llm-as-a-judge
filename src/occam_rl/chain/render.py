@@ -174,6 +174,26 @@ def example(row):
     return f"Input: {row['question']}\n\nReference: {row['target']}\n\n~~~text\n{row['trace']}\n~~~"
 
 
+def training_examples(training):
+    """Show why two correct responses earned different rewards without implying transfer."""
+    result = []
+    for arm, run in training.items():
+        if not run["pair"]:
+            continue
+        a, b = run["pair"]
+        rows = [f"### {NAMES[arm]} · training update {a['step']+1}",
+                f"Both answers to `{a['question']}` returned `{a['target']}`. "
+                "This is the first pair of correct responses with different rewards in the same group."]
+        for row in (a, b):
+            verdict = "steps verified" if row["proof"] else "step check failed"
+            if row["judged"]:
+                verdict += (", invalid judgment" if not row["judgment"] else
+                            ", adequate" if row["judgment"]["adequate"] else ", inadequate")
+            rows.append(f"Reward {row['reward']:.4g} · {verdict}\n\n~~~text\n{row['trace']}\n~~~")
+        result.append("\n\n".join(rows))
+    return "\n\n".join(result)
+
+
 def seed_comparison(data):
     """Each seed gets its own matched controls and a shared frozen comparator."""
     if "steps" not in data["training"]:
@@ -357,7 +377,8 @@ def render(cfg, data):
     (report / "learnings.md").write_text("# What the experiment shows\n\n" + short +
         "\n\n[Group counts and examples](experiment.md) · "
         "[Interpretation](../../reviews/2026-12-26-chain-signal.md) · "
-        "[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n", encoding="utf-8")
+        "[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n\n"
+        + training_examples(training) + "\n", encoding="utf-8")
     compact = short + "\n\n" + (score_table(data, "test") if data["panels"]["test"] else training_table(training))
     if data["comparisons"]["test"]:
         compact += ("\n\n**Four-term paired comparison.** A win means only Occam got the question right. "
@@ -369,7 +390,8 @@ def render(cfg, data):
         compact += "\n\n" + sample_check
     for path in reversed(paths):
         compact += f"\n\n![Chain Sum {path.stem.split('-')[-1]}](site/figures/{path.name})"
-    compact += "\n\n[All paired results and examples](reports/experiments/chain/experiment.md) · [Raw records](results/chain)"
+    compact += ("\n\n[All paired results and examples](reports/experiments/chain/experiment.md) · "
+                "[What earned a bonus](reports/experiments/chain/learnings.md) · [Raw records](results/chain)")
     replace_block(ROOT / "README.md", "<!-- CHAIN:START -->", "<!-- CHAIN:END -->", compact)
     for name in ("summary", "experiments", "progress", "runs"):
         replace_block(ROOT / f"reports/{name}.md", "<!-- CHAIN:START -->", "<!-- CHAIN:END -->",

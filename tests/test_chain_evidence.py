@@ -105,3 +105,13 @@ def test_centered_bonus_can_cancel_rescale_or_separate_correct_answers():
     audit = reward_diagnostics(groups, calls + [dict(event="judge_invalid")])
     assert audit == dict(all_correct=2, all_failed=1, rescaled=1, separated=2,
                          canceled=3, adequate_calls=2, maximal_calls=1)
+
+
+def test_explanation_uses_first_within_group_contrast_between_correct_answers():
+    from occam_rl.chain.analysis import first_bonus_pair
+    a = dict(correct=1, reward=1., step=0)
+    b = dict(correct=1, reward=1.2, step=1)
+    c = dict(correct=1, reward=1., step=1)
+    failed = dict(correct=0, reward=0., step=0)
+    assert not first_bonus_pair([a, failed, b, b], 2)
+    assert first_bonus_pair([a, failed, b, c], 2) == [b, c]
