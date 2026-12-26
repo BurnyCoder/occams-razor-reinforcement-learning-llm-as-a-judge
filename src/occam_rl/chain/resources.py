@@ -21,7 +21,8 @@ def compact_evaluation(events):
         elif e["event"] == "phase_failed":
             compact.append({k: v for k, v in e.items() if k != "traceback"})
         elif e["event"] == "evaluation" and counts[e["task_id"]] > 1:
-            compact.append({k: e[k] for k in ("event", "task_id", "completion_ids")})
+            fields = ("time", "event", "task_id", "git_commit", "completion_ids")
+            compact.append({k: e[k] for k in fields if k in e})
     return compact
 
 
