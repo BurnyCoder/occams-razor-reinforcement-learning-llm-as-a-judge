@@ -44,7 +44,7 @@ function renderAudits(){
 }
 async function refresh(){
   try{const response=await fetch(live?'live.json':'data.json',{cache:'no-store'});if(!response.ok)throw Error(`HTTP ${response.status}`);data=await response.json();
-    $('status').textContent=`${live?'Live local dashboard':'Published snapshot'} · ${data.generated_at||'No experiments yet'}`;
+    $('status').textContent=`${live?'Live local dashboard':'Original three-domain snapshot'} · ${data.generated_at||'No experiments yet'}`;
     const previous=$('run').value;$('run').replaceChildren();for(const r of data.runs){const option=node('option',r.name,$('run'));option.value=r.name;}if(!data.runs.length)node('option','No runs yet',$('run'));if(data.runs.some(r=>r.name===previous))$('run').value=previous;
     $('example').replaceChildren();(data.examples||[]).forEach((r,i)=>{const option=node('option',`${r.arm} / ${r.task_id}`,$('example'));option.value=String(i);});
     if(!data.examples?.length)node('option','No evaluated examples yet',$('example'));

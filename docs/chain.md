@@ -26,14 +26,15 @@ The report verifies the frozen expressions, exact answers, required equations, m
 For a new experiment keep the run directory separate from prior runs. Set up your own publication destinations if reproducing outside the study account. Use the same clean Git branch check before each phase. Commit, push, verify and run the source publisher after every change, including generated manifests, results and receipts. The publisher records the exact source SHA. The following are individual commands, interleaved with these publication steps.
 
 ~~~sh
-chain() { .venv/bin/python -m occam_rl.chain "$@"; }
+python_bin="${project:-.}/.venv/bin/python"
+chain() { "$python_bin" -m occam_rl.chain "$@"; }
 chain prepare
 chain report
-.venv/bin/python -m occam_rl.cli publish --source
+"$python_bin" -m occam_rl.cli publish --source
 chain profile
 chain train pilot
-chain collect pilot
 chain budget
+chain collect pilot
 chain publish pilot
 chain train occam
 chain collect occam
@@ -46,3 +47,11 @@ chain publish occam
 Repeat evaluate, collect and publish for prompt_ordinary, prompt_concise and prompt_occam. The ordinary evaluation also freezes the calibration medians. Repeat train, collect, publish, evaluate, collect and publish for accuracy, token, formal and shuffled. Resume a stopped training phase with the same arguments and --resume. Existing evaluation batches are validated at collection. Never reuse an interrupted run with changed settings. The GPU profile uses synthetic inputs and a full combined sequence boundary. Only an emitted end token is a normal stop. An answer that reaches the boundary without a stop token is counted as a failure even if its arithmetic looks correct.
 
 Each four-sample group shares an expression. Rewards are centered within the group. Strict correctness earns one unit. Eligible judged bonuses add at most one fifth of a unit. A question with identical rewards has no centered task signal. The loss still includes the KL term measuring departure from the frozen policy. This is why the analysis checks the gradient and parameter changes as well as reward variation. [TRL reference](https://huggingface.co/docs/trl/grpo_trainer) · [Task generator](https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py).
+
+## What is reproducible from the archived text?
+
+The [replay checks](../src/occam_rl/chain/validation.py) compare the actual messages and token batches with the expected tasks, check the first declared stop and the padded context boundary, and recompute every arithmetic verdict and reward. They verify the deterministic shuffle, calibration scales, group averages and whether sampled rewards differ. They validate the arithmetic and the recorded scores. They cannot establish that the judge's reasoning is reliable.
+
+The distinction between eligibility and rating variation is an exploratory diagnostic introduced after seeing the first group. For example, a correct answer that repeats an equality can fail the step rule. Two correct samples can then receive different rewards even when the judge gives the same rating to every eligible response. Separately count groups with different paid scores among eligible responses. For the shuffle, count how often the assigned numerical score actually changes. These diagnostics do not enter the preregistered tests or checkpoint choice.
+
+The local dashboard refreshes the active request from timestamped JSON lines. Per-token text can be provisional when a character spans tokens. After generation the interface uses the complete decoded text. Deployment uses completed, checked panels only. Local GPU measurements include other applications, and CPU time and process RAM omit child processes. See the [runtime review](../reports/reviews/2026-12-26-chain-runtime.md).
