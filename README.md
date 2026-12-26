@@ -78,12 +78,12 @@ The step bonus pays the full extra reward for a correct answer with all verified
 | 29 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | -21.5 | +6.2 |
 | 29 | Correctness | 254/256 | 254/256 | 60/64 | 59/64 | -20.7 | +3.1 |
 | 29 | Step bonus | 242/256 | 242/256 | 61/64 | 61/64 | -16.0 | +1.6 |
-| 43 | Occam | Pending | Pending | Pending | Pending | — | — |
-| 43 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | — | — |
+| 43 | Occam | 249/256 | 249/256 | 59/64 | 59/64 | — | — |
+| 43 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | -2.7 | +1.6 |
 | 43 | Correctness | Pending | Pending | Pending | Pending | — | — |
 | 43 | Step bonus | Pending | Pending | Pending | Pending | — | — |
 
-Against unchanged, Occam was strictly higher on four terms in 0/2 available seed comparisons. Observed differences ranged from -21.5 to -1.6 pp.
+Against unchanged, Occam was strictly higher on four terms in 0/3 available seed comparisons. Observed differences ranged from -21.5 to -1.6 pp.
 
 Against correctness, Occam was strictly higher on four terms in 1/2 available seed comparisons. Observed differences ranged from -20.7 to +7.0 pp.
 
