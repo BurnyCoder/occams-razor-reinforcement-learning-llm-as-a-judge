@@ -2,6 +2,8 @@
 
 ## Chain Sum follow-up · 2026-12-26
 
+The [step-by-step verification study, §§2–4](https://arxiv.org/pdf/2305.20050) compares reward models trained with human step labels or outcome supervision and measures solution selection. Its estimates cannot be imported as effects of a policy update. The arithmetic ablation gives one score to a completed response. The contrast asks what is lost or gained by consulting an imperfect judge after deterministic checks.
+
 [Reasoning Gym, §§2–5 and appendix A](https://arxiv.org/html/2505.24760v1) supplies parametric tasks and reports abrupt drops in performance as difficulty increases. Its curriculum example concerns spelled words. We reuse the [Chain Sum generator](https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py) and independently check each prefix sum. Generalization to more operations is a separate measurement. The [Qwen model card](https://huggingface.co/Qwen/Qwen3.5-0.8B#thinking-mode) documents loops in thinking mode. This motivates switching off that mode while retaining explicit arithmetic. Task, budget and prompt also change, so the comparison with the old pilot cannot isolate the cause.
 
 [Liu et al., §3 and appendix A](https://arxiv.org/html/2503.20783v2) distinguish response length and question difficulty biases in GRPO. Retain the constant denominator and unscaled centered rewards. [DAPO, §3.2](https://arxiv.org/html/2503.14476v1) motivates tracking prompts with uniform success or failure. We keep all sampled groups, including the uninformative ones, to preserve equal budgets and task order. A nonzero gradient alone can reflect the KL penalty. Check reward contrasts, parameter changes, then held-out accuracy separately.
