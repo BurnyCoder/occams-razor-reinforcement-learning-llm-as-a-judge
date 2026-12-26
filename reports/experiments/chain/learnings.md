@@ -76,6 +76,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Step bonus 29 | 0/14 | 1/3 | — | — |
 | Occam 43 | 0/7 | 0/5 | — | — |
 | Correctness 43 | 0/1 | 0/2 | — | — |
+| Step bonus 43 | 0/1 | 0/2 | — | — |
 
 ### Which operations did the model write?
 
@@ -97,6 +98,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Step bonus 29 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Occam 43 | 7 | 0 | 0 | 0 | 3 | 4 | 0 |
 | Correctness 43 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| Step bonus 43 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 | Six terms | Failed | Missing | Extra | Arithmetic | Omitted | Flipped | Other |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -114,6 +116,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Step bonus 29 | 3 | 0 | 1 | 2 | 0 | 0 | 0 |
 | Occam 43 | 5 | 0 | 0 | 0 | 3 | 2 | 0 |
 | Correctness 43 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
+| Step bonus 43 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
 
 ### Pilot · training update 1
 
