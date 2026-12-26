@@ -1,0 +1,21 @@
+{
+  "name": "chain-token-seed17",
+  "arm": "token",
+  "seed": 17,
+  "pilot": false,
+  "steps": 64,
+  "judge_qualified": false,
+  "waiver_permitted": true,
+  "exploratory_judge_override": true,
+  "target_steps": 64,
+  "complete": true,
+  "seconds": 3679.1766884980007,
+  "changed_parameter_tensors": 192,
+  "git_commit": "1275b0b8c4072654e1b9ef1622af014777605df6",
+  "fingerprint": "48c0e3a2eace6fc94d847c114a2ef5a53e34d2c8c81d8d357704a0c0bb314731",
+  "study": "chain",
+  "minimum_free_mib": 4084,
+  "initialization": "f95fe10573d8a58bde84153c86c46bf06addf6e306359479c4c9d7e236fef4c4",
+  "adapter_hash": "b84a24a97791c6d8c79cd48001273f1a64a20847e5aed1e5c788c4425a9d838e",
+  "optimization": true
+}

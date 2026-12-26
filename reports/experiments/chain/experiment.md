@@ -9,7 +9,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 | Concise | — | 256/256 | 63/64 | — | Pending | Pending |
 | Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
 | Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
-| Token length | Pending | Pending | Pending | — | — | — |
+| Token length | 61.3 | Pending | Pending | — | — | — |
 | Formal length | Pending | Pending | Pending | — | — | — |
 | Shuffled | Pending | Pending | Pending | — | — | — |
 | Step bonus | Pending | Pending | Pending | Pending | Pending | Pending |
@@ -80,6 +80,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Pilot | 29/32 | 24/32 | 3/8 | 3/8 | 1/8 | 8/8 | 192 |
 | Occam | 229/256 | 174/256 | 12/64 | 10/64 | 1/64 | 64/64 | 192 |
 | Correctness | 237/256 | 0/256 | 9/64 | 0/64 | 0/64 | 64/64 | 192 |
+| Token length | 237/256 | 177/256 | 20/64 | 16/64 | 11/64 | 64/64 | 192 |
 
 Paired answers are a descriptive breakdown. Same text includes all paired outputs, even identical errors. Wins are questions only Occam got right. Losses are questions only the comparator got right. Wrong means the losing answer submitted an incorrect tagged integer. Missing means it lacked a valid submission. Missing answers may also contain arithmetic errors.
 
@@ -94,6 +95,7 @@ Training counts use sampled completions for correctness and bonus payments. Othe
 | Pilot | 6 | 2 | 0 | 5 | 2 | 1 | 7/7 |
 | Occam | 50 | 11 | 3 | 54 | 9 | 1 | 48/48 |
 | Correctness | 54 | 9 | 1 | 64 | 0 | 0 | — |
+| Token length | 52 | 12 | 0 | 48 | 5 | 11 | 54/54 |
 
 The first three counts classify groups by final correctness. The next three compare the assigned reward with correctness alone on those same outputs. No change means the bonus vanishes after subtracting the group mean. Rescaled means it increases the gap between right and wrong without separating correct answers. Separated means correct answers received different rewards. Max rating counts adequate judge calls that received the highest score, excluding repeated uses of each call. The two partitions each sum to the update count. This replay holds responses fixed and cannot predict the trajectory from retraining.
 
@@ -115,12 +117,14 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Pilot | 28 | 0 | 0 | 0 | 0 |
 | Occam | 226 | 0 | 0 | 0 | 0 |
 | Correctness | 233 | 0 | 0 | 0 | 0 |
+| Token length | 227 | 3 | 2 | 6 | 6 |
 
 ### When did training samples first differ?
 
 | Reference | Comparison | Same text | First different group | Prior credit change | First gradient norms |
 |---|---|---:|---:|---:|---:|
 | Occam | Correctness | 211/256 | 2 | None | 1.518e-05 / 1.506e-05 |
+| Occam | Token length | 202/256 | 3 | None | 1.518e-05 / 1.555e-05 |
 
 Post hoc diagnostic. Rows match initial adapter tensors, seed, questions and sample positions. Same text counts all identical completions. Group numbers start at one. Prior credit change gives the first group with different centered rewards among consecutive identical groups at the start. A constant reward offset cancels. Once any text differs we stop this credit comparison. The first gradient norms include the reference penalty. Matching the seed does not guarantee identical updates. An early difference cannot be explained by a later bonus.
 
@@ -130,9 +134,11 @@ Occam completed 64 updates in 60.2 training minutes. Minimum sampled free GPU me
 
 Correctness completed 64 updates in 5.5 training minutes. Minimum sampled free GPU memory was 5738 MiB. No samples were judged. Of 9 groups with both a success and a strict failure, 8 included a wrong tagged integer alongside a correct one. 254/256 responses had a valid submission and 239/256 ended with the right last integer under the loose diagnostic.
 
+Token length completed 64 updates in 61.3 training minutes. Minimum sampled free GPU memory was 4084 MiB. 0 responses exhausted context. 16/70 judge calls were invalid, affecting 50/227 eligible candidate samples after reusing identical judgments within a question. Of 12 groups with both a success and a strict failure, 11 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 238/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 8/64 groups. Among eligible responses, the paid scores differed in 3/64 groups.
+
 ### Run progress and resources
 
-6/16 initial runs complete, 10 remaining in that matrix. Completed training phases total 3. Policies evaluated on both panels total 5. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+6/16 initial runs complete, 10 remaining in that matrix. Completed training phases total 4. Policies evaluated on both panels total 5. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -146,6 +152,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Full rubric evaluate | 2.2 | 129.2 | 3360 | 5194 |
 | Correctness train | 6.5 | 403.3 | 3719 | 5738 |
 | Correctness evaluate | 2.0 | 123.1 | 3337 | 5652 |
+| Token length train | 62.4 | 3877.2 | 11682 | 4084 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 

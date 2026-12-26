@@ -1,0 +1,28 @@
+---
+base_model: Qwen/Qwen3.5-0.8B
+library_name: peft
+license: apache-2.0
+tags:
+- reinforcement-learning
+- lora
+---
+# Chain Sum · Token length
+
+Exploratory seed 17 adapter. Token length completed 64 updates in 61.3 training minutes. Minimum sampled free GPU memory was 4084 MiB. 0 responses exhausted context. 16/70 judge calls were invalid, affecting 50/227 eligible candidate samples after reusing identical judgments within a question. Of 12 groups with both a success and a strict failure, 11 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 238/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 8/64 groups. Among eligible responses, the paid scores differed in 3/64 groups. The training judge did not qualify. [Protocol](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md) · [All comparisons](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/experiments/chain/experiment.md)
+
+| Training | Correct | Bonus paid | Varying reward | Bonus varies | Among correct | Grad > 0 | Changed tensors |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Token length | 237/256 | 177/256 | 20/64 | 16/64 | 11/64 | 64/64 | 192 |
+
+## First training example
+
+Input: 21 + 35 + 70 - 58
+
+Reference: 68
+
+~~~text
+$21 + 35 = 56$
+$56 + 70 = 126$
+$126 - 58 = 68$
+<answer>68</answer><|im_end|>
+~~~

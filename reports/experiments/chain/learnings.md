@@ -22,12 +22,14 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Pilot | 28 | 0 | 0 | 0 | 0 |
 | Occam | 226 | 0 | 0 | 0 | 0 |
 | Correctness | 233 | 0 | 0 | 0 | 0 |
+| Token length | 227 | 3 | 2 | 6 | 6 |
 
 ### When did training samples first differ?
 
 | Reference | Comparison | Same text | First different group | Prior credit change | First gradient norms |
 |---|---|---:|---:|---:|---:|
 | Occam | Correctness | 211/256 | 2 | None | 1.518e-05 / 1.506e-05 |
+| Occam | Token length | 202/256 | 3 | None | 1.518e-05 / 1.555e-05 |
 
 Post hoc diagnostic. Rows match initial adapter tensors, seed, questions and sample positions. Same text counts all identical completions. Group numbers start at one. Prior credit change gives the first group with different centered rewards among consecutive identical groups at the start. A constant reward offset cancels. Once any text differs we stop this credit comparison. The first gradient norms include the reference penalty. Matching the seed does not guarantee identical updates. An early difference cannot be explained by a later bonus.
 
@@ -87,4 +89,28 @@ $79 - 99 = -20$
 $-20 + 49 = 29$
 $29 + 64 = 93$
 <answer>93</answer><|im_end|>
+~~~
+
+### Token length · training update 4
+
+Both answers to `31 + 82 + 95 + 63` returned `271`. This is the first pair of correct responses with different rewards in the same group.
+
+Reward 1.096 · steps verified, adequate
+
+~~~text
+$31 + 82 = 113$
+$113 + 95 = 208$
+$208 + 63 = 271$
+<answer>271</answer><|im_end|>
+~~~
+
+Reward 1 · step check failed
+
+~~~text
+$31 + 82 = 113$
+$113 + 95 = 208$
+$208 + 63 = 271$
+
+$208 + 63 = 271$
+<answer>271</answer><|im_end|>
 ~~~
