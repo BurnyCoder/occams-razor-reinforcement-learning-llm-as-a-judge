@@ -15,21 +15,25 @@ Scientific prerequisites outstanding are adjudication of disputed physics target
 
 ### Chain Sum
 
-The primary comparison with the unchanged policy is pending. The pilot passed the optimization check. Of 8 groups, the extra reward rescaled the correctness signal in 2 and distinguished correct answers in 1. Scores differed between eligible answers in 0/8 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+The primary comparison with the unchanged policy is pending. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 | Training | Correct | Bonus paid | Varying reward | Bonus varies | Among correct | Grad > 0 | Changed tensors |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Pilot | 29/32 | 24/32 | 3/8 | 3/8 | 1/8 | 8/8 | 192 |
+| Occam | 229/256 | 174/256 | 12/64 | 10/64 | 1/64 | 64/64 | 192 |
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
-1/16 runs complete, 15 remaining. Completed training phases total 1. Policies evaluated on both panels total 0. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
+Occam completed 64 updates in 60.2 training minutes. Minimum sampled free GPU memory was 4124 MiB. 0 responses exhausted context. 15/63 judge calls were invalid, affecting 52/226 eligible candidate samples after reusing identical judgments within a question. Of 11 groups with both a success and a strict failure, 9 included a wrong tagged integer alongside a correct one. 253/256 responses had a valid submission and 231/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/64 groups. Among eligible responses, the paid scores differed in 0/64 groups.
+
+1/16 runs complete, 15 remaining. Completed training phases total 2. Policies evaluated on both panels total 0. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
 | Policy and phase | Wall minutes | CPU seconds | Peak process MiB | Min free GPU MiB |
 |---|---:|---:|---:|---:|
 | Pilot train | 11.9 | 701.9 | 10680 | 3848 |
+| Occam train | 61.4 | 3818.8 | 12039 | 4124 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 

@@ -14,11 +14,12 @@ During training the model samples possible answers. The main test chooses its mo
 
 <!-- CHAIN:START -->
 
-The primary comparison with the unchanged policy is pending. The pilot passed the optimization check. Of 8 groups, the extra reward rescaled the correctness signal in 2 and distinguished correct answers in 1. Scores differed between eligible answers in 0/8 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+The primary comparison with the unchanged policy is pending. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 | Training | Correct | Bonus paid | Varying reward | Bonus varies | Among correct | Grad > 0 | Changed tensors |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Pilot | 29/32 | 24/32 | 3/8 | 3/8 | 1/8 | 8/8 | 192 |
+| Occam | 229/256 | 174/256 | 12/64 | 10/64 | 1/64 | 64/64 | 192 |
 
 ![Chain Sum training](site/figures/chain-training.png)
 
