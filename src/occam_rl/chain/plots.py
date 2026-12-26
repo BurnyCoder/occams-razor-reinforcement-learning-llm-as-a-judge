@@ -3,6 +3,29 @@
 import textwrap
 
 
+def longer_figure(plt, data, folder):
+    """Keep ordered calculations, final answers and joint successes on one scale."""
+    rows = data["panels"]["long_test"]
+    fig, axes = plt.subplots(1, 3, sharey=True, figsize=(11, 2.2+.49*len(rows)), layout="constrained")
+    for ax, key, ci, title in zip(axes, ("equations", "correct", "proof"),
+            ("equation_ci", "ci", "proof_ci"), ("Ordered equations", "Tagged answer", "Both")):
+        for i, (arm, scores) in enumerate(rows.items()):
+            color = "#993c24" if arm == "long_occam" else "#127368"
+            lo, hi = scores[ci]
+            value = scores[key]/scores["n"]
+            ax.hlines(-i, lo*100, hi*100, color=color, lw=2)
+            ax.scatter(value*100, -i, color=color, s=28, zorder=3)
+            ax.text(min(91, max(9, value*100)), .23-i, f"{value:.1%}", ha="center", color=color, fontsize=9)
+        ax.set(title=title, xlim=(0, 100), ylim=(.48-len(rows), .68), xlabel="Accuracy (%)")
+        ax.grid(axis="x", alpha=.18)
+    axes[0].set_yticks([-i for i in range(len(rows))], [data["names"][a] for a in rows])
+    fig.suptitle("Eight-term follow-up  /  same questions  /  95% Wilson intervals")
+    path = folder / "chain-equations.png"
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+    return path
+
+
 def example_pairs(rows):
     """Keep the first win and loss in question order, or the first tie if all tie."""
     if "prompt_ordinary" not in rows:
