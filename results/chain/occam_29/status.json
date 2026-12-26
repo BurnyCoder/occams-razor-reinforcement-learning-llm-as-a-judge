@@ -1,0 +1,21 @@
+{
+  "name": "chain-occam-seed29",
+  "arm": "occam",
+  "seed": 29,
+  "pilot": false,
+  "steps": 64,
+  "judge_qualified": false,
+  "waiver_permitted": true,
+  "exploratory_judge_override": true,
+  "target_steps": 64,
+  "complete": true,
+  "seconds": 2824.6773588059987,
+  "changed_parameter_tensors": 192,
+  "git_commit": "0c83ba4b981beca4b60b161b91d38c902a26e81b",
+  "fingerprint": "e2f9eefb5eca84bfcf37bb5b7be998bbe1f929010cb6584a1d1c371a696933f6",
+  "study": "chain",
+  "minimum_free_mib": 4122,
+  "initialization": "9d45a6ed01332827c07f13c5a5764551835038a40fbe7a25f8fadb632f298fb1",
+  "adapter_hash": "ee04fd7046536f06106402edd2e77dd20d47fba274ea8f5fe469d6b6a1dc8fa5",
+  "optimization": true
+}
