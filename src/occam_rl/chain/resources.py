@@ -11,6 +11,36 @@ from collections import Counter
 from datetime import datetime, timezone
 
 
+def phase_totals(rows, plan):
+    """Summarize finished model calls once, even when a phase resumed or was retried."""
+    expected = {(phase, arm) for phase, arms in plan.items() for arm in arms}
+    complete = [r for r in rows if not r.get("failed")]
+    keys = {(r["phase"], r["arm"]) for r in complete}
+    if not keys <= expected or len(keys) != len(complete):
+        raise ValueError("Unexpected or repeated completed model phase")
+    done, total = len(keys), len(expected)
+    status = (f"{done}/{total} model phases complete ({done/total:.0%}), {total-done} remaining. "
+              "Training and each evaluation count separately. Durations vary.")
+    if not complete:
+        return dict(status=status, compute="")
+    # One CPU hour is one core occupied for an hour. CPU time can exceed elapsed time.
+    # https://docs.python.org/3/library/resource.html#resource.getrusage
+    seconds = sum(r["seconds"] for r in complete)
+    cpu = sum(r["cpu_seconds"] for r in complete)
+    ram = max(r["peak_process_mib"] for r in complete)
+    compute = (f"Successful phases used {seconds/3600:.2f} wall hours and {cpu/3600:.2f} CPU hours "
+               f"({cpu/seconds:.2f} cores on average). Peak process RAM was {ram/1024:.2f} GiB.")
+    # A short evaluation with few observations should contribute fewer samples than a long run.
+    devices = [r["device"] for r in complete if r.get("device")]
+    if devices:
+        busy = sum(d["n"]*d["utilization"] for d in devices) / sum(d["n"] for d in devices)
+        used = max(d["peak_used_mib"] for d in devices)
+        compute += (f" Across {len(devices)}/{done} phases with device samples, mean GPU busy time was "
+                    f"{busy:.1f}% and peak observed VRAM was {used/1024:.2f} GiB. "
+                    "Readings include other applications and may miss peaks.")
+    return dict(status=status, compute=compute)
+
+
 def compact_evaluation(events):
     """Keep enough evidence for retry accounting without duplicating whole panels."""
     counts = Counter(e["task_id"] for e in events if e["event"] == "evaluation")

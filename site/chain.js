@@ -244,6 +244,10 @@
   get('trained').addEventListener('change', showTraining);
   fetch('chain.json', {cache:'no-store'}).then(r => r.json()).then(data => {
     study=data;
+    if (study.progress) {
+      get('progress').textContent=study.progress.status;
+      get('compute').textContent=study.progress.compute;
+    }
     for(const key of Object.keys(study.training))
       node('option',study.names[key],get('trained')).value=key;
     if(Object.keys(study.panels.sampled || {}).length)
