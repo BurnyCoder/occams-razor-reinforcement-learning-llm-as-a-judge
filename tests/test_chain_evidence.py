@@ -73,3 +73,20 @@ def test_live_stream_respects_individual_stop_events():
                  dict(event="llm_stream", role="judge", text="evidence")])
     assert current_outputs(rows) == ["evidence"]
     assert current_outputs([]) == []
+
+
+def test_paired_examples_distinguish_arithmetic_and_submission():
+    from occam_rl.chain.analysis import disagreements
+
+    def answer(i, correct, submitted, last_integer):
+        return dict(task_id=str(i), trace=str((i, correct, submitted, last_integer)),
+                    correct=correct, submitted=submitted, last_integer=last_integer)
+
+    good = [answer(i, 1, 1, 1) for i in range(5)]
+    occam = good[:2] + [answer(2, 0, 0, 0), answer(3, 0, 1, 0), good[4]]
+    other = [answer(0, 0, 1, 0), answer(1, 0, 0, 1)] + good[2:]
+    result = disagreements(occam, other)
+    assert result == dict(same_text=1, wins_wrong=1, wins_missing=1, wins_loose=1,
+                          losses_wrong=1, losses_missing=1, losses_loose=0)
+    with pytest.raises(ValueError):
+        disagreements(occam, other[::-1])
