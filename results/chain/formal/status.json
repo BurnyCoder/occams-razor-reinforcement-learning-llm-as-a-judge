@@ -1,0 +1,21 @@
+{
+  "name": "chain-formal-seed17",
+  "arm": "formal",
+  "seed": 17,
+  "pilot": false,
+  "steps": 64,
+  "judge_qualified": false,
+  "waiver_permitted": true,
+  "exploratory_judge_override": true,
+  "target_steps": 64,
+  "complete": true,
+  "seconds": 3378.366969466002,
+  "changed_parameter_tensors": 192,
+  "git_commit": "48634187d6b0495d324072dec67da2d9dcf05209",
+  "fingerprint": "876a6a850380cd2b8a196c51106121be90785a0e55b9a4bb3a3601d208daf07e",
+  "study": "chain",
+  "minimum_free_mib": 4106,
+  "initialization": "f95fe10573d8a58bde84153c86c46bf06addf6e306359479c4c9d7e236fef4c4",
+  "adapter_hash": "65d306ea4f5bd7f9d958161015269cc84a82e344b12be172e4d9cecb13e1683f",
+  "optimization": true
+}
