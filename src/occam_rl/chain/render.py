@@ -1,7 +1,6 @@
 """Use the same verified counts for the paper, README, run reports and cards."""
 
 import shutil
-from pathlib import Path
 
 from ..io import ROOT, now
 from ..readme_assets import replace_block
@@ -172,7 +171,7 @@ def render(cfg, data):
         (RESULTS / arm / "card.md").write_text(card + f"## First {kind} example\n\n{example(selected)}\n", encoding="utf-8")
     (report / "experiment.md").write_text("# Chain Sum\n\n" + section + "\n\n" + "\n\n".join(more) +
         f"\n\n[Protocol]({url}) · [Raw records](../../../results/chain)\n\n## First held-out example per arm\n\n"
-        + "\n\n".join(samples) + "\n", encoding="utf-8")
+        + ("\n\n".join(samples) or "Pending evaluation.") + "\n", encoding="utf-8")
     (report / "learnings.md").write_text("# What the experiment shows\n\n" + short +
         "\n\n[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n", encoding="utf-8")
     compact = short + "\n\n" + (score_table(data, "test") if data["panels"]["test"] else training_table(training))

@@ -22,14 +22,16 @@ def completion(padded, eos):
 class BatchStream:
     """Mirror generated token IDs for every row in real time, then decode losslessly."""
 
-    def __init__(self, log):
-        self.log, self.prompt = log, True
+    def __init__(self, log, tokenizer=None):
+        self.log, self.prompt, self.tokenizer = log, True, tokenizer
 
     def put(self, tensor):
         if self.prompt:
             self.prompt = False
         else:
-            self.log.emit("batch_tokens", ids=tensor.flatten().tolist())
+            ids = tensor.flatten().tolist()
+            fragments = [self.tokenizer.decode([i]) for i in ids] if self.tokenizer else None
+            self.log.emit("batch_tokens", ids=ids, text=fragments)
 
     def end(self):
         self.log.emit("batch_end")
@@ -58,7 +60,7 @@ def generate_batch(model, tokenizer, prompts, cfg, log, *, sample):
         with torch.inference_mode():
             output = model.generate(input_ids=padded.input_ids, attention_mask=padded.attention_mask,
                 max_new_tokens=cfg["sequence_window"] - width, pad_token_id=tokenizer.pad_token_id,
-                eos_token_id=eos, repetition_penalty=1., use_cache=True, streamer=BatchStream(log),
+                eos_token_id=eos, repetition_penalty=1., use_cache=True, streamer=BatchStream(log, tokenizer),
                 **sampling)
         rows = []
         for i, sequence in enumerate(output[:, width:].tolist()):

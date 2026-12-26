@@ -1,6 +1,7 @@
 """Published, one-phase-at-a-time runner. Run with python -m occam_rl.chain."""
 
 import argparse
+import resource
 import time
 import traceback
 
@@ -66,7 +67,9 @@ def main():
     except BaseException as exc:
         log.emit("phase_failed", error_type=type(exc).__name__, error=str(exc), traceback=traceback.format_exc())
         raise
-    log.emit("phase_complete", phase=args.phase, seconds=time.monotonic()-start)
+    usage = resource.getrusage(resource.RUSAGE_SELF)
+    log.emit("phase_complete", phase=args.phase, seconds=time.monotonic()-start,
+             peak_process_mib=usage.ru_maxrss/1024, cpu_seconds=usage.ru_utime+usage.ru_stime)
 
 
 if __name__ == "__main__":
