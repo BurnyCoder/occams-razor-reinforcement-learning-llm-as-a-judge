@@ -29,7 +29,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 | Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
 | Token length | 61.3 | 255/256 | 62/64 | — | — | — |
 | Formal length | 56.3 | 236/256 | 57/64 | — | — | — |
-| Shuffled | 55.1 | Pending | Pending | — | — | — |
+| Shuffled | 55.1 | 250/256 | 59/64 | — | — | — |
 | Step bonus | Pending | Pending | Pending | Pending | Pending | Pending |
 | Occam (8 terms) | Pending | — | — | — | Pending | Pending |
 | Correctness (8 terms) | Pending | — | — | — | Pending | Pending |
@@ -48,7 +48,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Correctness | 234/256 | 91.4% | 87.3% to 94.3% | 234/256 | 256/256 | 234/256 | 50.1 |
 | Token length | 255/256 | 99.6% | 97.8% to 99.9% | 253/256 | 256/256 | 255/256 | 50.6 |
 | Formal length | 236/256 | 92.2% | 88.2% to 94.9% | 236/256 | 256/256 | 236/256 | 50.3 |
-| Shuffled | Pending | — | — | — | — | — | — |
+| Shuffled | 250/256 | 97.7% | 95.0% to 98.9% | 250/256 | 256/256 | 250/256 | 50.2 |
 
 **Four-term paired comparison.** A win means only Occam got the question right. Positive gaps favor Occam. The unchanged model is the primary comparison. Holm adjusts the secondary tests. The exact test governs the primary decision. When all observed disagreements favor one side, a paired bootstrap cannot sample a disagreement in the other direction. Its interval can therefore exclude zero even when the exact test is inconclusive.
 
@@ -60,6 +60,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Correctness | 22 | 4 | +7.0 | +3.5 to +10.9 | 0.000534 | 0.0032 |
 | Token length | 1 | 4 | -1.2 | -3.1 to +0.4 | 0.375 | 0.75 |
 | Formal length | 20 | 4 | +6.2 | +2.7 to +9.8 | 0.00154 | 0.00772 |
+| Shuffled | 5 | 3 | +0.8 | -1.2 to +3.1 | 0.727 | 0.75 |
 
 ![Chain Sum examples](site/figures/chain-examples.png)
 

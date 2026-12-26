@@ -112,7 +112,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 | Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
 | Token length | 61.3 | 255/256 | 62/64 | — | — | — |
 | Formal length | 56.3 | 236/256 | 57/64 | — | — | — |
-| Shuffled | 55.1 | Pending | Pending | — | — | — |
+| Shuffled | 55.1 | 250/256 | 59/64 | — | — | — |
 | Step bonus | Pending | Pending | Pending | Pending | Pending | Pending |
 | Occam (8 terms) | Pending | — | — | — | Pending | Pending |
 | Correctness (8 terms) | Pending | — | — | — | Pending | Pending |
@@ -131,7 +131,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Correctness | 234/256 | 91.4% | 87.3% to 94.3% | 234/256 | 256/256 | 234/256 | 50.1 |
 | Token length | 255/256 | 99.6% | 97.8% to 99.9% | 253/256 | 256/256 | 255/256 | 50.6 |
 | Formal length | 236/256 | 92.2% | 88.2% to 94.9% | 236/256 | 256/256 | 236/256 | 50.3 |
-| Shuffled | Pending | — | — | — | — | — | — |
+| Shuffled | 250/256 | 97.7% | 95.0% to 98.9% | 250/256 | 256/256 | 250/256 | 50.2 |
 
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
@@ -141,6 +141,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Correctness | 22 | 4 | +7.0 | +3.5 to +10.9 | 0.000534 | 0.0032 |
 | Token length | 1 | 4 | -1.2 | -3.1 to +0.4 | 0.375 | 0.75 |
 | Formal length | 20 | 4 | +6.2 | +2.7 to +9.8 | 0.00154 | 0.00772 |
+| Shuffled | 5 | 3 | +0.8 | -1.2 to +3.1 | 0.727 | 0.75 |
 
 | Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
 |---|---:|---:|---:|---:|---:|
@@ -150,6 +151,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Correctness | 230/256 | 22 | 0 | 4 | 0 |
 | Token length | 251/256 | 1 | 0 | 4 | 0 |
 | Formal length | 232/256 | 20 | 0 | 4 | 0 |
+| Shuffled | 248/256 | 5 | 0 | 3 | 0 |
 
 ### Six terms · length transfer
 
@@ -162,7 +164,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Correctness | 61/64 | 95.3% | 87.1% to 98.4% | 61/64 | 64/64 | 61/64 | 79.4 |
 | Token length | 62/64 | 96.9% | 89.3% to 99.1% | 62/64 | 63/64 | 62/64 | 132.1 |
 | Formal length | 57/64 | 89.1% | 79.1% to 94.6% | 57/64 | 64/64 | 57/64 | 82.2 |
-| Shuffled | Pending | — | — | — | — | — | — |
+| Shuffled | 59/64 | 92.2% | 83.0% to 96.6% | 59/64 | 64/64 | 59/64 | 79.5 |
 
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
@@ -172,6 +174,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Correctness | 3 | 1 | +3.1 | -3.1 to +9.4 | 0.625 | — |
 | Token length | 1 | 0 | +1.6 | +0.0 to +4.7 | 1 | — |
 | Formal length | 7 | 1 | +9.4 | +1.6 to +18.8 | 0.0703 | — |
+| Shuffled | 4 | 0 | +6.2 | +1.6 to +12.5 | 0.125 | — |
 
 | Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
 |---|---:|---:|---:|---:|---:|
@@ -181,6 +184,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Correctness | 60/64 | 3 | 0 | 1 | 0 |
 | Token length | 62/64 | 1 | 0 | 0 | 0 |
 | Formal length | 56/64 | 7 | 0 | 1 | 0 |
+| Shuffled | 60/64 | 4 | 0 | 0 | 0 |
 
 ### Optimization checks
 
