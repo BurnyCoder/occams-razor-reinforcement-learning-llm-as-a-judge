@@ -62,7 +62,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 
 | Policy | Four | Six | Four, sampled | Eight |
 |---|---:|---:|---:|---:|
-| Occam | 0/4 | 0/1 | — | — |
+| Occam | 0/4 | 0/1 | 0/69 | — |
 | Unchanged | No errors | 0/6 | — | — |
 | Concise | No errors | 0/1 | — | — |
 | Full rubric | No errors | 0/4 | — | — |
@@ -117,6 +117,10 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Occam 43 | 5 | 0 | 0 | 0 | 3 | 2 | 0 |
 | Correctness 43 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
 | Step bonus 43 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
+
+| One draw | Failed | Missing | Extra | Arithmetic | Omitted | Flipped | Other |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Occam | 69 | 3 | 0 | 61 | 0 | 0 | 5 |
 
 ### Pilot · training update 1
 

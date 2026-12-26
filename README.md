@@ -28,7 +28,7 @@ On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote 
 
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|
-| Occam | 60.2 | 252/256 | 63/64 | Pending | Pending | Pending |
+| Occam | 60.2 | 252/256 | 63/64 | 1979/2048 | Pending | Pending |
 | Unchanged | — | 256/256 | 58/64 | Pending | Pending | Pending |
 | Concise | — | 256/256 | 63/64 | — | Pending | Pending |
 | Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
@@ -94,6 +94,21 @@ Against correctness, Occam was strictly higher on four terms in 1/3 available se
 Against step bonus, Occam was strictly higher on four terms in 1/3 available seed comparisons. Observed differences ranged from -16.0 to +0.8 pp.
 
 These are descriptive ranges. Changing the training seed can change both the initial adapter and which training expressions are selected. No questions are pooled across seeds.
+
+### One sampled answer on fresh four-term questions
+
+Each policy gets one draw using the training sampler on each new question. The paired intervals use the variation across batches of questions with shared random seeds. SE is the standard error in percentage points. The greedy and sampled panels use different questions. This descriptive check cannot isolate the effect of decoding. Context exhaustion counts are Occam 0/2048.
+
+| Policy | Strict | Accuracy | 95% batch | With steps | Submitted | Last integer | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Occam | 1979/2048 | 96.6% | 95.8% to 97.5% | 1976/2048 | 2045/2048 | 1980/2048 | 50.3 |
+| Unchanged | Pending | — | — | — | — | — | — |
+| Correctness | Pending | — | — | — | — | — | — |
+| Step bonus | Pending | — | — | — | — | — | — |
+
+No complete pair yet.
+
+
 
 ![Chain Sum examples](site/figures/chain-examples.png)
 

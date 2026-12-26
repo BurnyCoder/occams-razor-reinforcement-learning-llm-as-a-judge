@@ -16,6 +16,8 @@ Exploratory seed 17 adapter. Occam completed 64 updates in 60.2 training minutes
 
 Four-term strict accuracy was 252/256.
 
+With one sampled answer per fresh expression, strict accuracy was 1979/2048.
+
 ## First held-out example
 
 Input: 51 - 11 + 37 + 14
