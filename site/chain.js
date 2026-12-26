@@ -2,10 +2,10 @@
 (() => {
   const get = id => document.getElementById('chain-' + id);
   const pct = x => (100*x).toFixed(1) + '%';
-  // Post hoc labels only describe submitted work. They never assign credit.
-  const patterns={continued:'Extra operation after correct total',arithmetic:'Wrong arithmetic on original operations',
+  // These filters never assign credit. Context exhaustion is a recorded stop reason.
+  const patterns={context:'Context exhausted',continued:'Extra operation after correct total',arithmetic:'Wrong arithmetic on original operations',
                   omitted:'Omitted one term',flipped:'Reversed one sign'};
-  const matchesPattern=(r,key)=>key==='continued'?r.continued:r.failure===key;
+  const matchesPattern=(r,key)=>key==='context'?r.stop==='context':key==='continued'?r.continued:r.failure===key;
   let study;
   const primaryRef = split => split==='long_test' ? 'long_occam' : 'occam';
   const focal = split => get('reference').value || primaryRef(split);
@@ -114,6 +114,24 @@
       ' trainable tensors changed. These measurements describe training only.';
     trainingCharts('history',run.groups,run.metrics);
   }
+  function showLengths(split) {
+    // Count only recorded completions, with transport padding removed. Nearest ranks follow
+    // https://numpy.org/doc/stable/reference/generated/numpy.quantile.html (inverted_cdf).
+    const body=get('lengths');
+    body.replaceChildren();
+    for (const [arm,rows] of Object.entries(study.examples[split])) {
+      if (!rows.length) continue;
+      const lengths=rows.map(r=>r.tokens).sort((a,b)=>a-b);
+      const rank=q=>lengths[Math.ceil(q*lengths.length)-1];
+      const eos=rows.filter(r=>r.stop==='eos'), exhausted=rows.filter(r=>r.stop==='context');
+      const sum=items=>items.reduce((s,r)=>s+r.tokens,0);
+      const longest=eos.length?Math.max(...eos.map(r=>r.tokens)):'—';
+      const tr=node('tr','',body);
+      for (const cell of [study.names[arm],eos.length+'/'+rows.length,exhausted.length+'/'+rows.length,
+               rank(.50),rank(.95),longest,pct(sum(exhausted)/sum(rows))]) node('td',String(cell),tr);
+    }
+    get('stopping').hidden=!body.children.length;
+  }
   function showPanel() {
     const split = get('split').value, panel = study.panels[split], body = get('rows');
     const sampled=split==='sampled', longer=split==='long_test', ref=primaryRef(split);
@@ -129,6 +147,7 @@
       ? 'One draw per new question under the training sampler. Intervals use batch means. The greedy panels use different questions.'
       : 'Greedy decoding. Intervals describe question variation at one training seed. Six terms measure length transfer.');
     const arms = Object.keys(panel).filter(key=>primary.includes(key)), training = study.training;
+    showLengths(split);
     body.replaceChildren();
     get('learning').hidden = !Object.keys(training).length;
     if (!get('learning').hidden) {
@@ -197,8 +216,9 @@
     if (longer) options.final='Different final answer verdicts';
     else Object.assign(options,{wrong:'Different outcomes · wrong integer',missing:'Different outcomes · no valid submission'});
     const flags=Object.entries(panel).filter(([,r])=>r.continued);
+    const rowsForFilter=study.examples[split];
     for (const [key,label] of Object.entries(patterns)) {
-      if (Object.values(panel).some(r=>r.failures?.[key]) || (key==='continued' && flags.length))
+      if (Object.values(rowsForFilter).some(items=>items.some(r=>matchesPattern(r,key))))
         options[key]=label+' · any policy';
     }
     const note=get('continued');

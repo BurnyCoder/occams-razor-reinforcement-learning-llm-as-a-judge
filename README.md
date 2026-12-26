@@ -28,6 +28,8 @@ During training the model samples possible answers. The main test chooses its mo
 
 In the arithmetic study, Qwen can generate until it emits a stop token or fills the [profiled window](manifests/chain/preflight.json) shared by the prompt and response. There is no separate policy output cap. Repetition is logged and a full window without a stop counts as failure. The [training judge](docs/chain.md) keeps its separate structured response limit.
 
+Open **How long did Qwen keep generating?** in the [explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain) to see typical lengths and the token share spent on context failures. Choose **Context exhausted** in the question filter to inspect those outputs alongside the other policies.
+
 After the unchanged model reached the ceiling on the main test, we registered an [exploratory eight-term follow-up](reports/amendment-008-longer-chains.md). It checks every running equation independently of the final answer tag. [Separate training and evaluation commands](docs/chain.md#eight-term-comparison) compare longer training examples with earlier adapters and unchanged Qwen on identical new questions.
 
 <!-- CHAIN:START -->
