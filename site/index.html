@@ -33,6 +33,12 @@
   </details>
   <div class="table-wrap"><table><thead><tr><th>Policy</th><th id="chain-metric">Strict accuracy</th><th id="chain-interval">95% Wilson</th><th id="chain-final" hidden>Strict accuracy</th><th>Joint accuracy</th><th>Submitted</th><th>Tokens</th><th id="chain-gap">Occam difference</th></tr></thead><tbody id="chain-rows"></tbody></table></div>
   <p class="caption" id="chain-note"></p>
+  <details id="chain-stopping" hidden>
+    <summary>How long did Qwen keep generating?</summary>
+    <p>Each response can use the space left after its prompt. EOS means Qwen emitted a stop token. A response that filled the context without stopping is a failure. Repeated text alone never stops a response.</p>
+    <div class="table-wrap"><table><thead><tr><th>Policy</th><th>EOS</th><th>Context exhausted</th><th>P50 tokens</th><th>P95 tokens</th><th>Longest EOS</th><th>Token share from exhaustion</th></tr></thead><tbody id="chain-lengths"></tbody></table></div>
+    <p class="caption">P50 and P95 give the smallest lengths covering at least 50% and 95% of responses. The last column gives the fraction of generated tokens spent on responses that ran out of context. Counts include the stop token and exclude prompts and padding. Use the context filter below to inspect those questions when available.</p>
+  </details>
   <div id="chain-extension" hidden>
     <h3>Additional controls and training seeds</h3>
     <p class="caption">The step bonus checks all equations without a judge. Gaps compare Occam within each seed. The unchanged prompt is shared. These comparisons are descriptive.</p>
