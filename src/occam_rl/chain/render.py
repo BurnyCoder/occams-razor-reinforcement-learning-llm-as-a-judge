@@ -379,7 +379,8 @@ def run_progress(cfg, data):
         lines.extend(["\n".join(table), "Device readings include other applications. Each utilization sample "
                       "covers a short driver window. Means use the recorded samples. The maximum gap includes "
                       "the phase boundaries. Memory peaks between samples can be missed. Unobserved phases "
-                      "are omitted here. See [NVIDIA's definitions](https://docs.nvidia.com/deploy/nvidia-smi/index.html)."])
+                      "are omitted here. See [NVIDIA's definitions](https://docs.nvidia.com/deploy/nvidia-smi/index.html) "
+                      "and [WSL limitations](https://docs.nvidia.com/cuda/wsl-user-guide/)."])
     return "\n\n".join(lines)
 
 

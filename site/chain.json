@@ -112492,7 +112492,7 @@
   },
   "progress": {
     "status": "29/44 model phases complete (66%), 15 remaining. Training and each evaluation count separately. Durations vary.",
-    "compute": "Successful phases used 7.18 wall hours and 7.13 CPU hours (0.99 cores on average). Peak process RAM was 11.76 GiB. Across 29/29 phases with device samples, mean GPU busy time was 8.9% and peak observed VRAM was 4.02 GiB. Readings include other applications and may miss peaks."
+    "compute": "Successful phases used 7.18 wall hours and 7.13 CPU hours (0.99 cores on average). Peak process RAM was 11.76 GiB. Across 29/29 phases with device samples, mean reported GPU utilization was 8.9% and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks."
   },
   "training_pairs": [
     {
