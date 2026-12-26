@@ -1,6 +1,6 @@
 # Chain Sum
 
-On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 2 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
@@ -175,7 +175,7 @@ The step bonus pays the full extra reward for a correct answer with all verified
 | 17 | Step bonus | 250/256 | 250/256 | 58/64 | 58/64 | +0.8 | +7.8 |
 | 29 | Occam | 201/256 | 201/256 | 62/64 | 62/64 | — | — |
 | 29 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | -21.5 | +6.2 |
-| 29 | Correctness | Pending | Pending | Pending | Pending | — | — |
+| 29 | Correctness | 254/256 | 254/256 | 60/64 | 59/64 | -20.7 | +3.1 |
 | 29 | Step bonus | Pending | Pending | Pending | Pending | — | — |
 | 43 | Occam | Pending | Pending | Pending | Pending | — | — |
 | 43 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | — | — |
@@ -184,7 +184,7 @@ The step bonus pays the full extra reward for a correct answer with all verified
 
 Against unchanged, Occam was strictly higher on four terms in 0/2 available seed comparisons. Observed differences ranged from -21.5 to -1.6 pp.
 
-Against correctness, Occam was strictly higher on four terms in 1/1 available seed comparisons. Observed differences ranged from +7.0 to +7.0 pp.
+Against correctness, Occam was strictly higher on four terms in 1/2 available seed comparisons. Observed differences ranged from -20.7 to +7.0 pp.
 
 Against step bonus, Occam was strictly higher on four terms in 1/1 available seed comparisons. Observed differences ranged from +0.8 to +0.8 pp.
 
@@ -206,6 +206,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Shuffled | 0/6 | 0/5 | — | — |
 | Step bonus | 0/6 | 0/6 | — | — |
 | Occam 29 | 55/55 | 2/2 | — | — |
+| Correctness 29 | 0/2 | 0/4 | — | — |
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
@@ -227,7 +228,7 @@ Correctness 29 completed 64 updates in 5.9 training minutes. Minimum sampled fre
 
 ### Run progress and resources
 
-11/16 initial runs complete, 5 remaining in that matrix. Completed training phases total 9. Policies evaluated on both panels total 10. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+12/16 initial runs complete, 4 remaining in that matrix. Completed training phases total 9. Policies evaluated on both panels total 11. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -254,6 +255,8 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Occam 29 train | 48.1 | 2841.1 | 9412 | 4122 |
 | Occam 29 evaluate | 2.6 | 131.1 | 3342 | 5578 |
 | Correctness 29 train | 6.9 | 371.0 | 3678 | 5730 |
+| Correctness 29 evaluate #1 (interrupted) | 1.5 UTC | — | — | 7891 |
+| Correctness 29 evaluate #2 | 2.3 | 117.9 | 3340 | 5652 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
@@ -266,6 +269,10 @@ Token length evaluate #2 (interrupted) had a GPU sampling error. The minimum cov
 Token length evaluate #2 (interrupted) regenerated 8 answers. Token sequences differed from the previous attempt for 0.
 
 Token length evaluate #3 regenerated 8 answers. Token sequences differed from the previous attempt for 0.
+
+Correctness 29 evaluate #1 (interrupted) had a GPU sampling error. The minimum covers available readings only.
+
+Correctness 29 evaluate #2 regenerated 8 answers. Token sequences differed from the previous attempt for 0.
 
 [Protocol](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md) · [Raw records](../../../results/chain)
 
@@ -399,5 +406,18 @@ $51 - 11 = 40$
 $40 + 37 = 77$
 $77 + 14 = 91$
 
+<answer>91</answer><|im_end|>
+~~~
+
+### Correctness 29
+
+Input: 51 - 11 + 37 + 14
+
+Reference: 91
+
+~~~text
+$51 - 11 = 40$
+$40 + 37 = 77$
+$77 + 14 = 91$
 <answer>91</answer><|im_end|>
 ~~~
