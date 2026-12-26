@@ -12,6 +12,7 @@ Post hoc replay on the same sampled answers. Compare Occam with paying the full 
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Pilot | 4 | 0 | 0 | 0/8 | 0 | 0 | 0 |
 | Occam | 52 | 0 | 0 | 4/64 | 4 | 0 | 0 |
+| Occam 29 | 27 | 0 | 0 | 3/64 | 3 | 0 | 0 |
 
 ### Can a length reward distinguish correct calculations?
 
@@ -26,6 +27,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Formal length | 235 | 0 | 0 | 0 | 0 |
 | Shuffled | 229 | 0 | 0 | 0 | 0 |
 | Step bonus | 230 | 0 | 0 | 0 | 0 |
+| Occam 29 | 243 | 1 | 1 | 2 | 2 |
 
 ### When did training samples first differ?
 
@@ -171,6 +173,29 @@ $46 - 17 = 29$
 ~~~
 
 Reward 1.2 · steps verified
+
+~~~text
+$77 - 98 = -21$
+$-21 + 67 = 46$
+$46 - 17 = 29$
+<answer>29</answer><|im_end|>
+~~~
+
+### Occam 29 · training update 2
+
+Both answers to `77 - 98 + 67 - 17` returned `29`. This is the first pair of correct responses with different rewards in the same group.
+
+Reward 1.2 · steps verified, adequate
+
+~~~text
+$77 - 98 = -21$
+$-21 + 67 = 46$
+$46 - 17 = 29$
+
+<answer>29</answer><|im_end|>
+~~~
+
+Reward 1 · steps verified, invalid judgment
 
 ~~~text
 $77 - 98 = -21$

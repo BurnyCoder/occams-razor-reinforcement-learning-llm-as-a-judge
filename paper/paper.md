@@ -197,6 +197,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Formal length | 238/256 | 186/256 | 7/64 | 5/64 | 2/64 | 64/64 | 192 |
 | Shuffled | 229/256 | 175/256 | 8/64 | 6/64 | 0/64 | 64/64 | 192 |
 | Step bonus | 231/256 | 230/256 | 10/64 | 10/64 | 1/64 | 64/64 | 192 |
+| Occam 29 | 244/256 | 216/256 | 8/64 | 6/64 | 2/64 | 64/64 | 192 |
 
 Paired answers are a descriptive breakdown. Same text includes all paired outputs, even identical errors. Wins are questions only Occam got right. Losses are questions only the comparator got right. Wrong means the losing answer submitted an incorrect tagged integer. Missing means it lacked a valid submission. Missing answers may also contain arithmetic errors.
 
@@ -215,6 +216,7 @@ Training counts use sampled completions for correctness and bonus payments. Othe
 | Formal length | 56 | 5 | 3 | 59 | 3 | 2 | 50/50 |
 | Shuffled | 52 | 8 | 4 | 58 | 6 | 0 | 47/47 |
 | Step bonus | 52 | 9 | 3 | 54 | 9 | 1 | — |
+| Occam 29 | 57 | 6 | 1 | 58 | 4 | 2 | 60/60 |
 
 The first three counts classify groups by final correctness. The next three compare the assigned reward with correctness alone on those same outputs. No change means the bonus vanishes after subtracting the group mean. Rescaled means it increases the gap between right and wrong without separating correct answers. Separated means correct answers received different rewards. Max rating counts adequate judge calls that received the highest score, excluding repeated uses of each call. The two partitions each sum to the update count. This replay holds responses fixed and cannot predict the trajectory from retraining.
 
@@ -226,6 +228,7 @@ Post hoc replay on the same sampled answers. Compare Occam with paying the full 
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Pilot | 4 | 0 | 0 | 0/8 | 0 | 0 | 0 |
 | Occam | 52 | 0 | 0 | 4/64 | 4 | 0 | 0 |
+| Occam 29 | 27 | 0 | 0 | 3/64 | 3 | 0 | 0 |
 
 ### Can a length reward distinguish correct calculations?
 
@@ -240,6 +243,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Formal length | 235 | 0 | 0 | 0 | 0 |
 | Shuffled | 229 | 0 | 0 | 0 | 0 |
 | Step bonus | 230 | 0 | 0 | 0 | 0 |
+| Occam 29 | 243 | 1 | 1 | 2 | 2 |
 
 ### When did training samples first differ?
 
@@ -294,6 +298,8 @@ Formal length completed 64 updates in 56.3 training minutes. Minimum sampled fre
 Shuffled completed 64 updates in 55.1 training minutes. Minimum sampled free GPU memory was 4126 MiB. 0 responses exhausted context. 15/62 judge calls were invalid, affecting 54/229 eligible candidate samples after reusing identical judgments within a question. Of 8 groups with both a success and a strict failure, 7 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 230/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 0/64 groups. Among eligible responses, the paid scores differed in 0/64 groups. Shuffling changed 0/256 assigned scores across 0/64 groups.
 
 Step bonus completed 64 updates in 6.7 training minutes. Minimum sampled free GPU memory was 4426 MiB. No samples were judged. Of 9 groups with both a success and a strict failure, 7 included a wrong tagged integer alongside a correct one. 252/256 responses had a valid submission and 233/256 ended with the right last integer under the loose diagnostic.
+
+Occam 29 completed 64 updates in 47.1 training minutes. Minimum sampled free GPU memory was 4122 MiB. 0 responses exhausted context. 8/68 judge calls were invalid, affecting 27/243 eligible candidate samples after reusing identical judgments within a question. Of 6 groups with both a success and a strict failure, 5 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 245/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 2/64 groups. Among eligible responses, the paid scores differed in 0/64 groups.
 
 ## Claims, implications, and discussion
 
