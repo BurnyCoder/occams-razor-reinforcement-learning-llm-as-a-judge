@@ -82,7 +82,7 @@ Step bonus 43 completed 64 updates in 4.8 training minutes. Minimum sampled free
 
 16/16 initial runs complete, 0 remaining in that matrix. Completed training phases total 13. Policies evaluated on both panels total 15. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 1/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
-Successful phases used 7.18 wall hours and 7.13 CPU hours (0.99 cores on average). Peak process RAM was 11.76 GiB. Across 29/29 phases with device samples, mean GPU busy time was 8.9% and peak observed VRAM was 4.02 GiB. Readings include other applications and may miss peaks.
+Successful phases used 7.18 wall hours and 7.13 CPU hours (0.99 cores on average). Peak process RAM was 11.76 GiB. Across 29/29 phases with device samples, mean reported GPU utilization was 8.9% and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -172,7 +172,7 @@ Correctness 29 evaluate #2 regenerated 8 answers. Token sequences differed from 
 | Step bonus 43 evaluate | 29 | 2.3% | 2431 | 11.2 | 54 | 7.7 |
 | Occam sample | 116 | 7.8% | 2398 | 11.7 | 67 | 9.6 |
 
-Device readings include other applications. Each utilization sample covers a short driver window. Means use the recorded samples. The maximum gap includes the phase boundaries. Memory peaks between samples can be missed. Unobserved phases are omitted here. See [NVIDIA's definitions](https://docs.nvidia.com/deploy/nvidia-smi/index.html).
+Device readings include other applications. Each utilization sample covers a short driver window. Means use the recorded samples. The maximum gap includes the phase boundaries. Memory peaks between samples can be missed. Unobserved phases are omitted here. See [NVIDIA's definitions](https://docs.nvidia.com/deploy/nvidia-smi/index.html) and [WSL limitations](https://docs.nvidia.com/cuda/wsl-user-guide/).
 
 [Paired comparisons](experiments/chain/experiment.md)
 
