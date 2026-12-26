@@ -52,3 +52,40 @@ def test_fresh_panel_is_frozen_and_disjoint():
     questions = [r.question for r in tasks_for(cfg, "sampled")]
     assert len(questions) == len(set(questions)) == 2048
     assert not other.intersection(questions)
+
+
+def test_offline_panel_rejects_mislabeled_sampler_even_with_matching_hashes(tmp_path, monkeypatch):
+    """A correct arithmetic verdict and file checksum alone do not identify a sampling policy."""
+    from occam_rl.chain import report
+    from occam_rl.chain.data import MANIFEST, make_task, messages, score
+    from occam_rl.io import ROOT, digest, file_hash, read_json, write_json
+    from occam_rl.rewards import formal_length
+
+    cfg, arm = settings(), "prompt_ordinary"
+    monkeypatch.setattr(report, "RESULTS", tmp_path)
+    tasks = [make_task("sampled", i, f"20 + 30 - 17 + {20+i}", str(53+i)) for i in range(8)]
+    monkeypatch.setattr(report, "tasks_for", lambda cfg, split: tasks)
+    path = tmp_path / arm
+    path.mkdir()
+    prompts = [messages(t, arm) for t in tasks]
+    draw = draw_settings(cfg, 0)
+    prompt = dict(event="llm_prompt", messages=prompts, sample=True, thinking=False,
+                  width=2, prompt_ids=[[1, 2]]*8, eos_token_ids=[8, 9], **draw)
+    out = []
+    for t in tasks:
+        trace = f"<answer>{t.answer}</answer>"
+        out.append(dict(task_id=t.id, question=t.question, target=t.answer, split=t.split, arm=arm,
+                        tokens=2, repeated=False, stop="eos", trace=trace, formal_length=formal_length(trace),
+                        prompt_ids=[1, 2], completion_ids=[3, 8], **draw, **score(t, trace, "eos")))
+    manifest = dict(arm=arm, seed=17, split="sampled", config_hash=digest(cfg), model=cfg["policy"],
+                    data=file_hash(MANIFEST / "sampled.jsonl"), prompt_hash=digest(prompts),
+                    first_draw=draw, rows_hash=digest(out), n=8,
+                    revision=read_json(ROOT / "manifests/revisions.json")["revisions"][cfg["policy"]])
+    write_json(path / "sampled.json", manifest)
+    report.write_rows(path / "sampling.jsonl", [prompt])
+    report.write_rows(path / "sampled.jsonl", out)
+    assert report.panel(cfg, arm, "sampled") == out
+    for edit in [dict(draw_seed=17), dict(sample=False), dict(top_k=1), dict(temperature=.8)]:
+        report.write_rows(path / "sampling.jsonl", [prompt | edit])
+        with pytest.raises(ValueError):
+            report.panel(cfg, arm, "sampled")
