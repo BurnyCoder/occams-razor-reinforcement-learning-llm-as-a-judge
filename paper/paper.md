@@ -8,7 +8,7 @@ Libor “Burny” Burian · Hypercurious Lab · burian.lib@gmail.com
 
 We study whether a local language-model judge can encourage simpler solutions without rewarding missing reasoning. The proposed reward adds a semantic simplicity bonus only when a deterministic verifier accepts the answer and a frozen judge finds the reasoning adequate. Mathematics, introductory physics, and Python functions share a small Qwen3.5 policy. Planned comparisons include correctness-only reinforcement learning, token and formal-length rewards, shuffled simplicity, and three unchanged-model prompt-only treatments. Independent Gemma 4 qualification and held-out evaluation remain pending. The completed exploratory pilot yielded no verifier-accepted trace or recorded trainable-tensor change. The registered test requires both quality superiority over length baselines and accuracy noninferiority. Current analysis status: pending. Pending cells are missing experiments, not zero performance.
 
-Separate arithmetic experiment. Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). Occam minus correctness on four terms was +7.0 percentage points (22 wins, 4 losses). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+Separate arithmetic experiment. On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 ## Context, motivation, and introduction
 
@@ -101,7 +101,24 @@ No claim should be inferred from an unfilled cell. Complete comparisons, when av
 
 This exploratory experiment uses Reasoning Gym expressions with two-digit operands, explicit equations and exact answer checks. Qwen3.5-0.8B uses non-thinking mode and greedy evaluation on the same held-out items. The Occam bonus requires correct steps and a positive adequacy verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. Source and design details appear at https://arxiv.org/abs/2505.24760 and https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md with additional controls at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-006-step-control.md and the separate sampling protocol at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-007-sampled-accuracy.md. Following a ceiling on the primary panel, we registered an exploratory eight-term comparison of ordered equations independently of the final answer at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-008-longer-chains.md
 
-Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). Occam minus correctness on four terms was +7.0 percentage points (22 wins, 4 losses). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+
+| Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
+|---|---:|---:|---:|---:|---:|---:|
+| Occam | 60.2 | 252/256 | 63/64 | Pending | Pending | Pending |
+| Unchanged | — | 256/256 | 58/64 | Pending | Pending | Pending |
+| Concise | — | 256/256 | 63/64 | — | Pending | Pending |
+| Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
+| Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
+| Token length | Pending | Pending | Pending | — | — | — |
+| Formal length | Pending | Pending | Pending | — | — | — |
+| Shuffled | Pending | Pending | Pending | — | — | — |
+| Step bonus | Pending | Pending | Pending | Pending | Pending | Pending |
+| Occam (8 terms) | Pending | — | — | — | Pending | Pending |
+| Correctness (8 terms) | Pending | — | — | — | Pending | Pending |
+| Step bonus (8 terms) | Pending | — | — | — | Pending | Pending |
+
+Counts show correct tagged answers unless labeled equations. Columns give the number of terms. Each column uses the same questions across policies. Only the sampled column uses stochastic decoding. Training minutes include optimization and judging inside the training loop. Dashes mean the phase is outside the schedule. Trained rows use seed 17.
 
 ### Four terms · held-out questions
 

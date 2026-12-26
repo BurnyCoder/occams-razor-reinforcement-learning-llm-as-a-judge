@@ -9,6 +9,7 @@ from ..readme_assets import replace_block
 from ..reporting import build_pdf
 from .design import SEEDS, label_for
 from .longer import LONG, ORDER
+from .overview import follow_up, highlights, overview
 from .plots import paired_figure, examples_figure, longer_figure
 from .sampling import ARMS
 from .report import ALL_NAMES as NAMES, PRIMARY, RESULTS
@@ -110,21 +111,7 @@ def error_breakdown(data, split):
 
 def headline(data):
     """Limit claims to the preregistered endpoint in this one-seed experiment."""
-    text = []
-    for arm in ("prompt_ordinary", "accuracy"):
-        r = data["comparisons"]["test"].get(arm)
-        if r:
-            text.append(f"Occam minus {NAMES[arm].lower()} on four terms was {100*r['difference']:+.1f} percentage "
-                        f"points ({r['wins']} wins, {r['losses']} losses).")
-            if arm == "prompt_ordinary":
-                decision = ("Improvement is unresolved" if r["p"] >= .05 else
-                            "Accuracy increased" if r["difference"] > 0 else "Accuracy decreased")
-                text.append(f"{decision} for this run (two-sided exact McNemar p = {r['p']:.3g}).")
-            elif r["difference"] <= 0:
-                text.append("Correctness alone " + ("matched" if r["difference"] == 0 else "exceeded")
-                            + " the observed Occam accuracy. A tie cannot establish equivalence.")
-    if not text:
-        text.append("The primary comparison with the unchanged policy is pending.")
+    text = [highlights(data)]
     run = data["training"].get("occam", data["training"].get("pilot"))
     if run:
         status = run["status"]
@@ -367,7 +354,13 @@ def render(cfg, data):
     paths = figures(data)
     short = headline(data)
     progress = run_progress(cfg, data)
-    details = [short, "### Four terms · held-out questions", score_table(data, "test"),
+    extensions = follow_up(data)
+    key = ("Counts show correct tagged answers unless labeled equations. Columns give the number of terms. "
+           "Each column uses the same questions across policies. Only the sampled column uses stochastic "
+           "decoding. Training minutes include optimization and judging inside the training loop. "
+           "Dashes mean the phase is outside the schedule. Trained rows use seed 17.")
+    summary = overview(data) + "\n\n" + key
+    details = [short, extensions, summary, "### Four terms · held-out questions", score_table(data, "test"),
                contrasts(data, "test"), error_breakdown(data, "test"),
                "### Six terms · length transfer", score_table(data, "transfer"),
                contrasts(data, "transfer"), error_breakdown(data, "transfer"),
@@ -457,12 +450,17 @@ def render(cfg, data):
         "\n\n[Group counts and examples](experiment.md) · "
         "[Interpretation](../../reviews/2026-12-26-chain-signal.md) · "
         "[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n\n"
-        + paths_table + "\n\n" + training_examples(training) + "\n", encoding="utf-8")
-    compact = short + "\n\n" + (score_table(data, "test") if data["panels"]["test"] else training_table(training))
+        + "\n\n".join(part for part in (extensions, paths_table, training_examples(training)) if part)
+        + "\n", encoding="utf-8")
+    compact = "\n\n".join(part for part in (short, extensions, summary) if part)
+    compact += "\n\n### Four-term accuracy and uncertainty\n\n" + score_table(data, "test")
     if data["comparisons"]["test"]:
         compact += ("\n\n**Four-term paired comparison.** A win means only Occam got the question right. "
                     "Positive gaps favor Occam. The unchanged model is the primary comparison. "
-                    "Holm adjusts the secondary tests.\n\n" + contrasts(data, "test"))
+                    "Holm adjusts the secondary tests. The exact test governs the primary decision. "
+                    "When all observed disagreements favor one side, a paired bootstrap cannot sample a "
+                    "disagreement in the other direction. Its interval can therefore exclude zero even "
+                    "when the exact test is inconclusive.\n\n" + contrasts(data, "test"))
     if sensitivity:
         compact += "\n\n" + sensitivity
     if sample_check:
@@ -476,7 +474,8 @@ def render(cfg, data):
     replace_block(ROOT / "README.md", "<!-- CHAIN:START -->", "<!-- CHAIN:END -->", compact)
     for name in ("summary", "experiments", "progress", "runs"):
         replace_block(ROOT / f"reports/{name}.md", "<!-- CHAIN:START -->", "<!-- CHAIN:END -->",
-                      "### Chain Sum\n\n" + short + "\n\n" + training_table(training) + "\n\n"
+                      "### Chain Sum\n\n" + "\n\n".join(part for part in
+                      (short, extensions, summary, training_table(training)) if part) + "\n\n"
                       + "\n\n".join(more) + "\n\n" + progress +
                       "\n\n[Paired comparisons](experiments/chain/experiment.md)")
     paper = ROOT / "paper/paper.md"
