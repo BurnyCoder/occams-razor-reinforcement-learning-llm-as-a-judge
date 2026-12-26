@@ -28,7 +28,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 | Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
 | Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
 | Token length | 61.3 | 255/256 | 62/64 | — | — | — |
-| Formal length | 56.3 | Pending | Pending | — | — | — |
+| Formal length | 56.3 | 236/256 | 57/64 | — | — | — |
 | Shuffled | Pending | Pending | Pending | — | — | — |
 | Step bonus | Pending | Pending | Pending | Pending | Pending | Pending |
 | Occam (8 terms) | Pending | — | — | — | Pending | Pending |
@@ -47,7 +47,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Full rubric | 256/256 | 100.0% | 98.5% to 100.0% | 255/256 | 256/256 | 256/256 | 50.3 |
 | Correctness | 234/256 | 91.4% | 87.3% to 94.3% | 234/256 | 256/256 | 234/256 | 50.1 |
 | Token length | 255/256 | 99.6% | 97.8% to 99.9% | 253/256 | 256/256 | 255/256 | 50.6 |
-| Formal length | Pending | — | — | — | — | — | — |
+| Formal length | 236/256 | 92.2% | 88.2% to 94.9% | 236/256 | 256/256 | 236/256 | 50.3 |
 | Shuffled | Pending | — | — | — | — | — | — |
 
 **Four-term paired comparison.** A win means only Occam got the question right. Positive gaps favor Occam. The unchanged model is the primary comparison. Holm adjusts the secondary tests. The exact test governs the primary decision. When all observed disagreements favor one side, a paired bootstrap cannot sample a disagreement in the other direction. Its interval can therefore exclude zero even when the exact test is inconclusive.
@@ -55,10 +55,11 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
 | Unchanged | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | — |
-| Concise | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.625 |
-| Full rubric | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.625 |
+| Concise | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.5 |
+| Full rubric | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.5 |
 | Correctness | 22 | 4 | +7.0 | +3.5 to +10.9 | 0.000534 | 0.0032 |
-| Token length | 1 | 4 | -1.2 | -3.1 to +0.4 | 0.375 | 1 |
+| Token length | 1 | 4 | -1.2 | -3.1 to +0.4 | 0.375 | 0.75 |
+| Formal length | 20 | 4 | +6.2 | +2.7 to +9.8 | 0.00154 | 0.00772 |
 
 ![Chain Sum examples](site/figures/chain-examples.png)
 
