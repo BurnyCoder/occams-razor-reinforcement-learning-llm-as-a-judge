@@ -12,7 +12,8 @@
     const ties=study.panels[split].occam.n-d.wins-d.losses;
     const interval=d.degenerate ? 'degenerate paired interval' :
       '95% paired interval ' + d.ci.map(x=>(100*x).toFixed(1)).join(' to ') + ' pp';
-    const test=split==='transfer' ? 'Descriptive length transfer.' :
+    const test=split==='sampled' ? 'Descriptive paired batch standard error '+(d.se*100).toFixed(2)+
+      ' pp across '+d.batches+' batches.' : split==='transfer' ? 'Descriptive length transfer.' :
       'Exact p = ' + Number(d.p.toPrecision(3)) +
       (d.adjusted == null ? ' (primary comparison).' : ', Holm p = ' + Number(d.adjusted.toPrecision(3)) + '.');
     const counts=[d.wins+' win'+(d.wins===1?'':'s'),d.losses+' loss'+(d.losses===1?'':'es'),
@@ -70,7 +71,12 @@
   }
   function showPanel() {
     const split = get('split').value, panel = study.panels[split], body = get('rows');
-    const primary=study.primary || Object.keys(study.names);
+    const sampled=split==='sampled';
+    const primary=sampled ? study.draw_arms : study.primary || Object.keys(study.names);
+    get('interval').textContent=sampled ? '95% batch' : '95% Wilson';
+    get('note').textContent=sampled
+      ? 'One draw per new question under the training sampler. Intervals use batch means. The greedy panels use different questions.'
+      : 'Greedy decoding. Intervals describe question variation at one training seed. Six terms measure length transfer.';
     const arms = Object.keys(panel).filter(key=>primary.includes(key)), training = study.training;
     body.replaceChildren();
     get('learning').hidden = !Object.keys(training).length;
@@ -90,7 +96,7 @@
       const bar = node('meter', '', cell);
       bar.value = r.correct/r.n;
       bar.setAttribute('aria-label', name + ' accuracy');
-      for (const text of [r.ci.map(pct).join(' – '), pct(r.proof/r.n), pct(r.submitted/r.n),
+      for (const text of [r.degenerate ? 'No spread' : r.ci.map(pct).join(' – '), pct(r.proof/r.n), pct(r.submitted/r.n),
            r.tokens.toFixed(1), d ? (d.difference > 0 ? '+' : '') + (100*d.difference).toFixed(1) + ' pp' : '—']) {
         node('td',text,tr);
       }
@@ -134,7 +140,12 @@
   get('against').addEventListener('change', filterQuestions);
   get('outcome').addEventListener('change', filterQuestions);
   get('question').addEventListener('change', showExample);
-  fetch('chain.json', {cache:'no-store'}).then(r => r.json()).then(data => {study=data;showPanel();})
+  fetch('chain.json', {cache:'no-store'}).then(r => r.json()).then(data => {
+    study=data;
+    if(Object.keys(study.panels.sampled || {}).length)
+      node('option','Four terms · one draw',get('split')).value='sampled';
+    showPanel();
+  })
     .catch(() => {get('summary').textContent='Chain Sum records unavailable.';});
   if (new URLSearchParams(location.search).has('live')) {monitor();setInterval(monitor, 5000);}
 })();

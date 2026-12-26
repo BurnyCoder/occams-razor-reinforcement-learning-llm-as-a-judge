@@ -29,7 +29,7 @@ def current_outputs(rows):
 def latest():
     """Expose the current prompt, latest completed answer and cumulative progress."""
     root = runs_dir() / "chain"
-    paths = [*root.glob("*/events.jsonl"), *root.glob("*/evaluation.jsonl")]
+    paths = [*root.glob("*/events.jsonl"), *root.glob("*/evaluation.jsonl"), *root.glob("*/sampling.jsonl")]
     if not paths:
         return {}
     path = max(paths, key=lambda p: p.stat().st_mtime)

@@ -12,6 +12,7 @@ from .analysis import compare, optimization, disagreements
 from .data import MANIFEST, messages, normalizers, tasks_for, score
 from .design import EXTRA, SEEDS, assignment, label_for
 from .resources import device_samples
+from .sampling import ARMS, batch_interval, draw_settings, paired_draws
 from .study import directory
 from .validation import check_batch, check_group, bonus_sources
 
@@ -85,11 +86,13 @@ def collect(cfg, arm):
         write_rows(target / "events.jsonl", [e for e in events if e["event"] not in
                    {"llm_stream", "batch_tokens", "gpu_peak"} and
                    (e["event"] not in {"llm_prompt", "llm_output"} or e["role"] == "policy")])
-    if (run / "evaluation.jsonl").exists():
-        events = read_jsonl(run / "evaluation.jsonl")
+    for name in ("evaluation.jsonl", "sampling.jsonl"):
+        if not (run / name).exists():
+            continue
+        events = read_jsonl(run / name)
         if not events or events[-1]["event"] != "phase_complete":
             raise ValueError("Evaluation process did not finish")
-        write_rows(target / "evaluation.jsonl", [e for e in events if e["event"] in
+        write_rows(target / name, [e for e in events if e["event"] in
                    {"phase_start", "llm_prompt", "panel_finished", "gpu_peak", "phase_complete"}])
     for path in run.glob("eval-*/complete.json"):
         split = path.parent.name.removeprefix("eval-")
@@ -103,9 +106,12 @@ def collect(cfg, arm):
 
 def panel(cfg, arm, split):
     """Check all identities, source expressions, oracle results and paired task IDs."""
+    sampled = split == "sampled"
     manifest = read_json(RESULTS / arm / f"{split}.json")
     rows = read_jsonl(RESULTS / arm / f"{split}.jsonl")
     tasks = tasks_for(cfg, split)
+    if sampled and (arm not in ARMS or manifest["first_draw"] != draw_settings(cfg, 0)):
+        raise ValueError("Unregistered sampled comparison or seed")
     weights = cfg["policy"] if arm in PROMPT_ARMS else read_json(RESULTS / arm / "status.json")["adapter_hash"]
     if (manifest["arm"] != arm or manifest["split"] != split or manifest["config_hash"] != digest(cfg)
             or manifest["seed"] != assignment(arm)[1]
@@ -116,11 +122,16 @@ def panel(cfg, arm, split):
         raise ValueError("Panel provenance mismatch")
     # Identify batches by the first expression so an interrupted evaluation can
     # reissue a batch without counting any question twice.
-    prompts = {e["messages"][0][-1]["content"]: e for e in read_jsonl(RESULTS / arm / "evaluation.jsonl")
+    log = "sampling.jsonl" if sampled else "evaluation.jsonl"
+    prompts = {e["messages"][0][-1]["content"]: e for e in read_jsonl(RESULTS / arm / log)
                if e["event"] == "llm_prompt"}
     size = cfg["eval_batch"]
     for i in range(0, len(rows), size):
-        check_batch(prompts[tasks[i].question], rows[i:i+size], tasks[i:i+size], arm, cfg, sample=False)
+        prompt = prompts[tasks[i].question]
+        batch = rows[i:i+size]
+        check_batch(prompt, batch, tasks[i:i+size], arm, cfg, sample=sampled)
+        if sampled and any(row[k] != v for row in [prompt, *batch] for k, v in draw_settings(cfg, i).items()):
+            raise ValueError("Wrong batch seed or sampler parameters")
     for t, r in zip(tasks, rows, strict=True):
         grade = score(t, r["trace"], r["stop"])
         if ((r["task_id"], r["arm"], r["question"], r["target"], r["split"]) !=
@@ -195,7 +206,7 @@ def snapshot(cfg):
     for arm in NAMES:
         if (RESULTS / arm / "status.json").exists():
             data["training"][arm] = summarize_training(cfg, arm)
-        for phase, name in (("train", "events"), ("evaluate", "evaluation")):
+        for phase, name in (("train", "events"), ("evaluate", "evaluation"), ("sample", "sampling")):
             path = RESULTS / arm / (name + ".jsonl")
             if not path.exists():
                 continue
@@ -216,19 +227,24 @@ def snapshot(cfg):
         rows = panel(cfg, "prompt_ordinary", "calibration")
         if normalizers(cfg, rows) != read_json(MANIFEST / "normalizers.json"):
             raise ValueError("Length scales disagree with ordinary-prompt calibration")
-    for split in ("test", "transfer"):
+    for split in ("test", "transfer", "sampled"):
+        sampled = split == "sampled"
         records, summaries, comparisons = {}, {}, {}
         for arm in NAMES:
             if not (RESULTS / arm / f"{split}.json").exists():
                 continue
             rows = records[arm] = panel(cfg, arm, split)
             counts = {k: sum(r[k] for r in rows) for k in ("correct", "proof", "submitted", "last_integer", "repeated")}
-            summaries[arm] = dict(n=len(rows), **counts, ci=wilson(counts["correct"], len(rows)),
+            interval = (batch_interval([r["correct"] for r in rows], cfg["eval_batch"]) if sampled
+                        else dict(ci=wilson(counts["correct"], len(rows))))
+            summaries[arm] = dict(n=len(rows), **counts, **interval,
                 tokens=statistics.mean(r["tokens"] for r in rows), exhausted=sum(r["stop"] != "eos" for r in rows))
         if "occam" in records:
-            comparisons = {a: dict(**compare(records["occam"], rows),
+            def effect(left, right):
+                return paired_draws(left, right, cfg["eval_batch"]) if sampled else compare(left, right)
+            comparisons = {a: dict(**effect(records["occam"], rows),
                                    discordant=disagreements(records["occam"], rows))
-                           for a, rows in records.items() if a in PRIMARY and a != "occam"}
+                           for a, rows in records.items() if a in (ARMS if sampled else PRIMARY) and a != "occam"}
             secondary = secondary_arms()
             if split == "test":
                 for a, p in zip(secondary, holm([comparisons.get(a, {}).get("p", 1.) for a in secondary])):
@@ -237,7 +253,8 @@ def snapshot(cfg):
         data["panels"][split], data["comparisons"][split] = summaries, comparisons
         data["examples"][split] = {a: [{k: r[k] for k in ("task_id", "question", "target", "trace",
             "correct", "proof", "submitted", "stop", "tokens")} for r in rows] for a, rows in records.items()}
-    data["sensitivity"] = seed_table_data(data["panels"])
+    data["sensitivity"] = seed_table_data({s:data["panels"][s] for s in ("test", "transfer")})
+    data["draw_arms"] = list(ARMS)
     return data
 
 

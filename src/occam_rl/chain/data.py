@@ -7,6 +7,7 @@ from itertools import accumulate
 from ..io import ROOT, config, digest, file_hash, read_json, read_jsonl, write_json
 from ..prompts import SOLVE, policy_messages
 from ..schema import Task
+from .sampling import SPEC
 
 MANIFEST = ROOT / "manifests/chain"
 INSTRUCTION = """Calculate from left to right. Show one equation per operation, using the previous
@@ -64,13 +65,20 @@ def normalizers(cfg, rows):
                 positive_formal=sum(r["formal_length"] > 0 for r in rows))
 
 
-def prepare(cfg, log):
+def previous_questions(cfg):
+    """Revalidate the earlier splits to exclude shared expressions from the one-draw panel."""
+    return {t.question for split in cfg["splits"] for t in tasks_for(cfg, split)}
+
+
+def prepare(cfg, log, *, sampled=False):
     """Freeze the actual JSONL bytes and disjoint question IDs in Git and on the Hub."""
     import reasoning_gym
     from importlib.metadata import version
     MANIFEST.mkdir(parents=True, exist_ok=True)
-    seen, files = set(), {}
-    for split, (seed, size, terms) in cfg["splits"].items():
+    seen, files = previous_questions(cfg) if sampled else set(), {}
+    earlier = len(seen)
+    specs = {"sampled": SPEC} if sampled else cfg["splits"]
+    for split, (seed, size, terms) in specs.items():
         # https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py
         dataset = reasoning_gym.create_dataset("chain_sum", seed=seed, size=size,
             min_terms=terms, max_terms=terms, min_digits=2, max_digits=2, allow_negation=False)
@@ -88,23 +96,32 @@ def prepare(cfg, log):
             raise RuntimeError("New data require a new benchmark identity")
         path.write_text(body, encoding="utf-8", newline="\n")
         files[split] = {"sha256": file_hash(path), "size": size, "terms": terms, "seed": seed}
-    record = dict(files=files, unique=len(seen), version=version("reasoning-gym"),
+    record = dict(files=files, unique=len(seen)-earlier, version=version("reasoning-gym"),
                   source="reasoning-gym/chain_sum", instruction_hash=digest(INSTRUCTION))
-    write_json(MANIFEST / "data.json", record)
+    if sampled:
+        record.update(previous=earlier, original_sha256=file_hash(MANIFEST / "data.json"))
+    write_json(MANIFEST / ("sampling.json" if sampled else "data.json"), record)
     log.emit("data_ready", **record)
 
 
 def tasks_for(cfg, split):
     """Reject changed data, configuration or example formatting before use."""
-    manifest = read_json(MANIFEST / "data.json")
+    sampled = split == "sampled"
+    manifest = read_json(MANIFEST / ("sampling.json" if sampled else "data.json"))
     meta = manifest["files"][split]
     path = MANIFEST / f"{split}.jsonl"
     if (meta["sha256"] != file_hash(path) or manifest["instruction_hash"] != digest(INSTRUCTION)
-            or [meta[k] for k in ("seed", "size", "terms")] != cfg["splits"][split]):
+            or [meta[k] for k in ("seed", "size", "terms")] != (SPEC if sampled else cfg["splits"][split])):
         raise RuntimeError("Chain Sum data do not match the published manifest")
     rows = [Task.model_validate(row) for row in read_jsonl(path)]
     if len(rows) != meta["size"] or any(t.split != split for t in rows):
         raise ValueError(f"Incomplete or mixed {split} split")
+    if sampled:
+        new = {t.question for t in rows}
+        earlier = previous_questions(cfg)
+        if (manifest["original_sha256"] != file_hash(MANIFEST / "data.json")
+                or len(new) != len(rows) or len(earlier) != manifest["previous"] or earlier & new):
+            raise ValueError("Sampling data mismatch or overlap")
     return rows
 
 

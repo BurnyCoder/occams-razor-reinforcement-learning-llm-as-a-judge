@@ -447,15 +447,18 @@
   },
   "panels": {
     "test": {},
-    "transfer": {}
+    "transfer": {},
+    "sampled": {}
   },
   "comparisons": {
     "test": {},
-    "transfer": {}
+    "transfer": {},
+    "sampled": {}
   },
   "examples": {
     "test": {},
-    "transfer": {}
+    "transfer": {},
+    "sampled": {}
   },
   "resources": [
     {
@@ -480,5 +483,11 @@
     "formal",
     "shuffled"
   ],
-  "sensitivity": {}
+  "sensitivity": {},
+  "draw_arms": [
+    "occam",
+    "prompt_ordinary",
+    "accuracy",
+    "steps"
+  ]
 }

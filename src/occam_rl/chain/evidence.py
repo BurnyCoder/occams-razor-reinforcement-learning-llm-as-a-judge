@@ -98,6 +98,8 @@ def replay(cfg, label):
     streams = ["events"] if label not in PROMPT_ARMS else []
     if label in PROMPT_ARMS or (root / "evaluation.jsonl").exists():
         streams.append("evaluation")
+    if (root / "sampling.jsonl").exists():
+        streams.append("sampling")
     for stream in streams:
         path = root / (stream + ".jsonl")
         events = read_jsonl(path)
@@ -132,15 +134,16 @@ def replay(cfg, label):
             raise ValueError("Unexpected judgment during exact evaluation")
         # A failed evaluation may reissue a batch. Check each retained generation
         # against the corresponding raw call, independent of JSON batch digests.
-        if stream == "evaluation":
+        if stream != "events":
             issued = {tuple(r["prompt_ids"]): r for r in policy}
             graded = {s["task_id"]: s for s in samples}
-            samples = [r for f in sorted(root.glob("eval-*/batch-*.json")) for r in read_json(f)]
+            samples = [r for f in sorted(root.glob("eval-*/batch-*.json"))
+                       if (f.parent.name == "eval-sampled") == (stream == "sampling") for r in read_json(f)]
             if not samples or any(graded[s["task_id"]] != s for s in samples):
                 raise ValueError("Retained evaluation differs from raw log")
             policy = [issued[tuple(s["prompt_ids"])] for s in samples]
         fields = ("trace", "tokens", "stop", "repeated")
-        if stream == "evaluation":
+        if stream != "events":
             fields += ("prompt_ids", "completion_ids")
         for raw, sample in zip(policy, samples, strict=True):
             if any(raw[k] != sample[k] for k in fields):

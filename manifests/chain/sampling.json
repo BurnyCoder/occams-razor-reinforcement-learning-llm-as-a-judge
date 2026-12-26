@@ -1,0 +1,16 @@
+{
+  "files": {
+    "sampled": {
+      "sha256": "dc5e9841da1fac32f9d5882a3bdb9f4e9185577605b7353c7bbe5651fd0568dd",
+      "size": 2048,
+      "terms": 4,
+      "seed": 66000000
+    }
+  },
+  "unique": 2048,
+  "version": "0.1.25",
+  "source": "reasoning-gym/chain_sum",
+  "instruction_hash": "a3de54468728165c5dd949b6957375a97c7b330a0f9fe80e62402c580c7b5e04",
+  "previous": 616,
+  "original_sha256": "dabf670356eb5de3d1bb9084c60f7d206c971d18df3f2bef61e551122eff0481"
+}
