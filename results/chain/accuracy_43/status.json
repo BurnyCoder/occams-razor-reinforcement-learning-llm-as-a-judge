@@ -1,0 +1,21 @@
+{
+  "name": "chain-accuracy-seed43",
+  "arm": "accuracy",
+  "seed": 43,
+  "pilot": false,
+  "steps": 64,
+  "judge_qualified": false,
+  "waiver_permitted": true,
+  "exploratory_judge_override": true,
+  "target_steps": 64,
+  "complete": true,
+  "seconds": 295.1469333060013,
+  "changed_parameter_tensors": 192,
+  "git_commit": "191fd5643c40398a0f0a419deda4ab7bded0961e",
+  "fingerprint": "23a2d4365b88f870ef6151f402f4352beef2cbc1975cbc7dd4b8a50d5f898a17",
+  "study": "chain",
+  "minimum_free_mib": 5613,
+  "initialization": "06e72e2f86d96b0fde3018ecdf9c72898956ae0c51a40c0b8f686057b16e5d83",
+  "adapter_hash": "aba0aeef288042ca1c33c470f68c2759531809f122a5bfd233fbb41e05e410b1",
+  "optimization": true
+}

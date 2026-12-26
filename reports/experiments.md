@@ -97,6 +97,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Correctness 29 | 238/256 | 0/256 | 7/64 | 0/64 | 0/64 | 64/64 | 192 |
 | Step bonus 29 | 246/256 | 244/256 | 9/64 | 9/64 | 2/64 | 64/64 | 192 |
 | Occam 43 | 240/256 | 190/256 | 12/64 | 10/64 | 0/64 | 64/64 | 192 |
+| Correctness 43 | 245/256 | 0/256 | 8/64 | 0/64 | 0/64 | 64/64 | 192 |
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
@@ -120,7 +121,9 @@ Step bonus 29 completed 64 updates in 5.7 training minutes. Minimum sampled free
 
 Occam 43 completed 64 updates in 46.2 training minutes. Minimum sampled free GPU memory was 3719 MiB. 0 responses exhausted context. 13/67 judge calls were invalid, affecting 50/240 eligible candidate samples after reusing identical judgments within a question. Of 12 groups with both a success and a strict failure, 8 included a wrong tagged integer alongside a correct one. 252/256 responses had a valid submission and 243/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 0/64 groups. Among eligible responses, the paid scores differed in 0/64 groups.
 
-14/16 initial runs complete, 2 remaining in that matrix. Completed training phases total 11. Policies evaluated on both panels total 13. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+Correctness 43 completed 64 updates in 4.9 training minutes. Minimum sampled free GPU memory was 5613 MiB. No samples were judged. Of 8 groups with both a success and a strict failure, 6 included a wrong tagged integer alongside a correct one. 252/256 responses had a valid submission and 248/256 ended with the right last integer under the loose diagnostic.
+
+14/16 initial runs complete, 2 remaining in that matrix. Completed training phases total 12. Policies evaluated on both panels total 13. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -153,6 +156,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Step bonus 29 evaluate | 2.5 | 131.7 | 3343 | 5578 |
 | Occam 43 train | 47.5 | 2882.9 | 9548 | 3719 |
 | Occam 43 evaluate | 2.6 | 143.6 | 3343 | 5534 |
+| Correctness 43 train | 5.8 | 323.1 | 3705 | 5613 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
