@@ -14,6 +14,7 @@ from .analysis import length_check, step_counterfactual
 from .data import MANIFEST, equations, manifest_path, messages, normalizers, tasks_for, score
 from .design import EXTRA, SEEDS, STREAMS, assignment, label_for, stream_for, training_split
 from .longer import LONG, ORDER, equation_effects
+from .progress import MILESTONES, schedule, status
 from .errors import label_failures
 from .resources import compact_evaluation, device_samples, phase_resources, phase_totals
 from .sampling import ARMS, batch_interval, draw_settings, paired_draws
@@ -290,9 +291,12 @@ def snapshot(cfg):
             data["resources"].extend(phase_resources(arm, phase, read_jsonl(path), free))
     if (RESULTS / "device.csv").exists():
         device_samples(RESULTS / "device.csv", data["resources"])
-    data["progress"] = phase_totals(data["resources"], {
-        "train": ALL_NAMES.keys() - set(PROMPT_ARMS), "evaluate": NAMES.keys() - {"pilot"},
-        "sample": ARMS, "long": ORDER})
+    phases = list(schedule(NAMES))
+    plan = {}
+    for phase, arm in phases:
+        plan.setdefault(phase, []).append(arm)
+    notes = [read_json(p) for p in MILESTONES.glob("*.json")]
+    data["progress"] = phase_totals(data["resources"], plan) | status(phases, ALL_NAMES, data["resources"], notes)
     matched_training(data["training"])
     data["training_pairs"] = training_pairs(data["training"], cfg["group_size"])
     if (RESULTS / "prompt_ordinary" / "test.json").exists() or any(

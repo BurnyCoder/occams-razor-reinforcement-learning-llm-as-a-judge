@@ -494,8 +494,13 @@ def render(cfg, data):
         "[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n\n"
         + "\n\n".join(part for part in (extensions, audit, paths_table, extra, training_examples(training)) if part)
         + "\n", encoding="utf-8")
-    compact = "\n\n".join(part for part in (short, extensions, data["progress"]["status"] +
-        " [Time and hardware](reports/progress.md#generated-results)") if part)
+    state = data["progress"]
+    update = " ".join(part for part in (state["last"], state["next"]) if part)
+    front = f"**Chain Sum progress** · {state['status']}\n\n{state['stages']}\n\n{update}"
+    replace_block(ROOT / "README.md", "<!-- PHASES:START -->", "<!-- PHASES:END -->",
+                  front + "\n\n[Timings and hardware](reports/progress.md#generated-results) · "
+                  "[Run matrix](reports/runs.md) · [Latest results](#can-the-model-learn-to-show-its-arithmetic)")
+    compact = "\n\n".join(part for part in (short, extensions) if part)
     if "steps_43" in data["panels"]["test"]:
         compact += ("\n\n![Occam scores and differences from the unchanged, correctness-only and step-only "
                     "baselines by seed and question panel](site/figures/chain-matched.png)")
@@ -529,7 +534,7 @@ def render(cfg, data):
     for name in ("summary", "experiments", "progress", "runs"):
         replace_block(ROOT / f"reports/{name}.md", "<!-- CHAIN:START -->", "<!-- CHAIN:END -->",
                       "### Chain Sum\n\n" + "\n\n".join(part for part in
-                      (data["progress"]["status"], short, extensions, summary, training_table(training)) if part) + "\n\n"
+                      (front, short, extensions, summary, training_table(training)) if part) + "\n\n"
                       + "\n\n".join(more) + "\n\n" + progress +
                       "\n\n[Paired comparisons](experiments/chain/experiment.md)")
     paper = ROOT / "paper/paper.md"

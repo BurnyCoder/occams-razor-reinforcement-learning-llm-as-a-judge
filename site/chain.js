@@ -246,6 +246,7 @@
     study=data;
     if (study.progress) {
       get('progress').textContent=study.progress.status;
+      get('schedule').textContent=[study.progress.stages,study.progress.last,study.progress.next].filter(Boolean).join(' ');
       get('compute').textContent=study.progress.compute;
     }
     for(const key of Object.keys(study.training))

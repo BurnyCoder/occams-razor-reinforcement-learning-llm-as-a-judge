@@ -1,13 +1,6 @@
 # Benchmark progress · 2026-12-26
 
-The [arithmetic design](amendment-005-chain-sum.md) separates training signal, answer verification and explicit reasoning. The [matrix](runs.md) starts with a new pilot and requires published retained Occam weights before any baselines. See the [generated status](#generated-results) for completed phases, resources and the timing rule.
-
-## Scientific audit progress · 2026-11-26
-
-The original registration, pilot, task splits and judge responses are frozen. The audit branch records the regression specifications before the implementation. The generated review records the reference decisions, measurements, and untested hypotheses. The reproducible CPU suite and publication receipt record separate implementation and distribution checks. [Amendment](amendment-004-scoring.md) · [Scientific review](reviews/2026-11-26-scientific-audit.md) · [CPU checks](../results/tests/scientific-cpu.xml)
-
-Scientific prerequisites outstanding are adjudication of disputed physics targets, qualification on counterbalanced judge stimuli, a retained training run and independent matched evaluations. The stored records provide no basis for estimating when those experiments will finish.
-
+The [arithmetic design](amendment-005-chain-sum.md) separates training signal, answer verification and explicit reasoning. The [matrix](runs.md) starts with a pilot and requires published retained Occam weights before any baselines. [Run-by-run breakdown](experiments/chain/experiment.md#run-progress-and-resources) · [Local live view](http://127.0.0.1:8765/?live=1#chain) · [Published explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain)
 
 ## Generated results
 
@@ -15,7 +8,11 @@ Scientific prerequisites outstanding are adjudication of disputed physics target
 
 ### Chain Sum
 
-29/44 model phases complete (66%), 15 remaining. Training and each evaluation count separately. Durations vary.
+**Chain Sum progress** · 29/44 model phases complete (66%), 15 remaining. Training and each evaluation count separately. Durations vary.
+
+Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 1/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
+
+Last completed at 2026-12-26 10:50 UTC — Occam, one sampled answer per question. Next outstanding phase — Unchanged, one sampled answer per question. At 2026-12-26 11:18 UTC, 752/2048 answers saved. Partial results are excluded from comparisons.
 
 On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
@@ -177,3 +174,9 @@ Device readings include other applications. Each utilization sample covers a sho
 [Paired comparisons](experiments/chain/experiment.md)
 
 <!-- CHAIN:END -->
+
+## Original study audit progress · 2026-11-26
+
+The original registration, pilot, task splits and judge responses are frozen. The audit branch records the regression specifications before the implementation. The generated review records the reference decisions, measurements, and untested hypotheses. The reproducible CPU suite and publication receipt record separate implementation and distribution checks. [Amendment](amendment-004-scoring.md) · [Scientific review](reviews/2026-11-26-scientific-audit.md) · [CPU checks](../results/tests/scientific-cpu.xml)
+
+Scientific prerequisites outstanding are adjudication of disputed physics targets, qualification on counterbalanced judge stimuli, a retained training run and independent matched evaluations in the original protocol. The stored records provide no basis for estimating when those experiments will finish.
