@@ -1,0 +1,9 @@
+{
+  "policy_tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "evaluation": {
+    "sha256": "687de004893be5d1a7339a9e16f448fa35e6a9e35a95d2f8fbacecdb51b34351",
+    "policy_outputs": 352,
+    "judge_calls": 0,
+    "invalid": 0
+  }
+}

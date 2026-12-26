@@ -14,18 +14,28 @@ During training the model samples possible answers. The main test chooses its mo
 
 <!-- CHAIN:START -->
 
-The primary comparison with the unchanged policy is pending. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 | Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 252/256 | 98.4% | 96.1% to 99.4% | 252/256 | 256/256 | 252/256 | 50.3 |
-| Unchanged | Pending | — | — | — | — | — | — |
+| Unchanged | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
 | Concise | Pending | — | — | — | — | — | — |
 | Full rubric | Pending | — | — | — | — | — | — |
 | Correctness | Pending | — | — | — | — | — | — |
 | Token length | Pending | — | — | — | — | — | — |
 | Formal length | Pending | — | — | — | — | — | — |
 | Shuffled | Pending | — | — | — | — | — | — |
+
+**Four-term paired comparison.** A win means only Occam got the question right. Positive gaps favor Occam. The unchanged model is the primary comparison. Holm adjusts the secondary tests.
+
+| Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
+|---|---:|---:|---:|---:|---:|---:|
+| Unchanged | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | — |
+
+![Chain Sum examples](site/figures/chain-examples.png)
+
+![Chain Sum paired](site/figures/chain-paired.png)
 
 ![Chain Sum accuracy](site/figures/chain-accuracy.png)
 

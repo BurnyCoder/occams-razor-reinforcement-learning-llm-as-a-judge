@@ -1,13 +1,13 @@
 # Chain Sum
 
-The primary comparison with the unchanged policy is pending. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 ### Four terms · held-out questions
 
 | Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 252/256 | 98.4% | 96.1% to 99.4% | 252/256 | 256/256 | 252/256 | 50.3 |
-| Unchanged | Pending | — | — | — | — | — | — |
+| Unchanged | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
 | Concise | Pending | — | — | — | — | — | — |
 | Full rubric | Pending | — | — | — | — | — | — |
 | Correctness | Pending | — | — | — | — | — | — |
@@ -15,14 +15,20 @@ The primary comparison with the unchanged policy is pending. The retained Occam 
 | Formal length | Pending | — | — | — | — | — | — |
 | Shuffled | Pending | — | — | — | — | — | — |
 
-No complete pair yet.
+| Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
+|---|---:|---:|---:|---:|---:|---:|
+| Unchanged | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | — |
+
+| Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
+|---|---:|---:|---:|---:|---:|
+| Unchanged | 250/256 | 0 | 0 | 4 | 0 |
 
 ### Six terms · length transfer
 
 | Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 63/64 | 98.4% | 91.7% to 99.7% | 63/64 | 64/64 | 63/64 | 79.5 |
-| Unchanged | Pending | — | — | — | — | — | — |
+| Unchanged | 58/64 | 90.6% | 81.0% to 95.6% | 57/64 | 60/64 | 62/64 | 79.2 |
 | Concise | Pending | — | — | — | — | — | — |
 | Full rubric | Pending | — | — | — | — | — | — |
 | Correctness | Pending | — | — | — | — | — | — |
@@ -30,7 +36,13 @@ No complete pair yet.
 | Formal length | Pending | — | — | — | — | — | — |
 | Shuffled | Pending | — | — | — | — | — | — |
 
-No complete pair yet.
+| Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
+|---|---:|---:|---:|---:|---:|---:|
+| Unchanged | 6 | 1 | +7.8 | +0.0 to +15.6 | 0.125 | — |
+
+| Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
+|---|---:|---:|---:|---:|---:|
+| Unchanged | 41/64 | 2 | 4 | 1 | 0 |
 
 ### Optimization checks
 
@@ -38,6 +50,8 @@ No complete pair yet.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Pilot | 29/32 | 24/32 | 3/8 | 3/8 | 1/8 | 8/8 | 192 |
 | Occam | 229/256 | 174/256 | 12/64 | 10/64 | 1/64 | 64/64 | 192 |
+
+Paired answers are a descriptive breakdown. Same text includes all paired outputs, even identical errors. Wins are questions only Occam got right. Losses are questions only the comparator got right. Wrong means the losing answer submitted an incorrect tagged integer. Missing means it lacked a valid submission. Missing answers may also contain arithmetic errors.
 
 Strict requires one correct terminal integer in answer tags. With steps additionally requires every running equation. Submitted counts syntactically valid answers. Last integer is a loose diagnostic that may include incidental numbers. Positive differences favor Occam. Paired bootstrap intervals cover question variation within one generator and seed. The exact test uses discordant pairs. Holm adjusts the secondary four-term tests. Six-term comparisons are descriptive.
 
@@ -58,7 +72,7 @@ Occam completed 64 updates in 60.2 training minutes. Minimum sampled free GPU me
 
 ### Run progress and resources
 
-2/16 runs complete, 14 remaining. Completed training phases total 2. Policies evaluated on both panels total 1. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
+3/16 runs complete, 13 remaining. Completed training phases total 2. Policies evaluated on both panels total 2. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -67,6 +81,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Pilot train | 11.9 | 701.9 | 10680 | 3848 |
 | Occam train | 61.4 | 3818.8 | 12039 | 4124 |
 | Occam evaluate | 2.5 | 144.5 | 3353 | 5696 |
+| Unchanged evaluate | 2.2 | 129.5 | 3354 | 5706 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
@@ -75,6 +90,19 @@ Wall time includes loading the models within each phase. CPU seconds and peak re
 ## First held-out example per arm
 
 ### Occam
+
+Input: 51 - 11 + 37 + 14
+
+Reference: 91
+
+~~~text
+$51 - 11 = 40$
+$40 + 37 = 77$
+$77 + 14 = 91$
+<answer>91</answer><|im_end|>
+~~~
+
+### Unchanged
 
 Input: 51 - 11 + 37 + 14
 
