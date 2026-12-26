@@ -75,6 +75,35 @@ def test_live_stream_respects_individual_stop_events():
     assert current_outputs([]) == []
 
 
+def test_live_evaluation_shows_current_split_without_reissued_duplicates():
+    from occam_rl.chain.live import running
+
+    def row(split, q, correct, **extra):
+        return dict(event="evaluation", split=split, task_id=q, correct=correct, proof=correct,
+                    stop="eos", **extra)
+    state = running([row("calibration", "a", 0), row("test", "b", 1), row("test", "c", 1),
+                     row("test", "b", 0)])
+    assert state["split"] == "test" and state["correct"] == 1 and state["n"] == 2
+    assert state["curve"] == [{"step":1, "accuracy":0}, {"step":2, "accuracy":.5}]
+    assert state["equations"] is None
+    long = running([row("long_test", "d", 0, equations=1)])
+    assert long["equations"] == 1 and long["correct"] == 0
+
+
+def test_live_training_preserves_uniform_groups_and_task_identity():
+    from occam_rl.chain.live import running
+
+    rows = [dict(event="rollout", task_id="a", correct=1, proof=1, stop="eos", sample=k) for k in range(4)]
+    rows.extend([dict(event="group", step=0, accuracy=1, reward=1.2, reward_spread=0),
+                 dict(event="training_metrics", step=1, loss=1e-9, grad_norm=.05),
+                 dict(event="training_metrics", step=1, train_runtime=42)])
+    state = running(rows)
+    assert state["n"] == 4 and state["correct"] == 4 and state["variable"] == 0
+    assert state["curve"] == [dict(step=0, accuracy=1, reward=1.2)]
+    assert state["updates"] == [dict(step=1, loss=1e-9, grad_norm=.05)]
+    assert running([])["n"] == 0
+
+
 def test_paired_examples_distinguish_arithmetic_and_submission():
     from occam_rl.chain.analysis import disagreements
 

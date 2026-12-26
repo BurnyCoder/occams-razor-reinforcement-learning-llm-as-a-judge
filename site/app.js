@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const live = new URLSearchParams(location.search).has('live');
 const format = (value, digits=3) => value == null || !Number.isFinite(Number(value)) ? '—' : Number(value).toFixed(digits);
 function node(tag, text, parent) { const n=document.createElement(tag); n.textContent=text; if(parent) parent.append(n); return n; }
-function chart(id, title, points, key, fixedMax) {
+function chart(id, title, points, key, fixedMax, xLabel) {
   const host=$(id); host.replaceChildren(); node('h3', title, host);
   const values=points.filter(p=>Number.isFinite(p[key]));
   if(!values.length){node('p','No recorded points yet.',host);return;}
@@ -16,7 +16,7 @@ function chart(id, title, points, key, fixedMax) {
   for(const value of [low,high]){const label=document.createElementNS(ns,'text');label.setAttribute('x','0');label.setAttribute('y',String(137-(value-low)/(high-low)*112));label.setAttribute('font-size','10');label.textContent=format(value,2);svg.append(label);}
   const line=document.createElementNS(ns,'polyline');line.setAttribute('points',values.map(p=>`${x(p)},${y(p)}`).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#286b52');line.setAttribute('stroke-width','2');svg.append(line);
   for(const p of values){const point=document.createElementNS(ns,'circle');point.setAttribute('cx',x(p));point.setAttribute('cy',y(p));point.setAttribute('r','2');point.setAttribute('fill','#286b52');svg.append(point);}
-  const axis=document.createElementNS(ns,'text');axis.setAttribute('x','65');axis.setAttribute('y','162');axis.setAttribute('font-size','10');axis.textContent=`${key==='loss'?'Completed updates':'Updates before rollout'} (0–${xmax})`;svg.append(axis);host.append(svg);
+  const axis=document.createElementNS(ns,'text');axis.setAttribute('x','65');axis.setAttribute('y','162');axis.setAttribute('font-size','10');axis.textContent=`${xLabel || (key==='loss'?'Completed updates':'Updates before rollout')} (0–${xmax})`;svg.append(axis);host.append(svg);
 }
 function renderRun(){
   const run=data.runs.find(r=>r.name===$('run').value);$('cards').replaceChildren();

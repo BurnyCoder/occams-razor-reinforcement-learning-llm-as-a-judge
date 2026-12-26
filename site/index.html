@@ -7,6 +7,16 @@
 <section class="intro"><p class="eyebrow">OCCAM RL / EXPERIMENT LOG</p><h1>Simple enough.<br>Complete enough.</h1><p class="lede">Can we reward economical explanations without teaching a model to skip the reasoning?</p><p id="status" role="status">Loading published artifacts…</p><p><a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-11-26-scientific-audit.md">Scientific audit and scoring corrections ↗</a></p></section>
 <section id="chain">
   <p class="eyebrow">EXPLORATORY BENCHMARK · CHAIN SUM</p>
+  <div id="chain-live" hidden>
+    <h3>Live local run</h3><p id="chain-count" role="status"></p>
+    <div id="chain-live-charts" class="charts">
+      <div id="chain-now-accuracy"></div><div id="chain-now-reward"></div>
+      <div id="chain-now-gradient"></div><div id="chain-now-loss"></div>
+    </div>
+    <p id="chain-provisional" class="caption"></p>
+    <details open><summary>Current prompt and streaming outputs</summary><pre id="chain-stream"></pre></details>
+    <details><summary>Run log</summary><pre id="chain-milestones"></pre></details>
+  </div>
   <div class="section-title"><h2>Can training improve arithmetic?</h2>
     <label>Questions <select id="chain-split"><option value="test">Four terms</option><option value="transfer">Six terms</option></select></label>
   </div>
@@ -30,8 +40,16 @@
     <div class="section-title"><h3>Compare the same question</h3><label>Question <select id="chain-question"></select></label></div>
     <p id="chain-oracle"></p><div id="chain-pair" class="chain-pair"></div>
   </div>
-  <details id="chain-learning" hidden><summary>Training signal and optimizer measurements</summary><p id="chain-signal"></p><img id="chain-curve" src="figures/chain-training.png" alt="Accuracy, reward, gradient norm and loss for the displayed training run" loading="lazy" style="max-width:100%"></details>
-  <div id="chain-live" hidden><h3>Live local run</h3><p id="chain-count"></p><details open><summary>Current prompt and streaming outputs</summary><pre id="chain-stream"></pre></details></div>
+  <details id="chain-learning" hidden>
+    <summary>Training signal and optimizer measurements</summary>
+    <label>Published training run <select id="chain-trained"></select></label>
+    <p id="chain-signal"></p>
+    <div class="charts">
+      <div id="chain-history-accuracy"></div><div id="chain-history-reward"></div>
+      <div id="chain-history-gradient"></div><div id="chain-history-loss"></div>
+    </div>
+    <p class="caption">Each point comes from a logged group or optimizer update. A gradient can include the reference penalty even when the rewards tie.</p>
+  </details>
   <p><a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/experiments/chain/experiment.md">Paired statistics and examples ↗</a></p>
 </section>
 <p class="eyebrow">ORIGINAL THREE-DOMAIN STUDY</p>

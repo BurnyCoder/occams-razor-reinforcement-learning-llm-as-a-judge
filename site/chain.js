@@ -77,6 +77,24 @@
       node('pre', r.trace, card);
     }
   }
+  function trainingCharts(kind, groups, updates) {
+    // Keep loss readable on a milliscale without rounding the stored values.
+    const root='chain-'+kind+'-';
+    chart(root+'accuracy','Fraction correct per group',groups,'accuracy',1);
+    chart(root+'reward','Average reward per group',groups,'reward',1.2);
+    chart(root+'gradient','Gradient norm',updates,'grad_norm',null,'Completed updates');
+    const loss=updates.map(p=>({step:p.step,loss:p.loss*1000}));
+    chart(root+'loss','Training loss × 1,000',loss,'loss');
+  }
+  function showTraining() {
+    const key=get('trained').value, run=study.training[key];
+    if(!run) return;
+    get('signal').textContent=study.names[key]+' · '+run.variable+
+      '/'+run.status.steps+' groups with different rewards · '+run.among_eligible+
+      ' with different payments among eligible answers · '+run.status.changed_parameter_tensors+
+      ' trainable tensors changed. These measurements describe training only.';
+    trainingCharts('history',run.groups,run.metrics);
+  }
   function showPanel() {
     const split = get('split').value, panel = study.panels[split], body = get('rows');
     const sampled=split==='sampled', longer=split==='long_test', ref=focal(split);
@@ -94,13 +112,11 @@
       : 'Greedy decoding. Intervals describe question variation at one training seed. Six terms measure length transfer.');
     const arms = Object.keys(panel).filter(key=>primary.includes(key)), training = study.training;
     body.replaceChildren();
-    const run=training[ref]||(!longer && training.pilot);
-    get('learning').hidden = !run;
-    get('curve').src=longer?'figures/chain-long-training.png':'figures/chain-training.png';
-    if(run) get('signal').textContent=(run.status.pilot?'Pilot':name)+' · '+run.variable+
-      '/'+run.status.steps+' groups with different rewards · '+run.among_eligible+
-      ' with different ratings among eligible answers · '+run.status.changed_parameter_tensors+
-      ' trainable tensors changed. These measurements describe training only.';
+    get('learning').hidden = !Object.keys(training).length;
+    if (!get('learning').hidden) {
+      get('trained').value=training[ref]?ref:Object.keys(training)[0];
+      showTraining();
+    }
     get('summary').textContent = arms.length ? arms.length + ' evaluated policies · ' + panel[arms[0]].n +
         ' paired questions per policy' : 'No completed held-out panel yet.';
     for (const key of primary) {
@@ -152,11 +168,24 @@
     filterQuestions();
   }
   async function monitor() {
-    const state = await (await fetch('chain-live.json', {cache:'no-store'})).json();
+    const response=await fetch('chain-live.json', {cache:'no-store'});
+    if(!response.ok) throw Error('Run stream unavailable');
+    const state=await response.json();
     if (!state.name) return;
     get('live').hidden = false;
-    get('count').textContent = [state.name, state.phase, state.latest, state.steps + ' updates',
-        state.correct + '/' + state.n + ' verified', state.time].join(' · ');
+    const train=state.phase==='events', count=[state.name,state.split||state.phase,state.latest];
+    if(train) count.push(state.steps+' updates',state.variable+' groups with varying reward');
+    if(state.n) count.push(state.correct+'/'+state.n+' correct ('+pct(state.correct/state.n)+')',
+        state.proof+' with steps', state.exhausted+' exhausted context');
+    if(state.equations!=null) count.push(state.equations+' complete equation sequences');
+    get('count').textContent=[...count,state.time].join(' · ');
+    get('milestones').textContent=(state.markers||[]).map(e=>e.time+'   '+e.event).join('\n');
+    get('provisional').textContent=train ?
+      'Live training samples. The test data are shown separately below.' :
+      'Provisional running accuracy for the current split. A repeated question replaces its previous result until collection.';
+    for (const id of ['reward','gradient','loss']) get('now-'+id).hidden=!train;
+    if(train) trainingCharts('now',state.curve||[],state.updates||[]);
+    else chart('chain-now-accuracy','Cumulative strict accuracy',state.curve||[],'accuracy',1,'Questions');
     const same = state.prompt && state.role === 'policy' &&
       state.prompt.every(m => JSON.stringify(m) === JSON.stringify(state.prompt[0]));
     const prompts = same ? state.prompt.slice(0, 1) : state.prompt;
@@ -168,8 +197,11 @@
   get('against').addEventListener('change', filterQuestions);
   get('outcome').addEventListener('change', filterQuestions);
   get('question').addEventListener('change', showExample);
+  get('trained').addEventListener('change', showTraining);
   fetch('chain.json', {cache:'no-store'}).then(r => r.json()).then(data => {
     study=data;
+    for(const key of Object.keys(study.training))
+      node('option',study.names[key],get('trained')).value=key;
     if(Object.keys(study.panels.sampled || {}).length)
       node('option','Four terms · one draw',get('split')).value='sampled';
     if(Object.keys(study.panels.long_test || {}).length)
@@ -177,5 +209,11 @@
     showPanel();
   })
     .catch(() => {get('summary').textContent='Chain Sum records unavailable.';});
-  if (new URLSearchParams(location.search).has('live')) {monitor();setInterval(monitor, 5000);}
+  if (new URLSearchParams(location.search).has('live')) {
+    const poll=()=>monitor().catch(()=>{
+      get('live').hidden=false;
+      get('count').textContent='Live updates unavailable. Displayed readings may be stale.';
+    });
+    poll();setInterval(poll, 5000);
+  }
 })();

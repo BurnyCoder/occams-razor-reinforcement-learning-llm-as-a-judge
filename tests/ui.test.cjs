@@ -158,3 +158,22 @@ test('eight terms use equations for pairing even when only the other answer is t
   get('outcome').value='loss';get('outcome').events.change();
   assert.equal(get('pair').children.length,0);
 });
+
+test('historical panels expose all measured training curves and aligned rewards',async()=>{
+  const run = {status:{pilot:false,steps:1,changed_parameter_tensors:2}, variable:1, among_eligible:0,
+    groups:[{step:0,reward:1.2,accuracy:1}], metrics:[{step:1,loss:.015,grad_norm:.03}]};
+  const data = {primary:['occam','accuracy'], training:{occam:run,accuracy:{...run,variable:0}},
+    names:{occam:'Occam',accuracy:'Correctness'},panels:{test:{}}, comparisons:{test:{}}, examples:{test:{}}};
+  const state=await page({runs:[],evaluations:[],examples:[]});
+  const get=id=>state.get('chain-'+id);
+  get('split').value='test';
+  state.context.fetch=async()=>({ok:true,json:async()=>data});
+  vm.runInContext(readFileSync('site/chain.js','utf8'),state.context);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(get('trained').children.length,2);
+  assert.match(get('signal').text,/Occam.*1\/1/);
+  get('trained').value='accuracy'; get('trained').events.change();
+  assert.match(get('signal').text,/Correctness.*0\/1/);
+  assert.match(get('history-reward').text,/Updates before rollout/);
+  assert.match(get('history-loss').text,/Completed updates/);
+});
