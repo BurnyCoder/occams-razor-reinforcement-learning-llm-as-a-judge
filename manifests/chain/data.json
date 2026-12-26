@@ -1,0 +1,38 @@
+{
+  "files": {
+    "pilot": {
+      "sha256": "2eadf47639fd9160afd126dab098f268d5854f531e25be164369a24820eec6c2",
+      "size": 8,
+      "terms": 4,
+      "seed": 61000000
+    },
+    "train": {
+      "sha256": "c643e0d2783038eaae87d6783e129d27769d202e503d2def5130ddb0477c5e6f",
+      "size": 256,
+      "terms": 4,
+      "seed": 62000000
+    },
+    "calibration": {
+      "sha256": "abef62ed282f17d861819bdcdb46f6b4fb99b1edbd546b9290b00862a69511de",
+      "size": 32,
+      "terms": 4,
+      "seed": 63000000
+    },
+    "test": {
+      "sha256": "8d00d7838dfac70cdaf93ca2f2cb232722232e36c855bbbb196b2c9e0f0be18d",
+      "size": 256,
+      "terms": 4,
+      "seed": 64000000
+    },
+    "transfer": {
+      "sha256": "b352892d34a043ec5a4ebbdeb9e8cd38eea469409d947b98467763016678cb4c",
+      "size": 64,
+      "terms": 6,
+      "seed": 65000000
+    }
+  },
+  "unique": 616,
+  "version": "0.1.25",
+  "source": "reasoning-gym/chain_sum",
+  "instruction_hash": "a3de54468728165c5dd949b6957375a97c7b330a0f9fe80e62402c580c7b5e04"
+}

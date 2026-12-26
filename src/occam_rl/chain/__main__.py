@@ -1,0 +1,73 @@
+"""Published, one-phase-at-a-time runner. Run with python -m occam_rl.chain."""
+
+import argparse
+import time
+import traceback
+
+from ..io import EventLog, now, runs_dir
+from ..publication import assert_published, require_hf_publication
+from ..schema import PROMPT_ARMS, TRAINED_ARMS
+from .data import settings, prepare
+from .study import directory, train, evaluate, freeze_budget
+
+
+def main():
+    """Keep live logs out of the committed tree until the corresponding phase closes."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="phase", required=True)
+    for action in ("prepare", "profile", "budget", "report"):
+        commands.add_parser(action)
+    for action in ("train", "evaluate", "collect", "publish"):
+        command = commands.add_parser(action)
+        choices = list(TRAINED_ARMS)
+        if action != "train":
+            choices.extend(PROMPT_ARMS)
+        if action != "evaluate":
+            choices.append("pilot")
+        command.add_argument("arm", choices=choices)
+        if action == "train":
+            command.add_argument("--resume", action="store_true")
+    args = parser.parse_args()
+    cfg, commit = settings(), assert_published()
+    stamp = now().replace(":", "-")
+    path = runs_dir() / "operations" / f"{stamp}-chain-{args.phase}.jsonl"
+    if args.phase == "train":
+        path = directory(args.arm) / "events.jsonl"
+    elif args.phase == "evaluate":
+        path = directory(args.arm) / "evaluation.jsonl"
+    log = EventLog(path)
+    start = time.monotonic()
+    log.emit("phase_start", arguments=vars(args), git_commit=commit, study="chain")
+    try:
+        if args.phase == "prepare":
+            prepare(cfg, log)
+        elif args.phase == "profile":
+            from ..preflight import profile
+            from ..gpu import MemoryMonitor
+            require_hf_publication(commit)
+            with MemoryMonitor(cfg["headroom_mib"], log, "full_profile"):
+                profile(cfg, log)
+        elif args.phase == "budget":
+            freeze_budget(cfg, log)
+        elif args.phase == "train":
+            train(cfg, log, commit, args.arm, args.resume)
+        elif args.phase == "evaluate":
+            evaluate(cfg, log, commit, args.arm)
+        elif args.phase == "collect":
+            from .report import collect, report
+            collect(cfg, args.arm)
+            report(cfg)
+        elif args.phase == "report":
+            from .report import report
+            report(cfg)
+        else:
+            from .publish import publish
+            publish(cfg, log, commit, args.arm)
+    except BaseException as exc:
+        log.emit("phase_failed", error_type=type(exc).__name__, error=str(exc), traceback=traceback.format_exc())
+        raise
+    log.emit("phase_complete", phase=args.phase, seconds=time.monotonic()-start)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,204 @@
+"""Use the same verified counts for the paper, README, run reports and cards."""
+
+import shutil
+from pathlib import Path
+
+from ..io import ROOT, now
+from ..readme_assets import replace_block
+from ..reporting import build_pdf
+from .report import NAMES, RESULTS
+
+
+def training_table(training):
+    """Distinguish a reward contrast from a bonus that changes the ranking of correct work."""
+    lines = ["| Training | Correct | Bonus paid | Varying reward | Bonus varies | Among correct | Grad > 0 | Changed tensors |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for arm, r in training.items():
+        n = r["status"]["steps"]
+        counts = " | ".join(f"{r[k]}/{n}" for k in ("variable", "bonus", "among_correct", "positive"))
+        lines.append(f"| {NAMES[arm]} | {r['correct']}/{r['n']} | {r['rewarded']}/{r['n']} | {counts} | "
+                     f"{r['status']['changed_parameter_tensors']} |")
+    return "\n".join(lines) if training else "No completed Chain Sum training runs yet."
+
+
+def score_table(data, split):
+    """Show denominators explicitly, with Wilson intervals and the two diagnostic readouts."""
+    lines = ["| Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for arm, name in NAMES.items():
+        if arm == "pilot":
+            continue
+        r = data["panels"][split].get(arm)
+        if not r:
+            lines.append(f"| {name} | Pending | — | — | — | — | — | — |")
+            continue
+        n = r["n"]
+        lines.append(f"| {name} | {r['correct']}/{n} | {r['correct']/n:.1%} | "
+                     f"{r['ci'][0]:.1%} to {r['ci'][1]:.1%} | {r['proof']}/{n} | {r['submitted']}/{n} | "
+                     f"{r['last_integer']}/{n} | {r['tokens']:.1f} |")
+    return "\n".join(lines)
+
+
+def contrasts(data, split):
+    """Positive values favor Occam. Only the four-term ordinary comparison is primary."""
+    lines = ["| Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |",
+             "|---|---:|---:|---:|---:|---:|---:|"]
+    for arm, r in data["comparisons"][split].items():
+        interval = "degenerate" if r["degenerate"] else f"{100*r['ci'][0]:+.1f} to {100*r['ci'][1]:+.1f}"
+        adjusted = f"{r['adjusted']:.3g}" if "adjusted" in r else "—"
+        lines.append(f"| {NAMES[arm]} | {r['wins']} | {r['losses']} | {100*r['difference']:+.1f} | "
+                     f"{interval} | {r['p']:.3g} | {adjusted} |")
+    return "\n".join(lines) if len(lines) > 2 else "No complete pair yet."
+
+
+def headline(data):
+    """Limit claims to the preregistered endpoint in this one-seed experiment."""
+    text = []
+    for arm in ("prompt_ordinary", "accuracy"):
+        r = data["comparisons"]["test"].get(arm)
+        if r:
+            text.append(f"Occam minus {NAMES[arm].lower()} on four terms was {100*r['difference']:+.1f} percentage "
+                        f"points ({r['wins']} wins, {r['losses']} losses).")
+            if arm == "prompt_ordinary":
+                decision = ("Improvement is unresolved" if r["p"] >= .05 else
+                            "Accuracy increased" if r["difference"] > 0 else "Accuracy decreased")
+                text.append(f"{decision} for this run (two-sided exact McNemar p = {r['p']:.3g}).")
+    if not text:
+        text.append("The primary comparison with the unchanged policy is pending.")
+    run = data["training"].get("occam", data["training"].get("pilot"))
+    if run:
+        status = run["status"]
+        label = "pilot" if status["pilot"] else "retained Occam run"
+        result = "passed" if status["optimization"] else "failed"
+        text.append(f"The {label} {result} the optimization check. The bonus differed among correct answers in "
+                    f"{run['among_correct']}/{status['steps']} groups.")
+    text.append("The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.")
+    return " ".join(text)
+
+
+def figures(data):
+    """Use unsmoothed training points and Wilson intervals on a full probability scale."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    folder = ROOT / "site/figures"
+    paths = []
+    if data["training"]:
+        arm = "occam" if "occam" in data["training"] else "pilot"
+        run = data["training"][arm]
+        fig, axes = plt.subplots(2, 2, figsize=(11, 6), layout="constrained")
+        for ax, key, title, source in zip(axes.flat, ("accuracy", "reward", "grad_norm", "loss"),
+                ("Verified fraction", "Mean reward", "Gradient norm", "Loss"),
+                ("groups", "groups", "metrics", "metrics")):
+            series = run[source]
+            ax.plot([e["step"] + int(source=="groups") for e in series], [e[key] for e in series],
+                    color="#147666", marker=".", linewidth=.9)
+            ax.set(title=title, xlabel="Update")
+            ax.grid(alpha=.2)
+            if key != "loss":
+                ax.set_ylim(bottom=0, top={"accuracy":1.05, "reward":1.25}.get(key))
+        fig.suptitle(f"Chain Sum  /  {NAMES[arm]} training groups  /  seed 17")
+        paths.append(folder / "chain-training.png")
+        fig.savefig(paths[-1], dpi=160)
+        plt.close(fig)
+    if data["panels"]["test"]:
+        fig, axes = plt.subplots(1, 2, figsize=(11, 5), sharey=True, layout="constrained")
+        for ax, split, label in zip(axes, ("test", "transfer"), ("Four terms", "Six terms")):
+            for i, (arm, r) in enumerate(data["panels"][split].items()):
+                y, p = -i, 100*r["correct"]/r["n"]
+                color = "#c05630" if arm == "occam" else "#116754"
+                ax.hlines(y, 100*r["ci"][0], 100*r["ci"][1], color=color, lw=2)
+                ax.scatter(p, y, color=color, zorder=3)
+                ax.text(p, y+.21, f"{p:.1f}%", ha="center", color=color, fontsize=9)
+            ax.set(title=label, xlabel="Strict accuracy (%)", xlim=(0, 100))
+            ax.grid(axis="x", alpha=.2)
+        labels = [NAMES[a] for a in data["panels"]["test"]]
+        axes[0].set_yticks([-i for i in range(len(labels))], labels)
+        axes[0].set_ylim(.4-len(labels), .65)
+        fig.suptitle("Chain Sum  /  exact answers with 95% Wilson intervals")
+        paths.append(folder / "chain-accuracy.png")
+        fig.savefig(paths[-1], dpi=160)
+        plt.close(fig)
+    return paths
+
+
+def example(row):
+    """Preserve the complete first output even if it is wrong."""
+    return f"Input: {row['question']}\n\nReference: {row['target']}\n\n~~~text\n{row['trace']}\n~~~"
+
+
+def render(cfg, data):
+    """Update just the separate study section while preserving historical visualizations."""
+    training = data["training"]
+    base = f"https://github.com/{cfg['github_repo']}/blob/main/"
+    paths = figures(data)
+    short = headline(data)
+    details = [short, "### Four terms · held-out questions", score_table(data, "test"),
+               contrasts(data, "test"), "### Six terms · length transfer", score_table(data, "transfer"),
+               contrasts(data, "transfer"), "### Optimization checks", training_table(training)]
+    details.append("Strict requires one correct terminal integer in answer tags. With steps additionally requires every "
+                   "running equation. Submitted counts syntactically valid answers. Last integer is a loose diagnostic "
+                   "that may include incidental numbers. Positive differences favor Occam. Paired bootstrap intervals "
+                   "cover question variation within one generator and seed. The exact test uses discordant pairs. "
+                   "Holm adjusts the secondary four-term tests. Six-term comparisons are descriptive.")
+    details.append("Training counts use sampled completions for correctness and bonus payments. Other counts use groups "
+                   "or updates. Among correct counts groups where two correct samples earned different rewards. "
+                   "Grad > 0 counts positive gradient norms, including possible KL contributions.")
+    section = "\n\n".join(details)
+    url = base + "reports/amendment-005-chain-sum.md"
+    report = ROOT / "reports/experiments/chain"
+    report.mkdir(parents=True, exist_ok=True)
+    samples = [f"### {NAMES[a]}\n\n{example(rows[0])}" for a, rows in data["examples"]["test"].items()]
+    more = []
+    for arm, r in training.items():
+        s = r["status"]
+        note = (f"{NAMES[arm]} completed {s['steps']} updates in {s['seconds']/60:.1f} training minutes. "
+                f"Minimum sampled free GPU memory was {s['minimum_free_mib']} MiB. "
+                f"{r['exhausted']} responses exhausted context. {r['invalid']}/{r['judged']} submitted judgments "
+                "were invalid." if r["judged"] else
+                f"{NAMES[arm]} completed {s['steps']} updates in {s['seconds']/60:.1f} training minutes. "
+                f"Minimum sampled free GPU memory was {s['minimum_free_mib']} MiB. No samples were judged.")
+        more.append(note)
+        rows = data["examples"]["test"].get(arm)
+        selected = rows[0] if rows else r["example"]
+        kind = "held-out" if rows else "training"
+        card = (f"---\nbase_model: {cfg['policy']}\nlibrary_name: peft\nlicense: apache-2.0\n"
+                f"tags:\n- reinforcement-learning\n- lora\n---\n# Chain Sum · {NAMES[arm]}\n\n"
+                f"Exploratory seed 17 adapter. {note} The training judge did not qualify. "
+                f"[Protocol]({url}) · [All comparisons]({base}reports/experiments/chain/experiment.md)\n\n"
+                f"{training_table({arm:r})}\n\n")
+        if rows:
+            card += f"Four-term strict accuracy was {sum(e['correct'] for e in rows)}/{len(rows)}.\n\n"
+        (RESULTS / arm / "card.md").write_text(card + f"## First {kind} example\n\n{example(selected)}\n", encoding="utf-8")
+    (report / "experiment.md").write_text("# Chain Sum\n\n" + section + "\n\n" + "\n\n".join(more) +
+        f"\n\n[Protocol]({url}) · [Raw records](../../../results/chain)\n\n## First held-out example per arm\n\n"
+        + "\n\n".join(samples) + "\n", encoding="utf-8")
+    (report / "learnings.md").write_text("# What the experiment shows\n\n" + short +
+        "\n\n[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n", encoding="utf-8")
+    compact = short + "\n\n" + (score_table(data, "test") if data["panels"]["test"] else training_table(training))
+    for path in reversed(paths):
+        compact += f"\n\n![Chain Sum {path.stem.split('-')[-1]}](site/figures/{path.name})"
+    compact += "\n\n[All paired results and examples](reports/experiments/chain/experiment.md) · [Raw records](results/chain)"
+    replace_block(ROOT / "README.md", "<!-- CHAIN:START -->", "<!-- CHAIN:END -->", compact)
+    for name in ("summary", "experiments", "progress", "runs"):
+        replace_block(ROOT / f"reports/{name}.md", "<!-- CHAIN:START -->", "<!-- CHAIN:END -->",
+                      "### Chain Sum\n\n" + short + "\n\n" + training_table(training) + "\n\n"
+                      + "\n\n".join(more) + "\n\n[Paired comparisons](experiments/chain/experiment.md)")
+    paper = ROOT / "paper/paper.md"
+    text = paper.read_text(encoding="utf-8")
+    before = text.split("\n## Chain Sum follow-up")[0].split("\n## Claims, implications")[0]
+    after = text.split("\n## Claims, implications", 1)[1]
+    method = ("## Chain Sum follow-up\n\nThis exploratory experiment uses Reasoning Gym expressions with two-digit "
+              "operands, explicit equations and exact answer checks. Qwen3.5-0.8B uses non-thinking mode and greedy "
+              "evaluation on the same held-out items. The bonus requires correct steps as well as a positive adequacy "
+              "verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. "
+              "Source and design details appear at https://arxiv.org/abs/2505.24760 and " + url)
+    content = before + "\n" + method + "\n\n" + section + "\n\n## Claims, implications" + after
+    content = content.replace("Libor “Burny” Burian\n", "Libor “Burny” Burian · Hypercurious Lab · burian.lib@gmail.com\n", 1)
+    lines = content.splitlines()
+    lines[4] = now()[:10] + ". Living research report with preserved preregistration and dated amendments."
+    content = "\n".join(lines) + "\n"
+    paper.write_text(content, encoding="utf-8")
+    original = [ROOT / "site/figures" / name for name in ("architecture.png", "occam-seed17-pilot.png", "judge-comparison.png")]
+    build_pdf(content, original + paths)
+    shutil.copyfile(ROOT / "output/pdf/paper.pdf", ROOT / "reports/paper.pdf")

@@ -1,8 +1,8 @@
 # Adequate Simplicity under Local GRPO
 
-Libor “Burny” Burian
+Libor “Burny” Burian · Hypercurious Lab · burian.lib@gmail.com
 
-2026-12-08. Living research report with a preserved preregistration and dated amendments. Artifact regeneration: 2026-12-08T15:02:21.222+00:00.
+2026-12-26. Living research report with preserved preregistration and dated amendments.
 
 ## Abstract
 
@@ -94,6 +94,50 @@ The completed initial pilot produced no verifier-accepted trace and recorded no 
 | prompt_occam | pending | — | — | — | — | — | not evaluated |
 
 No claim should be inferred from an unfilled cell. Complete comparisons, when available, are computed from raw results with paired family-cluster uncertainty, corrected primary tests, domain-specific accuracy intervals, and seed sensitivity. A one-seed milestone is exploratory. Training rollout metrics describe the training distribution only.
+
+## Chain Sum follow-up
+
+This exploratory experiment uses Reasoning Gym expressions with two-digit operands, explicit equations and exact answer checks. Qwen3.5-0.8B uses non-thinking mode and greedy evaluation on the same held-out items. The bonus requires correct steps as well as a positive adequacy verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. Source and design details appear at https://arxiv.org/abs/2505.24760 and https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md
+
+The primary comparison with the unchanged policy is pending. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+
+### Four terms · held-out questions
+
+| Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Occam | Pending | — | — | — | — | — | — |
+| Unchanged | Pending | — | — | — | — | — | — |
+| Concise | Pending | — | — | — | — | — | — |
+| Full rubric | Pending | — | — | — | — | — | — |
+| Correctness | Pending | — | — | — | — | — | — |
+| Token length | Pending | — | — | — | — | — | — |
+| Formal length | Pending | — | — | — | — | — | — |
+| Shuffled | Pending | — | — | — | — | — | — |
+
+No complete pair yet.
+
+### Six terms · length transfer
+
+| Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Occam | Pending | — | — | — | — | — | — |
+| Unchanged | Pending | — | — | — | — | — | — |
+| Concise | Pending | — | — | — | — | — | — |
+| Full rubric | Pending | — | — | — | — | — | — |
+| Correctness | Pending | — | — | — | — | — | — |
+| Token length | Pending | — | — | — | — | — | — |
+| Formal length | Pending | — | — | — | — | — | — |
+| Shuffled | Pending | — | — | — | — | — | — |
+
+No complete pair yet.
+
+### Optimization checks
+
+No completed Chain Sum training runs yet.
+
+Strict requires one correct terminal integer in answer tags. With steps additionally requires every running equation. Submitted counts syntactically valid answers. Last integer is a loose diagnostic that may include incidental numbers. Positive differences favor Occam. Paired bootstrap intervals cover question variation within one generator and seed. The exact test uses discordant pairs. Holm adjusts the secondary four-term tests. Six-term comparisons are descriptive.
+
+Training counts use sampled completions for correctness and bonus payments. Other counts use groups or updates. Among correct counts groups where two correct samples earned different rewards. Grad > 0 counts positive gradient norms, including possible KL contributions.
 
 ## Claims, implications, and discussion
 

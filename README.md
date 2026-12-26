@@ -2,12 +2,20 @@
 
 ## Can the model learn to show its arithmetic?
 
+[Interactive comparisons](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain) · [Run instructions](docs/chain.md) · [Paper](reports/paper.pdf) · [Model collection](https://huggingface.co/collections/BurnyCoder/occam-rl-adequate-and-parsimonious-reasoning-6afbab26f5969584c8f781e5)
+
 The new [Chain Sum experiment](reports/amendment-005-chain-sum.md) asks a small model to add and subtract a sequence of numbers, showing each running total. We can check both the answer and every required equation with integer arithmetic. This gives us a way to test learning even while independent semantic judging remains unresolved.
 
 The [run matrix](reports/runs.md) compares Occam training with the unchanged model under ordinary, concise and full-rubric prompts, as well as correctness-only, length and shuffled-reward training. Every arm faces the same unseen expressions. The original three-domain study and its failed thinking-mode pilot are preserved below.
 
 <!-- CHAIN:START -->
-The protocol is frozen before training. No Chain Sum scores are available yet.
+
+The primary comparison with the unchanged policy is pending. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+
+No completed Chain Sum training runs yet.
+
+[All paired results and examples](reports/experiments/chain/experiment.md) · [Raw records](results/chain)
+
 <!-- CHAIN:END -->
 
 ## Original three-domain study

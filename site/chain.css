@@ -1,0 +1,10 @@
+#chain{border-top:4px solid var(--accent)}
+#chain meter{width:100%;display:block;accent-color:var(--ink)}
+#chain details{margin:1rem 0}
+#chain summary{font-weight:650;cursor:pointer}
+#chain-oracle{font-size:1.4rem;color:var(--accent);font-weight:700}
+.chain-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem}
+.chain-pair article{border:1px solid var(--line);border-radius:1rem;padding:1rem;min-width:0;background:#fffdf6}
+.chain-pair article h3,.chain-pair article p{margin:0 0 .5rem}
+.chain-pair pre,#chain-stream{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto}
+#chain-question{max-width:100%}

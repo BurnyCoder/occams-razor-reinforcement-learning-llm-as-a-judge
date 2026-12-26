@@ -5,6 +5,7 @@ https://unsloth.ai/docs/models/qwen3.5/fine-tune . The rollout hook serializes
 generation for the small GPU; frozen judging temporarily parks the policy in RAM.
 """
 
+import math
 import random
 import signal
 import time
@@ -81,11 +82,8 @@ def train(cfg: dict, log, commit: str, arm: str, seed: int, *, pilot=False, resu
 
     # Import Unsloth before Transformers/TRL so its documented patches are applied.
     model, tokenizer = load_policy(cfg, seed)
-    import torch
     from datasets import Dataset
-    from transformers import TrainerCallback, set_seed
-    from transformers.trainer_utils import get_last_checkpoint
-    from trl import GRPOConfig, GRPOTrainer
+    from transformers import set_seed
 
     set_seed(seed)
     per_domain = {d: [t for t in tasks if t.domain == d] for d in DOMAINS}
@@ -142,6 +140,18 @@ def train(cfg: dict, log, commit: str, arm: str, seed: int, *, pilot=False, resu
                  accuracy=sum(v.correct for v in verdicts)/len(verdicts))
         return rewards
 
+    return fit_grpo(cfg, log, commit, arm, seed, pilot, resume, output, fingerprint,
+                    judge_audit, model, tokenizer, dataset, rollout, occam_reward)
+
+
+def fit_grpo(cfg, log, commit, arm, seed, pilot, resume, output, fingerprint,
+             judge_audit, model, tokenizer, dataset, rollout, occam_reward):
+    """Share the upstream TRL optimizer, checkpoints and logging across study designs."""
+    import torch
+    from transformers import TrainerCallback
+    from transformers.trainer_utils import get_last_checkpoint
+    from trl import GRPOConfig, GRPOTrainer
+    name = output.name
     stop_requested = False
 
     def request_stop(signum, frame):
@@ -157,9 +167,14 @@ def train(cfg: dict, log, commit: str, arm: str, seed: int, *, pilot=False, resu
 
         def on_log(self, args, state, control, logs=None, **kwargs):
             log.emit("training_metrics", run=name, step=state.global_step, **(logs or {}))
+            for key in ("grad_norm", "loss"):
+                if key in (logs or {}) and not math.isfinite(float(logs[key])):
+                    raise FloatingPointError(f"Nonfinite {key}")
 
         def on_step_end(self, args, state, control, **kwargs):
             monitor.check()
+            if cfg.get("study") == "chain" and state.global_step == 1:
+                control.should_save = True
             log.emit("optimizer_step", run=name, step=state.global_step,
                      peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20,
                      peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20)
@@ -187,6 +202,18 @@ def train(cfg: dict, log, commit: str, arm: str, seed: int, *, pilot=False, resu
                  reason="Previous attempt failed during startup; no checkpoint or rollout exists")
     start = time.monotonic()
     trainable_before = {n: p.detach().cpu().clone() for n,p in model.named_parameters() if p.requires_grad}
+    if cfg.get("study") == "chain":
+        from safetensors.torch import save_file, load_file
+        initial = output / "initial.safetensors"
+        if initial.exists():
+            saved = load_file(str(initial))
+            if saved.keys() != trainable_before.keys() or any(
+                    not torch.equal(saved[k], v) for k, v in trainable_before.items()):
+                raise RuntimeError("Adapter initialization differs from original run")
+        else:
+            save_file(trainable_before, str(initial))
+        log.emit("parameter_count", all_parameters=sum(p.numel() for p in model.parameters()),
+                 trained=sum(p.numel() for p in trainable_before.values()))
     try:
         with MemoryMonitor(cfg["headroom_mib"], log, "training") as monitor:
             trainer.train(resume_from_checkpoint=checkpoint)
@@ -202,6 +229,16 @@ def train(cfg: dict, log, commit: str, arm: str, seed: int, *, pilot=False, resu
                   "target_steps": steps, "complete": trainer.state.global_step >= steps,
                   "seconds": time.monotonic()-start, "changed_parameter_tensors": changed,
                   "git_commit": commit, "fingerprint": digest(fingerprint)}
+        if cfg.get("study") == "chain":
+            from .io import file_hash
+            from .chain.analysis import optimization
+            events = read_jsonl(output / "events.jsonl")
+            groups = [e for e in events if e["event"] == "group"]
+            metrics = [e for e in events if e["event"] == "training_metrics"]
+            status.update(study="chain", minimum_free_mib=monitor.minimum,
+                          initialization=file_hash(initial),
+                          adapter_hash=file_hash(output / "adapter/adapter_model.safetensors"),
+                          optimization=optimization(groups, metrics, changed))
         write_json(output / "status.json", status)
         log.emit("training_finished", **status)
     finally:

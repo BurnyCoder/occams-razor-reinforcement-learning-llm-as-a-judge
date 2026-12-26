@@ -1,0 +1,26 @@
+{
+  "names": {
+    "pilot": "Pilot",
+    "occam": "Occam",
+    "prompt_ordinary": "Unchanged",
+    "prompt_concise": "Concise",
+    "prompt_occam": "Full rubric",
+    "accuracy": "Correctness",
+    "token": "Token length",
+    "formal": "Formal length",
+    "shuffled": "Shuffled"
+  },
+  "training": {},
+  "panels": {
+    "test": {},
+    "transfer": {}
+  },
+  "comparisons": {
+    "test": {},
+    "transfer": {}
+  },
+  "examples": {
+    "test": {},
+    "transfer": {}
+  }
+}

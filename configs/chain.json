@@ -1,0 +1,17 @@
+{
+  "study": "chain",
+  "policy_thinking": false,
+  "sequence_window": 3584,
+  "temperature": 1.0,
+  "learning_rate": 0.00005,
+  "eval_batch": 8,
+  "budget_seconds": 7200,
+  "choices": [64, 128],
+  "splits": {
+    "pilot": [61000000, 8, 4],
+    "train": [62000000, 256, 4],
+    "calibration": [63000000, 32, 4],
+    "test": [64000000, 256, 4],
+    "transfer": [65000000, 64, 6]
+  }
+}
