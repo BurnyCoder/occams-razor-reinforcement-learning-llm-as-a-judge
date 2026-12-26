@@ -19,6 +19,10 @@
                   ties+' tie'+(ties===1?'':'s')].join(', ');
     out.textContent='Occam versus '+study.names[key]+' · '+counts+'. Difference '+
       (d.difference>0?'+':'')+(100*d.difference).toFixed(1)+' percentage points ('+interval+'). '+test;
+    const e=d.discordant;
+    if (e) out.textContent+=' On Occam wins, the comparator submitted a wrong integer on '+e.wins_wrong+
+      ' and had no valid submission on '+e.wins_missing+'. On losses, Occam submitted a wrong integer on '+
+      e.losses_wrong+' and had no valid submission on '+e.losses_missing+'.';
   }
   function filterQuestions() {
     const rows=study.examples[get('split').value], other=rows[get('against').value];
@@ -29,8 +33,10 @@
     let first=null;
     (rows.occam || []).forEach((r, i) => {
       const b=other?.[i];
+      const loser=b && r.correct!==b.correct ? (r.correct?b:r) : null;
       if (b && !({all:true, win:r.correct&&!b.correct, loss:!r.correct&&b.correct,
                  both:r.correct&&b.correct, neither:!r.correct&&!b.correct,
+                 wrong:loser?.submitted, missing:loser && !loser.submitted,
                  steps:r.proof!==b.proof})[filter]) return;
       node('option',r.question,question).value=String(i);
       if (first===null) first=String(i);
@@ -56,7 +62,8 @@
       card.className=arm==='occam'?'is-occam':arm===against?'is-comparator':'';
       get('oracle').textContent = r.question + '   =   ' + r.target + '  (reference)';
       node('h3', study.names[arm], card);
-      node('p', (r.proof ? 'Answer and steps correct' : r.correct ? 'Answer correct' : 'Failed strict check')
+      node('p', (r.proof ? 'Answer and steps correct' : r.correct ? 'Answer correct, step check failed'
+          : r.stop!=='eos' ? 'Context exhausted' : r.submitted ? 'Wrong submitted integer' : 'No valid submission')
           + ' · ' + r.tokens + ' tokens · ' + r.stop, card).className=r.correct?'is-right':'is-wrong';
       node('pre', r.trace, card);
     }

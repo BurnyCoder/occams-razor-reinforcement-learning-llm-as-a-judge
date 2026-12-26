@@ -72,6 +72,8 @@ Collection also runs a [full offline replay](../src/occam_rl/chain/evidence.py) 
 
 The distinction between eligibility and rating variation is an exploratory diagnostic introduced after seeing the first group. For example, a correct answer that repeats an equality can fail the step rule. Two correct samples can then receive different rewards even when the judge gives the same rating to every eligible response. Separately count groups with different paid scores among eligible responses. For the shuffle, count how often the assigned numerical score actually changes. These diagnostics do not enter the preregistered tests or checkpoint choice.
 
+The [paired figures](../src/occam_rl/chain/plots.py) show the four-term and six-term differences on one centered scale. The examples follow the frozen four-term question order. Show the first strict win and loss against the unchanged model if present, or just the observed direction if only one occurs. Show the first item if every strict verdict agrees. Long output excerpts are labeled. The explorer and raw records keep the full text. The error filters distinguish a wrong submitted integer from a missing valid submission. Neither diagnosis certifies that the reasoning was sound.
+
 The local dashboard refreshes the active request from timestamped JSON lines. Per-token text can be provisional when a character spans tokens. After generation the interface uses the complete decoded text. Deployment uses completed, checked panels only. Local GPU measurements include other applications, and CPU time and process RAM omit child processes. See the [runtime review](../reports/reviews/2026-12-26-chain-runtime.md).
 
 ## Device measurements and report timestamps

@@ -61,13 +61,14 @@ test('live completed pilot and chart indices do not imply learning',async()=>{
 
 test('Chain Sum filters compare paired outcomes and retain failures and ties',async()=>{
   const row = (task, correct) => ({task_id:task,question:task,target:'-5',trace:'<answer>-5</answer>',
-    correct,proof:correct,tokens:8,stop:'eos'});
+    correct,proof:correct,submitted:correct || task==='A',tokens:8,stop:'eos'});
   const scores = {correct:2,n:3,ci:[.21,.94],tokens:8,proof:2,submitted:3};
   const examples = {occam:[row('A',1),row('B',0),row('C',1)],
                     prompt_ordinary:[row('A',0),row('B',1),row('C',1)]};
   const payload = {training:{},names:{pilot:'Pilot',occam:'Occam',prompt_ordinary:'Unchanged'},
     panels:{test:{occam:scores,prompt_ordinary:scores},transfer:{}},
-    comparisons:{test:{prompt_ordinary:{wins:1,losses:1,difference:0,ci:[-.67,.67],p:1}},transfer:{}},
+    comparisons:{test:{prompt_ordinary:{wins:1,losses:1,difference:0,ci:[-.67,.67],p:1,
+      discordant:{wins_wrong:1,wins_missing:0,losses_wrong:0,losses_missing:1}}},transfer:{}},
     examples:{test:examples,transfer:{}}};
   const pageState=await page({runs:[],evaluations:[],examples:[]});
   const get=id=>pageState.get('chain-'+id);
@@ -78,9 +79,10 @@ test('Chain Sum filters compare paired outcomes and retain failures and ties',as
   vm.runInContext(readFileSync('site/chain.js','utf8'),pageState.context);
   await new Promise(resolve=>setImmediate(resolve));
   assert.match(get('contrast').text,/1 win.*1 loss.*1 tie/);
+  assert.match(get('contrast').text,/wrong integer on 1.*no valid submission on 0/);
   assert.equal(get('question').children.length,3);
   assert.equal(get('pair').children[0].children.at(-1).textContent,examples.occam[0].trace);
-  for(const [filter,target] of [['loss','B'],['win','A'],['both','C']]){
+  for(const [filter,target] of [['loss','B'],['win','A'],['both','C'],['wrong','A'],['missing','B']]){
     get('outcome').value=filter;get('outcome').events.change();
     assert.equal(get('question').children.length,1);
     assert.ok(get('oracle').textContent.startsWith(target));
