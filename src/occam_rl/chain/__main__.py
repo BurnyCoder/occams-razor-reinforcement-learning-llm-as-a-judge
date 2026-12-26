@@ -9,6 +9,7 @@ from ..io import EventLog, now, runs_dir
 from ..publication import assert_published, require_hf_publication
 from ..schema import PROMPT_ARMS, TRAINED_ARMS
 from .data import settings, prepare
+from .design import EXTRA
 from .study import directory, train, evaluate, freeze_budget
 
 
@@ -20,7 +21,7 @@ def main():
         commands.add_parser(action)
     for action in ("train", "evaluate", "collect", "publish"):
         command = commands.add_parser(action)
-        choices = list(TRAINED_ARMS)
+        choices = [*TRAINED_ARMS, *EXTRA]
         if action != "train":
             choices.extend(PROMPT_ARMS)
         if action != "evaluate":
