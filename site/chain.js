@@ -2,6 +2,10 @@
 (() => {
   const get = id => document.getElementById('chain-' + id);
   const pct = x => (100*x).toFixed(1) + '%';
+  // Post hoc labels only describe submitted work. They never assign credit.
+  const patterns={continued:'Extra operation after correct total',arithmetic:'Wrong arithmetic on original operations',
+                  omitted:'Omitted one term',flipped:'Reversed one sign'};
+  const matchesPattern=(r,key)=>key==='continued'?r.continued:r.failure===key;
   let study;
   const primaryRef = split => split==='long_test' ? 'long_occam' : 'occam';
   const focal = split => get('reference').value || primaryRef(split);
@@ -48,8 +52,8 @@
     (rows[focal(split)] || []).forEach((r, i) => {
       const b=other?.[i];
       const loser=b && r.correct!==b.correct ? (r.correct?b:r) : null;
-      if (filter==='continued') {
-        if (!Object.values(rows).some(items=>items[i].continued)) return;
+      if (patterns[filter]) {
+        if (!Object.values(rows).some(items=>matchesPattern(items[i],filter))) return;
       } else if (b && !({all:true, win:r[metric]&&!b[metric], loss:!r[metric]&&b[metric],
                  both:r[metric]&&b[metric], neither:!r[metric]&&!b[metric],
                  final:r.correct!==b.correct,
@@ -72,7 +76,8 @@
     }
     const against=get('against').value, ref=focal(get('split').value);
     // The exploratory filter can also match policies outside the primary pair.
-    const matches=get('outcome').value==='continued' ? Object.keys(arms).filter(key=>arms[key][i].continued) : [];
+    const filter=get('outcome').value;
+    const matches=patterns[filter] ? Object.keys(arms).filter(key=>matchesPattern(arms[key][i],filter)) : [];
     for (const arm of new Set([...matches,ref,against,...Object.keys(arms)])) {
       const rows=arms[arm];
       if (!rows) continue;
@@ -84,7 +89,8 @@
       const verdict=r.correct ? (r.equations!=null?'Answer correct':r.proof?'Answer and steps correct':
           'Answer correct, step check failed') : r.stop!=='eos' ? 'Context exhausted' :
           r.submitted ? 'Wrong submitted integer' : 'No valid submission';
-      const extra=r.continued?'Extra operation after correct total · ':'';
+      const label=patterns[r.continued?'continued':r.failure];
+      const extra=label?label+' · ':'';
       node('p', equations+extra+verdict+' · '+r.tokens+' tokens · '+r.stop, card)
         .className=(r.equations??r.correct)?'is-right':'is-wrong';
       node('pre', r.trace, card);
@@ -191,7 +197,10 @@
     if (longer) options.final='Different final answer verdicts';
     else Object.assign(options,{wrong:'Different outcomes · wrong integer',missing:'Different outcomes · no valid submission'});
     const flags=Object.entries(panel).filter(([,r])=>r.continued);
-    if (flags.length) options.continued='Extra operation after correct total · any policy';
+    for (const [key,label] of Object.entries(patterns)) {
+      if (Object.values(panel).some(r=>r.failures?.[key]) || (key==='continued' && flags.length))
+        options[key]=label+' · any policy';
+    }
     const note=get('continued');
     note.hidden=!flags.length;
     note.textContent=flags.length?'Post hoc check across all policies. Correct equations followed by another operation and a wrong integer appeared in '+

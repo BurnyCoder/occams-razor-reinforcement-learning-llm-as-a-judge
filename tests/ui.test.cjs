@@ -119,12 +119,14 @@ test('seed selection changes the paired filters without changing the registered 
   const score={correct:1,n:2,ci:[.09,.91],tokens:8,proof:1,submitted:2};
   const row=(question,correct)=>({question,target:'1',trace:question,correct,proof:correct,submitted:true,tokens:8,stop:'eos'});
   const left=[row('A',1),row('B',0)], right=[row('A',0),row('B',1)];
+  const omitted={...right[0],failure:'omitted'};
   const descriptive={wins:1,losses:1,difference:0,
     discordant:{wins_wrong:1,wins_missing:0,losses_wrong:1,losses_missing:0,wins_loose:0,losses_loose:0}};
   const data={primary:['occam','prompt_ordinary'], training:{},
     names:{occam:'Occam',prompt_ordinary:'Unchanged',steps:'Step bonus',occam_29:'Occam 29',accuracy_29:'Correctness 29'},
-    panels:{test:{occam:score,prompt_ordinary:score,steps:score,occam_29:score,accuracy_29:score},transfer:{}},
-    examples:{test:{occam:left,prompt_ordinary:right,steps:right,occam_29:right,accuracy_29:left},transfer:{}},
+    panels:{test:{occam:score,prompt_ordinary:score,steps:score,
+      occam_29:{...score,failures:{omitted:1}},accuracy_29:score},transfer:{}},
+    examples:{test:{occam:left,prompt_ordinary:right,steps:right,occam_29:[omitted,right[1]],accuracy_29:left},transfer:{}},
     comparisons:{test:{prompt_ordinary:{...descriptive,p:1,ci:[-1,1]}},transfer:{}},
     extra_pairs:{test:{occam:{steps:descriptive},occam_29:{accuracy_29:descriptive}}}};
   const state=await page({runs:[],evaluations:[],examples:[]});
@@ -137,6 +139,10 @@ test('seed selection changes the paired filters without changing the registered 
   assert.match(get('summary').text,/5 evaluated policies/);
   assert.match(get('contrast').text,/primary comparison/);
   assert.match(get('against').text,/Step bonus/);
+  assert.match(get('outcome').text,/Omitted one term/);
+  get('outcome').value='omitted';get('outcome').events.change();
+  assert.equal(get('question').children.length,1);
+  assert.match(get('pair').children[0].text,/Occam 29.*Omitted one term/);
   get('reference').value='occam_29';get('reference').events.change();
   assert.equal(get('against').value,'accuracy_29');
   assert.equal(get('against').children.length,1);
