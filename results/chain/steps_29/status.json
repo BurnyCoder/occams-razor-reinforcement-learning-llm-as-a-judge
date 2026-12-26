@@ -1,0 +1,21 @@
+{
+  "name": "chain-steps-seed29",
+  "arm": "steps",
+  "seed": 29,
+  "pilot": false,
+  "steps": 64,
+  "judge_qualified": false,
+  "waiver_permitted": true,
+  "exploratory_judge_override": true,
+  "target_steps": 64,
+  "complete": true,
+  "seconds": 341.10513210800127,
+  "changed_parameter_tensors": 192,
+  "git_commit": "6e0d917c6b2f86d2545888d51346d52b5f420202",
+  "fingerprint": "0ec127e423ce49a183853677ae86ee78c9c08e7d3824990e0019557a58b84a62",
+  "study": "chain",
+  "minimum_free_mib": 5730,
+  "initialization": "9d45a6ed01332827c07f13c5a5764551835038a40fbe7a25f8fadb632f298fb1",
+  "adapter_hash": "c83a6f52b33ea97b97b0775015711d9b6b31248633ed764b2554aefaddbbcafb",
+  "optimization": true
+}
