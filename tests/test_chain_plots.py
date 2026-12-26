@@ -36,3 +36,30 @@ def test_plots_allow_ties_and_single_comparison(tmp_path):
         output = chart(plt, data, tmp_path)
         assert output.read_bytes().startswith(b"\x89PNG")
     assert not plt.get_fignums()
+
+
+def test_share_figures_preserve_order_and_missing_evaluations(tmp_path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from PIL import Image
+    from occam_rl.chain.graphics import group_type, share_figures
+
+    kinds = [dict(correct_spread=False,bonus_spread=0),dict(correct_spread=False,bonus_spread=.2),
+             dict(correct_spread=True,bonus_spread=.2)]
+    assert [group_type(g) for g in kinds] == [0,1,2]
+    arms = ["occam","prompt_ordinary","accuracy"]
+    score = {"n":10,"correct":8,"equations":7}
+    pair = {"wins":2,"losses":1,"difference":.1,"p":1,"ci":[0,.3]}
+    results = {a:score for a in arms}
+    run = dict(status=dict(seed=17,steps=3,seconds=180), groups=kinds, among_eligible=0,
+               step_replay=dict(changed=1,invalid_only=1,valid_only=0,mixed=0))
+    data = {"training":{"occam":run}, "names":{a:a for a in [*arms,"steps","long_occam"]},
+            "primary":["pilot",*arms], "draw_arms":["occam","steps"], "long_arms":["long_occam","occam"],
+            "panels":{"test":results,"transfer":results,"sampled":{},"long_test":{"long_occam":score}},
+            "comparisons":{"test":{"accuracy":pair | {"adjusted":1},"prompt_ordinary":pair}},
+            "sensitivity":{}}
+    files = share_figures(plt, data, tmp_path)
+    with Image.open(files[0]) as social, Image.open(files[1]) as poster:
+        assert social.size == (1600,900) and poster.size == (2400,3300)
+    assert not plt.get_fignums()
