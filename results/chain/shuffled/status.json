@@ -1,0 +1,21 @@
+{
+  "name": "chain-shuffled-seed17",
+  "arm": "shuffled",
+  "seed": 17,
+  "pilot": false,
+  "steps": 64,
+  "judge_qualified": false,
+  "waiver_permitted": true,
+  "exploratory_judge_override": true,
+  "target_steps": 64,
+  "complete": true,
+  "seconds": 3308.130596046998,
+  "changed_parameter_tensors": 192,
+  "git_commit": "93e7af528d19a91d86ee6dc9aaec63896012e08d",
+  "fingerprint": "9c82ea51e1437536090aca38ceabebd3a55022b366bc982fa2b9f0fcc7158d5e",
+  "study": "chain",
+  "minimum_free_mib": 4126,
+  "initialization": "f95fe10573d8a58bde84153c86c46bf06addf6e306359479c4c9d7e236fef4c4",
+  "adapter_hash": "62d94ee07d732406166eea8a2a0c0d55d2139050f8e6b5d48b5c50d5fcd0bc6b",
+  "optimization": true
+}
