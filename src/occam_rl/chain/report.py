@@ -66,7 +66,9 @@ def write_rows(path, rows):
 
 def collect(cfg, arm):
     """Export only completed, identity-checked phases, never live partial batches."""
+    from .evidence import replay
     run, target = directory(arm), RESULTS / arm
+    verified = replay(cfg, arm)
     target.mkdir(parents=True, exist_ok=True)
     if arm not in PROMPT_ARMS:
         status = read_json(run / "status.json")
@@ -95,6 +97,7 @@ def collect(cfg, arm):
             raise ValueError("Evaluation changed after completion")
         write_rows(target / f"{split}.jsonl", rows)
         shutil.copyfile(path, target / f"{split}.json")
+    write_json(target / "replay.json", verified)
 
 
 def panel(cfg, arm, split):
