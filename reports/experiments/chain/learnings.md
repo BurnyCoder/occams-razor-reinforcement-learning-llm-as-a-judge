@@ -25,6 +25,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Token length | 227 | 3 | 2 | 6 | 6 |
 | Formal length | 235 | 0 | 0 | 0 | 0 |
 | Shuffled | 229 | 0 | 0 | 0 | 0 |
+| Step bonus | 230 | 0 | 0 | 0 | 0 |
 
 ### When did training samples first differ?
 
@@ -34,6 +35,8 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Occam | Token length | 202/256 | 3 | None | 1.518e-05 / 1.555e-05 |
 | Occam | Formal length | 207/256 | 2 | None | 1.518e-05 / 1.555e-05 |
 | Occam | Shuffled | 229/256 | 24 | None | 1.518e-05 / 1.52e-05 |
+| Occam | Step bonus | 234/256 | 3 | 2 | 1.518e-05 / 1.517e-05 |
+| Correctness | Step bonus | 213/256 | 2 | None | 1.506e-05 / 1.517e-05 |
 
 Post hoc diagnostic. Rows match initial adapter tensors, seed, questions and sample positions. Same text counts all identical completions. Group numbers start at one. Prior credit change gives the first group with different centered rewards among consecutive identical groups at the start. A constant reward offset cancels. Once any text differs we stop this credit comparison. The first gradient norms include the reference penalty. Matching the seed does not guarantee identical updates. An early difference cannot be explained by a later bonus.
 
@@ -151,4 +154,27 @@ To calculate $31 + 82 + 95 + 63$ from left to right, we perform each addition st
     This gives: $208 + 63 = 271$
 
 <answer>271</answer><|im_end|>
+~~~
+
+### Step bonus · training update 47
+
+Both answers to `77 - 98 + 67 - 17` returned `29`. This is the first pair of correct responses with different rewards in the same group.
+
+Reward 1 · step check failed
+
+~~~text
+$77 = 77$
+$77 - 98 = -21$
+$-21 + 67 = 46$
+$46 - 17 = 29$
+<answer>29</answer><|im_end|>
+~~~
+
+Reward 1.2 · steps verified
+
+~~~text
+$77 - 98 = -21$
+$-21 + 67 = 46$
+$46 - 17 = 29$
+<answer>29</answer><|im_end|>
 ~~~

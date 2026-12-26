@@ -1,0 +1,28 @@
+---
+base_model: Qwen/Qwen3.5-0.8B
+library_name: peft
+license: apache-2.0
+tags:
+- reinforcement-learning
+- lora
+---
+# Chain Sum · Step bonus
+
+Exploratory seed 17 adapter. Step bonus completed 64 updates in 6.7 training minutes. Minimum sampled free GPU memory was 4426 MiB. No samples were judged. Of 9 groups with both a success and a strict failure, 7 included a wrong tagged integer alongside a correct one. 252/256 responses had a valid submission and 233/256 ended with the right last integer under the loose diagnostic. [Protocol](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md) · [All comparisons](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/experiments/chain/experiment.md)
+
+| Training | Correct | Bonus paid | Varying reward | Bonus varies | Among correct | Grad > 0 | Changed tensors |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Step bonus | 231/256 | 230/256 | 10/64 | 10/64 | 1/64 | 64/64 | 192 |
+
+## First training example
+
+Input: 21 + 35 + 70 - 58
+
+Reference: 68
+
+~~~text
+$21 + 35 = 56$
+$56 + 70 = 126$
+$126 - 58 = 68$
+<answer>68</answer><|im_end|>
+~~~
