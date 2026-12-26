@@ -25,12 +25,37 @@ def test_closed_open_utc_intervals_and_gaps(tmp_path):
 
 
 @pytest.mark.parametrize("line", ["2026/12/26 01:00:05.000, 30, 4000, 4000, 32.5,",
+                                  "2026/12/26 01:00:05.000, typo, 4000, 4000, 32.5, 53",
+                                  "2026/12/26 01:00:05.000, [Unknown Error], -1, 4000, 32.5, 53",
                                   "2026/12/26 01:00:05.000, 110, 4000, 4000, 32.5, 53"])
 def test_reject_incomplete_or_impossible_readings(tmp_path, line):
     log = tmp_path / "device.csv"
     log.write_text(HEADER + line + "\n")
     with pytest.raises(ValueError):
         device_samples(log, [])
+
+
+def test_missing_wsl_utilization_never_counts_as_idle_or_discards_vram(tmp_path):
+    """Keep unknown driver results in the CSV and leave their utilization unestimated."""
+    log = tmp_path / "device.csv"
+    raw = HEADER + ("2026/12/26 01:00:00.000, [Unknown Error], 4000, 4000, 11, 42\n"
+                    "2026/12/26 01:00:05.000, 20, 2000, 6000, 15, 43\n"
+                    "2026/12/26 01:00:10.000, 80, 2000, 6000, 17, 44\n"
+                    "2026/12/26 01:00:15.000, [Unknown Error], 3000, 5000, 13, 45\n")
+    log.write_text(raw)
+    phases = [dict(started=f"2026-12-26T01:00:{a:02d}Z", finished=f"2026-12-26T01:00:{b:02d}Z",
+                   phase="sample", arm=arm, seconds=b-a, cpu_seconds=1, peak_process_mib=256)
+              for a, b, arm in [(0, 10, "a"), (10, 15, "b"), (15, 20, "c")]]
+    device_samples(log, phases)
+    first, _, last = [p["device"] for p in phases]
+    assert first["n"] == 2 and first["utilization_n"] == 1 and first["utilization"] == 20
+    assert first["peak_used_mib"] == 4000 and first["mean_watts"] == 13
+    assert last["utilization_n"] == 0 and last["utilization"] is None
+    plan = {"sample": {"a", "b", "c"}}
+    compute = phase_totals(phases, plan)["compute"]
+    assert "50.0%" in compute and "2/4" in compute
+    assert "unavailable" in phase_totals(phases[-1:], plan)["compute"]
+    assert log.read_text() == raw
 
 
 def test_retried_evaluation_separates_attempts_and_idle_time(tmp_path):

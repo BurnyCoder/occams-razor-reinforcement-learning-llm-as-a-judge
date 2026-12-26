@@ -179897,6 +179897,7 @@
       "minimum_free_mib": 3848,
       "device": {
         "n": 147,
+        "utilization_n": 147,
         "utilization": 7.190476190476191,
         "peak_used_mib": 4044,
         "mean_watts": 12.822244897959184,
@@ -179915,6 +179916,7 @@
       "minimum_free_mib": 4124,
       "device": {
         "n": 762,
+        "utilization_n": 762,
         "utilization": 8.757217847769029,
         "peak_used_mib": 3768,
         "mean_watts": 17.237309711286088,
@@ -179933,6 +179935,7 @@
       "minimum_free_mib": 5696,
       "device": {
         "n": 30,
+        "utilization_n": 30,
         "utilization": 16.666666666666668,
         "peak_used_mib": 2196,
         "mean_watts": 17.18766666666667,
@@ -179951,6 +179954,7 @@
       "minimum_free_mib": 5494,
       "device": {
         "n": 116,
+        "utilization_n": 116,
         "utilization": 7.818965517241379,
         "peak_used_mib": 2398,
         "mean_watts": 11.693275862068965,
@@ -179969,6 +179973,7 @@
       "minimum_free_mib": 5706,
       "device": {
         "n": 27,
+        "utilization_n": 27,
         "utilization": 17.85185185185185,
         "peak_used_mib": 2186,
         "mean_watts": 21.208148148148148,
@@ -179990,6 +179995,7 @@
       "changed": 0,
       "device": {
         "n": 51,
+        "utilization_n": 51,
         "utilization": 7.764705882352941,
         "peak_used_mib": 3936,
         "mean_watts": 9.431960784313725,
@@ -180011,6 +180017,7 @@
       "changed": 0,
       "device": {
         "n": 21,
+        "utilization_n": 21,
         "utilization": 0.19047619047619047,
         "peak_used_mib": 3907,
         "mean_watts": 4.563809523809524,
@@ -180029,6 +180036,7 @@
       "minimum_free_mib": 5674,
       "device": {
         "n": 26,
+        "utilization_n": 26,
         "utilization": 23.03846153846154,
         "peak_used_mib": 2218,
         "mean_watts": 19.77423076923077,
@@ -180047,6 +180055,7 @@
       "minimum_free_mib": 5194,
       "device": {
         "n": 27,
+        "utilization_n": 27,
         "utilization": 21.185185185185187,
         "peak_used_mib": 2698,
         "mean_watts": 23.456666666666667,
@@ -180065,6 +180074,7 @@
       "minimum_free_mib": 5738,
       "device": {
         "n": 81,
+        "utilization_n": 81,
         "utilization": 14.320987654320987,
         "peak_used_mib": 2154,
         "mean_watts": 20.6279012345679,
@@ -180083,6 +180093,7 @@
       "minimum_free_mib": 5652,
       "device": {
         "n": 25,
+        "utilization_n": 25,
         "utilization": 17.72,
         "peak_used_mib": 2240,
         "mean_watts": 20.2892,
@@ -180098,7 +180109,16 @@
       "seconds": 1351.712632703995,
       "peak_process_mib": 3339.3046875,
       "cpu_seconds": 819.0486420000001,
-      "minimum_free_mib": 3965
+      "minimum_free_mib": 3965,
+      "device": {
+        "n": 23,
+        "utilization_n": 23,
+        "utilization": 15.782608695652174,
+        "peak_used_mib": 3927,
+        "mean_watts": 10.912608695652175,
+        "max_c": 58,
+        "max_gap_seconds": 1026.314
+      }
     },
     {
       "arm": "token",
@@ -180111,6 +180131,7 @@
       "minimum_free_mib": 4084,
       "device": {
         "n": 774,
+        "utilization_n": 774,
         "utilization": 8.983204134366925,
         "peak_used_mib": 3808,
         "mean_watts": 17.409457364341087,
@@ -180132,6 +180153,7 @@
       "changed": 0,
       "device": {
         "n": 33,
+        "utilization_n": 33,
         "utilization": 18.87878787878788,
         "peak_used_mib": 3828,
         "mean_watts": 16.62787878787879,
@@ -180153,6 +180175,7 @@
       "changed": 0,
       "device": {
         "n": 30,
+        "utilization_n": 30,
         "utilization": 5,
         "peak_used_mib": 3868,
         "mean_watts": 7.461333333333333,
@@ -180174,6 +180197,7 @@
       "changed": 0,
       "device": {
         "n": 20,
+        "utilization_n": 20,
         "utilization": 5.6,
         "peak_used_mib": 3868,
         "mean_watts": 8.8405,
@@ -180192,6 +180216,7 @@
       "minimum_free_mib": 4106,
       "device": {
         "n": 702,
+        "utilization_n": 702,
         "utilization": 8.346153846153847,
         "peak_used_mib": 3786,
         "mean_watts": 16.20405982905983,
@@ -180210,6 +180235,7 @@
       "minimum_free_mib": 5578,
       "device": {
         "n": 30,
+        "utilization_n": 30,
         "utilization": 15.266666666666667,
         "peak_used_mib": 2314,
         "mean_watts": 17.923666666666666,
@@ -180228,6 +180254,7 @@
       "minimum_free_mib": 4126,
       "device": {
         "n": 639,
+        "utilization_n": 639,
         "utilization": 7.998435054773083,
         "peak_used_mib": 3766,
         "mean_watts": 15.937871674491392,
@@ -180246,6 +180273,7 @@
       "minimum_free_mib": 5652,
       "device": {
         "n": 30,
+        "utilization_n": 30,
         "utilization": 10.733333333333333,
         "peak_used_mib": 2240,
         "mean_watts": 16.24266666666667,
@@ -180264,6 +180292,7 @@
       "minimum_free_mib": 4426,
       "device": {
         "n": 84,
+        "utilization_n": 84,
         "utilization": 12.916666666666666,
         "peak_used_mib": 3466,
         "mean_watts": 17.36154761904762,
@@ -180282,6 +180311,7 @@
       "minimum_free_mib": 5652,
       "device": {
         "n": 28,
+        "utilization_n": 28,
         "utilization": 4.464285714285714,
         "peak_used_mib": 2240,
         "mean_watts": 15.724642857142857,
@@ -180297,7 +180327,16 @@
       "seconds": 727.6807181959957,
       "peak_process_mib": 3341.7265625,
       "cpu_seconds": 394.04220899999996,
-      "minimum_free_mib": 5588
+      "minimum_free_mib": 5588,
+      "device": {
+        "n": 16,
+        "utilization_n": 14,
+        "utilization": 0.14285714285714285,
+        "peak_used_mib": 2304,
+        "mean_watts": 5.080625,
+        "max_c": 41,
+        "max_gap_seconds": 655.932
+      }
     },
     {
       "arm": "occam_29",
@@ -180310,6 +180349,7 @@
       "minimum_free_mib": 4122,
       "device": {
         "n": 442,
+        "utilization_n": 442,
         "utilization": 8.441176470588236,
         "peak_used_mib": 3770,
         "mean_watts": 13.851945701357467,
@@ -180328,6 +180368,7 @@
       "minimum_free_mib": 5578,
       "device": {
         "n": 31,
+        "utilization_n": 31,
         "utilization": 10.03225806451613,
         "peak_used_mib": 2314,
         "mean_watts": 15.231935483870968,
@@ -180346,6 +180387,7 @@
       "minimum_free_mib": 5730,
       "device": {
         "n": 72,
+        "utilization_n": 72,
         "utilization": 6.625,
         "peak_used_mib": 2162,
         "mean_watts": 11.086388888888889,
@@ -180367,6 +180409,7 @@
       "changed": 0,
       "device": {
         "n": 18,
+        "utilization_n": 18,
         "utilization": 3.611111111111111,
         "peak_used_mib": 2240,
         "mean_watts": 5.657222222222222,
@@ -180388,6 +180431,7 @@
       "changed": 0,
       "device": {
         "n": 27,
+        "utilization_n": 27,
         "utilization": 3.259259259259259,
         "peak_used_mib": 2240,
         "mean_watts": 15.924444444444445,
@@ -180406,6 +180450,7 @@
       "minimum_free_mib": 5730,
       "device": {
         "n": 69,
+        "utilization_n": 69,
         "utilization": 7.2898550724637685,
         "peak_used_mib": 2162,
         "mean_watts": 11.24231884057971,
@@ -180424,6 +180469,7 @@
       "minimum_free_mib": 5578,
       "device": {
         "n": 30,
+        "utilization_n": 30,
         "utilization": 0.8,
         "peak_used_mib": 2314,
         "mean_watts": 13.453333333333333,
@@ -180442,6 +180488,7 @@
       "minimum_free_mib": 3719,
       "device": {
         "n": 536,
+        "utilization_n": 536,
         "utilization": 8.666044776119403,
         "peak_used_mib": 4117,
         "mean_watts": 16.352481343283582,
@@ -180460,6 +180507,7 @@
       "minimum_free_mib": 5534,
       "device": {
         "n": 32,
+        "utilization_n": 32,
         "utilization": 14.8125,
         "peak_used_mib": 2358,
         "mean_watts": 15.2890625,
@@ -180478,6 +180526,7 @@
       "minimum_free_mib": 5613,
       "device": {
         "n": 65,
+        "utilization_n": 65,
         "utilization": 8.830769230769231,
         "peak_used_mib": 2270,
         "mean_watts": 13.766,
@@ -180496,6 +180545,7 @@
       "minimum_free_mib": 5535,
       "device": {
         "n": 27,
+        "utilization_n": 27,
         "utilization": 12.925925925925926,
         "peak_used_mib": 2356,
         "mean_watts": 17.39185185185185,
@@ -180514,6 +180564,7 @@
       "minimum_free_mib": 5615,
       "device": {
         "n": 63,
+        "utilization_n": 63,
         "utilization": 10.222222222222221,
         "peak_used_mib": 2276,
         "mean_watts": 14.975714285714286,
@@ -180532,6 +180583,7 @@
       "minimum_free_mib": 5461,
       "device": {
         "n": 29,
+        "utilization_n": 29,
         "utilization": 2.310344827586207,
         "peak_used_mib": 2431,
         "mean_watts": 11.240344827586206,
@@ -180767,7 +180819,7 @@
   },
   "progress": {
     "status": "32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.",
-    "compute": "Successful phases used 8.49 wall hours and 7.75 CPU hours (0.91 cores on average). Peak process RAM was 11.76 GiB. Across 30/32 phases with device samples, mean reported GPU utilization was 8.9% and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.",
+    "compute": "Successful phases used 8.49 wall hours and 7.75 CPU hours (0.91 cores on average). Peak process RAM was 11.76 GiB. Across 32/32 phases with device samples, mean reported GPU utilization was 8.9% (5029/5031 readings available) and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.",
     "stages": "Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 4/4 · Eight-term training 0/3 · Eight-term evaluations 0/9",
     "last": "Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question.",
     "next": "Next outstanding phase — Occam (8 terms), training."

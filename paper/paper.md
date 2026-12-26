@@ -421,7 +421,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Correctness | 198 | 1 | 0 | 110 | 13 | 7 | 67 |
 | Step bonus | 120 | 0 | 0 | 103 | 0 | 1 | 16 |
 
-Successful phases used 8.49 wall hours and 7.75 CPU hours (0.91 cores on average). Peak process RAM was 11.76 GiB. Across 30/32 phases with device samples, mean reported GPU utilization was 8.9% and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
+Successful phases used 8.49 wall hours and 7.75 CPU hours (0.91 cores on average). Peak process RAM was 11.76 GiB. Across 32/32 phases with device samples, mean reported GPU utilization was 8.9% (5029/5031 readings available) and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 

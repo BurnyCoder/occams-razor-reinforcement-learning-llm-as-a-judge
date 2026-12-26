@@ -33,10 +33,14 @@ def phase_totals(rows, plan):
     # A short evaluation with few observations should contribute fewer samples than a long run.
     devices = [r["device"] for r in complete if r.get("device")]
     if devices:
-        busy = sum(d["n"]*d["utilization"] for d in devices) / sum(d["n"] for d in devices)
+        # An unsupported utilization query can still return valid memory measurements.
+        readings = [(d.get("utilization_n", d["n"]), d["utilization"]) for d in devices]
+        valid = sum(n for n, _ in readings)
+        total = sum(d["n"] for d in devices)
+        mean = (f"{sum(n*value for n, value in readings if n)/valid:.1f}%" if valid else "unavailable")
         used = max(d["peak_used_mib"] for d in devices)
         compute += (f" Across {len(devices)}/{done} phases with device samples, mean reported GPU utilization was "
-                    f"{busy:.1f}% and peak observed VRAM was {used/1024:.2f} GiB. "
+                    f"{mean} ({valid}/{total} readings available) and peak observed VRAM was {used/1024:.2f} GiB. "
                     "WSL telemetry has limited support. Readings include other applications and may miss peaks.")
     return dict(status=status, compute=compute)
 
@@ -108,17 +112,22 @@ def device_samples(path, phases):
             raise ValueError("Unexpected device log format")
         for stamp, busy, used, free, power, temp in rows:
             when = datetime.strptime(stamp, "%Y/%m/%d %H:%M:%S.%f").replace(tzinfo=timezone.utc)
-            if (not 0 <= int(busy) <= 100 or min(int(used), int(free)) < 0
+            # Only the literal WSL driver error observed in the CSV is missing data.
+            # https://docs.nvidia.com/cuda/wsl-user-guide/#features-not-yet-supported
+            utilization = None if busy == "[Unknown Error]" else int(busy)
+            if ((utilization is not None and not 0 <= utilization <= 100) or min(int(used), int(free)) < 0
                     or not math.isfinite(float(power)) or float(power) < 0):
                 raise ValueError(f"Invalid device reading at {stamp}")
-            samples.append((when, int(busy), int(used), float(power), int(temp)))
+            samples.append((when, utilization, int(used), float(power), int(temp)))
     for phase in phases:
         start, end = (datetime.fromisoformat(phase[k]) for k in ("started", "finished"))
-        matched = sorted(s for s in samples if start <= s[0] < end)
+        matched = sorted((s for s in samples if start <= s[0] < end), key=lambda s: s[0])
         if not matched:
             continue
         times, busy, used, watts, temperature = zip(*matched)
+        observed = [value for value in busy if value is not None]
         gaps = [(b-a).total_seconds() for a, b in zip([start, *times], [*times, end])]
-        phase["device"] = dict(n=len(times), utilization=statistics.mean(busy),
+        phase["device"] = dict(n=len(times), utilization_n=len(observed),
+                               utilization=statistics.mean(observed) if observed else None,
                                peak_used_mib=max(used), mean_watts=statistics.mean(watts),
                                max_c=max(temperature), max_gap_seconds=max(gaps))
