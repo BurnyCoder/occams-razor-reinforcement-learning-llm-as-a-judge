@@ -64,6 +64,30 @@ def test_seed_rows_do_not_pool_repeated_questions():
     assert "accuracy" not in data["29"] and "43" not in data
 
 
+def test_seed_disagreements_match_order_and_control_without_extra_p_values():
+    from occam_rl.chain.report import extra_pairs
+
+    def answers(outcomes):
+        return [dict(task_id=str(i), trace=str(value), correct=int(value == 1),
+                     submitted=value is not None, last_integer=int(value != 0))
+                for i, value in enumerate(outcomes)]
+    data = dict(occam=answers([1, 0, 1]), prompt_ordinary=answers([1, 1, 1]),
+                steps=answers([0, 1, 0]), accuracy=answers([0, 1, 0]),
+                occam_29=answers([None, 1, 1]), accuracy_29=answers([1, 0, 1]))
+    pairs = extra_pairs(data)
+    assert set(pairs["occam"]) == {"steps"}
+    assert set(pairs["occam_29"]) == {"prompt_ordinary", "accuracy_29"}
+    assert "occam_43" not in pairs
+    pair = pairs["occam_29"]["accuracy_29"]
+    assert set(pair) == {"wins", "losses", "difference", "discordant"}
+    assert pair["wins"] == pair["losses"] == 1 and pair["difference"] == 0
+    assert pair["discordant"]["wins_wrong"] == 1
+    assert pair["discordant"]["losses_missing"] == pair["discordant"]["losses_loose"] == 1
+    assert pairs["occam"]["steps"]["difference"] == pytest.approx(1/3)
+    with pytest.raises(ValueError, match="Mismatched item order"):
+        extra_pairs(data | {"accuracy_29": data["accuracy_29"][::-1]})
+
+
 def test_training_pair_does_not_attribute_divergence_to_later_reward_changes():
     from occam_rl.chain.analysis import trajectory
 

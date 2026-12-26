@@ -115,6 +115,43 @@ test('descriptive seed rows stay out of the primary table',async()=>{
   assert.equal(get('extension').hidden,false);
 });
 
+test('seed selection changes the paired filters without changing the registered table',async()=>{
+  const score={correct:1,n:2,ci:[.09,.91],tokens:8,proof:1,submitted:2};
+  const row=(question,correct)=>({question,target:'1',trace:question,correct,proof:correct,submitted:true,tokens:8,stop:'eos'});
+  const left=[row('A',1),row('B',0)], right=[row('A',0),row('B',1)];
+  const descriptive={wins:1,losses:1,difference:0,
+    discordant:{wins_wrong:1,wins_missing:0,losses_wrong:1,losses_missing:0,wins_loose:0,losses_loose:0}};
+  const data={primary:['occam','prompt_ordinary'], training:{},
+    names:{occam:'Occam',prompt_ordinary:'Unchanged',steps:'Step bonus',occam_29:'Occam 29',accuracy_29:'Correctness 29'},
+    panels:{test:{occam:score,prompt_ordinary:score,steps:score,occam_29:score,accuracy_29:score},transfer:{}},
+    examples:{test:{occam:left,prompt_ordinary:right,steps:right,occam_29:right,accuracy_29:left},transfer:{}},
+    comparisons:{test:{prompt_ordinary:{...descriptive,p:1,ci:[-1,1]}},transfer:{}},
+    extra_pairs:{test:{occam:{steps:descriptive},occam_29:{accuracy_29:descriptive}}}};
+  const state=await page({runs:[],evaluations:[],examples:[]});
+  const get=id=>state.get('chain-'+id);
+  for(const id of ['question','against','outcome','split','reference']) get(id).tag='select';
+  get('split').value='test';
+  state.context.fetch=async()=>({ok:true,json:async()=>data});
+  vm.runInContext(readFileSync('site/chain.js','utf8'),state.context);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.match(get('summary').text,/5 evaluated policies/);
+  assert.match(get('contrast').text,/primary comparison/);
+  assert.match(get('against').text,/Step bonus/);
+  get('reference').value='occam_29';get('reference').events.change();
+  assert.equal(get('against').value,'accuracy_29');
+  assert.equal(get('against').children.length,1);
+  assert.match(get('contrast').text,/Occam 29 versus Correctness 29.*1 win.*1 loss.*[Dd]escriptive/);
+  assert.doesNotMatch(get('contrast').text,/p =|interval|undefined|NaN/);
+  get('outcome').value='win';get('outcome').events.change();
+  assert.match(get('oracle').text,/^B/);
+  assert.match(get('pair').children[0].text,/Occam 29/);
+  assert.match(get('pair').children[1].text,/Correctness 29/);
+  assert.equal(get('rows').children.length,2);
+  get('split').value='transfer';get('split').events.change();
+  assert.equal(get('reference-label').hidden,true);
+  assert.equal(get('contrast').text,'');
+});
+
 test('one-draw comparisons use the separate panel and paired batch uncertainty',async()=>{
   const score={correct:1,n:1,ci:[.21,1],tokens:8,proof:1,submitted:1};
   const row={question:'A',target:'1',trace:'<answer>1</answer>',correct:1,proof:1,tokens:8,stop:'eos'};
