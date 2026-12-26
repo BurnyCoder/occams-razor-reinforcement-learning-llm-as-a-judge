@@ -4,7 +4,13 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 
 [Group counts and examples](experiment.md) · [Interpretation](../../reviews/2026-12-26-chain-signal.md) · [Design and limitations](../../reviews/2026-12-26-chain-design.md)
 
+### When did training samples first differ?
 
+| Reference | Comparison | Same text | First different group | Prior credit change | First gradient norms |
+|---|---|---:|---:|---:|---:|
+| Occam | Correctness | 211/256 | 2 | None | 1.518e-05 / 1.506e-05 |
+
+Post hoc diagnostic. Rows match initial adapter tensors, seed, questions and sample positions. Same text counts all identical completions. Group numbers start at one. Prior credit change gives the first group with different centered rewards among consecutive identical groups at the start. A constant reward offset cancels. Once any text differs we stop this credit comparison. The first gradient norms include the reference penalty. Matching the seed does not guarantee identical updates. An early difference cannot be explained by a later bonus.
 
 ### Pilot · training update 1
 
