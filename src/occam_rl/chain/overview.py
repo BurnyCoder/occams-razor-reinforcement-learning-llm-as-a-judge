@@ -3,15 +3,13 @@
 from ..schema import PROMPT_ARMS
 
 
-def overview(data):
-    """Keep the original baseline visible even when the new comparison is more favorable."""
+def overview_rows(data):
+    """Use one source for the poster, paper and comparison table."""
     earlier = [arm for arm in data["primary"] if arm != "pilot"] + ["steps"]
     longer = data["long_arms"]
     columns = [("test", earlier, "correct"), ("transfer", earlier, "correct"),
                ("sampled", data["draw_arms"], "correct"), ("long_test", longer, "correct"),
                ("long_test", longer, "equations")]
-    lines = ["| Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |",
-             "|---|---:|---:|---:|---:|---:|---:|"]
     for arm in dict.fromkeys(earlier + longer):
         run = data["training"].get(arm)
         cost = ("—" if arm in PROMPT_ARMS else "Pending" if run is None
@@ -21,7 +19,14 @@ def overview(data):
             row = data["panels"][split].get(arm)
             values.append("—" if arm not in scheduled else "Pending" if not row
                           else f"{row[key]}/{row['n']}")
-        lines.append("| " + " | ".join(values) + " |")
+        yield values
+
+
+def overview(data):
+    """Keep the original baseline visible even when the new comparison is more favorable."""
+    lines = ["| Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |",
+             "|---|---:|---:|---:|---:|---:|---:|"]
+    lines.extend("| " + " | ".join(row) + " |" for row in overview_rows(data))
     return "\n".join(lines)
 
 
