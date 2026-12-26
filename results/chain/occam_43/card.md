@@ -14,15 +14,17 @@ Exploratory seed 43 adapter. Occam 43 completed 64 updates in 46.2 training minu
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam 43 | 240/256 | 190/256 | 12/64 | 10/64 | 0/64 | 64/64 | 192 |
 
-## First training example
+Four-term strict accuracy was 249/256.
 
-Input: 11 + 18 - 76 + 23
+## First held-out example
 
-Reference: -24
+Input: 51 - 11 + 37 + 14
+
+Reference: 91
 
 ~~~text
-$11 + 18 = 29$
-$29 - 76 = -47$
-$-47 + 23 = -24$
-<answer>-24</answer><|im_end|>
+$51 - 11 = 40$
+$40 + 37 = 77$
+$77 + 14 = 91$
+<answer>91</answer><|im_end|>
 ~~~
