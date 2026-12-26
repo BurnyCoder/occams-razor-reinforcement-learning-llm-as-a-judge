@@ -3,3 +3,38 @@
 The primary comparison with the unchanged policy is pending. The pilot passed the optimization check. Of 8 groups, the extra reward rescaled the correctness signal in 2 and distinguished correct answers in 1. Scores differed between eligible answers in 0/8 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 [Group counts and examples](experiment.md) · [Interpretation](../../reviews/2026-12-26-chain-signal.md) · [Design and limitations](../../reviews/2026-12-26-chain-design.md)
+
+### Pilot · training update 1
+
+Both answers to `24 + 29 - 66 + 98` returned `85`. This is the first pair of correct responses with different rewards in the same group.
+
+Reward 1.2 · steps verified, adequate
+
+~~~text
+$24 + 29 = 53$
+$53 - 66 = -13$
+$-13 + 98 = 85$
+<answer>85</answer><|im_end|>
+~~~
+
+Reward 1 · step check failed
+
+~~~text
+To solve the expression $24 + 29 - 66 + 98$ from left to right:
+
+1.  **First operation**: $24 + 29$
+    $24 + 29 = 53$
+    Equation: $24 + 29 = 53$
+
+2.  **Second operation**: $53 - 66$
+    $53 - 66 = -13$
+    Equation: $53 - 66 = -13$
+
+3.  **Third operation**: $-13 + 98$
+    $-13 + 98 = 85$
+    Equation: $-13 + 98 = 85$
+
+The final result is 85.
+
+<answer>85</answer><|im_end|>
+~~~

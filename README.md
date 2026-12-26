@@ -22,7 +22,7 @@ The primary comparison with the unchanged policy is pending. The pilot passed th
 
 ![Chain Sum training](site/figures/chain-training.png)
 
-[All paired results and examples](reports/experiments/chain/experiment.md) · [Raw records](results/chain)
+[All paired results and examples](reports/experiments/chain/experiment.md) · [What earned a bonus](reports/experiments/chain/learnings.md) · [Raw records](results/chain)
 
 <!-- CHAIN:END -->
 
