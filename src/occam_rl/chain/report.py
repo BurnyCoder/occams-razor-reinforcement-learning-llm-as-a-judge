@@ -13,7 +13,7 @@ from .analysis import length_check, step_counterfactual
 from .data import MANIFEST, manifest_path, messages, normalizers, tasks_for, score
 from .design import EXTRA, SEEDS, STREAMS, assignment, label_for, stream_for, training_split
 from .longer import LONG, ORDER, equation_effects
-from .resources import device_samples, phase_resources
+from .resources import compact_evaluation, device_samples, phase_resources
 from .sampling import ARMS, batch_interval, draw_settings, paired_draws
 from .study import directory
 from .validation import check_batch, check_group, bonus_sources
@@ -120,8 +120,7 @@ def collect(cfg, arm):
         events = read_jsonl(run / name)
         if not events or events[-1]["event"] != "phase_complete":
             raise ValueError("Evaluation process did not finish")
-        write_rows(target / name, [e for e in events if e["event"] in
-                   {"phase_start", "llm_prompt", "panel_finished", "gpu_peak", "phase_complete"}])
+        write_rows(target / name, compact_evaluation(events))
     for path in run.glob("eval-*/complete.json"):
         split = path.parent.name.removeprefix("eval-")
         rows = [r for f in sorted(path.parent.glob("batch-*.json")) for r in read_json(f)]

@@ -7,7 +7,23 @@ https://docs.nvidia.com/deploy/nvidia-smi/index.html#utilization
 import csv
 import math
 import statistics
+from collections import Counter
 from datetime import datetime, timezone
+
+
+def compact_evaluation(events):
+    """Keep enough evidence for retry accounting without duplicating whole panels."""
+    counts = Counter(e["task_id"] for e in events if e["event"] == "evaluation")
+    compact = []
+    for e in events:
+        if e["event"] in {"phase_start", "llm_prompt", "panel_finished", "gpu_peak", "phase_complete"}:
+            compact.append(e)
+        elif e["event"] == "phase_failed":
+            compact.append({k: v for k, v in e.items() if k != "traceback"})
+        elif e["event"] == "evaluation" and counts[e["task_id"]] > 1:
+            fields = ("time", "event", "task_id", "git_commit", "completion_ids")
+            compact.append({k: e[k] for k in fields if k in e})
+    return compact
 
 
 def phase_resources(arm, phase, events, training_free=None):

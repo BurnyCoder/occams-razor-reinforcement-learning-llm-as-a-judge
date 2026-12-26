@@ -2,7 +2,7 @@
 
 import pytest
 
-from occam_rl.chain.resources import device_samples, phase_resources
+from occam_rl.chain.resources import compact_evaluation, device_samples, phase_resources
 
 
 HEADER = "timestamp, utilization.gpu [%], memory.used [MiB], memory.free [MiB], power.draw [W], temperature.gpu\n"
@@ -46,7 +46,9 @@ def test_retried_evaluation_separates_attempts_and_idle_time(tmp_path):
               event("evaluation", 23, task_id="b", completion_ids=[3]),
               event("gpu_peak", 24, minimum_free_mib=4200, sampling_error=None),
               event("phase_complete", 25, phase="evaluate", seconds=4.8, cpu_seconds=3, peak_process_mib=99)]
-    failed, resumed = phase_resources("token", "evaluate", events)
+    compact = compact_evaluation(events)
+    assert compact == events
+    failed, resumed = phase_resources("token", "evaluate", compact)
     assert failed["failed"] and failed["elapsed_utc"] == 6 and "cpu_seconds" not in failed
     assert failed["minimum_free_mib"] == 4100 and failed["sampling_error"]
     assert resumed["started"] == events[5]["time"] and resumed["minimum_free_mib"] == 4200
@@ -59,3 +61,11 @@ def test_retried_evaluation_separates_attempts_and_idle_time(tmp_path):
     assert failed["device"]["utilization"] == 10 and resumed["device"]["utilization"] == 30
     with pytest.raises(ValueError, match="Incomplete phase"):
         phase_resources("token", "evaluate", events[:-1])
+
+
+def test_compact_log_keeps_repeated_token_ids_and_omits_tracebacks():
+    single = dict(event="evaluation", task_id="a", completion_ids=[9])
+    repeated = dict(event="evaluation", task_id="b", completion_ids=[1, 2])
+    aborted = dict(event="phase_failed", time="2026-12-26T01:00:06Z", traceback="local path")
+    compact = compact_evaluation([single, repeated, aborted, repeated])
+    assert compact == [repeated, dict(event="phase_failed", time=aborted["time"]), repeated]
