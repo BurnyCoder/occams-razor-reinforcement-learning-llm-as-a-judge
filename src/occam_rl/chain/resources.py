@@ -35,9 +35,9 @@ def phase_totals(rows, plan):
     if devices:
         busy = sum(d["n"]*d["utilization"] for d in devices) / sum(d["n"] for d in devices)
         used = max(d["peak_used_mib"] for d in devices)
-        compute += (f" Across {len(devices)}/{done} phases with device samples, mean GPU busy time was "
+        compute += (f" Across {len(devices)}/{done} phases with device samples, mean reported GPU utilization was "
                     f"{busy:.1f}% and peak observed VRAM was {used/1024:.2f} GiB. "
-                    "Readings include other applications and may miss peaks.")
+                    "WSL telemetry has limited support. Readings include other applications and may miss peaks.")
     return dict(status=status, compute=compute)
 
 
