@@ -167,3 +167,29 @@ def test_training_and_nested_judging_share_one_stream_but_have_local_minima(monk
     with gpu.MemoryMonitor(750, log, "next"):
         observe(1500)
     assert len(starts) == initial.call_count == 2
+
+
+def test_shared_driver_error_invalidates_both_scopes(monkeypatch):
+    """A missing reading must never become a valid per-request measurement."""
+    fail = Event()
+
+    def read():
+        if fail.is_set():
+            raise TimeoutError("driver stalled")
+        return 3000
+
+    @contextmanager
+    def reader():
+        yield read, 0.002
+
+    monkeypatch.setattr(gpu, "gpu_info", lambda: {"free_mib": 4000})
+    monkeypatch.setattr(gpu, "use_stream", lambda: True)
+    monkeypatch.setattr(gpu, "memory_reader", reader)
+    log = Mock()
+    with pytest.raises(RuntimeError, match="training.*driver stalled"):
+        with gpu.MemoryMonitor(750, log, "training") as outer:
+            with pytest.raises(RuntimeError, match="judge.*driver stalled"):
+                with gpu.MemoryMonitor(750, log, "judge"):
+                    fail.set()
+                    outer.worker.join(timeout=3)
+    assert [c.kwargs["sampling_error"] for c in log.emit.call_args_list] == ["driver stalled"]*2
