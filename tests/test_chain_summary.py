@@ -1,0 +1,39 @@
+"""Verify that the first table compares like with like and never fills in missing data."""
+
+from occam_rl.chain.overview import overview, highlights
+
+
+def example():
+    return {
+        "names":{"occam":"Occam", "accuracy":"Correctness", "prompt_ordinary":"Unchanged",
+                 "long_occam":"Occam (8 terms)", "steps":"Step bonus", "token":"Token length"},
+        "primary":["pilot", "occam", "prompt_ordinary", "accuracy", "token"],
+        "training":{"occam":{"status":{"seconds":120}}},
+        "panels":{"test":{"occam":dict(n=5, correct=4), "prompt_ordinary":dict(n=5, correct=5)},
+                  "transfer":{"occam":dict(n=4, correct=3)},
+                  "sampled":{"occam":dict(n=6, correct=2)},
+                  "long_test":{"long_occam":dict(n=3, correct=1, equations=2)}},
+        "comparisons":{"test":{}, "long_test":{}, "sampled":{}}, "sensitivity":{},
+        "draw_arms":["occam", "prompt_ordinary", "steps", "accuracy"],
+        "long_arms":["long_occam","occam","accuracy","steps","prompt_ordinary"]}
+
+
+def test_summary_identifies_missing_measurements_and_does_not_mix_endpoints():
+    data = example()
+    table = overview(data)
+    assert "| Occam | 2.0 | 4/5 | 3/4 | 2/6 | Pending | Pending |" in table
+    assert "| Unchanged | — | 5/5 | Pending | Pending | Pending | Pending |" in table
+    assert "| Token length | Pending | Pending | Pending | — | — | — |" in table
+    assert "| Occam (8 terms) | Pending | — | — | — | 1/3 | 2/3 |" in table
+    assert "pilot" not in table.lower()
+
+
+def test_summary_never_calls_an_advantage_over_a_trained_control_a_base_gain():
+    data = example()
+    test = data["comparisons"]["test"]
+    test["accuracy"] = dict(difference=.2, adjusted=.032, wins=1, losses=0)
+    test["prompt_ordinary"] = dict(difference=-.2, p=1, wins=0, losses=1)
+    assert "unchanged model solved every" in highlights(data)
+    assert "Correctness-only" in highlights(data)
+    data["sensitivity"] = {"17":{"accuracy":{"test":.2}}, "29":{"accuracy":{"test":-.1}}}
+    assert "1 of 2" in highlights(data)
