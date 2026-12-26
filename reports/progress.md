@@ -24,7 +24,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 | Concise | — | 256/256 | 63/64 | — | Pending | Pending |
 | Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
 | Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
-| Token length | 61.3 | Pending | Pending | — | — | — |
+| Token length | 61.3 | 255/256 | 62/64 | — | — | — |
 | Formal length | Pending | Pending | Pending | — | — | — |
 | Shuffled | Pending | Pending | Pending | — | — | — |
 | Step bonus | Pending | Pending | Pending | Pending | Pending | Pending |
@@ -49,7 +49,7 @@ Correctness completed 64 updates in 5.5 training minutes. Minimum sampled free G
 
 Token length completed 64 updates in 61.3 training minutes. Minimum sampled free GPU memory was 4084 MiB. 0 responses exhausted context. 16/70 judge calls were invalid, affecting 50/227 eligible candidate samples after reusing identical judgments within a question. Of 12 groups with both a success and a strict failure, 11 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 238/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 8/64 groups. Among eligible responses, the paid scores differed in 3/64 groups.
 
-6/16 initial runs complete, 10 remaining in that matrix. Completed training phases total 4. Policies evaluated on both panels total 5. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+7/16 initial runs complete, 9 remaining in that matrix. Completed training phases total 4. Policies evaluated on both panels total 6. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -64,8 +64,21 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Correctness train | 6.5 | 403.3 | 3719 | 5738 |
 | Correctness evaluate | 2.0 | 123.1 | 3337 | 5652 |
 | Token length train | 62.4 | 3877.2 | 11682 | 4084 |
+| Token length evaluate #1 (interrupted) | 4.5 UTC | — | — | 4064 |
+| Token length evaluate #2 (interrupted) | 3.9 UTC | — | — | 4248 |
+| Token length evaluate #3 | 3.1 | 155.1 | 3329 | 4024 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
+
+Interrupted rows show the UTC span of logged events. CPU time and peak RAM are unavailable for those attempts. Completed rows use a monotonic timer. Gaps between attempts are excluded. Only saved batches count toward accuracy.
+
+Token length evaluate #1 (interrupted) had a GPU sampling error. The minimum covers available readings only.
+
+Token length evaluate #2 (interrupted) had a GPU sampling error. The minimum covers available readings only.
+
+Token length evaluate #2 (interrupted) regenerated 8 answers. Token sequences differed from the previous attempt for 0.
+
+Token length evaluate #3 regenerated 8 answers. Token sequences differed from the previous attempt for 0.
 
 [Paired comparisons](experiments/chain/experiment.md)
 

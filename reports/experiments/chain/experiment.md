@@ -9,7 +9,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 | Concise | — | 256/256 | 63/64 | — | Pending | Pending |
 | Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
 | Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
-| Token length | 61.3 | Pending | Pending | — | — | — |
+| Token length | 61.3 | 255/256 | 62/64 | — | — | — |
 | Formal length | Pending | Pending | Pending | — | — | — |
 | Shuffled | Pending | Pending | Pending | — | — | — |
 | Step bonus | Pending | Pending | Pending | Pending | Pending | Pending |
@@ -28,7 +28,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Concise | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
 | Full rubric | 256/256 | 100.0% | 98.5% to 100.0% | 255/256 | 256/256 | 256/256 | 50.3 |
 | Correctness | 234/256 | 91.4% | 87.3% to 94.3% | 234/256 | 256/256 | 234/256 | 50.1 |
-| Token length | Pending | — | — | — | — | — | — |
+| Token length | 255/256 | 99.6% | 97.8% to 99.9% | 253/256 | 256/256 | 255/256 | 50.6 |
 | Formal length | Pending | — | — | — | — | — | — |
 | Shuffled | Pending | — | — | — | — | — | — |
 
@@ -38,6 +38,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Concise | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.625 |
 | Full rubric | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.625 |
 | Correctness | 22 | 4 | +7.0 | +3.5 to +10.9 | 0.000534 | 0.0032 |
+| Token length | 1 | 4 | -1.2 | -3.1 to +0.4 | 0.375 | 1 |
 
 | Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
 |---|---:|---:|---:|---:|---:|
@@ -45,6 +46,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Concise | 252/256 | 0 | 0 | 4 | 0 |
 | Full rubric | 251/256 | 0 | 0 | 4 | 0 |
 | Correctness | 230/256 | 22 | 0 | 4 | 0 |
+| Token length | 251/256 | 1 | 0 | 4 | 0 |
 
 ### Six terms · length transfer
 
@@ -55,7 +57,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Concise | 63/64 | 98.4% | 91.7% to 99.7% | 62/64 | 64/64 | 63/64 | 79.2 |
 | Full rubric | 60/64 | 93.8% | 85.0% to 97.5% | 60/64 | 64/64 | 60/64 | 78.9 |
 | Correctness | 61/64 | 95.3% | 87.1% to 98.4% | 61/64 | 64/64 | 61/64 | 79.4 |
-| Token length | Pending | — | — | — | — | — | — |
+| Token length | 62/64 | 96.9% | 89.3% to 99.1% | 62/64 | 63/64 | 62/64 | 132.1 |
 | Formal length | Pending | — | — | — | — | — | — |
 | Shuffled | Pending | — | — | — | — | — | — |
 
@@ -65,6 +67,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Concise | 1 | 1 | +0.0 | -4.7 to +4.7 | 1 | — |
 | Full rubric | 4 | 1 | +4.7 | -1.6 to +12.5 | 0.375 | — |
 | Correctness | 3 | 1 | +3.1 | -3.1 to +9.4 | 0.625 | — |
+| Token length | 1 | 0 | +1.6 | +0.0 to +4.7 | 1 | — |
 
 | Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
 |---|---:|---:|---:|---:|---:|
@@ -72,6 +75,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Concise | 59/64 | 1 | 0 | 1 | 0 |
 | Full rubric | 59/64 | 4 | 0 | 1 | 0 |
 | Correctness | 60/64 | 3 | 0 | 1 | 0 |
+| Token length | 62/64 | 1 | 0 | 0 | 0 |
 
 ### Optimization checks
 
@@ -138,7 +142,7 @@ Token length completed 64 updates in 61.3 training minutes. Minimum sampled free
 
 ### Run progress and resources
 
-6/16 initial runs complete, 10 remaining in that matrix. Completed training phases total 4. Policies evaluated on both panels total 5. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+7/16 initial runs complete, 9 remaining in that matrix. Completed training phases total 4. Policies evaluated on both panels total 6. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -153,8 +157,21 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Correctness train | 6.5 | 403.3 | 3719 | 5738 |
 | Correctness evaluate | 2.0 | 123.1 | 3337 | 5652 |
 | Token length train | 62.4 | 3877.2 | 11682 | 4084 |
+| Token length evaluate #1 (interrupted) | 4.5 UTC | — | — | 4064 |
+| Token length evaluate #2 (interrupted) | 3.9 UTC | — | — | 4248 |
+| Token length evaluate #3 | 3.1 | 155.1 | 3329 | 4024 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
+
+Interrupted rows show the UTC span of logged events. CPU time and peak RAM are unavailable for those attempts. Completed rows use a monotonic timer. Gaps between attempts are excluded. Only saved batches count toward accuracy.
+
+Token length evaluate #1 (interrupted) had a GPU sampling error. The minimum covers available readings only.
+
+Token length evaluate #2 (interrupted) had a GPU sampling error. The minimum covers available readings only.
+
+Token length evaluate #2 (interrupted) regenerated 8 answers. Token sequences differed from the previous attempt for 0.
+
+Token length evaluate #3 regenerated 8 answers. Token sequences differed from the previous attempt for 0.
 
 [Protocol](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md) · [Raw records](../../../results/chain)
 
@@ -223,4 +240,17 @@ $51 - 11 = 40$
 $40 + 37 = 77$
 $77 + 14 = 88$
 <answer>88</answer><|im_end|>
+~~~
+
+### Token length
+
+Input: 51 - 11 + 37 + 14
+
+Reference: 91
+
+~~~text
+$51 - 11 = 40$
+$40 + 37 = 77$
+$77 + 14 = 91$
+<answer>91</answer><|im_end|>
 ~~~

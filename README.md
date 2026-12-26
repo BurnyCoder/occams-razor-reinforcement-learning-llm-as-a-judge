@@ -27,7 +27,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 | Concise | — | 256/256 | 63/64 | — | Pending | Pending |
 | Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
 | Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
-| Token length | 61.3 | Pending | Pending | — | — | — |
+| Token length | 61.3 | 255/256 | 62/64 | — | — | — |
 | Formal length | Pending | Pending | Pending | — | — | — |
 | Shuffled | Pending | Pending | Pending | — | — | — |
 | Step bonus | Pending | Pending | Pending | Pending | Pending | Pending |
@@ -46,7 +46,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Concise | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
 | Full rubric | 256/256 | 100.0% | 98.5% to 100.0% | 255/256 | 256/256 | 256/256 | 50.3 |
 | Correctness | 234/256 | 91.4% | 87.3% to 94.3% | 234/256 | 256/256 | 234/256 | 50.1 |
-| Token length | Pending | — | — | — | — | — | — |
+| Token length | 255/256 | 99.6% | 97.8% to 99.9% | 253/256 | 256/256 | 255/256 | 50.6 |
 | Formal length | Pending | — | — | — | — | — | — |
 | Shuffled | Pending | — | — | — | — | — | — |
 
@@ -58,6 +58,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Concise | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.625 |
 | Full rubric | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.625 |
 | Correctness | 22 | 4 | +7.0 | +3.5 to +10.9 | 0.000534 | 0.0032 |
+| Token length | 1 | 4 | -1.2 | -3.1 to +0.4 | 0.375 | 1 |
 
 ![Chain Sum examples](site/figures/chain-examples.png)
 
