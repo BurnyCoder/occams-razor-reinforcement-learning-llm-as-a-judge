@@ -82,3 +82,19 @@ def test_sampled_highlight_keeps_missing_answers_and_the_loose_check_next_to_str
     assert "direction reverses" in summary
     data["panels"]["sampled"]["occam"]["last_integer"] = 3
     assert "direction reverses" not in follow_up(data)
+
+
+def test_sampled_trained_controls_report_both_directions_and_omit_pending_pairs():
+    """Keep wins from missing tags distinct from wins over a submitted wrong number."""
+    data = example()
+    effects = data["comparisons"]["sampled"]
+    effects["prompt_ordinary"] = dict(difference=.1)
+    effects["accuracy"] = dict(difference=.05, wins=3, losses=2,
+                               discordant=dict(wins_wrong=2, losses_wrong=1))
+    summary = follow_up(data)
+    assert "correctness-only training" in summary and "2 of 3" in summary and "1 of 2" in summary
+    assert "deterministic step" not in summary
+    effects["steps"] = dict(difference=-.1, wins=0, losses=2,
+                            discordant=dict(wins_wrong=0, losses_wrong=2))
+    summary = follow_up(data)
+    assert "deterministic step" in summary and "2 of 2" in summary and "0 of 0" not in summary

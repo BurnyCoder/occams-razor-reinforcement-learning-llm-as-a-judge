@@ -1,5 +1,9 @@
 # Experiment summary
 
+[Current arithmetic results](#chain-sum) · [Run progress and resources](progress.md#generated-results)
+
+## Original three-domain study
+
 Generated from run artifacts at 2026-12-08T15:02:21.222+00:00.
 
 | Run | Split | N | Accuracy | Adequacy | C × A × S | Tokens | Status |
@@ -74,6 +78,8 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
 With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged, +6.30 versus correctness only. The paired 95% batch interval against unchanged Qwen was +3.50 to +6.36 percentage points. On 129 of 162 Occam wins, the unchanged model had no valid submission. The direction reverses under the last-integer check. The final integer matched on 1980/2048 for Occam and 2001/2048 for unchanged Qwen. This loose check can pick up incidental numbers. Omitting the answer tags changes the strict score even when the arithmetic is the same.
+
+Against correctness-only training, the control submitted a wrong number in 190 of 191 Occam wins and Occam submitted a wrong number in 59 of 62 Occam losses. The remaining disagreements involved a missing or invalid submission. These comparisons use one training seed.
 
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|
