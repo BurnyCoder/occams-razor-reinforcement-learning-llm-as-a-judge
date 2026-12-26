@@ -4,6 +4,8 @@
 
 The timing pilot established an optimizer signal. The [additional controls](amendment-006-step-control.md) were specified during retained training before any held-out policy scores were collected. Complete the original arithmetic matrix first, then isolate the deterministic step bonus and check seed sensitivity. The user's current usage allowance applies throughout this benchmark.
 
+Finally compare the four fixed seed 17 policies specified in the [sampling diagnostic](amendment-007-sampled-accuracy.md). This uses a new panel to measure a single draw with the same sampling settings used during training.
+
 ## Historical plan
 
 Updated 2026-11-19. Preserve the preregistration; record deviations separately. Model experiments remain paused. The active task is the independent evidence audit below; it authorizes no training or inference.

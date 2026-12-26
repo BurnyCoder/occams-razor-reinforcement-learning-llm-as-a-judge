@@ -29,6 +29,10 @@ The [prospective extension](amendment-006-step-control.md) uses the [same update
 
 These are planned workload identifiers. Timings for judged runs depend on the number of eligible outputs. Correctness-only and deterministic step training skip judgment. Each added run is trained and evaluated once, with its own publication receipt. The unchanged prompt is shared across the seed comparisons.
 
+## Additional evaluation only
+
+After those runs, the [sampling diagnostic](amendment-007-sampled-accuracy.md) evaluates four published policies on the same fresh four-term questions. In order, use seed 17 Occam, unchanged, correctness only and deterministic step bonus. This adds four inference phases and no new training. Keep scores and timing separate from the greedy matrix. No held-out score may change the planned order or checkpoints.
+
 
 ## Generated results
 

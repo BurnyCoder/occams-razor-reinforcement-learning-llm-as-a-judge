@@ -10,6 +10,8 @@ The [run matrix](reports/runs.md) compares Occam training with the unchanged mod
 
 A separate [step check and seed comparison](reports/amendment-006-step-control.md) asks whether the judge adds anything beyond checking every equation by program. It also checks how much the result changes when training starts from another random seed. These comparisons are descriptive.
 
+During training the model samples possible answers. The main test chooses its most likely next token each time. A [separate comparison](reports/amendment-007-sampled-accuracy.md) measures the chance of success with one sampled response on each of a fresh set of expressions. Each policy gets exactly one attempt per question.
+
 <!-- CHAIN:START -->
 
 The primary comparison with the unchanged policy is pending. The pilot passed the optimization check. The bonus differed among correct answers in 1/8 groups. Scores differed between two eligible answers in 0/8 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
