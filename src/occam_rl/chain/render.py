@@ -370,14 +370,17 @@ def run_progress(cfg, data):
                                  f"Token sequences differed from the previous attempt for {r['changed']}.")
     sampled = [r for r in data["resources"] if r.get("device")]
     if sampled:
-        table = ["| Policy and phase | Samples | Mean GPU busy | Peak used MiB | Mean W | Max °C | Max gap (s) |",
+        table = ["| Policy and phase | GPU readings / samples | Mean GPU busy | Peak used MiB | Mean W | Max °C | Max gap (s) |",
                  "|---|---:|---:|---:|---:|---:|---:|"]
         for r in sorted(sampled, key=lambda x:x["started"]):
             d = r["device"]
-            table.append(f"| {attempt_name(r)} | {d['n']} | {d['utilization']:.1f}% | "
+            mean = f"{d['utilization']:.1f}%" if d["utilization_n"] else "—"
+            table.append(f"| {attempt_name(r)} | {d['utilization_n']}/{d['n']} | {mean} | "
                          f"{d['peak_used_mib']} | {d['mean_watts']:.1f} | {d['max_c']} | {d['max_gap_seconds']:.1f} |")
-        lines.extend(["\n".join(table), "Device readings include other applications. Each utilization sample "
-                      "covers a short driver window. Means use the recorded samples. The maximum gap includes "
+        lines.extend(["\n".join(table), "Device readings include other applications. GPU readings count numeric "
+                      "utilization values out of all device samples. Driver errors leave utilization missing. "
+                      "The other fields retain valid measurements. Each utilization sample covers a short "
+                      "driver window. The maximum gap between device samples includes "
                       "the phase boundaries. Memory peaks between samples can be missed. Unobserved phases "
                       "are omitted here. See [NVIDIA's definitions](https://docs.nvidia.com/deploy/nvidia-smi/index.html) "
                       "and [WSL limitations](https://docs.nvidia.com/cuda/wsl-user-guide/)."])
