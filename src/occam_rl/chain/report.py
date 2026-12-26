@@ -6,9 +6,10 @@ import statistics
 
 from ..io import ROOT, digest, file_hash, read_json, read_jsonl, write_json
 from ..schema import PROMPT_ARMS
+from ..rewards import formal_length
 from ..statistics import holm, wilson
 from .analysis import compare, optimization, disagreements
-from .data import MANIFEST, messages, tasks_for, score
+from .data import MANIFEST, messages, normalizers, tasks_for, score
 from .design import EXTRA, SEEDS, assignment, label_for
 from .study import directory
 from .validation import check_batch, check_group, bonus_sources
@@ -119,7 +120,8 @@ def panel(cfg, arm, split):
     for t, r in zip(tasks, rows, strict=True):
         grade = score(t, r["trace"], r["stop"])
         if ((r["task_id"], r["arm"], r["question"], r["target"], r["split"]) !=
-                (t.id, arm, t.question, t.answer, split) or any(r[k] != v for k, v in grade.items())):
+                (t.id, arm, t.question, t.answer, split) or r["formal_length"] != formal_length(r["trace"])
+                or any(r[k] != v for k, v in grade.items())):
             raise ValueError(f"Unreproducible evaluation {arm}/{t.id}")
     return rows
 
@@ -203,6 +205,11 @@ def snapshot(cfg):
                 started=events[0]["time"], finished=end["time"], seconds=end["seconds"],
                 peak_process_mib=end["peak_process_mib"], cpu_seconds=end["cpu_seconds"]))
     matched_training(data["training"])
+    if (RESULTS / "prompt_ordinary" / "test.json").exists() or any(
+            method in data["training"] for method in ("token", "formal")):
+        rows = panel(cfg, "prompt_ordinary", "calibration")
+        if normalizers(cfg, rows) != read_json(MANIFEST / "normalizers.json"):
+            raise ValueError("Length scales disagree with ordinary-prompt calibration")
     for split in ("test", "transfer"):
         records, summaries, comparisons = {}, {}, {}
         for arm in NAMES:

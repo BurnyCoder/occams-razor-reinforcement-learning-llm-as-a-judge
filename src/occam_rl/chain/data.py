@@ -1,6 +1,7 @@
 """Generate independent Reasoning Gym expressions and check step-by-step arithmetic."""
 
 import re
+import statistics
 from itertools import accumulate
 
 from ..io import ROOT, config, digest, file_hash, read_json, read_jsonl, write_json
@@ -53,6 +54,14 @@ def messages(task, arm):
     prompt = policy_messages(task, arm)
     prompt[0]["content"] = prompt[0]["content"].replace(SOLVE, INSTRUCTION + "\n")
     return prompt
+
+
+def normalizers(cfg, rows):
+    """Freeze positive calibration medians independently of held-out test results."""
+    medians = {k: statistics.median([r[m] for r in rows if r[m] > 0] or [1])
+               for k, m in (("token", "tokens"), ("formal", "formal_length"))}
+    return dict(**medians, rows_hash=digest(rows), config_hash=digest(cfg),
+                positive_formal=sum(r["formal_length"] > 0 for r in rows))
 
 
 def prepare(cfg, log):
