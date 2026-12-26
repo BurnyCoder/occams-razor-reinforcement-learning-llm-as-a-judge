@@ -105,6 +105,8 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
+29/44 model phases complete (66%), 15 remaining. Training and each evaluation count separately. Durations vary.
+
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|
 | Occam | 60.2 | 252/256 | 63/64 | 1979/2048 | Pending | Pending |
@@ -403,6 +405,8 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | One draw | Failed | Missing | Extra | Arithmetic | Omitted | Flipped | Other |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 69 | 3 | 0 | 61 | 0 | 0 | 5 |
+
+Successful phases used 7.18 wall hours and 7.13 CPU hours (0.99 cores on average). Peak process RAM was 11.76 GiB. Across 29/29 phases with device samples, mean GPU busy time was 8.9% and peak observed VRAM was 4.02 GiB. Readings include other applications and may miss peaks.
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
