@@ -66,6 +66,26 @@ def highlights(data):
     return " ".join(text)
 
 
+def sampled_interpretation(scores, effect):
+    """Keep the original single-draw metric and the looser diagnostic side by side."""
+    left, right = scores["occam"], scores["prompt_ordinary"]
+    low, high = effect["ci"]
+    bounds = ("no observed spread" if effect.get("degenerate") else
+              f"{low*100:+.2f} to {high*100:+.2f} percentage points")
+    summary = f"The paired 95% batch interval against unchanged Qwen was {bounds}. "
+    if effect["wins"]:
+        summary += (f"On {effect['discordant']['wins_missing']} of {effect['wins']} Occam wins, "
+                    "the unchanged model had no valid submission. ")
+    else:
+        summary += "Occam had no strict wins against that model. "
+    if effect["difference"] * (left["last_integer"] - right["last_integer"]) < 0:
+        summary += "The direction reverses under the last-integer check. "
+    return (summary + f"The final integer matched on {left['last_integer']}/{left['n']} for Occam "
+            f"and {right['last_integer']}/{right['n']} for unchanged Qwen. "
+            "This loose check can pick up incidental numbers. Omitting the answer tags changes the "
+            "strict score even when the arithmetic is the same.")
+
+
 def follow_up(data):
     """The one-draw and longer studies have different metrics and have no joint test."""
     text = []
@@ -84,6 +104,8 @@ def follow_up(data):
         names = {"prompt_ordinary":"unchanged", prefix+"accuracy":"correctness only", prefix+"steps":"step bonus"}
         gaps = [f"{100*effects[k]['difference']:+.2f} versus {v}" for k, v in names.items() if k in effects]
         text.append(f"{title}, Occam's differences in percentage points were " + ", ".join(gaps) + ".")
+        if split == "sampled" and "discordant" in effects["prompt_ordinary"]:
+            text[-1] += " " + sampled_interpretation(data["panels"][split], effects["prompt_ordinary"])
         if split == "long_test":
             d = effects["prompt_ordinary"]
             if d["difference"] <= 0:
@@ -92,7 +114,7 @@ def follow_up(data):
                 text.append("The estimated equation gain remains uncertain.")
             else:
                 text.append("The equation comparison favors the longer-trained policy in this exploratory run.")
-    return " ".join(text)
+    return "\n\n".join(text)
 
 
 def additional_operations(data):

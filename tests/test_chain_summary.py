@@ -66,3 +66,19 @@ def test_exploratory_interpretation_cannot_be_chosen_by_the_better_endpoint():
     assert "uncertain" in follow_up(data)
     eight["prompt_ordinary"] = dict(difference=.04, ci=[.01, .08], p=.04)
     assert "exploratory" in follow_up(data)
+
+
+def test_sampled_highlight_keeps_missing_answers_and_the_loose_check_next_to_strict_gain():
+    data = example()
+    data["panels"]["sampled"]["occam"].update(last_integer=2)
+    data["panels"]["sampled"]["prompt_ordinary"] = dict(n=6, correct=1, last_integer=3)
+    data["comparisons"]["sampled"]["prompt_ordinary"] = dict(
+        difference=1/6, wins=2, losses=1, ci=[-.02, .35],
+        discordant=dict(wins_missing=2, wins_loose=2))
+    summary = follow_up(data)
+    assert "+16.67" in summary and "-2.00 to +35.00" in summary
+    assert "2 of 2" in summary and "valid submission" in summary
+    assert "2/6 for Occam" in summary and "3/6 for unchanged" in summary
+    assert "direction reverses" in summary
+    data["panels"]["sampled"]["occam"]["last_integer"] = 3
+    assert "direction reverses" not in follow_up(data)
