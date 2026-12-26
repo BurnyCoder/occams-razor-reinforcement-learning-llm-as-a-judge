@@ -39,7 +39,9 @@
     (rows[focal(split)] || []).forEach((r, i) => {
       const b=other?.[i];
       const loser=b && r.correct!==b.correct ? (r.correct?b:r) : null;
-      if (b && !({all:true, win:r[metric]&&!b[metric], loss:!r[metric]&&b[metric],
+      if (filter==='continued') {
+        if (!Object.values(rows).some(items=>items[i].continued)) return;
+      } else if (b && !({all:true, win:r[metric]&&!b[metric], loss:!r[metric]&&b[metric],
                  both:r[metric]&&b[metric], neither:!r[metric]&&!b[metric],
                  final:r.correct!==b.correct,
                  wrong:loser?.submitted, missing:loser && !loser.submitted,
@@ -60,8 +62,9 @@
       return;
     }
     const against=get('against').value, ref=focal(get('split').value);
-    // Selected pair first. Keep other arms below for comparison without changing the item.
-    for (const arm of new Set([ref,against,...Object.keys(arms)])) {
+    // The exploratory filter can also match policies outside the primary pair.
+    const matches=get('outcome').value==='continued' ? Object.keys(arms).filter(key=>arms[key][i].continued) : [];
+    for (const arm of new Set([...matches,ref,against,...Object.keys(arms)])) {
       const rows=arms[arm];
       if (!rows) continue;
       const r = rows[i], card = node('article', '', grid);
@@ -72,7 +75,8 @@
       const verdict=r.correct ? (r.equations!=null?'Answer correct':r.proof?'Answer and steps correct':
           'Answer correct, step check failed') : r.stop!=='eos' ? 'Context exhausted' :
           r.submitted ? 'Wrong submitted integer' : 'No valid submission';
-      node('p', equations+verdict+' · '+r.tokens+' tokens · '+r.stop, card)
+      const extra=r.continued?'Extra operation after correct total · ':'';
+      node('p', equations+extra+verdict+' · '+r.tokens+' tokens · '+r.stop, card)
         .className=(r.equations??r.correct)?'is-right':'is-wrong';
       node('pre', r.trace, card);
     }
@@ -163,6 +167,13 @@
       neither:'Both failed · '+metric,steps:'Different joint verdicts'};
     if (longer) options.final='Different final answer verdicts';
     else Object.assign(options,{wrong:'Different outcomes · wrong integer',missing:'Different outcomes · no valid submission'});
+    const flags=Object.entries(panel).filter(([,r])=>r.continued);
+    if (flags.length) options.continued='Extra operation after correct total · any policy';
+    const note=get('continued');
+    note.hidden=!flags.length;
+    note.textContent=flags.length?'Post hoc check across all policies. Correct equations followed by another operation and a wrong integer appeared in '+
+      flags.map(([key,r])=>study.names[key]+' ('+r.continued+' of '+(r.n-r.correct)+' errors)').join(', ')+
+      '. Choose the extra operation filter to see these responses first.':'';
     for(const [key,text] of Object.entries(options)) node('option',text,filter).value=key;
     filter.value='all';
     filterQuestions();
