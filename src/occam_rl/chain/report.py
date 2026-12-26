@@ -9,6 +9,7 @@ from ..schema import PROMPT_ARMS
 from ..rewards import formal_length
 from ..statistics import holm, wilson
 from .analysis import compare, optimization, disagreements, reward_diagnostics, first_bonus_pair, trajectory
+from .analysis import length_check, step_counterfactual
 from .data import MANIFEST, manifest_path, messages, normalizers, tasks_for, score
 from .design import EXTRA, SEEDS, STREAMS, assignment, label_for, stream_for, training_split
 from .longer import LONG, ORDER, equation_effects
@@ -230,7 +231,10 @@ def summarize_training(cfg, arm):
                  rejected=sum(e["event"] == "judge_invalid" for e in events),
                  effects=reward_diagnostics(groups, events),
                  pair=first_bonus_pair(samples, size),
+                 lengths=length_check(samples, tasks, size),
                  **bonus_sources(samples, size))
+    if actual == "occam":
+        stats["step_replay"] = step_counterfactual(samples, size, cfg["bonus"])
     return stats
 
 

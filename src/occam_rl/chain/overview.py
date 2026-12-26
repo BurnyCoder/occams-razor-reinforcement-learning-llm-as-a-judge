@@ -82,3 +82,35 @@ def follow_up(data):
             else:
                 text.append("The equation comparison favors the longer-trained policy in this exploratory run.")
     return " ".join(text)
+
+
+def reward_audit(data):
+    """Explain what the model judge changes beyond rewarding complete ordered work."""
+    judged = ["| Occam run | Invalid | Denied | Discounted | Changed groups | Invalid only | Valid only | Both |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    lengths = ["| Training | Verified | Below reference | Paid below | Token count varies | Symbol count varies |",
+               "|---|---:|---:|---:|---:|---:|"]
+    for arm, run in data["training"].items():
+        name, check = data["names"][arm], run["lengths"]
+        replay = run.get("step_replay")
+        if replay:
+            judged.append(f"| {name} | {replay['invalid']} | {replay['denied']} | {replay['discounted']} | "
+                          f"{replay['changed']}/{replay['groups']} | {replay['invalid_only']} | "
+                          f"{replay['valid_only']} | {replay['mixed']} |")
+        lengths.append(f"| {name} | {check['verified']} | {check['shorter']} | {check['paid_shorter']} | "
+                       f"{check['varied_tokens']} | {check['varied_symbols']} |")
+    if len(judged) == 2:
+        return ""
+    return "\n\n".join(["### What did the judge change beyond a programmatic step bonus?",
+        "Post hoc replay on the same sampled answers. Compare Occam with paying the full bonus for every "
+        "correct tagged answer with all required equations. Count samples with invalid judgments, valid "
+        "denials or reduced ratings on adequate answers. A changed group has different rewards after "
+        "subtracting each rule's group mean. Classify those groups by the source of the reduction. "
+        "A uniform reduction cancels, even when it affects every sample. These calculations cannot "
+        "predict the responses of a separately trained model.", "\n".join(judged),
+        "### Can a length reward distinguish correct calculations?",
+        "Verified counts samples with the correct tagged answer and ordered equations. Below reference "
+        "counts those with fewer marked mathematical symbols than the fully marked reference equations. "
+        "Omitting math delimiters can reduce this count. Paid below counts such cases that earned a bonus. "
+        "The last columns count questions with different token or symbol counts among verified samples. "
+        "The same length across a group cannot rank its members by that length.", "\n".join(lengths)])

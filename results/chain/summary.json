@@ -513,10 +513,27 @@
           "reason": "matched"
         }
       ],
+      "lengths": {
+        "verified": 28,
+        "shorter": 0,
+        "paid_shorter": 0,
+        "varied_tokens": 0,
+        "varied_symbols": 0
+      },
       "eligibility": 1,
       "among_eligible": 0,
       "nontrivial_shuffle": 0,
-      "changed_scores": 0
+      "changed_scores": 0,
+      "step_replay": {
+        "groups": 8,
+        "changed": 0,
+        "invalid_only": 0,
+        "valid_only": 0,
+        "mixed": 0,
+        "invalid": 4,
+        "denied": 0,
+        "discounted": 0
+      }
     },
     "occam": {
       "status": {
@@ -3418,10 +3435,27 @@
           "reason": "matched"
         }
       ],
+      "lengths": {
+        "verified": 226,
+        "shorter": 0,
+        "paid_shorter": 0,
+        "varied_tokens": 0,
+        "varied_symbols": 0
+      },
       "eligibility": 1,
       "among_eligible": 0,
       "nontrivial_shuffle": 0,
-      "changed_scores": 0
+      "changed_scores": 0,
+      "step_replay": {
+        "groups": 64,
+        "changed": 4,
+        "invalid_only": 4,
+        "valid_only": 0,
+        "mixed": 0,
+        "invalid": 52,
+        "denied": 0,
+        "discounted": 0
+      }
     },
     "accuracy": {
       "status": {
@@ -6254,6 +6288,13 @@
         "maximal_calls": 0
       },
       "pair": [],
+      "lengths": {
+        "verified": 233,
+        "shorter": 0,
+        "paid_shorter": 0,
+        "varied_tokens": 0,
+        "varied_symbols": 0
+      },
       "eligibility": 0,
       "among_eligible": 0,
       "nontrivial_shuffle": 0,
