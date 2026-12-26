@@ -38,6 +38,25 @@ def signal_table(training):
     return "\n".join(header)
 
 
+def trajectory_table(data):
+    """Display observable differences without assigning a cause to divergent sampling."""
+    if not data["training_pairs"]:
+        return ""
+    rows = ["| Reference | Comparison | Same text | First different group | Prior credit change | First gradient norms |",
+            "|---|---|---:|---:|---:|---:|"]
+    for pair in data["training_pairs"]:
+        a, b = pair["initial_gradient"]
+        rows.append(f"| {NAMES[pair['left']]} | {NAMES[pair['right']]} | {pair['same']}/{pair['n']} | "
+                    f"{pair['first_output'] or 'None'} | {pair['first_advantage'] or 'None'} | {a:.4g} / {b:.4g} |")
+    return "\n\n".join(["### When did training samples first differ?", "\n".join(rows),
+        "Post hoc diagnostic. Rows match initial adapter tensors, seed, questions and sample positions. "
+        "Same text counts all identical completions. Group numbers start at one. Prior credit change gives "
+        "the first group with different centered rewards among consecutive identical groups at the start. "
+        "A constant reward offset cancels. Once any text differs we stop this credit comparison. The first "
+        "gradient norms include the reference penalty. Matching the seed does not guarantee identical "
+        "updates. An early difference cannot be explained by a later bonus."])
+
+
 def score_table(data, split):
     """Keep the one-draw batch intervals distinct from the original Wilson intervals."""
     sampled = split == "sampled"
@@ -379,7 +398,8 @@ def render(cfg, data):
     sensitivity = seed_comparison(data)
     sample_check = sampled_results(data)
     longer = longer_results(data)
-    section = "\n\n".join(part for part in [*details, sensitivity, sample_check, longer] if part)
+    paths_table = trajectory_table(data)
+    section = "\n\n".join(part for part in [*details, paths_table, sensitivity, sample_check, longer] if part)
     url = base + "reports/amendment-005-chain-sum.md"
     long_url = base + "reports/amendment-008-longer-chains.md"
     report = ROOT / "reports/experiments/chain"
@@ -437,7 +457,7 @@ def render(cfg, data):
         "\n\n[Group counts and examples](experiment.md) · "
         "[Interpretation](../../reviews/2026-12-26-chain-signal.md) · "
         "[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n\n"
-        + training_examples(training) + "\n", encoding="utf-8")
+        + paths_table + "\n\n" + training_examples(training) + "\n", encoding="utf-8")
     compact = short + "\n\n" + (score_table(data, "test") if data["panels"]["test"] else training_table(training))
     if data["comparisons"]["test"]:
         compact += ("\n\n**Four-term paired comparison.** A win means only Occam got the question right. "
