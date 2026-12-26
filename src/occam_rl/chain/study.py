@@ -12,7 +12,7 @@ from ..publication import require_hf_publication
 from ..rewards import formal_length
 from ..schema import Task, PROMPT_ARMS
 from ..training import fit_grpo, require_qualification
-from .data import MANIFEST, messages, tasks_for, score
+from .data import MANIFEST, messages, normalizers, tasks_for, score
 from .design import SEED, assignment, chain_reward, label_for, needs_judge
 from .runtime import SerializedJudge, generate_batch
 
@@ -220,9 +220,6 @@ def evaluate(cfg, log, commit, arm):
                        seconds_elapsed=time.monotonic()-start, minimum_free_mib=monitor.minimum,
                        rows_hash=digest(rows)))
             if split == "calibration":
-                scales = {k: statistics.median([r[m] for r in rows if r[m] > 0] or [1])
-                          for k, m in (("token", "tokens"), ("formal", "formal_length"))}
-                write_json(MANIFEST / "normalizers.json", dict(**scales, rows_hash=digest(rows),
-                    config_hash=digest(cfg), positive_formal=sum(r["formal_length"] > 0 for r in rows)))
+                write_json(MANIFEST / "normalizers.json", normalizers(cfg, rows))
             log.emit("panel_finished", arm=arm, split=split, n=len(rows),
                      correct=sum(r["correct"] for r in rows))

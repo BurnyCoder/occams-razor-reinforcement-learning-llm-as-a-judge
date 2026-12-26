@@ -5,7 +5,7 @@ import resource
 import time
 import traceback
 
-from ..io import EventLog, now, runs_dir
+from ..io import EventLog, now, read_json, runs_dir
 from ..publication import assert_published, require_hf_publication
 from ..schema import PROMPT_ARMS, TRAINED_ARMS
 from .data import settings, prepare
@@ -19,7 +19,7 @@ def main():
     commands = parser.add_subparsers(dest="phase", required=True)
     for action in ("prepare", "profile", "budget", "report"):
         commands.add_parser(action)
-    for action in ("train", "evaluate", "collect", "publish"):
+    for action in ("train", "evaluate", "collect", "verify", "publish"):
         command = commands.add_parser(action)
         choices = [*TRAINED_ARMS, *EXTRA]
         if action != "train":
@@ -62,6 +62,13 @@ def main():
         elif args.phase == "report":
             from .report import report
             report(cfg)
+        elif args.phase == "verify":
+            from .evidence import replay
+            from .report import RESULTS
+            checked = replay(cfg, args.arm)
+            if checked != read_json(RESULTS / args.arm / "replay.json"):
+                raise ValueError("Full replay differs from the collected evidence")
+            log.emit("replay_verified", arm=args.arm, **checked)
         else:
             from .publish import publish
             publish(cfg, log, commit, args.arm)
