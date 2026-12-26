@@ -7,7 +7,7 @@ from datetime import datetime
 from ..io import ROOT, now
 from ..readme_assets import replace_block
 from ..reporting import build_pdf
-from .design import SEEDS, label_for
+from .design import SEEDS, assignment, label_for
 from .graphics import share_figures
 from .longer import LONG, ORDER
 from .overview import additional_operations, follow_up, highlights, overview, reward_audit
@@ -101,12 +101,18 @@ def error_breakdown(data, split):
     if not data["comparisons"][split]:
         return ""
     n = data["panels"][split]["occam"]["n"]
-    lines = ["| Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |",
-             "|---|---:|---:|---:|---:|---:|"]
-    for arm, r in data["comparisons"][split].items():
-        d = r["discordant"]
-        lines.append(f"| {NAMES[arm]} | {d['same_text']}/{n} | {d['wins_wrong']} | {d['wins_missing']} | "
-                     f"{d['losses_wrong']} | {d['losses_missing']} |")
+    lines = ["| Occam seed | Comparator | Same text | Wins | Wrong | Missing | Loose | Losses | Wrong | Missing | Loose |",
+             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    groups = {"occam": data["comparisons"][split]}
+    for ref, extra in data["extra_pairs"].get(split, {}).items():
+        groups[ref] = groups.get(ref, {}) | extra
+    for ref, pairs in groups.items():
+        seed = assignment(ref)[1]
+        for arm, r in pairs.items():
+            d = r["discordant"]
+            lines.append(f"| {seed} | {NAMES[arm]} | {d['same_text']}/{n} | {r['wins']} | {d['wins_wrong']} | "
+                         f"{d['wins_missing']} | {d['wins_loose']} | {r['losses']} | {d['losses_wrong']} | "
+                         f"{d['losses_missing']} | {d['losses_loose']} |")
     return "\n".join(lines)
 
 
@@ -396,7 +402,9 @@ def render(cfg, data):
                        "identical errors. Wins are questions only Occam got right. Losses are questions only "
                        "the comparator got right. Wrong means the losing answer submitted an incorrect tagged "
                        "integer. Missing means it lacked a valid submission. Missing answers may also contain "
-                       "arithmetic errors.")
+                       "arithmetic errors. Loose counts losing answers with the correct last integer. It overlaps "
+                       "the other error columns and never changes the verdict. The additional seed and step "
+                       "comparisons have no significance tests.")
     details.append("Strict requires one correct terminal integer in answer tags. With steps additionally requires every "
                    "running equation. Submitted counts syntactically valid answers. Last integer is a loose diagnostic "
                    "that may include incidental numbers. Positive differences favor Occam. Paired bootstrap intervals "

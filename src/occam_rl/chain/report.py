@@ -69,6 +69,30 @@ def training_pairs(training, size):
     return pairs
 
 
+def seed_controls(seed):
+    """Only the unchanged greedy comparator is shared across training seeds."""
+    return {"prompt_ordinary": "prompt_ordinary",
+            "accuracy": label_for("accuracy", seed), "steps": label_for("steps", seed)}
+
+
+def extra_pairs(records):
+    """Apply the amendment 006 error counts, without adding significance tests."""
+    result = {}
+    for seed in SEEDS:
+        ref = label_for("occam", seed)
+        if ref not in records:
+            continue
+        for key in seed_controls(seed).values():
+            if key not in records or (ref in PRIMARY and key in PRIMARY):
+                continue
+            counts = disagreements(records[ref], records[key])
+            wins = counts["wins_wrong"] + counts["wins_missing"]
+            losses = counts["losses_wrong"] + counts["losses_missing"]
+            result.setdefault(ref, {})[key] = dict(wins=wins, losses=losses,
+                difference=(wins-losses)/len(records[ref]), discordant=counts)
+    return result
+
+
 def seed_table_data(panels):
     """Keep the original denominators, with the same unchanged-policy row per seed."""
     results = {}
@@ -77,8 +101,7 @@ def seed_table_data(panels):
         if not all(occam in scores for scores in panels.values()):
             continue
         pairs = results[str(seed)] = {}
-        for control in ("prompt_ordinary", "accuracy", "steps"):
-            label = control if control == "prompt_ordinary" else label_for(control, seed)
+        for control, label in seed_controls(seed).items():
             if all(label in scores for scores in panels.values()):
                 pairs[control] = {}
                 for split, scores in panels.items():
@@ -254,7 +277,7 @@ def continued_after_total(row):
 def snapshot(cfg):
     """Use complete panels only, with all missing comparisons explicitly pending."""
     data = {"names": ALL_NAMES, "training": {}, "panels": {}, "comparisons": {}, "examples": {},
-            "resources": [], "primary": list(PRIMARY)}
+            "resources": [], "primary": list(PRIMARY), "extra_pairs": {}}
     for arm in ALL_NAMES:
         if (RESULTS / arm / "status.json").exists():
             data["training"][arm] = summarize_training(cfg, arm)
@@ -302,6 +325,8 @@ def snapshot(cfg):
                 for a, p in zip(secondary, holm([comparisons.get(a, {}).get("p", 1.) for a in secondary])):
                     if a in comparisons:
                         comparisons[a]["adjusted"] = p
+        if split in ("test", "transfer"):
+            data["extra_pairs"][split] = extra_pairs(records)
         data["panels"][split], data["comparisons"][split] = summaries, comparisons
         fields = ("task_id", "question", "target", "trace", "correct", "proof", "submitted", "stop", "tokens")
         if longer:
