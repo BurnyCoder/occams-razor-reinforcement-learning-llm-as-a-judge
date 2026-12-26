@@ -1,0 +1,28 @@
+---
+base_model: Qwen/Qwen3.5-0.8B
+library_name: peft
+license: apache-2.0
+tags:
+- reinforcement-learning
+- lora
+---
+# Chain Sum · Correctness
+
+Exploratory seed 17 adapter. Correctness completed 64 updates in 5.5 training minutes. Minimum sampled free GPU memory was 5738 MiB. No samples were judged. Of 9 groups with both a success and a strict failure, 8 included a wrong tagged integer alongside a correct one. 254/256 responses had a valid submission and 239/256 ended with the right last integer under the loose diagnostic. [Protocol](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md) · [All comparisons](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/experiments/chain/experiment.md)
+
+| Training | Correct | Bonus paid | Varying reward | Bonus varies | Among correct | Grad > 0 | Changed tensors |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Correctness | 237/256 | 0/256 | 9/64 | 0/64 | 0/64 | 64/64 | 192 |
+
+## First training example
+
+Input: 21 + 35 + 70 - 58
+
+Reference: 68
+
+~~~text
+$21 + 35 = 56$
+$56 + 70 = 126$
+$126 - 58 = 68$
+<answer>68</answer><|im_end|>
+~~~
