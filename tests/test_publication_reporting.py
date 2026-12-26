@@ -1,5 +1,6 @@
 """Protect prompt-only publication and the distinction between pilot and full evidence."""
 
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -14,12 +15,26 @@ def test_source_upload_uses_exact_tracked_paths(tmp_path, monkeypatch):
     (tmp_path / "README.md").write_text("project")
     (tmp_path / "docs/hf-artifacts.md").write_text("artifact card")
     (tmp_path / ".env").write_text("must remain local")
+    ops = tmp_path / "runs/operations"
+    ops.mkdir(parents=True)
+    start = dict(event="phase_start", arguments={"phase": "publish"}, git_commit="commit")
+    failed = dict(event="phase_failed", time="utc", error_type="RuntimeError",
+                  error="private diagnostic", traceback="temporary upload link", extra="private header")
+    original = json.dumps(start)+"\n"+json.dumps(failed)+"\n"
+    (ops/"failed.jsonl").write_text(original)
+    (ops/"live.jsonl").write_text(json.dumps(start)+"\n")
+    success = b'{"event":"phase_complete","phase":"collect"}\n'
+    (ops/"ok.jsonl").write_bytes(success)
     calls = []
+    sent = {}
     class API:
         def create_repo(self, *args, **kwargs):
             pass
         def create_commit(self, **kwargs):
             calls.extend(op.path_in_repo for op in kwargs["operations"])
+            for op in kwargs["operations"]:
+                with op.as_file() as stream:
+                    sent[op.path_in_repo] = stream.read()
             return SimpleNamespace(oid="snapshot")
         def add_collection_item(self, *args, **kwargs):
             pass
@@ -28,7 +43,12 @@ def test_source_upload_uses_exact_tracked_paths(tmp_path, monkeypatch):
     monkeypatch.setattr(publishing, "runs_dir", lambda: tmp_path / "runs")
     monkeypatch.setattr(publishing, "hub", lambda cfg: (API(), "collection"))
     publishing.publish_source({"hf_artifacts_repo": "owner/artifacts"}, SimpleNamespace(emit=lambda *a, **k: None), "commit")
-    assert set(calls) == {"research-README.md", "docs/hf-artifacts.md", "README.md"}
+    assert set(calls) == {"research-README.md", "docs/hf-artifacts.md", "README.md",
+                          "operations/ok.jsonl", "operations/failed.jsonl"}
+    assert sent["operations/ok.jsonl"] == success
+    assert list(map(json.loads, sent["operations/failed.jsonl"].splitlines())) == [
+        start, dict(event="phase_failed", time="utc", error_type="RuntimeError")]
+    assert (ops/"failed.jsonl").read_text() == original
     assert read_json(tmp_path / ".local/hf-publication.json")["git_commit"] == "commit"
 
 

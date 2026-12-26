@@ -3,6 +3,7 @@
 Hub APIs: https://huggingface.co/docs/huggingface_hub/guides/upload
 """
 
+import json
 from pathlib import Path
 
 from .io import ROOT, data_dir, read_json, read_jsonl, runs_dir, write_json
@@ -27,6 +28,24 @@ def hub(cfg: dict):
     return api, collection
 
 
+def operation_file(path: Path, events: list[dict]) -> str | bytes:
+    """Keep local failure diagnostics private, including on later upload retries.
+
+    HTTP errors can echo temporary upload URLs in the exception or its chain.
+    https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html
+    The Hub accepts bytes directly, so the original event log stays intact.
+    https://huggingface.co/docs/huggingface_hub/en/package_reference/hf_api#huggingface_hub.CommitOperationAdd
+    """
+    if not any(event["event"] == "phase_failed" for event in events):
+        return str(path)
+    public = []
+    for event in events:
+        if event["event"] == "phase_failed":
+            event = {k: event[k] for k in ("time", "event", "phase", "error_type") if k in event}
+        public.append(json.dumps(event, ensure_ascii=False) + "\n")
+    return "".join(public).encode("utf-8")
+
+
 def publish_source(cfg: dict, log, commit: str) -> None:
     """Only git-tracked files are eligible for the source upload."""
     from huggingface_hub import CommitOperationAdd
@@ -49,7 +68,8 @@ def publish_source(cfg: dict, log, commit: str) -> None:
     for path in sorted((runs_dir() / "operations").glob("*.jsonl")):
         events = read_jsonl(path, tolerate_tail=True)
         if events and events[-1].get("event") in ("phase_complete", "phase_failed"):
-            operations.append(CommitOperationAdd(path_in_repo=f"operations/{path.name}", path_or_fileobj=str(path)))
+            operations.append(CommitOperationAdd(path_in_repo=f"operations/{path.name}",
+                                                 path_or_fileobj=operation_file(path, events)))
     operations.append(CommitOperationAdd(path_in_repo="README.md", path_or_fileobj=str(ROOT / "docs/hf-artifacts.md")))
     result = api.create_commit(repo_id=repo, repo_type="dataset", operations=operations,
                                commit_message=f"Research source and frozen data snapshot {commit}")
