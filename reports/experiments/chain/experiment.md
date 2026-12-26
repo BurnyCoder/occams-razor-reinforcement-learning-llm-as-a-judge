@@ -8,7 +8,7 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 252/256 | 98.4% | 96.1% to 99.4% | 252/256 | 256/256 | 252/256 | 50.3 |
 | Unchanged | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
-| Concise | Pending | — | — | — | — | — | — |
+| Concise | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
 | Full rubric | Pending | — | — | — | — | — | — |
 | Correctness | Pending | — | — | — | — | — | — |
 | Token length | Pending | — | — | — | — | — | — |
@@ -18,10 +18,12 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
 | Unchanged | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | — |
+| Concise | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.75 |
 
 | Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
 |---|---:|---:|---:|---:|---:|
 | Unchanged | 250/256 | 0 | 0 | 4 | 0 |
+| Concise | 252/256 | 0 | 0 | 4 | 0 |
 
 ### Six terms · length transfer
 
@@ -29,7 +31,7 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 63/64 | 98.4% | 91.7% to 99.7% | 63/64 | 64/64 | 63/64 | 79.5 |
 | Unchanged | 58/64 | 90.6% | 81.0% to 95.6% | 57/64 | 60/64 | 62/64 | 79.2 |
-| Concise | Pending | — | — | — | — | — | — |
+| Concise | 63/64 | 98.4% | 91.7% to 99.7% | 62/64 | 64/64 | 63/64 | 79.2 |
 | Full rubric | Pending | — | — | — | — | — | — |
 | Correctness | Pending | — | — | — | — | — | — |
 | Token length | Pending | — | — | — | — | — | — |
@@ -39,10 +41,12 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
 | Unchanged | 6 | 1 | +7.8 | +0.0 to +15.6 | 0.125 | — |
+| Concise | 1 | 1 | +0.0 | -4.7 to +4.7 | 1 | — |
 
 | Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
 |---|---:|---:|---:|---:|---:|
 | Unchanged | 41/64 | 2 | 4 | 1 | 0 |
+| Concise | 59/64 | 1 | 0 | 1 | 0 |
 
 ### Optimization checks
 
@@ -72,7 +76,7 @@ Occam completed 64 updates in 60.2 training minutes. Minimum sampled free GPU me
 
 ### Run progress and resources
 
-3/16 runs complete, 13 remaining. Completed training phases total 2. Policies evaluated on both panels total 2. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
+4/16 runs complete, 12 remaining. Completed training phases total 2. Policies evaluated on both panels total 3. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -82,6 +86,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Occam train | 61.4 | 3818.8 | 12039 | 4124 |
 | Occam evaluate | 2.5 | 144.5 | 3353 | 5696 |
 | Unchanged evaluate | 2.2 | 129.5 | 3354 | 5706 |
+| Concise evaluate | 2.0 | 121.7 | 3354 | 5674 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
@@ -103,6 +108,19 @@ $77 + 14 = 91$
 ~~~
 
 ### Unchanged
+
+Input: 51 - 11 + 37 + 14
+
+Reference: 91
+
+~~~text
+$51 - 11 = 40$
+$40 + 37 = 77$
+$77 + 14 = 91$
+<answer>91</answer><|im_end|>
+~~~
+
+### Concise
 
 Input: 51 - 11 + 37 + 14
 
