@@ -61,3 +61,78 @@ def test_terminal_answer_and_equations_are_separate():
     assert verdict(task, "$42 - 12 = 30$" + tag + stop) == (True, True, True)
     assert verdict(task, "$42 - 12 = 30$" + tag + tag + stop) == (False, False, True)
     assert verdict(task, "$42 - 12 = 30$" + tag) == (False, False, False)
+
+
+def verdict(task, text):
+    """Partition literal tags and reference equations, retaining line boundaries.
+
+    https://docs.python.org/3.12/library/stdtypes.html#str.partition
+    """
+    stop = next((token for token in STOPS if text.endswith(token)), None)
+    if not stop:
+        return False, False, False
+    text = text.removesuffix(stop).rstrip().replace("−", "-")
+    prefix, opening, tail = text.partition("<answer>")
+    answer = tail.removesuffix("</answer>").strip()
+    submitted = bool(opening and tail.endswith("</answer>") and re.fullmatch(r"[+-]?[0-9]+", answer)
+                     and "<answer" not in prefix.lower() and "</answer" not in prefix.lower())
+    correct = submitted and int(answer) == int(task["answer"])
+    remainder = text.replace(" ", "").replace("\t", "")
+    equations = task["reference"].replace(" ", "").splitlines()
+    complete = remainder.count("=") == len(equations)
+    for equality in equations:
+        before, found, remainder = remainder.partition(equality)
+        if (not found or before.endswith(tuple("0123456789.+-")) or
+                remainder.startswith(tuple("0123456789")) or re.match(r"\.\d", remainder)):
+            complete = False
+            break
+    return submitted, correct, complete
+
+
+def check_row(task, row):
+    """Validate termination, exact numbers and the two step endpoints independently."""
+    assert (row["question"], row["target"]) == (task["question"], task["answer"])
+    stop = next((v for k, v in STOPS.items() if row["trace"].endswith(k)), None)
+    assert row["stop"] == ("context" if stop is None else "eos")
+    if "completion_ids" in row:
+        ids = row["completion_ids"]
+        assert row["tokens"] == len(ids) and len(ids) + len(row["prompt_ids"]) <= 3584
+        assert not set(ids[:-1]).intersection(STOPS.values())
+        assert ids[-1] == stop if stop is not None else ids[-1] not in STOPS.values()
+    submitted, correct, complete = verdict(task, row["trace"])
+    assert row["submitted"] == submitted and row["correct"] == correct
+    assert row["proof"] == (correct and complete), (task["id"], row["trace"][:300])
+    if task["split"] == "long_test":
+        assert row["equations"] == complete
+
+
+def test_committed_responses_and_totals():
+    """Check all available panels in frozen order, then reconcile the published totals."""
+    summary = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
+    total = contexts = 0
+    for split in (*PANELS, "calibration", "train", "pilot", "long_train"):
+        tasks = {r["id"]: r for r in records(SPLITS / f"{split}.jsonl")}
+        training = split in {"train", "pilot", "long_train"}
+        logs = list(RESULTS.glob("*/events.jsonl" if training else f"*/{split}.jsonl"))
+        if split in PANELS:
+            assert {p.parent.name for p in logs} == set(summary["panels"][split])
+        for path in logs:
+            arm = path.parent.name
+            if training:
+                pool = "long_train" if arm.startswith("long_") else "pilot" if arm == "pilot" else "train"
+                if pool != split:
+                    continue
+            rows = [r for r in records(path) if not training or r["event"] == "rollout"]
+            if not training:
+                assert [r["task_id"] for r in rows] == list(tasks)
+            for row in rows:
+                check_row(tasks[row["task_id"]], row)
+                total += 1
+                contexts += row["stop"] == "context"
+            if split != "calibration":
+                stats = summary["training"][arm] if training else summary["panels"][split][arm]
+                assert len(rows) == stats["n"]
+                for key in ("correct", "submitted", "proof", "equations"):
+                    if key in stats:
+                        assert sum(r[key] for r in rows) == stats[key]
+    print(f"Checked {total} responses with {contexts} context failures")
