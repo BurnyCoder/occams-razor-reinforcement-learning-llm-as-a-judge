@@ -318,14 +318,17 @@ def report(cfg: dict, log) -> None:
     write_json(ROOT / "results/summary.json", data)
     table = score_table(data["evaluations"])
     training = training_table(data["runs"]) + "\n\n" + training_details(data["runs"])
-    summary = "# Experiment summary\n\nGenerated from run artifacts at " + data["generated_at"] + ".\n\n" + table
+    # These reports also contain a separate, independently dated arithmetic section.
+    original = ("\n\n[Current arithmetic results](#chain-sum) · [Run progress and resources](progress.md#generated-results)"
+                "\n\n## Original three-domain study\n\n")
+    summary = "# Experiment summary" + original + "Generated from run artifacts at " + data["generated_at"] + ".\n\n" + table
     summary += "\n\n## Training diagnostics\n\n" + training + "\n"
     summary += "\n\nAccuracy is the fraction verified correct. Adequacy asks whether necessary reasoning is present. Simplicity summarizes four judge dimensions. C × A × S is zero for wrong or inadequate solutions. Training rollout accuracy is not held-out accuracy.\n"
     summary += "\nPrimary analysis status: `" + data["analysis"]["status"] + "`. See results/summary.json for paired intervals, multiplicity adjustments, and seed sensitivity when available.\n"
     summary += "\n" + audit_text + " [Independent scientific audit](reviews/2026-11-26-scientific-audit.md)\n"
     summary += "\n## Prerequisite audits\n\n" + readiness_table + "\n\nSee [readiness evidence](readiness.md) for data counts and individual audit reports.\n"
     (ROOT / "reports/experiments.md").write_text(summary, encoding="utf-8")
-    (ROOT / "reports/summary.md").write_text("# Scientific findings\n\n" + audit_text + "\n\n" + training +
+    (ROOT / "reports/summary.md").write_text("# Scientific findings" + original + audit_text + "\n\n" + training +
         "\n\n[Methods, scoring defects and qualification replay](reviews/2026-11-26-scientific-audit.md)\n", encoding="utf-8")
     for run in data["runs"]:
         notes_url = "https://huggingface.co/datasets/BurnyCoder/occam-rl-artifacts/blob/main/runs/" + run["name"] + "/notes.md"

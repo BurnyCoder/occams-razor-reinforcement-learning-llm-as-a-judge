@@ -1,5 +1,9 @@
 # Experiment summary
 
+[Current arithmetic results](#chain-sum) · [Run progress and resources](progress.md#generated-results)
+
+## Original three-domain study
+
 Generated from run artifacts at 2026-12-08T15:02:21.222+00:00.
 
 | Run | Split | N | Accuracy | Adequacy | C × A × S | Tokens | Status |

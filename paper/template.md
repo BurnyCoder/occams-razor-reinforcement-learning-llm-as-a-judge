@@ -6,7 +6,7 @@ Libor “Burny” Burian
 
 ## Abstract
 
-We study whether a local language-model judge can encourage simpler solutions without rewarding missing reasoning. The proposed reward adds a semantic simplicity bonus only when a deterministic verifier accepts the answer and a frozen judge finds the reasoning adequate. Mathematics, introductory physics, and Python functions share a small Qwen3.5 policy. Planned comparisons include correctness-only reinforcement learning, token and formal-length rewards, shuffled simplicity, and three unchanged-model prompt-only treatments. Independent Gemma 4 qualification and held-out evaluation remain pending. The completed exploratory pilot yielded no verifier-accepted trace or recorded trainable-tensor change. The registered test requires both quality superiority over length baselines and accuracy noninferiority. Current analysis status: {{ANALYSIS_STATUS}}. Pending cells are missing experiments, not zero performance.
+We study whether a local language-model judge can encourage simpler solutions without rewarding missing reasoning. The proposed reward adds a semantic simplicity bonus only when a deterministic verifier accepts the answer and a frozen judge finds the reasoning adequate. The original study covers mathematics, introductory physics and Python functions. Its pilot produced no verified answer or recorded change to the trainable tensors. The registered test requires superiority over length baselines on quality and noninferiority on accuracy. Independent Gemma 4 qualification and held-out evaluation remain pending. Original analysis status is {{ANALYSIS_STATUS}}. A pending cell indicates an unmeasured result.
 
 ## Context, motivation, and introduction
 
@@ -70,7 +70,7 @@ Small local judges can miss gaps, prefer superficial style, or be exploited. Agr
 
 ## Conclusion
 
-This report separates an adequacy-gated simplicity hypothesis from evidence that has not yet been collected. Recorded positive, negative, and inconclusive checks remain visible. Larger models and Lean proof-term measurements are roadmap items in reports/plan.md, not completed results or experiments specified in the original preregistration.
+The original semantic hypothesis remains open. The arithmetic comparison shows why the choice of baseline and scoring rule matters. A policy can gain credit by marking its final answer more reliably. It can also compute a valid result in a form that fails the prescribed equation check. The matched training controls and replay of the same sampled answers limit what can be attributed to the judge. Future work includes larger models and Lean proof-term measurements as described in reports/plan.md.
 
 ## Appendix: reproducibility and analysis
 
