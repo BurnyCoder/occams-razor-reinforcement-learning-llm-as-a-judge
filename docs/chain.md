@@ -73,3 +73,13 @@ Collection also runs a [full offline replay](../src/occam_rl/chain/evidence.py) 
 The distinction between eligibility and rating variation is an exploratory diagnostic introduced after seeing the first group. For example, a correct answer that repeats an equality can fail the step rule. Two correct samples can then receive different rewards even when the judge gives the same rating to every eligible response. Separately count groups with different paid scores among eligible responses. For the shuffle, count how often the assigned numerical score actually changes. These diagnostics do not enter the preregistered tests or checkpoint choice.
 
 The local dashboard refreshes the active request from timestamped JSON lines. Per-token text can be provisional when a character spans tokens. After generation the interface uses the complete decoded text. Deployment uses completed, checked panels only. Local GPU measurements include other applications, and CPU time and process RAM omit child processes. See the [runtime review](../reports/reviews/2026-12-26-chain-runtime.md).
+
+## Device measurements and report timestamps
+
+The arithmetic study records device observations from a separate terminal with the command below. After the last phase, stop the sampler and save the complete file at `results/chain/device.csv`. The report uses only UTC samples inside the recorded training and evaluation intervals. The hardware log is optional when replaying earlier releases. [NVIDIA's utilization definition](https://docs.nvidia.com/deploy/nvidia-smi/index.html) concerns the short interval preceding each reading. Observations every few seconds can miss peaks. Averages cover all processes on the device. Phase runtimes use a monotonic clock and can differ slightly from subtraction of synchronized UTC timestamps.
+
+~~~sh
+TZ=UTC nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,memory.free,power.draw,temperature.gpu --format=csv,nounits -l 5 -f logs/chain-gpu.csv
+~~~
+
+The report date and default PDF metadata use the most recent completed phase in the arithmetic results. [SOURCE_DATE_EPOCH](https://reproducible-builds.org/specs/source-date-epoch/) is preserved if already set. This lets a second rebuild of the same snapshot use the same PDF creation timestamp.

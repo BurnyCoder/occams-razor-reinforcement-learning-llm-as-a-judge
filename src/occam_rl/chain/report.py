@@ -11,6 +11,7 @@ from ..statistics import holm, wilson
 from .analysis import compare, optimization, disagreements
 from .data import MANIFEST, messages, normalizers, tasks_for, score
 from .design import EXTRA, SEEDS, assignment, label_for
+from .resources import device_samples
 from .study import directory
 from .validation import check_batch, check_group, bonus_sources
 
@@ -207,6 +208,8 @@ def snapshot(cfg):
             data["resources"].append(dict(arm=arm, phase=phase, minimum_free_mib=free,
                 started=events[0]["time"], finished=end["time"], seconds=end["seconds"],
                 peak_process_mib=end["peak_process_mib"], cpu_seconds=end["cpu_seconds"]))
+    if (RESULTS / "device.csv").exists():
+        device_samples(RESULTS / "device.csv", data["resources"])
     matched_training(data["training"])
     if (RESULTS / "prompt_ordinary" / "test.json").exists() or any(
             method in data["training"] for method in ("token", "formal")):
