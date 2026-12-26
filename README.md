@@ -28,7 +28,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 | Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
 | Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
 | Token length | 61.3 | 255/256 | 62/64 | — | — | — |
-| Formal length | Pending | Pending | Pending | — | — | — |
+| Formal length | 56.3 | Pending | Pending | — | — | — |
 | Shuffled | Pending | Pending | Pending | — | — | — |
 | Step bonus | Pending | Pending | Pending | Pending | Pending | Pending |
 | Occam (8 terms) | Pending | — | — | — | Pending | Pending |

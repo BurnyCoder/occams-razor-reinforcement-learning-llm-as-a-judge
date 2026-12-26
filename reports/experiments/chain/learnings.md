@@ -23,6 +23,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Occam | 226 | 0 | 0 | 0 | 0 |
 | Correctness | 233 | 0 | 0 | 0 | 0 |
 | Token length | 227 | 3 | 2 | 6 | 6 |
+| Formal length | 235 | 0 | 0 | 0 | 0 |
 
 ### When did training samples first differ?
 
@@ -30,6 +31,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 |---|---|---:|---:|---:|---:|
 | Occam | Correctness | 211/256 | 2 | None | 1.518e-05 / 1.506e-05 |
 | Occam | Token length | 202/256 | 3 | None | 1.518e-05 / 1.555e-05 |
+| Occam | Formal length | 207/256 | 2 | None | 1.518e-05 / 1.555e-05 |
 
 Post hoc diagnostic. Rows match initial adapter tensors, seed, questions and sample positions. Same text counts all identical completions. Group numbers start at one. Prior credit change gives the first group with different centered rewards among consecutive identical groups at the start. A constant reward offset cancels. Once any text differs we stop this credit comparison. The first gradient norms include the reference penalty. Matching the seed does not guarantee identical updates. An early difference cannot be explained by a later bonus.
 
@@ -112,5 +114,39 @@ $113 + 95 = 208$
 $208 + 63 = 271$
 
 $208 + 63 = 271$
+<answer>271</answer><|im_end|>
+~~~
+
+### Formal length · training update 4
+
+Both answers to `31 + 82 + 95 + 63` returned `271`. This is the first pair of correct responses with different rewards in the same group.
+
+Reward 1.103 · steps verified, adequate
+
+~~~text
+$31 + 82 = 113$
+$113 + 95 = 208$
+$208 + 63 = 271$
+
+<answer>271</answer><|im_end|>
+~~~
+
+Reward 1 · step check failed
+
+~~~text
+To calculate $31 + 82 + 95 + 63$ from left to right, we perform each addition step-by-step, using the result of the previous step as the input for the next.
+
+1.  First, add 31 and 82:
+    $31 + 82 = 113$
+    This gives: $31 + 82 = 113$
+
+2.  Next, add the result (113) and 95:
+    $113 + 95 = 208$
+    This gives: $113 + 95 = 208$
+
+3.  Finally, add the result (208) and 63:
+    $208 + 63 = 271$
+    This gives: $208 + 63 = 271$
+
 <answer>271</answer><|im_end|>
 ~~~
