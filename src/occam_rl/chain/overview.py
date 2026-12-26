@@ -86,6 +86,26 @@ def sampled_interpretation(scores, effect):
             "strict score even when the arithmetic is the same.")
 
 
+def sampled_errors(effects):
+    """Partition strict disagreements by the losing policy's actual submission."""
+    notes = []
+    for arm, name in (("accuracy", "correctness-only training"), ("steps", "the deterministic step bonus")):
+        pair = effects.get(arm)
+        if not pair or "discordant" not in pair:
+            continue
+        parts = []
+        for side, who in (("wins", "the control"), ("losses", "Occam")):
+            if pair[side]:
+                wrong = pair["discordant"][f"{side}_wrong"]
+                parts.append(f"{who} submitted a wrong number in {wrong} of {pair[side]} Occam {side}")
+        if parts:
+            notes.append(f"Against {name}, " + " and ".join(parts) + ".")
+    if notes:
+        notes.append("The remaining disagreements involved a missing or invalid submission. "
+                     "These comparisons use one training seed.")
+    return " ".join(notes)
+
+
 def follow_up(data):
     """The one-draw and longer studies have different metrics and have no joint test."""
     text = []
@@ -106,6 +126,8 @@ def follow_up(data):
         text.append(f"{title}, Occam's differences in percentage points were " + ", ".join(gaps) + ".")
         if split == "sampled" and "discordant" in effects["prompt_ordinary"]:
             text[-1] += " " + sampled_interpretation(data["panels"][split], effects["prompt_ordinary"])
+        if split == "sampled" and (errors := sampled_errors(effects)):
+            text.append(errors)
         if split == "long_test":
             d = effects["prompt_ordinary"]
             if d["difference"] <= 0:

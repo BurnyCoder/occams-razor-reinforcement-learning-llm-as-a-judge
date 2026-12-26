@@ -542,8 +542,9 @@ def render(cfg, data):
     before = text.split("\n## Chain Sum follow-up")[0].split("\n## Claims, implications")[0]
     after = text.split("\n## Claims, implications", 1)[1]
     method = ("## Chain Sum follow-up\n\nThis exploratory experiment uses Reasoning Gym expressions with two-digit "
-              "operands, explicit equations and exact answer checks. Qwen3.5-0.8B uses non-thinking mode and greedy "
-              "evaluation on the same held-out items. The Occam bonus requires correct steps and a positive adequacy "
+              "operands, explicit equations and exact answer checks. Qwen3.5-0.8B uses non-thinking mode. "
+              "Each panel compares policies on the same held-out items. The main test chooses the most likely token "
+              "at each step. A separate panel samples one answer per question. The Occam bonus requires correct steps and a positive adequacy "
               "verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. "
               "Source and design details appear at https://arxiv.org/abs/2505.24760 and " + url +
               " with additional controls at " + base + "reports/amendment-006-step-control.md and the "
