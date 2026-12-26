@@ -16,7 +16,7 @@ After the unchanged model reached the ceiling on the main test, we registered an
 
 <!-- CHAIN:START -->
 
-Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). Occam minus correctness on four terms was +7.0 percentage points (22 wins, 4 losses). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 | Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -24,7 +24,7 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Unchanged | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
 | Concise | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
 | Full rubric | 256/256 | 100.0% | 98.5% to 100.0% | 255/256 | 256/256 | 256/256 | 50.3 |
-| Correctness | Pending | — | — | — | — | — | — |
+| Correctness | 234/256 | 91.4% | 87.3% to 94.3% | 234/256 | 256/256 | 234/256 | 50.1 |
 | Token length | Pending | — | — | — | — | — | — |
 | Formal length | Pending | — | — | — | — | — | — |
 | Shuffled | Pending | — | — | — | — | — | — |
@@ -34,8 +34,9 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
 | Unchanged | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | — |
-| Concise | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.75 |
-| Full rubric | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.75 |
+| Concise | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.625 |
+| Full rubric | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.625 |
+| Correctness | 22 | 4 | +7.0 | +3.5 to +10.9 | 0.000534 | 0.0032 |
 
 ![Chain Sum examples](site/figures/chain-examples.png)
 

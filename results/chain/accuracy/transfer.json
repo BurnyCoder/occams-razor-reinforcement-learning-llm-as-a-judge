@@ -1,0 +1,15 @@
+{
+  "arm": "accuracy",
+  "seed": 17,
+  "split": "transfer",
+  "config_hash": "400c46e14e852473c3bb08bc529f425a800d27e6198a8a96fb09ae678976f57d",
+  "data": "b352892d34a043ec5a4ebbdeb9e8cd38eea469409d947b98467763016678cb4c",
+  "model": "cdf5ffc5813166b6a9febfd1955f919547f4464da541c21c3e415ae8aa03b410",
+  "prompt_hash": "1fff25f09f6d0bde483196492d73453e528ca5e9ed941458f622ce377a55a8c9",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "git_commit": "1b0f9d55f78fe10cbbec0236c17db1ea84a90bbe",
+  "n": 64,
+  "seconds_elapsed": 121.09075493300043,
+  "minimum_free_mib": 5652,
+  "rows_hash": "fccb6719ca0d15f85a1f5b630eac4f3f74d2dbcc46b7050015f1ae840c5fa9ba"
+}

@@ -1,6 +1,6 @@
 # Chain Sum
 
-Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). Occam minus correctness on four terms was +7.0 percentage points (22 wins, 4 losses). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 ### Four terms · held-out questions
 
@@ -10,7 +10,7 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Unchanged | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
 | Concise | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
 | Full rubric | 256/256 | 100.0% | 98.5% to 100.0% | 255/256 | 256/256 | 256/256 | 50.3 |
-| Correctness | Pending | — | — | — | — | — | — |
+| Correctness | 234/256 | 91.4% | 87.3% to 94.3% | 234/256 | 256/256 | 234/256 | 50.1 |
 | Token length | Pending | — | — | — | — | — | — |
 | Formal length | Pending | — | — | — | — | — | — |
 | Shuffled | Pending | — | — | — | — | — | — |
@@ -18,14 +18,16 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
 | Unchanged | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | — |
-| Concise | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.75 |
-| Full rubric | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.75 |
+| Concise | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.625 |
+| Full rubric | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.625 |
+| Correctness | 22 | 4 | +7.0 | +3.5 to +10.9 | 0.000534 | 0.0032 |
 
 | Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
 |---|---:|---:|---:|---:|---:|
 | Unchanged | 250/256 | 0 | 0 | 4 | 0 |
 | Concise | 252/256 | 0 | 0 | 4 | 0 |
 | Full rubric | 251/256 | 0 | 0 | 4 | 0 |
+| Correctness | 230/256 | 22 | 0 | 4 | 0 |
 
 ### Six terms · length transfer
 
@@ -35,7 +37,7 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Unchanged | 58/64 | 90.6% | 81.0% to 95.6% | 57/64 | 60/64 | 62/64 | 79.2 |
 | Concise | 63/64 | 98.4% | 91.7% to 99.7% | 62/64 | 64/64 | 63/64 | 79.2 |
 | Full rubric | 60/64 | 93.8% | 85.0% to 97.5% | 60/64 | 64/64 | 60/64 | 78.9 |
-| Correctness | Pending | — | — | — | — | — | — |
+| Correctness | 61/64 | 95.3% | 87.1% to 98.4% | 61/64 | 64/64 | 61/64 | 79.4 |
 | Token length | Pending | — | — | — | — | — | — |
 | Formal length | Pending | — | — | — | — | — | — |
 | Shuffled | Pending | — | — | — | — | — | — |
@@ -45,12 +47,14 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Unchanged | 6 | 1 | +7.8 | +0.0 to +15.6 | 0.125 | — |
 | Concise | 1 | 1 | +0.0 | -4.7 to +4.7 | 1 | — |
 | Full rubric | 4 | 1 | +4.7 | -1.6 to +12.5 | 0.375 | — |
+| Correctness | 3 | 1 | +3.1 | -3.1 to +9.4 | 0.625 | — |
 
 | Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
 |---|---:|---:|---:|---:|---:|
 | Unchanged | 41/64 | 2 | 4 | 1 | 0 |
 | Concise | 59/64 | 1 | 0 | 1 | 0 |
 | Full rubric | 59/64 | 4 | 0 | 1 | 0 |
+| Correctness | 60/64 | 3 | 0 | 1 | 0 |
 
 ### Optimization checks
 
@@ -92,7 +96,7 @@ Correctness completed 64 updates in 5.5 training minutes. Minimum sampled free G
 
 ### Run progress and resources
 
-5/16 initial runs complete, 11 remaining in that matrix. Completed training phases total 3. Policies evaluated on both panels total 4. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+6/16 initial runs complete, 10 remaining in that matrix. Completed training phases total 3. Policies evaluated on both panels total 5. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -105,6 +109,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Concise evaluate | 2.0 | 121.7 | 3354 | 5674 |
 | Full rubric evaluate | 2.2 | 129.2 | 3360 | 5194 |
 | Correctness train | 6.5 | 403.3 | 3719 | 5738 |
+| Correctness evaluate | 2.0 | 123.1 | 3337 | 5652 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
@@ -162,4 +167,17 @@ $51 - 11 = 40$
 $40 + 37 = 77$
 $77 + 14 = 91$
 <answer>91</answer><|im_end|>
+~~~
+
+### Correctness
+
+Input: 51 - 11 + 37 + 14
+
+Reference: 91
+
+~~~text
+$51 - 11 = 40$
+$40 + 37 = 77$
+$77 + 14 = 88$
+<answer>88</answer><|im_end|>
 ~~~
