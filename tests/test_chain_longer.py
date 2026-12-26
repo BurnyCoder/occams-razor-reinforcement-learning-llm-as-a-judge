@@ -83,3 +83,20 @@ def test_manifest_excludes_all_preceding_questions():
         new = {t.question for t in tasks}
         assert len(new) == size and not new & seen
         seen.update(new)
+
+
+def test_long_table_reports_all_three_endpoints_and_remaining_policies(tmp_path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from occam_rl.chain.plots import longer_figure
+    from occam_rl.chain.render import longer_results
+
+    scores = dict(n=5, equations=4, correct=3, proof=2, submitted=4, last_integer=4, tokens=110,
+                  exhausted=0, equation_ci=[.38, .96], ci=[.23, .88], proof_ci=[.12, .77])
+    data = {"names": {k:k for k in ORDER}, "panels": {"long_test":{"long_occam":scores}},
+            "comparisons":{"long_test":{}}}
+    text = longer_results(data)
+    assert all(f"{i}/5" in text for i in [2,3,4]) and text.count("Pending") == len(ORDER)-1
+    assert longer_figure(plt, data, tmp_path).is_file()
+    assert not plt.get_fignums()
