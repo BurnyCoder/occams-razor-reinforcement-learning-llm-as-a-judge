@@ -16,6 +16,8 @@ Exploratory seed 17 adapter. Correctness completed 64 updates in 5.5 training mi
 
 Four-term strict accuracy was 234/256.
 
+With one sampled answer per fresh expression, strict accuracy was 1850/2048.
+
 ## First held-out example
 
 Input: 51 - 11 + 37 + 14
