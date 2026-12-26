@@ -93,3 +93,20 @@ test('Chain Sum filters compare paired outcomes and retain failures and ties',as
   assert.equal(get('compare').hidden,true);
   assert.equal(get('contrast').textContent,'');
 });
+
+test('descriptive seed rows stay out of the primary table',async()=>{
+  const score={correct:1,n:1,ci:[.21,1],tokens:8,proof:1,submitted:1};
+  const row={question:'A',target:'1',trace:'<answer>1</answer>',correct:1,proof:1,tokens:8,stop:'eos'};
+  const data={primary:['pilot','occam'], training:{}, names:{pilot:'Pilot',occam:'Occam',occam_29:'Occam 29'},
+    panels:{test:{occam:score,occam_29:score}},comparisons:{test:{}},
+    examples:{test:{occam:[row],occam_29:[row]}},sensitivity:{'29':{}}};
+  const state=await page({runs:[],evaluations:[],examples:[]});
+  const get=id=>state.get('chain-'+id);
+  get('split').value='test';
+  state.context.fetch=async()=>({ok:true,json:async()=>data});
+  vm.runInContext(readFileSync('site/chain.js','utf8'),state.context);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(get('rows').children.length,1);
+  assert.match(get('seeds').text,/Occam 29/);
+  assert.equal(get('extension').hidden,false);
+});

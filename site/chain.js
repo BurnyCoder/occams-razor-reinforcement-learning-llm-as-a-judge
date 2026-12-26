@@ -63,7 +63,8 @@
   }
   function showPanel() {
     const split = get('split').value, panel = study.panels[split], body = get('rows');
-    const arms = Object.keys(panel), training = study.training;
+    const primary=study.primary || Object.keys(study.names);
+    const arms = Object.keys(panel).filter(key=>primary.includes(key)), training = study.training;
     body.replaceChildren();
     get('learning').hidden = !Object.keys(training).length;
     const run=training.occam||training.pilot;
@@ -74,7 +75,7 @@
     get('summary').textContent = arms.length ? arms.length + ' evaluated policies · ' + panel[arms[0]].n +
         ' paired questions per policy' : 'No completed held-out panel yet.';
     for (const [key, name] of Object.entries(study.names)) {
-      if (key === 'pilot') continue;
+      if (key === 'pilot' || !primary.includes(key)) continue;
       const tr = node('tr', '', body), r = panel[key], d = study.comparisons[split][key];
       node('td', name, tr);
       if (!r) {node('td','Pending',tr).colSpan=6;continue;}
@@ -86,6 +87,19 @@
            r.tokens.toFixed(1), d ? (d.difference > 0 ? '+' : '') + (100*d.difference).toFixed(1) + ' pp' : '—']) {
         node('td',text,tr);
       }
+    }
+    const extra=Object.keys(panel).filter(key=>!primary.includes(key));
+    get('extension').hidden=!extra.length;
+    const seeds=get('seeds');
+    seeds.replaceChildren();
+    for (const key of extra) {
+      const tr=node('tr','',seeds), score=panel[key], [method,seed='17']=key.split('_');
+      const pairs=study.sensitivity?.[seed];
+      const gap=pairs?.[method]?.[split];
+      const base=pairs?.prompt_ordinary?.[split];
+      const pp=x=>x==null?'—':(x*100).toFixed(1)+' pp';
+      for (const cell of [study.names[key],seed,score.correct+'/'+score.n+' · '+pct(score.correct/score.n),
+               pct(score.proof/score.n),pp(gap),method==='occam'?pp(base):'—']) node('td',cell,tr);
     }
     get('inspect').hidden = !arms.length;
     const keys=Object.keys(study.comparisons[split]), against=get('against'), prior=against.value;

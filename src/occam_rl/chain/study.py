@@ -9,28 +9,30 @@ from ..gpu import MemoryMonitor
 from ..io import ROOT, digest, file_hash, read_json, runs_dir, write_json
 from ..models import load_policy
 from ..publication import require_hf_publication
-from ..rewards import formal_length, reward
-from ..schema import Task, TRAINED_ARMS
+from ..rewards import formal_length
+from ..schema import Task, PROMPT_ARMS
 from ..training import fit_grpo, require_qualification
 from .data import MANIFEST, messages, tasks_for, score
+from .design import SEED, assignment, chain_reward, label_for, needs_judge
 from .runtime import SerializedJudge, generate_batch
-
-SEED = 17
 
 
 def directory(arm):
     """Keep these runs outside the multitask study's run discovery pattern."""
-    return runs_dir() / "chain" / f"chain-{arm.replace('_','-')}-seed{SEED}"
+    method, seed = assignment(arm)
+    name = "pilot" if arm == "pilot" else method.replace("_", "-")
+    return runs_dir() / "chain" / f"chain-{name}-seed{seed}"
 
 
 def check_receipt(record, arm, cfg_hash):
     """Never use the old pilot, a different experiment or a partial adapter as a release."""
-    if (record.get("study") != "chain" or record.get("seed") != SEED
+    _, seed = assignment(arm)
+    if (record.get("study") != "chain" or record.get("seed") != seed
             or record.get("pilot") is not False or record.get("arm") != arm
             or record.get("complete") is not True or record.get("config_hash") != cfg_hash
             or not re.fullmatch(r"[a-f0-9]{40}", record.get("hf_commit", ""))
             or not re.fullmatch(r"[a-f0-9]{64}", record.get("adapter_hash", ""))):
-        raise RuntimeError(f"Publish complete Chain Sum {arm} seed {SEED} first")
+        raise RuntimeError(f"Publish complete Chain Sum {arm} seed {seed} first")
 
 
 def published(cfg, arm):
@@ -73,11 +75,13 @@ def freeze_budget(cfg, log):
 def train(cfg, log, commit, label, resume=False):
     """Run the same TRL update path for every reward on the same sequence of prompts."""
     pilot = label == "pilot"
-    arm = "occam" if pilot else label
-    ready(cfg, commit, baseline=arm != "occam")
+    arm, seed = assignment(label)
+    ready(cfg, commit, baseline=label not in ("occam", "pilot"))
+    if seed != SEED and arm != "occam":
+        published(cfg, label_for("occam", seed))
     audit = require_qualification("qwen", cfg, allow_unqualified=cfg["allow_unqualified_training_judge"])
     if not audit["passed"]:
-        log.emit("training_only_waiver", passed=False, judge_used=arm != "accuracy",
+        log.emit("training_only_waiver", passed=False, judge_used=needs_judge(arm),
                  model=audit["model"], audit_hash=audit["audit_hash"])
     split = "pilot" if pilot else "train"
     tasks = tasks_for(cfg, split)
@@ -87,7 +91,7 @@ def train(cfg, log, commit, label, resume=False):
     scales = read_json(MANIFEST / "normalizers.json") if arm in ("token", "formal") else {}
     if scales and scales["config_hash"] != digest(cfg):
         raise RuntimeError("Stale calibration")
-    identity = dict(config=cfg, arm=arm, pilot=pilot, seed=SEED, budget=budget, scales=scales,
+    identity = dict(config=cfg, arm=arm, pilot=pilot, seed=seed, budget=budget, scales=scales,
                     judge=digest(audit), data=read_json(MANIFEST / "data.json")["files"][split],
                     revisions=read_json(ROOT / "manifests/revisions.json"),
                     prompts=digest([messages(t, arm) for t in tasks]))
@@ -103,10 +107,10 @@ def train(cfg, log, commit, label, resume=False):
     else:
         write_json(marker, dict(git_commit=commit, fingerprint=digest(identity), **identity))
 
-    model, tokenizer = load_policy(cfg, SEED)
+    model, tokenizer = load_policy(cfg, seed)
     from datasets import Dataset
     from transformers import set_seed
-    set_seed(SEED)
+    set_seed(seed)
     dataset = Dataset.from_list([dict(prompt=messages(t, arm), task_json=t.model_dump_json()) for t in tasks])
     judge = SerializedJudge(cfg, log)
 
@@ -132,7 +136,7 @@ def train(cfg, log, commit, label, resume=False):
         step = trainer_state.global_step
         grades = [score(task, trace, stop) for trace, stop in zip(full_trace, termination, strict=True)]
         judgments = [None] * len(grades)
-        eligible = [i for i, g in enumerate(grades) if g["proof"] and arm != "accuracy"]
+        eligible = [i for i, g in enumerate(grades) if g["proof"] and needs_judge(arm)]
         if eligible:
             with judge.active(model) as active:
                 # The judge is greedy. Reuse an identical candidate on this task only.
@@ -145,15 +149,15 @@ def train(cfg, log, commit, label, resume=False):
         accepted = [i for i in eligible if judgments[i] and judgments[i].adequate]
         order = accepted[:]
         if arm == "shuffled":
-            random.Random(SEED * 1000003 + step * 97).shuffle(order)
+            random.Random(seed * 1000003 + step * 97).shuffle(order)
         shuffled = {i: judgments[j].simplicity for i, j in zip(accepted, order, strict=True)}
         rewards = []
         for i, g in enumerate(grades):
             trace, judged = full_trace[i], judgments[i]
             symbols, length = formal_length(trace), len(completion_ids[i])
-            value = reward(g["correct"], judged, arm, length, symbols, scales, cfg["bonus"], shuffled.get(i))
+            value = chain_reward(g, judged, arm, length, symbols, scales, cfg["bonus"], shuffled.get(i))
             log.emit("rollout", task_id=task.id, question=task.question, target=task.answer,
-                     step=step, sample=i, arm=arm, seed=SEED, trace=trace, stop=termination[i],
+                     step=step, sample=i, arm=arm, seed=seed, trace=trace, stop=termination[i],
                      repeated=repeats[i], reward=value, tokens=length, formal_length=symbols,
                      judgment=judged.model_dump() if judged else None, judged=i in eligible,
                      shuffled_from=dict(zip(accepted, order)).get(i) if arm == "shuffled" else None, **g)
@@ -167,7 +171,7 @@ def train(cfg, log, commit, label, resume=False):
 
     try:
         effective = cfg if pilot else cfg | {"updates": budget["updates"]}
-        return fit_grpo(effective, log, commit, arm, SEED, pilot, resume, output,
+        return fit_grpo(effective, log, commit, arm, seed, pilot, resume, output,
                         identity, audit, model, tokenizer, dataset, rollout, grade)
     finally:
         judge.close()
@@ -176,15 +180,16 @@ def train(cfg, log, commit, label, resume=False):
 def evaluate(cfg, log, commit, arm):
     """One deterministic pass with no reference or judge visible at generation time."""
     ready(cfg, commit, baseline=True)
-    adapter = published(cfg, arm) if arm in TRAINED_ARMS else None
+    _, seed = assignment(arm)
+    adapter = None if arm in PROMPT_ARMS else published(cfg, arm)
     splits = (["calibration"] if arm == "prompt_ordinary" else []) + ["test", "transfer"]
     panels = {s: tasks_for(cfg, s) for s in splits}
     start = time.monotonic()
     with MemoryMonitor(cfg["headroom_mib"], log, "chain_evaluation") as monitor:
-        model, tokenizer = load_policy(cfg, SEED, adapter=adapter, base_only=adapter is None)
+        model, tokenizer = load_policy(cfg, seed, adapter=adapter, base_only=adapter is None)
         for split, tasks in panels.items():
             path = directory(arm) / f"eval-{split}"
-            identity = dict(arm=arm, seed=SEED, split=split, config_hash=digest(cfg),
+            identity = dict(arm=arm, seed=seed, split=split, config_hash=digest(cfg),
                             data=file_hash(MANIFEST / f"{split}.jsonl"),
                             model=file_hash(adapter / "adapter_model.safetensors") if adapter else cfg["policy"],
                             prompt_hash=digest([messages(t, arm) for t in tasks]),

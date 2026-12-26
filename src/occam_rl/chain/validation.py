@@ -4,11 +4,11 @@ import math
 import random
 import statistics
 
-from ..rewards import formal_length, reward
+from ..rewards import formal_length
 from ..schema import Judgment
 from .data import score
 from .runtime import completion
-from .study import SEED
+from .design import SEED, chain_reward, needs_judge
 
 
 def check_response(row, eos, width, window):
@@ -22,7 +22,7 @@ def check_response(row, eos, width, window):
         raise ValueError("Invalid stop, padding, repetition or sequence length")
 
 
-def check_group(task, arm, rows, group, cfg, scales):
+def check_group(task, arm, rows, group, cfg, scales, seed=SEED):
     """Reconstruct every assigned reward from the saved evidence, including shuffles."""
     step = group["step"]
     if len(rows) != cfg["group_size"] or group["task_id"] != task.id:
@@ -30,10 +30,10 @@ def check_group(task, arm, rows, group, cfg, scales):
     judges = []
     for i, row in enumerate(rows):
         grade = score(task, row["trace"], row["stop"])
-        expected = dict(step=step, sample=i, arm=arm, seed=SEED, task_id=task.id,
+        expected = dict(step=step, sample=i, arm=arm, seed=seed, task_id=task.id,
                         question=task.question, target=task.answer, **grade,
                         formal_length=formal_length(row["trace"]),
-                        judged=bool(grade["proof"] and arm != "accuracy"))
+                        judged=bool(grade["proof"] and needs_judge(arm)))
         if any(row[k] != v for k, v in expected.items()) or row["tokens"] < 1:
             raise ValueError(f"Inconsistent training sample for {task.id}")
         if not row["judged"] and row["judgment"] is not None:
@@ -44,13 +44,13 @@ def check_group(task, arm, rows, group, cfg, scales):
     sources = {}
     if arm == "shuffled":
         order = eligible.copy()
-        random.Random(SEED * 1000003 + step * 97).shuffle(order)
+        random.Random(seed * 1000003 + step * 97).shuffle(order)
         sources = dict(zip(eligible, order, strict=True))
     values, bonuses = [], []
     for i, row in enumerate(rows):
         shuffled = judges[sources[i]].simplicity if i in sources else None
-        value = reward(row["correct"], judges[i], arm, row["tokens"], row["formal_length"],
-                       scales, cfg["bonus"], shuffled)
+        value = chain_reward(row, judges[i], arm, row["tokens"], row["formal_length"],
+                             scales, cfg["bonus"], shuffled)
         if row["shuffled_from"] != sources.get(i) or row["reward"] != value:
             raise ValueError(f"Unreproducible reward for {task.id}")
         values.append(value)
@@ -85,7 +85,8 @@ def bonus_sources(samples, size):
         rows = samples[i:i+size]
         eligible = {r["sample"]: Judgment.model_validate(r["judgment"]) for r in rows
                     if r["judged"] and r["judgment"] and r["judgment"]["adequate"]}
-        result["eligibility"] += int(0 < len(eligible) < sum(r["correct"] for r in rows))
+        count = sum(r["proof"] for r in rows) if rows[0]["arm"] == "steps" else len(eligible)
+        result["eligibility"] += int(0 < count < sum(r["correct"] for r in rows))
         result["among_eligible"] += int(len({rows[k]["reward"] for k in eligible}) > 1)
         if rows[0]["arm"] == "shuffled":
             changed = sum(j.simplicity != eligible[rows[k]["shuffled_from"]].simplicity

@@ -4,7 +4,8 @@ from ..io import ROOT, digest, file_hash, read_json, write_json
 from ..publishing import hub
 from ..schema import PROMPT_ARMS
 from .data import MANIFEST
-from .study import directory, SEED
+from .design import assignment
+from .study import directory
 
 
 def publish(cfg, log, commit, label):
@@ -13,11 +14,13 @@ def publish(cfg, log, commit, label):
     run = directory(label)
     source = ROOT / "results/chain" / label
     dataset = cfg["hf_artifacts_repo"]
-    record = dict(study="chain", arm=label, seed=SEED, config_hash=digest(cfg),
+    method, seed = assignment(label)
+    record = dict(study="chain", arm=label, seed=seed, config_hash=digest(cfg),
                   collection=collection, git_commit=commit)
     if label not in PROMPT_ARMS:
         status = read_json(source / "status.json")
-        if status != read_json(run / "status.json") or not status["complete"]:
+        if (status != read_json(run / "status.json") or not status["complete"]
+                or status["arm"] != method or status["seed"] != seed):
             raise RuntimeError("Collect the complete run before publication")
         adapter = run / "adapter"
         if status["adapter_hash"] != file_hash(adapter / "adapter_model.safetensors"):

@@ -14,6 +14,11 @@
   <p id="chain-summary" role="status">Awaiting published benchmark records.</p>
   <div class="table-wrap"><table><thead><tr><th>Policy</th><th>Strict accuracy</th><th>95% Wilson</th><th>With steps</th><th>Submitted</th><th>Tokens</th><th>Occam difference</th></tr></thead><tbody id="chain-rows"></tbody></table></div>
   <p class="caption">Positive differences favor Occam. Intervals describe new questions from one generator for this training seed. Longer questions measure transfer within the same problem family.</p>
+  <div id="chain-extension" hidden>
+    <h3>Additional controls and training seeds</h3>
+    <p class="caption">The step bonus checks all equations without a judge. Gaps compare Occam within each seed. The unchanged prompt is shared. These comparisons are descriptive.</p>
+    <div class="table-wrap"><table><thead><tr><th>Additional run</th><th>Seed</th><th>Strict accuracy</th><th>With steps</th><th>Occam minus row</th><th>Occam minus unchanged</th></tr></thead><tbody id="chain-seeds"></tbody></table></div>
+  </div>
   <div id="chain-inspect" hidden>
     <div id="chain-compare" hidden>
       <div class="section-title"><h3>Where did the answers change?</h3>

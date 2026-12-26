@@ -8,7 +8,14 @@
     "accuracy": "Correctness",
     "token": "Token length",
     "formal": "Formal length",
-    "shuffled": "Shuffled"
+    "shuffled": "Shuffled",
+    "steps": "Step bonus",
+    "occam_29": "Occam 29",
+    "accuracy_29": "Correctness 29",
+    "steps_29": "Step bonus 29",
+    "occam_43": "Occam 43",
+    "accuracy_43": "Correctness 43",
+    "steps_43": "Step bonus 43"
   },
   "training": {
     "pilot": {
@@ -461,5 +468,17 @@
       "peak_process_mib": 10679.82421875,
       "cpu_seconds": 701.8653860000001
     }
-  ]
+  ],
+  "primary": [
+    "pilot",
+    "occam",
+    "prompt_ordinary",
+    "prompt_concise",
+    "prompt_occam",
+    "accuracy",
+    "token",
+    "formal",
+    "shuffled"
+  ],
+  "sensitivity": {}
 }
