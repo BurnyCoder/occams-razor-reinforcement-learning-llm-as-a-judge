@@ -70,7 +70,8 @@ def headline(data):
         label = "pilot" if status["pilot"] else "retained Occam run"
         result = "passed" if status["optimization"] else "failed"
         text.append(f"The {label} {result} the optimization check. The bonus differed among correct answers in "
-                    f"{run['among_correct']}/{status['steps']} groups.")
+                    f"{run['among_correct']}/{status['steps']} groups. "
+                    f"Scores differed between two eligible answers in {run['among_eligible']}/{status['steps']} groups.")
     text.append("The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.")
     return " ".join(text)
 
@@ -126,12 +127,47 @@ def example(row):
     return f"Input: {row['question']}\n\nReference: {row['target']}\n\n~~~text\n{row['trace']}\n~~~"
 
 
+def run_progress(cfg, data):
+    """Report separate optimization and evaluation counts and measured local costs."""
+    from ..io import read_json
+    from .data import MANIFEST
+    from ..schema import TRAINED_ARMS, PROMPT_ARMS
+    planned = 1 + len(TRAINED_ARMS) + len(PROMPT_ARMS)
+    evaluated = set(data["panels"]["test"]) & set(data["panels"]["transfer"])
+    complete = int("pilot" in data["training"]) + len(evaluated)
+    remaining = planned - complete
+    lines = [f"{complete}/{planned} runs complete, {remaining} remaining. "
+             f"Completed training phases total {len(data['training'])}. "
+             f"Policies evaluated on both panels total {len(evaluated)}. "
+             "A retained run requires both panels. The pilot has no evaluation."]
+    path = MANIFEST / "budget.json"
+    if path.exists():
+        budget = read_json(path)
+        sec, steps = budget["seconds_per_update"], budget["updates"]
+        lines.append(f"The timed pilot averaged {sec:.1f} seconds per update. The frozen budget is {steps} "
+                     f"updates for each retained adapter, projecting {steps*sec/60:.1f} training minutes per "
+                     "judged arm at that rate. This estimate includes warm-up inside the training loop. "
+                     "Judgment counts and compilation can change the timing.")
+    if data["resources"]:
+        table = ["| Policy and phase | Wall minutes | CPU seconds | Peak process MiB | Min free GPU MiB |",
+                 "|---|---:|---:|---:|---:|"]
+        for r in sorted(data["resources"], key=lambda x:x["started"]):
+            table.append(f"| {NAMES[r['arm']]} {r['phase']} | {r['seconds']/60:.1f} | {r['cpu_seconds']:.1f} | "
+                         f"{r['peak_process_mib']:.0f} | {r['minimum_free_mib']} |")
+        lines.extend(["\n".join(table), "Wall time includes loading the models within each phase. "
+                      "CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled "
+                      "device-wide minimum during optimization or evaluation. No rented GPU or hosted inference "
+                      "was used. Electricity cost was not measured."])
+    return "\n\n".join(lines)
+
+
 def render(cfg, data):
     """Update just the separate study section while preserving historical visualizations."""
     training = data["training"]
     base = f"https://github.com/{cfg['github_repo']}/blob/main/"
     paths = figures(data)
     short = headline(data)
+    progress = run_progress(cfg, data)
     details = [short, "### Four terms · held-out questions", score_table(data, "test"),
                contrasts(data, "test"), "### Six terms · length transfer", score_table(data, "transfer"),
                contrasts(data, "transfer"), "### Optimization checks", training_table(training)]
@@ -153,10 +189,22 @@ def render(cfg, data):
         s = r["status"]
         note = (f"{NAMES[arm]} completed {s['steps']} updates in {s['seconds']/60:.1f} training minutes. "
                 f"Minimum sampled free GPU memory was {s['minimum_free_mib']} MiB. "
-                f"{r['exhausted']} responses exhausted context. {r['invalid']}/{r['judged']} submitted judgments "
-                "were invalid." if r["judged"] else
+                f"{r['exhausted']} responses exhausted context. {r['rejected']}/{r['requests']} judge calls "
+                f"were invalid, affecting {r['invalid']}/{r['judged']} eligible candidate samples after "
+                "reusing identical judgments within a question." if r["judged"] else
                 f"{NAMES[arm]} completed {s['steps']} updates in {s['seconds']/60:.1f} training minutes. "
                 f"Minimum sampled free GPU memory was {s['minimum_free_mib']} MiB. No samples were judged.")
+        note += (f" Of {r['mixed']} groups with both a success and a strict failure, {r['wrong_vs_right']} "
+                 "included a wrong tagged integer alongside a correct one. "
+                 f"{r['submitted']}/{r['n']} responses had a valid submission and {r['last_integer']}/{r['n']} "
+                 "ended with the right last integer under the loose diagnostic.")
+        if r["judged"]:
+            note += (f" Eligibility for a bonus differed among correct responses in "
+                     f"{r['eligibility']}/{s['steps']} groups. Among eligible responses, "
+                     f"the paid scores differed in {r['among_eligible']}/{s['steps']} groups.")
+        if arm == "shuffled":
+            note += (f" Shuffling changed {r['changed_scores']}/{r['n']} assigned scores across "
+                     f"{r['nontrivial_shuffle']}/{s['steps']} groups.")
         more.append(note)
         rows = data["examples"]["test"].get(arm)
         selected = rows[0] if rows else r["example"]
@@ -170,6 +218,7 @@ def render(cfg, data):
             card += f"Four-term strict accuracy was {sum(e['correct'] for e in rows)}/{len(rows)}.\n\n"
         (RESULTS / arm / "card.md").write_text(card + f"## First {kind} example\n\n{example(selected)}\n", encoding="utf-8")
     (report / "experiment.md").write_text("# Chain Sum\n\n" + section + "\n\n" + "\n\n".join(more) +
+        "\n\n### Run progress and resources\n\n" + progress +
         f"\n\n[Protocol]({url}) · [Raw records](../../../results/chain)\n\n## First held-out example per arm\n\n"
         + ("\n\n".join(samples) or "Pending evaluation.") + "\n", encoding="utf-8")
     (report / "learnings.md").write_text("# What the experiment shows\n\n" + short +
@@ -182,7 +231,8 @@ def render(cfg, data):
     for name in ("summary", "experiments", "progress", "runs"):
         replace_block(ROOT / f"reports/{name}.md", "<!-- CHAIN:START -->", "<!-- CHAIN:END -->",
                       "### Chain Sum\n\n" + short + "\n\n" + training_table(training) + "\n\n"
-                      + "\n\n".join(more) + "\n\n[Paired comparisons](experiments/chain/experiment.md)")
+                      + "\n\n".join(more) + "\n\n" + progress +
+                      "\n\n[Paired comparisons](experiments/chain/experiment.md)")
     paper = ROOT / "paper/paper.md"
     text = paper.read_text(encoding="utf-8")
     before = text.split("\n## Chain Sum follow-up")[0].split("\n## Claims, implications")[0]
@@ -192,7 +242,15 @@ def render(cfg, data):
               "evaluation on the same held-out items. The bonus requires correct steps as well as a positive adequacy "
               "verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. "
               "Source and design details appear at https://arxiv.org/abs/2505.24760 and " + url)
-    content = before + "\n" + method + "\n\n" + section + "\n\n## Claims, implications" + after
+    # Keep the abstract and the originally pending semantic table separate.
+    before = before.replace("### Policy comparisons", "### Original three-domain policy comparisons")
+    intro = "\n## Context, motivation, and introduction"
+    if intro in before:
+        abstract, body = before.split(intro, 1)
+        abstract = abstract.split("\n\nSeparate arithmetic experiment.")[0].rstrip()
+        before = abstract + "\n\nSeparate arithmetic experiment. " + short + "\n" + intro + body
+    content = (before + "\n" + method + "\n\n" + section + "\n\n" + "\n\n".join(more)
+               + "\n\n## Claims, implications" + after)
     content = content.replace("Libor “Burny” Burian\n", "Libor “Burny” Burian · Hypercurious Lab · burian.lib@gmail.com\n", 1)
     lines = content.splitlines()
     lines[4] = now()[:10] + ". Living research report with preserved preregistration and dated amendments."

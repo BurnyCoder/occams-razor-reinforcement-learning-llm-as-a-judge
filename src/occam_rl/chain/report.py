@@ -9,7 +9,8 @@ from ..schema import PROMPT_ARMS
 from ..statistics import holm, wilson
 from .analysis import compare, optimization
 from .data import MANIFEST, messages, tasks_for, score
-from .study import directory
+from .study import SEED, directory
+from .validation import check_batch, check_group, bonus_sources
 
 RESULTS = ROOT / "results/chain"
 NAMES = {"pilot": "Pilot", "occam": "Occam", "prompt_ordinary": "Unchanged",
@@ -35,8 +36,17 @@ def collect(cfg, arm):
         for name in ("run.json", "status.json"):
             shutil.copyfile(run / name, target / name)
         events = read_jsonl(run / "events.jsonl")
+        # Keep the actual batched tokens for stop-rule and reward replay. The full
+        # per-token stream and judge prompts are preserved separately on the Hub.
         write_rows(target / "events.jsonl", [e for e in events if e["event"] not in
-                   {"llm_stream", "batch_tokens", "gpu_peak", "llm_prompt", "llm_output"}])
+                   {"llm_stream", "batch_tokens", "gpu_peak"} and
+                   (e["event"] not in {"llm_prompt", "llm_output"} or e["role"] == "policy")])
+    if (run / "evaluation.jsonl").exists():
+        events = read_jsonl(run / "evaluation.jsonl")
+        if not events or events[-1]["event"] != "phase_complete":
+            raise ValueError("Evaluation process did not finish")
+        write_rows(target / "evaluation.jsonl", [e for e in events if e["event"] in
+                   {"phase_start", "llm_prompt", "panel_finished", "gpu_peak", "phase_complete"}])
     for path in run.glob("eval-*/complete.json"):
         split = path.parent.name.removeprefix("eval-")
         rows = [r for f in sorted(path.parent.glob("batch-*.json")) for r in read_json(f)]
@@ -53,11 +63,19 @@ def panel(cfg, arm, split):
     tasks = tasks_for(cfg, split)
     weights = cfg["policy"] if arm in PROMPT_ARMS else read_json(RESULTS / arm / "status.json")["adapter_hash"]
     if (manifest["arm"] != arm or manifest["split"] != split or manifest["config_hash"] != digest(cfg)
+            or manifest["seed"] != SEED
             or manifest["model"] != weights or manifest["data"] != file_hash(MANIFEST / f"{split}.jsonl")
             or manifest["rows_hash"] != digest(rows) or manifest["n"] != len(tasks)
             or manifest["prompt_hash"] != digest([messages(t, arm) for t in tasks])
             or manifest["revision"] != read_json(ROOT / "manifests/revisions.json")["revisions"][cfg["policy"]]):
         raise ValueError("Panel provenance mismatch")
+    # Identify batches by the first expression so an interrupted evaluation can
+    # reissue a batch without counting any question twice.
+    prompts = {e["messages"][0][-1]["content"]: e for e in read_jsonl(RESULTS / arm / "evaluation.jsonl")
+               if e["event"] == "llm_prompt"}
+    size = cfg["eval_batch"]
+    for i in range(0, len(rows), size):
+        check_batch(prompts[tasks[i].question], rows[i:i+size], tasks[i:i+size], arm, cfg, sample=False)
     for t, r in zip(tasks, rows, strict=True):
         grade = score(t, r["trace"], r["stop"])
         if ((r["task_id"], r["arm"], r["question"], r["target"], r["split"]) !=
@@ -70,6 +88,18 @@ def summarize_training(cfg, arm):
     """Recheck group structure and identify the first genuine training signal."""
     status = read_json(RESULTS / arm / "status.json")
     events = read_jsonl(RESULTS / arm / "events.jsonl")
+    identity = read_json(RESULTS / arm / "run.json")
+    pilot = arm == "pilot"
+    actual = "occam" if pilot else arm
+    scales = read_json(MANIFEST / "normalizers.json") if actual in ("token", "formal") else {}
+    window = cfg["pilot_updates"] if pilot else read_json(MANIFEST / "budget.json")["updates"]
+    if (identity["fingerprint"] != digest({k:v for k,v in identity.items() if k not in ("fingerprint", "git_commit")})
+            or status["fingerprint"] != identity["fingerprint"] or identity["config"] != cfg
+            or identity["scales"] != scales or status["steps"] != window or not status["complete"]
+            or status["arm"] != actual or status["pilot"] != pilot or status["seed"] != SEED
+            or identity["arm"] != actual or identity["seed"] != SEED or identity["pilot"] != pilot
+            or not events or events[-1]["event"] != "phase_complete"):
+        raise ValueError(f"Unverified training identity for {arm}")
     groups = [e for e in events if e["event"] == "group"]
     metrics = [e for e in events if e["event"] == "training_metrics" and "grad_norm" in e]
     samples = [e for e in events if e["event"] == "rollout"]
@@ -79,12 +109,20 @@ def summarize_training(cfg, arm):
             or optimization(groups, metrics, status["changed_parameter_tensors"]) != status["optimization"]):
         raise ValueError(f"Invalid training trajectory for {arm}")
     tasks = {t.id: t for t in tasks_for(cfg, "pilot" if arm == "pilot" else "train")}
-    for row in samples:
-        task = tasks[row["task_id"]]
-        grade = score(task, row["trace"], row["stop"])
-        if (row["task_id"] != groups[row["step"]]["task_id"] or any(row[k] != v for k, v in grade.items())
-                or row["reward"] > row["correct"] and not row["proof"]):
-            raise ValueError(f"Invalid grade for {task.id}")
+    prompts = [e for e in events if e["event"] == "llm_prompt" and e["role"] == "policy"]
+    outputs = [e for e in events if e["event"] == "llm_output" and e["role"] == "policy"]
+    size = cfg["group_size"]
+    if len(outputs) != len(samples) or len({g["task_id"] for g in groups}) != steps:
+        raise ValueError(f"Unexpected training order or output count in {arm}")
+    for group, prompt in zip(groups, prompts, strict=True):
+        task = tasks[group["task_id"]]
+        start = size*group["step"]
+        rows, raw = samples[start:start+size], outputs[start:start+size]
+        check_batch(prompt, raw, [task]*size, actual, cfg, sample=True)
+        if any(s[k] != r[k] for s, r in zip(rows, raw, strict=True)
+               for k in ("trace", "tokens", "repeated", "stop")):
+            raise ValueError("Graded sample differs from generated text")
+        check_group(task, actual, rows, group, cfg, scales)
     stats = dict(status=status, groups=groups, metrics=metrics, n=len(samples),
                  correct=sum(r["correct"] for r in samples), proof=sum(r["proof"] for r in samples),
                  judged=sum(r["judged"] for r in samples), invalid=sum(r["judged"] and not r["judgment"] for r in samples),
@@ -93,16 +131,37 @@ def summarize_training(cfg, arm):
                  mixed=sum(0 < g["accuracy"] < 1 for g in groups),
                  bonus=sum(g["bonus_spread"] > 0 for g in groups),
                  among_correct=sum(g["correct_spread"] for g in groups),
-                 positive=sum(m["grad_norm"] > 0 for m in metrics), example=samples[0])
+                 positive=sum(m["grad_norm"] > 0 for m in metrics), example=samples[0],
+                 submitted=sum(r["submitted"] for r in samples),
+                 last_integer=sum(r["last_integer"] for r in samples),
+                 wrong_vs_right=sum(0 < sum(r["correct"] for r in batch) < sum(r["submitted"] for r in batch)
+                                    for batch in (samples[i:i+size] for i in range(0, len(samples), size))),
+                 requests=sum(e["event"] in ("judgment", "judge_invalid") for e in events),
+                 rejected=sum(e["event"] == "judge_invalid" for e in events),
+                 **bonus_sources(samples, size))
     return stats
 
 
 def snapshot(cfg):
     """Use complete panels only, with all missing comparisons explicitly pending."""
-    data = {"names": NAMES, "training": {}, "panels": {}, "comparisons": {}, "examples": {}}
+    data = {"names": NAMES, "training": {}, "panels": {}, "comparisons": {}, "examples": {},
+            "resources": []}
     for arm in NAMES:
         if (RESULTS / arm / "status.json").exists():
             data["training"][arm] = summarize_training(cfg, arm)
+        for phase, name in (("train", "events"), ("evaluate", "evaluation")):
+            path = RESULTS / arm / (name + ".jsonl")
+            if not path.exists():
+                continue
+            events = read_jsonl(path)
+            end = events[-1]
+            if end["event"] != "phase_complete" or end["phase"] != phase:
+                raise ValueError(f"Incomplete phase log for {arm}")
+            free = (data["training"][arm]["status"]["minimum_free_mib"] if phase == "train"
+                    else min(e["minimum_free_mib"] for e in events if e["event"] == "gpu_peak"))
+            data["resources"].append(dict(arm=arm, phase=phase, minimum_free_mib=free,
+                started=events[0]["time"], finished=end["time"], seconds=end["seconds"],
+                peak_process_mib=end["peak_process_mib"], cpu_seconds=end["cpu_seconds"]))
     if "occam" in data["training"]:
         base = data["training"]["occam"]
         for arm, run in data["training"].items():

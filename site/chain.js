@@ -50,8 +50,12 @@
     get('live').hidden = false;
     get('count').textContent = [state.name, state.phase, state.latest, state.steps + ' updates',
         state.correct + '/' + state.n + ' verified', state.time].join(' · ');
-    get('stream').textContent = JSON.stringify({role:state.role, prompt:state.prompt}, null, 2)
-        + '\n\nLatest completed output\n' + (state.output || 'Waiting for first output');
+    const same = state.prompt && state.role === 'policy' &&
+      state.prompt.every(m => JSON.stringify(m) === JSON.stringify(state.prompt[0]));
+    const prompts = same ? state.prompt.slice(0, 1) : state.prompt;
+    const outputs = (state.outputs || []).map((s, i) => 'Output ' + (i+1) + '\n' + s);
+    get('stream').textContent = (prompts ? JSON.stringify({role:state.role, prompts}, null, 2)
+        : 'Loading the local model') + '\n\n' + (outputs.join('\n\n') || 'Waiting for generated text');
   }
   get('split').addEventListener('change', showPanel);
   get('question').addEventListener('change', showExample);

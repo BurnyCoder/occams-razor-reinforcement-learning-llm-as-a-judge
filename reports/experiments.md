@@ -63,11 +63,23 @@ See [readiness evidence](readiness.md) for data counts and individual audit repo
 
 ### Chain Sum
 
-The primary comparison with the unchanged policy is pending. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+The primary comparison with the unchanged policy is pending. The pilot passed the optimization check. The bonus differed among correct answers in 1/8 groups. Scores differed between two eligible answers in 0/8 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
-No completed Chain Sum training runs yet.
+| Training | Correct | Bonus paid | Varying reward | Bonus varies | Among correct | Grad > 0 | Changed tensors |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Pilot | 29/32 | 24/32 | 3/8 | 3/8 | 1/8 | 8/8 | 192 |
 
+Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
+1/9 runs complete, 8 remaining. Completed training phases total 1. Policies evaluated on both panels total 0. A retained run requires both panels. The pilot has no evaluation.
+
+The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
+
+| Policy and phase | Wall minutes | CPU seconds | Peak process MiB | Min free GPU MiB |
+|---|---:|---:|---:|---:|
+| Pilot train | 11.9 | 701.9 | 10680 | 3848 |
+
+Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
 [Paired comparisons](experiments/chain/experiment.md)
 

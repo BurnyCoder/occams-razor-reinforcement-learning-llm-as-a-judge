@@ -270,8 +270,8 @@ def findings(audited: dict, data: dict) -> dict[str, list[tuple[str, str]]]:
          "failed audits, the zero-learning pilot and its checkpoint are published rather than discarded.")]
     evaluations = [e for e in data.get("evaluations", []) if e.get("complete") and not e.get("exploratory")]
     arms = len(TRAINED_ARMS) + len(PROMPT_ARMS)
-    held_out = (f"No trained or prompted method has a held-out comparison yet, so no method is better or worse than any "
-                f"baseline, control or ablation; all {arms} registered arms are pending in the table below."
+    held_out = (f"No trained or prompted method has a held-out comparison in the original three-domain study. "
+                f"All {arms} registered arms are pending in the table below. The arithmetic comparison is separate."
                 if not evaluations else
                 f"Held-out rows exist for {len({e['run'] for e in evaluations})} runs; the registered comparison status is "
                 f"`{data.get('analysis', {}).get('status', 'unknown')}`. Read the paired analysis before calling a method better.")

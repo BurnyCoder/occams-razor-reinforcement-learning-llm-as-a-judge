@@ -1,0 +1,13 @@
+# Arithmetic pilot review · 2026-12-26
+
+This is a training-only review of the [sample and optimizer log](../../results/chain/pilot/events.jsonl), [run identity](../../results/chain/pilot/run.json), [status](../../results/chain/pilot/status.json), [timing decision](../../manifests/chain/budget.json) and [generated diagnostics](../experiments/chain/experiment.md). The [protocol](../amendment-005-chain-sum.md) and [runtime checks](2026-12-26-chain-runtime.md) predate the pilot. The pilot has no access to the evaluation panels.
+
+## Does the signal survive inspection?
+
+Yes, for optimization. The initial and final adapter files have matching tensor names after removal of the PEFT adapter-name component, matching shapes and matching dtypes. A separate byte comparison per tensor confirms the recorded parameter changes. The first checkpoint already differs from initialization. The first group has a positive gradient and correct final answers throughout, but a repeated derivation fails the exact equation count. The other differences include a missing answer tag on an otherwise correct calculation and a wrong first subtraction that propagates to a wrong submitted integer. These are distinct signals. The [full traces](../../results/chain/pilot/events.jsonl) let readers distinguish formatting and arithmetic.
+
+No, for attributing improvement to judgment quality. Reusing the greedy verdict for identical candidates within a question makes the counts of calls and affected samples different. On the repeated invalid judgment, every answer in the group retained its correctness point. This gives no centered task signal. Even positive gradient norms on such groups can reflect the KL penalty. Among the eligible answers there is no within-group difference in numerical rating. The pilot therefore demonstrates an optimization path without identifying a benefit of the judge's rankings. The additional breakdown by rating and eligibility is exploratory and was developed after inspecting the first group.
+
+## Decision and threats
+
+The common update budget follows the prespecified monotonic timing rule, including warm-up inside the training loop. Trainer wall-clock output and UTC log differences can differ slightly from that clock. Parameter initialization, reward definitions, stop rules, question splits and endpoints stay fixed. Restart the retained policy from its original weights. Publish the resulting adapter before controls. Evaluate identical items and distinguish changes in submission rate from changes in arithmetic. A single training seed, small generator and potentially high initial accuracy limit power and external validity. The original semantic hypotheses still require independent evaluation.
