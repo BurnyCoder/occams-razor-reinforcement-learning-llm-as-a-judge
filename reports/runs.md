@@ -53,7 +53,7 @@ This adds three training and nine evaluation phases. Longer answers take more ti
 
 ### Chain Sum
 
-On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 2 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
@@ -104,7 +104,7 @@ Occam 29 completed 64 updates in 47.1 training minutes. Minimum sampled free GPU
 
 Correctness 29 completed 64 updates in 5.9 training minutes. Minimum sampled free GPU memory was 5730 MiB. No samples were judged. Of 7 groups with both a success and a strict failure, 6 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 239/256 ended with the right last integer under the loose diagnostic.
 
-11/16 initial runs complete, 5 remaining in that matrix. Completed training phases total 9. Policies evaluated on both panels total 10. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+12/16 initial runs complete, 4 remaining in that matrix. Completed training phases total 9. Policies evaluated on both panels total 11. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -131,6 +131,8 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Occam 29 train | 48.1 | 2841.1 | 9412 | 4122 |
 | Occam 29 evaluate | 2.6 | 131.1 | 3342 | 5578 |
 | Correctness 29 train | 6.9 | 371.0 | 3678 | 5730 |
+| Correctness 29 evaluate #1 (interrupted) | 1.5 UTC | — | — | 7891 |
+| Correctness 29 evaluate #2 | 2.3 | 117.9 | 3340 | 5652 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
@@ -143,6 +145,10 @@ Token length evaluate #2 (interrupted) had a GPU sampling error. The minimum cov
 Token length evaluate #2 (interrupted) regenerated 8 answers. Token sequences differed from the previous attempt for 0.
 
 Token length evaluate #3 regenerated 8 answers. Token sequences differed from the previous attempt for 0.
+
+Correctness 29 evaluate #1 (interrupted) had a GPU sampling error. The minimum covers available readings only.
+
+Correctness 29 evaluate #2 regenerated 8 answers. Token sequences differed from the previous attempt for 0.
 
 [Paired comparisons](experiments/chain/experiment.md)
 
