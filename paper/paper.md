@@ -8,7 +8,7 @@ Libor “Burny” Burian · Hypercurious Lab · burian.lib@gmail.com
 
 We study whether a local language-model judge can encourage simpler solutions without rewarding missing reasoning. The proposed reward adds a semantic simplicity bonus only when a deterministic verifier accepts the answer and a frozen judge finds the reasoning adequate. Mathematics, introductory physics, and Python functions share a small Qwen3.5 policy. Planned comparisons include correctness-only reinforcement learning, token and formal-length rewards, shuffled simplicity, and three unchanged-model prompt-only treatments. Independent Gemma 4 qualification and held-out evaluation remain pending. The completed exploratory pilot yielded no verifier-accepted trace or recorded trainable-tensor change. The registered test requires both quality superiority over length baselines and accuracy noninferiority. Current analysis status: pending. Pending cells are missing experiments, not zero performance.
 
-Separate arithmetic experiment. Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+Separate arithmetic experiment. Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). Occam minus correctness on four terms was +7.0 percentage points (22 wins, 4 losses). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 ## Context, motivation, and introduction
 
@@ -101,7 +101,7 @@ No claim should be inferred from an unfilled cell. Complete comparisons, when av
 
 This exploratory experiment uses Reasoning Gym expressions with two-digit operands, explicit equations and exact answer checks. Qwen3.5-0.8B uses non-thinking mode and greedy evaluation on the same held-out items. The Occam bonus requires correct steps and a positive adequacy verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. Source and design details appear at https://arxiv.org/abs/2505.24760 and https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md with additional controls at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-006-step-control.md and the separate sampling protocol at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-007-sampled-accuracy.md. Following a ceiling on the primary panel, we registered an exploratory eight-term comparison of ordered equations independently of the final answer at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-008-longer-chains.md
 
-Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). Occam minus correctness on four terms was +7.0 percentage points (22 wins, 4 losses). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 ### Four terms · held-out questions
 
@@ -111,7 +111,7 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Unchanged | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
 | Concise | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
 | Full rubric | 256/256 | 100.0% | 98.5% to 100.0% | 255/256 | 256/256 | 256/256 | 50.3 |
-| Correctness | Pending | — | — | — | — | — | — |
+| Correctness | 234/256 | 91.4% | 87.3% to 94.3% | 234/256 | 256/256 | 234/256 | 50.1 |
 | Token length | Pending | — | — | — | — | — | — |
 | Formal length | Pending | — | — | — | — | — | — |
 | Shuffled | Pending | — | — | — | — | — | — |
@@ -119,14 +119,16 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
 | Unchanged | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | — |
-| Concise | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.75 |
-| Full rubric | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.75 |
+| Concise | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.625 |
+| Full rubric | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.625 |
+| Correctness | 22 | 4 | +7.0 | +3.5 to +10.9 | 0.000534 | 0.0032 |
 
 | Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
 |---|---:|---:|---:|---:|---:|
 | Unchanged | 250/256 | 0 | 0 | 4 | 0 |
 | Concise | 252/256 | 0 | 0 | 4 | 0 |
 | Full rubric | 251/256 | 0 | 0 | 4 | 0 |
+| Correctness | 230/256 | 22 | 0 | 4 | 0 |
 
 ### Six terms · length transfer
 
@@ -136,7 +138,7 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Unchanged | 58/64 | 90.6% | 81.0% to 95.6% | 57/64 | 60/64 | 62/64 | 79.2 |
 | Concise | 63/64 | 98.4% | 91.7% to 99.7% | 62/64 | 64/64 | 63/64 | 79.2 |
 | Full rubric | 60/64 | 93.8% | 85.0% to 97.5% | 60/64 | 64/64 | 60/64 | 78.9 |
-| Correctness | Pending | — | — | — | — | — | — |
+| Correctness | 61/64 | 95.3% | 87.1% to 98.4% | 61/64 | 64/64 | 61/64 | 79.4 |
 | Token length | Pending | — | — | — | — | — | — |
 | Formal length | Pending | — | — | — | — | — | — |
 | Shuffled | Pending | — | — | — | — | — | — |
@@ -146,12 +148,14 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Unchanged | 6 | 1 | +7.8 | +0.0 to +15.6 | 0.125 | — |
 | Concise | 1 | 1 | +0.0 | -4.7 to +4.7 | 1 | — |
 | Full rubric | 4 | 1 | +4.7 | -1.6 to +12.5 | 0.375 | — |
+| Correctness | 3 | 1 | +3.1 | -3.1 to +9.4 | 0.625 | — |
 
 | Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
 |---|---:|---:|---:|---:|---:|
 | Unchanged | 41/64 | 2 | 4 | 1 | 0 |
 | Concise | 59/64 | 1 | 0 | 1 | 0 |
 | Full rubric | 59/64 | 4 | 0 | 1 | 0 |
+| Correctness | 60/64 | 3 | 0 | 1 | 0 |
 
 ### Optimization checks
 

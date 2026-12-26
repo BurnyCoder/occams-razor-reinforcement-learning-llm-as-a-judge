@@ -14,15 +14,17 @@ Exploratory seed 17 adapter. Correctness completed 64 updates in 5.5 training mi
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Correctness | 237/256 | 0/256 | 9/64 | 0/64 | 0/64 | 64/64 | 192 |
 
-## First training example
+Four-term strict accuracy was 234/256.
 
-Input: 21 + 35 + 70 - 58
+## First held-out example
 
-Reference: 68
+Input: 51 - 11 + 37 + 14
+
+Reference: 91
 
 ~~~text
-$21 + 35 = 56$
-$56 + 70 = 126$
-$126 - 58 = 68$
-<answer>68</answer><|im_end|>
+$51 - 11 = 40$
+$40 + 37 = 77$
+$77 + 14 = 88$
+<answer>88</answer><|im_end|>
 ~~~

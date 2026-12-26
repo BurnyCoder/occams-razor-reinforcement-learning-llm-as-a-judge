@@ -23,7 +23,7 @@ occam-seed17-pilot: 16 recorded rollouts across 4 distinct tasks. Repeated rollo
 
 ### Chain Sum
 
-Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). Occam minus correctness on four terms was +7.0 percentage points (22 wins, 4 losses). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 | Training | Correct | Bonus paid | Varying reward | Bonus varies | Among correct | Grad > 0 | Changed tensors |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -37,7 +37,7 @@ Occam completed 64 updates in 60.2 training minutes. Minimum sampled free GPU me
 
 Correctness completed 64 updates in 5.5 training minutes. Minimum sampled free GPU memory was 5738 MiB. No samples were judged. Of 9 groups with both a success and a strict failure, 8 included a wrong tagged integer alongside a correct one. 254/256 responses had a valid submission and 239/256 ended with the right last integer under the loose diagnostic.
 
-5/16 initial runs complete, 11 remaining in that matrix. Completed training phases total 3. Policies evaluated on both panels total 4. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+6/16 initial runs complete, 10 remaining in that matrix. Completed training phases total 3. Policies evaluated on both panels total 5. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -50,6 +50,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Concise evaluate | 2.0 | 121.7 | 3354 | 5674 |
 | Full rubric evaluate | 2.2 | 129.2 | 3360 | 5194 |
 | Correctness train | 6.5 | 403.3 | 3719 | 5738 |
+| Correctness evaluate | 2.0 | 123.1 | 3337 | 5652 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
