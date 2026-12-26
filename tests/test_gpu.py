@@ -37,7 +37,8 @@ def test_slow_driver_check_cannot_commit_before_low_memory(monkeypatch):
                 assert checking.wait(5) and not saved.done()
             finally:
                 finish.set()
-            saved.result(timeout=5)
+            with pytest.raises(RuntimeError, match="749 MiB"):
+                saved.result(timeout=5)
     assert calls[1] == 180
     assert log.emit.call_args.kwargs["minimum_free_mib"] == 749
     assert log.emit.call_args.kwargs["longest_query_seconds"] >= 0

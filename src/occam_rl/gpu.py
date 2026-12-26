@@ -2,12 +2,18 @@
 
 import subprocess
 import threading
+import time
+
+# Some nvidia-smi reads on WSL take over a minute during long generations.
+# Wait for the reading, never suppress TimeoutExpired or a low-memory result.
+# https://docs.python.org/3.12/library/subprocess.html#subprocess.check_output
+QUERY_TIMEOUT = 180
 
 
-def gpu_info() -> dict:
+def gpu_info(timeout: int = 10) -> dict:
     """nvidia-smi includes memory used by applications outside this Python process."""
     row = subprocess.check_output(["nvidia-smi", "--query-gpu=name,memory.total,memory.free,driver_version",
-                                   "--format=csv,noheader,nounits", "-i", "0"], text=True, timeout=10).strip()
+                                   "--format=csv,noheader,nounits", "-i", "0"], text=True, timeout=timeout).strip()
     name, total, free, driver = [part.strip() for part in row.split(",")]
     return {"name": name, "total_mib": int(total), "free_mib": int(free), "driver": driver}
 
@@ -19,15 +25,22 @@ class MemoryMonitor:
         self.headroom, self.log, self.label = headroom, log, label
         self.minimum, self.samples, self.error = float("inf"), 0, None
         self.stop = threading.Event()
+        self.pending = threading.Lock()
+        self.longest_query_seconds = 0.0
 
     def _sample(self):
         """Record a low-water mark without writing thousands of duplicate samples."""
         while not self.stop.is_set():
-            try:
-                self.minimum = min(self.minimum, gpu_info()["free_mib"])
-                self.samples += 1
-            except Exception as exc:
-                self.error = str(exc)
+            with self.pending:
+                start = time.monotonic()
+                try:
+                    self.minimum = min(self.minimum, gpu_info(QUERY_TIMEOUT)["free_mib"])
+                    self.samples += 1
+                except Exception as exc:
+                    self.error = str(exc)
+                    return
+                finally:
+                    self.longest_query_seconds = max(self.longest_query_seconds, time.monotonic()-start)
             self.stop.wait(0.25)
 
     def __enter__(self):
@@ -38,13 +51,24 @@ class MemoryMonitor:
 
     def __exit__(self, kind, value, traceback):
         self.stop.set()
-        self.worker.join(timeout=15)
+        # A timed join alone does not guarantee completion.
+        # https://docs.python.org/3.12/library/threading.html#threading.Thread.join
+        self.worker.join(timeout=QUERY_TIMEOUT+5)
+        if self.worker.is_alive():
+            self.error = "GPU sampling thread did not finish"
         self.log.emit("gpu_peak", label=self.label, minimum_free_mib=self.minimum,
+                      longest_query_seconds=self.longest_query_seconds,
                       samples=self.samples, required_free_mib=self.headroom, sampling_error=self.error)
         if kind is None:
             self.check()
 
     def check(self):
         """Fail explicitly when fit is unverified or measured headroom is insufficient."""
+        # Wait for the current reading before allowing a batch to be committed.
+        if not self.error:
+            if not self.pending.acquire(timeout=QUERY_TIMEOUT+5):
+                self.error = "GPU memory sample did not return"
+            else:
+                self.pending.release()
         if self.error or self.minimum < self.headroom:
             raise RuntimeError(f"GPU fit failed for {self.label}: free minimum {self.minimum} MiB; {self.error or ''}")
