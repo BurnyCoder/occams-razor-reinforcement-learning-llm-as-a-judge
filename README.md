@@ -83,13 +83,13 @@ The step bonus pays the full extra reward for a correct answer with all verified
 | 43 | Occam | 249/256 | 249/256 | 59/64 | 59/64 | — | — |
 | 43 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | -2.7 | +1.6 |
 | 43 | Correctness | 255/256 | 255/256 | 62/64 | 62/64 | -2.3 | -4.7 |
-| 43 | Step bonus | Pending | Pending | Pending | Pending | — | — |
+| 43 | Step bonus | 255/256 | 255/256 | 62/64 | 62/64 | -2.3 | -4.7 |
 
 Against unchanged, Occam was strictly higher on four terms in 0/3 available seed comparisons. Observed differences ranged from -21.5 to -1.6 pp.
 
 Against correctness, Occam was strictly higher on four terms in 1/3 available seed comparisons. Observed differences ranged from -20.7 to +7.0 pp.
 
-Against step bonus, Occam was strictly higher on four terms in 1/2 available seed comparisons. Observed differences ranged from -16.0 to +0.8 pp.
+Against step bonus, Occam was strictly higher on four terms in 1/3 available seed comparisons. Observed differences ranged from -16.0 to +0.8 pp.
 
 These are descriptive ranges. Changing the training seed can change both the initial adapter and which training expressions are selected. No questions are pooled across seeds.
 

@@ -1,0 +1,15 @@
+{
+  "arm": "steps_43",
+  "seed": 43,
+  "split": "test",
+  "config_hash": "400c46e14e852473c3bb08bc529f425a800d27e6198a8a96fb09ae678976f57d",
+  "data": "8d00d7838dfac70cdaf93ca2f2cb232722232e36c855bbbb196b2c9e0f0be18d",
+  "model": "c0e54ff48b5b2f128c85cb4a1e9439651fa6addb8d8b925d49fdeccc83a3cae5",
+  "prompt_hash": "8ed28857a80cb42833aec18062ed519468867011f6c28d77ca6f82ed2ff630e8",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "git_commit": "c3eab584489a6d2d2bf836b16bc0c247d493fafe",
+  "n": 256,
+  "seconds_elapsed": 128.23605866200523,
+  "minimum_free_mib": 5461,
+  "rows_hash": "b66f58ef2288fb99097647f716b5f742aa9f3cff80ca797ed28c4570ef7f8e1b"
+}

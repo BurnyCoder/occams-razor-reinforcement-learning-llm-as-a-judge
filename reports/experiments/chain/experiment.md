@@ -59,6 +59,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | 29 | Step bonus 29 | 0/256 | 9 | 9 | 0 | 0 | 50 | 50 | 0 | 0 |
 | 43 | Unchanged | 247/256 | 0 | 0 | 0 | 0 | 7 | 7 | 0 | 0 |
 | 43 | Correctness 43 | 248/256 | 1 | 1 | 0 | 0 | 7 | 7 | 0 | 0 |
+| 43 | Step bonus 43 | 248/256 | 1 | 1 | 0 | 0 | 7 | 7 | 0 | 0 |
 
 ### Six terms · length transfer
 
@@ -98,6 +99,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | 29 | Step bonus 29 | 0/64 | 3 | 3 | 0 | 0 | 2 | 2 | 0 | 0 |
 | 43 | Unchanged | 40/64 | 4 | 2 | 2 | 2 | 3 | 3 | 0 | 0 |
 | 43 | Correctness 43 | 59/64 | 1 | 1 | 0 | 0 | 4 | 4 | 0 | 0 |
+| 43 | Step bonus 43 | 59/64 | 1 | 1 | 0 | 0 | 4 | 4 | 0 | 0 |
 
 ### Optimization checks
 
@@ -210,13 +212,13 @@ The step bonus pays the full extra reward for a correct answer with all verified
 | 43 | Occam | 249/256 | 249/256 | 59/64 | 59/64 | — | — |
 | 43 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | -2.7 | +1.6 |
 | 43 | Correctness | 255/256 | 255/256 | 62/64 | 62/64 | -2.3 | -4.7 |
-| 43 | Step bonus | Pending | Pending | Pending | Pending | — | — |
+| 43 | Step bonus | 255/256 | 255/256 | 62/64 | 62/64 | -2.3 | -4.7 |
 
 Against unchanged, Occam was strictly higher on four terms in 0/3 available seed comparisons. Observed differences ranged from -21.5 to -1.6 pp.
 
 Against correctness, Occam was strictly higher on four terms in 1/3 available seed comparisons. Observed differences ranged from -20.7 to +7.0 pp.
 
-Against step bonus, Occam was strictly higher on four terms in 1/2 available seed comparisons. Observed differences ranged from -16.0 to +0.8 pp.
+Against step bonus, Occam was strictly higher on four terms in 1/3 available seed comparisons. Observed differences ranged from -16.0 to +0.8 pp.
 
 These are descriptive ranges. Changing the training seed can change both the initial adapter and which training expressions are selected. No questions are pooled across seeds.
 
@@ -240,6 +242,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Step bonus 29 | 0/14 | 1/3 | — | — |
 | Occam 43 | 0/7 | 0/5 | — | — |
 | Correctness 43 | 0/1 | 0/2 | — | — |
+| Step bonus 43 | 0/1 | 0/2 | — | — |
 
 ### Which operations did the model write?
 
@@ -261,6 +264,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Step bonus 29 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Occam 43 | 7 | 0 | 0 | 0 | 3 | 4 | 0 |
 | Correctness 43 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| Step bonus 43 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 | Six terms | Failed | Missing | Extra | Arithmetic | Omitted | Flipped | Other |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -278,6 +282,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Step bonus 29 | 3 | 0 | 1 | 2 | 0 | 0 | 0 |
 | Occam 43 | 5 | 0 | 0 | 0 | 3 | 2 | 0 |
 | Correctness 43 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
+| Step bonus 43 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
@@ -307,7 +312,7 @@ Step bonus 43 completed 64 updates in 4.8 training minutes. Minimum sampled free
 
 ### Run progress and resources
 
-15/16 initial runs complete, 1 remaining in that matrix. Completed training phases total 13. Policies evaluated on both panels total 14. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+16/16 initial runs complete, 0 remaining in that matrix. Completed training phases total 13. Policies evaluated on both panels total 15. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -343,6 +348,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Correctness 43 train | 5.8 | 323.1 | 3705 | 5613 |
 | Correctness 43 evaluate | 2.2 | 123.1 | 3338 | 5535 |
 | Step bonus 43 train | 5.7 | 304.9 | 3701 | 5615 |
+| Step bonus 43 evaluate | 2.4 | 124.2 | 3344 | 5461 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
@@ -535,6 +541,19 @@ $77 + 14 = 91$
 ~~~
 
 ### Correctness 43
+
+Input: 51 - 11 + 37 + 14
+
+Reference: 91
+
+~~~text
+$51 - 11 = 40$
+$40 + 37 = 77$
+$77 + 14 = 91$
+<answer>91</answer><|im_end|>
+~~~
+
+### Step bonus 43
 
 Input: 51 - 11 + 37 + 14
 

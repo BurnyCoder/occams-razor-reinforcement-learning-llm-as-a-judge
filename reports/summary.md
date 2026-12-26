@@ -86,7 +86,7 @@ Correctness 43 completed 64 updates in 4.9 training minutes. Minimum sampled fre
 
 Step bonus 43 completed 64 updates in 4.8 training minutes. Minimum sampled free GPU memory was 5615 MiB. No samples were judged. Of 8 groups with both a success and a strict failure, 6 included a wrong tagged integer alongside a correct one. 252/256 responses had a valid submission and 248/256 ended with the right last integer under the loose diagnostic.
 
-15/16 initial runs complete, 1 remaining in that matrix. Completed training phases total 13. Policies evaluated on both panels total 14. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+16/16 initial runs complete, 0 remaining in that matrix. Completed training phases total 13. Policies evaluated on both panels total 15. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -122,6 +122,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Correctness 43 train | 5.8 | 323.1 | 3705 | 5613 |
 | Correctness 43 evaluate | 2.2 | 123.1 | 3338 | 5535 |
 | Step bonus 43 train | 5.7 | 304.9 | 3701 | 5615 |
+| Step bonus 43 evaluate | 2.4 | 124.2 | 3344 | 5461 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
