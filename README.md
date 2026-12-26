@@ -10,6 +10,8 @@ The [run matrix](reports/runs.md) compares Occam training with the unchanged mod
 
 A separate [step check and seed comparison](reports/amendment-006-step-control.md) asks whether the judge adds anything beyond checking every equation by program. It also checks how much the result changes when training starts from another random seed. These comparisons are descriptive. In the [explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain), select **Occam training seed** and a baseline to compare the answers on questions that only one of them solved.
 
+The three Occam runs failed in different ways on the four-term questions. The first made arithmetic mistakes. The second kept calculating after reaching the right total. The third omitted a term or reversed its sign. The [post hoc breakdown](reports/experiments/chain/experiment.md#which-operations-did-the-model-write) checks all policies and leaves the original scores unchanged.
+
 During training the model samples possible answers. The main test chooses its most likely next token each time. A [separate comparison](reports/amendment-007-sampled-accuracy.md) measures the chance of success with one sampled response on each of a fresh set of expressions. Each policy gets exactly one attempt per question.
 
 After the unchanged model reached the ceiling on the main test, we registered an [exploratory eight-term follow-up](reports/amendment-008-longer-chains.md). It checks every running equation independently of the final answer tag. [Separate training and evaluation commands](docs/chain.md#eight-term-comparison) compare longer training examples with earlier adapters and unchanged Qwen on identical new questions.

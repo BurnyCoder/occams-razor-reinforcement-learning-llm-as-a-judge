@@ -71,6 +71,42 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Step bonus 29 | 0/14 | 1/3 | — | — |
 | Occam 43 | 0/7 | 0/5 | — | — |
 
+### Which operations did the model write?
+
+Post hoc after inspecting the third Occam seed. Count each strict answer failure once. Missing includes invalid submissions and exhausted contexts. Extra uses the preceding additional-operation check. For the next three categories, require one plain or dollar-marked equation per nonempty line, starting at the first number, carrying each result forward and ending at the submitted integer. Arithmetic means the model kept the requested operations and wrote at least one false equality. Omitted and Flipped require every equality to be true but one signed term after the first to be absent or have its sign reversed. Other includes mixed errors and unrecognized formats. A locally valid calculation can use the wrong input. These are observations about text. They cannot identify the cause of the errors. For related work on inspecting individual steps see https://aclanthology.org/2025.acl-long.50.pdf.
+
+| Four terms | Failed | Missing | Extra | Arithmetic | Omitted | Flipped | Other |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Occam | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| Unchanged | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Concise | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Full rubric | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Correctness | 22 | 0 | 0 | 19 | 3 | 0 | 0 |
+| Token length | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| Formal length | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Shuffled | 6 | 0 | 0 | 5 | 1 | 0 | 0 |
+| Step bonus | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Occam 29 | 55 | 0 | 55 | 0 | 0 | 0 | 0 |
+| Correctness 29 | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
+| Step bonus 29 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Occam 43 | 7 | 0 | 0 | 0 | 3 | 4 | 0 |
+
+| Six terms | Failed | Missing | Extra | Arithmetic | Omitted | Flipped | Other |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Occam | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| Unchanged | 6 | 4 | 0 | 0 | 1 | 1 | 0 |
+| Concise | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Full rubric | 4 | 0 | 0 | 1 | 1 | 1 | 1 |
+| Correctness | 3 | 0 | 0 | 3 | 0 | 0 | 0 |
+| Token length | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| Formal length | 7 | 0 | 0 | 6 | 0 | 0 | 1 |
+| Shuffled | 5 | 0 | 0 | 4 | 0 | 1 | 0 |
+| Step bonus | 6 | 0 | 0 | 5 | 1 | 0 | 0 |
+| Occam 29 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Correctness 29 | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| Step bonus 29 | 3 | 0 | 1 | 2 | 0 | 0 | 0 |
+| Occam 43 | 5 | 0 | 0 | 0 | 3 | 2 | 0 |
+
 ### Pilot · training update 1
 
 Both answers to `24 + 29 - 66 + 98` returned `85`. This is the first pair of correct responses with different rewards in the same group.
