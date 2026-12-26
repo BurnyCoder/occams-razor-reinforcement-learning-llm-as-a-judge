@@ -94,6 +94,8 @@ The [wide summary](../site/figures/chain-summary.png) and [conference poster](..
 
 ## Device measurements and report timestamps
 
+If evaluation fails, rerun the same command with the same model, settings and manifest. Each batch is saved only after the GPU check. The next invocation reuses committed batches and regenerates an unfinished batch. The [replay check](../src/occam_rl/chain/evidence.py) validates each retained answer against its raw generation. Both attempts remain in the event stream. [Resource accounting](../src/occam_rl/chain/resources.py) gives each invocation its own UTC window and counts reissued answers with changed token IDs. [Monotonic duration](https://docs.python.org/3/library/time.html#time.monotonic) and [process measurements](https://docs.python.org/3/library/resource.html#resource.getrusage) come from the successful process. Interrupted attempts show the span of their logged UTC timestamps, which can reflect clock adjustments.
+
 The arithmetic study records device observations from a separate terminal with the command below. After the last phase, stop the sampler and save the complete file at `results/chain/device.csv`. The report uses only UTC samples inside the recorded training and evaluation intervals. The hardware log is optional when replaying earlier releases. [NVIDIA's utilization definition](https://docs.nvidia.com/deploy/nvidia-smi/index.html) concerns the short interval preceding each reading. Observations every few seconds can miss peaks. Averages cover all processes on the device. Phase runtimes use a monotonic clock and can differ slightly from subtraction of synchronized UTC timestamps.
 
 ~~~sh

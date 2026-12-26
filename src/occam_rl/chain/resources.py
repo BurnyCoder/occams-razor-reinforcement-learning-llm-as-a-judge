@@ -10,6 +10,47 @@ import statistics
 from datetime import datetime, timezone
 
 
+def phase_resources(arm, phase, events, training_free=None):
+    """Keep process measurements and device windows specific to each attempt.
+
+    The process writes monotonic duration and getrusage only at phase_complete.
+    Preserve failed attempts without imputing their missing CPU or RAM values.
+    https://docs.python.org/3/library/time.html#time.monotonic
+    """
+    starts = [i for i, e in enumerate(events) if e["event"] == "phase_start"]
+    if (not starts or starts[0] or events[-1]["event"] != "phase_complete"
+            or events[-1]["phase"] != phase):
+        raise ValueError(f"Incomplete phase log for {arm}")
+    records, issued = [], {}
+    for start, stop in zip(starts, starts[1:] + [len(events)], strict=True):
+        attempt = events[start:stop]
+        end = attempt[-1]
+        peaks = [e for e in attempt if e["event"] == "gpu_peak"]
+        row = dict(arm=arm, phase=phase, started=events[start]["time"], finished=end["time"])
+        if stop == len(events):
+            row.update(seconds=end["seconds"], peak_process_mib=end["peak_process_mib"],
+                       cpu_seconds=end["cpu_seconds"], minimum_free_mib=training_free if phase == "train"
+                       else min(e["minimum_free_mib"] for e in peaks))
+        else:
+            elapsed = datetime.fromisoformat(row["finished"]) - datetime.fromisoformat(row["started"])
+            row.update(failed=True, elapsed_utc=elapsed.total_seconds(),
+                       minimum_free_mib=min((e["minimum_free_mib"] for e in peaks), default=None),
+                       sampling_error=any(e.get("sampling_error") for e in peaks))
+        if len(starts) > 1:
+            # Report every reissued answer. The saved batch, never its score,
+            # determines which generation goes into the benchmark denominator.
+            row.update(attempt=len(records)+1, reissued=0, changed=0)
+            for e in attempt:
+                if e["event"] == "evaluation":
+                    key = e["task_id"]
+                    if key in issued:
+                        row["reissued"] += 1
+                        row["changed"] += issued[key] != e["completion_ids"]
+                    issued[key] = e["completion_ids"]
+        records.append(row)
+    return records
+
+
 def device_samples(path, phases):
     """Align the device log with real phase timestamps, keeping the longest sampling gap."""
     header = ["timestamp", "utilization.gpu [%]", "memory.used [MiB]", "memory.free [MiB]",

@@ -303,6 +303,14 @@ def longer_results(data):
     return "\n\n".join(result)
 
 
+def attempt_name(row):
+    """Make repeated invocations visible in both timing and utilization tables."""
+    name = f"{NAMES[row['arm']]} {row['phase']}"
+    if "attempt" in row:
+        name += f" #{row['attempt']}"
+    return name + (" (interrupted)" if row.get("failed") else "")
+
+
 def run_progress(cfg, data):
     """Report separate optimization and evaluation counts and measured local costs."""
     from ..io import read_json
@@ -330,19 +338,33 @@ def run_progress(cfg, data):
         table = ["| Policy and phase | Wall minutes | CPU seconds | Peak process MiB | Min free GPU MiB |",
                  "|---|---:|---:|---:|---:|"]
         for r in sorted(data["resources"], key=lambda x:x["started"]):
-            table.append(f"| {NAMES[r['arm']]} {r['phase']} | {r['seconds']/60:.1f} | {r['cpu_seconds']:.1f} | "
-                         f"{r['peak_process_mib']:.0f} | {r['minimum_free_mib']} |")
+            if r.get("failed"):
+                free = r["minimum_free_mib"] if r["minimum_free_mib"] is not None else "—"
+                table.append(f"| {attempt_name(r)} | {r['elapsed_utc']/60:.1f} UTC | — | — | {free} |")
+            else:
+                table.append(f"| {attempt_name(r)} | {r['seconds']/60:.1f} | {r['cpu_seconds']:.1f} | "
+                             f"{r['peak_process_mib']:.0f} | {r['minimum_free_mib']} |")
         lines.extend(["\n".join(table), "Wall time includes loading the models within each phase. "
                       "CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled "
                       "device-wide minimum during optimization or evaluation. No rented GPU or hosted inference "
                       "was used. Electricity cost was not measured."])
+        if any(r.get("failed") for r in data["resources"]):
+            lines.append("Interrupted rows show the UTC span of logged events. CPU time and peak RAM are "
+                         "unavailable for those attempts. Completed rows use a monotonic timer. Gaps between "
+                         "attempts are excluded. Only saved batches count toward accuracy.")
+            for r in data["resources"]:
+                if r.get("sampling_error"):
+                    lines.append(f"{attempt_name(r)} had a GPU sampling error. The minimum covers available readings only.")
+                if r.get("reissued"):
+                    lines.append(f"{attempt_name(r)} regenerated {r['reissued']} answers. "
+                                 f"Token sequences differed from the previous attempt for {r['changed']}.")
     sampled = [r for r in data["resources"] if r.get("device")]
     if sampled:
         table = ["| Policy and phase | Samples | Mean GPU busy | Peak used MiB | Mean W | Max °C | Max gap (s) |",
                  "|---|---:|---:|---:|---:|---:|---:|"]
         for r in sorted(sampled, key=lambda x:x["started"]):
             d = r["device"]
-            table.append(f"| {NAMES[r['arm']]} {r['phase']} | {d['n']} | {d['utilization']:.1f}% | "
+            table.append(f"| {attempt_name(r)} | {d['n']} | {d['utilization']:.1f}% | "
                          f"{d['peak_used_mib']} | {d['mean_watts']:.1f} | {d['max_c']} | {d['max_gap_seconds']:.1f} |")
         lines.extend(["\n".join(table), "Device readings include other applications. Each utilization sample "
                       "covers a short driver window. Means use the recorded samples. The maximum gap includes "
