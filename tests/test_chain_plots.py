@@ -38,6 +38,31 @@ def test_plots_allow_ties_and_single_comparison(tmp_path):
     assert not plt.get_fignums()
 
 
+def test_comparison_chart_pairs_the_right_seed_and_metric_and_marks_pending(tmp_path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from occam_rl.chain.graphics import matched_rows, matched_figure
+
+    def row(correct, equations=None):
+        return dict(n=8, correct=correct, equations=equations)
+    test = dict(occam=row(5), prompt_ordinary=row(6), accuracy=row(3), steps=row(4),
+                occam_29=row(2), accuracy_29=row(7))
+    data = {"panels":{"test":test, "transfer":{}, "sampled":{"occam":row(4)},
+                      "long_test":{"long_occam":row(3, 5), "occam":row(6, 8),
+                                   "accuracy":row(2, 1), "long_accuracy":row(7, 4)}}}
+    rows = list(matched_rows(data))
+    assert rows[0][1:] == (17, 8, [5, 6, 3, 4])
+    assert rows[1][1:] == (29, 8, [2, 6, 7, None])
+    assert rows[-2][1:] == (17, 8, [4, None, None, None])
+    assert rows[-1][1:] == (17, 8, [5, None, 4, None])
+    output = matched_figure(plt, data, tmp_path)
+    assert output.read_bytes().startswith(b"\x89PNG") and not plt.get_fignums()
+    test["accuracy_29"] = dict(n=4, correct=4)
+    with pytest.raises(ValueError, match="denominator"):
+        list(matched_rows(data))
+
+
 def test_share_figures_preserve_order_and_missing_evaluations(tmp_path):
     import matplotlib
     matplotlib.use("Agg")
