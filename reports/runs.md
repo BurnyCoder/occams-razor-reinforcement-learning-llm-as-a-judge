@@ -34,6 +34,19 @@ These are planned workload identifiers. Timings for judged runs depend on the nu
 After those runs, the [sampling diagnostic](amendment-007-sampled-accuracy.md) evaluates four published policies on the same fresh four-term questions. In order, use seed 17 Occam, unchanged, correctness only and deterministic step bonus. This adds four inference phases and no new training. Keep scores and timing separate from the greedy matrix. No held-out score may change the planned order or checkpoints.
 
 
+## New study after observing the primary ceiling
+
+The [eight-term study](amendment-008-longer-chains.md) follows all previous evaluations. Its first comparison checks all required equations independently of the final tag. Use fresh training and held-out expressions with the same training budget, hardware and deterministic evaluation controls.
+
+| Order | Training | Policies in order |
+|---|---|---|
+| 1 | Eight terms, fresh seed 17 LoRA | Occam |
+| 2–4 | Unchanged Qwen | Ordinary, concise, full rubric |
+| 5–7 | Existing four-term seed 17 adapters | Occam, correctness, deterministic steps |
+| 8–9 | Eight terms, fresh seed 17 LoRA | Correctness, deterministic steps |
+
+This adds three training and nine evaluation phases. Longer answers take more time and the number of judged candidates varies by run. Use the measured costs below for planning. No separate commercial compute is allocated.
+
 ## Generated results
 
 <!-- CHAIN:START -->
