@@ -23,6 +23,9 @@ def main():
         commands.add_parser(action)
     commands.add_parser("sample").add_argument("arm", choices=ARMS)
     commands.add_parser("long").add_argument("arm", choices=ORDER)
+    progress = commands.add_parser("progress")
+    progress.add_argument("stage", choices=("train", "sample", "long"))
+    progress.add_argument("arm", choices=ORDER)
     for action in ("train", "evaluate", "collect", "verify", "publish"):
         command = commands.add_parser(action)
         choices = [*TRAINED_ARMS, *EXTRA]
@@ -67,8 +70,11 @@ def main():
             from .report import collect, report
             collect(cfg, args.arm)
             report(cfg)
-        elif args.phase == "report":
+        elif args.phase in ("progress", "report"):
             from .report import report
+            if args.phase == "progress":
+                from .progress import record
+                record(args.stage, args.arm)
             report(cfg)
         elif args.phase == "verify":
             from .evidence import replay

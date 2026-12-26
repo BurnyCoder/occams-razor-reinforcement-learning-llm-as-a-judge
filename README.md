@@ -1,18 +1,23 @@
 # Occam RL: rewarding simple *and* complete reasoning with a local LLM judge
 
+<!-- PHASES:START -->
+<!-- PHASES:END -->
+
 ## Can the model learn to show its arithmetic?
 
 [Interactive comparisons](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain) · [Run instructions](docs/chain.md) · [Paper](reports/paper.pdf) · [Model collection](https://huggingface.co/collections/BurnyCoder/occam-rl-adequate-and-parsimonious-reasoning-6afbab26f5969584c8f781e5)
 
 The new [Chain Sum experiment](reports/amendment-005-chain-sum.md) asks a small model to add and subtract a sequence of numbers, showing each running total. We can check both the answer and every required equation with integer arithmetic. This gives us a way to test learning even while independent semantic judging remains unresolved.
 
-The [run matrix](reports/runs.md) compares Occam training with the unchanged model under ordinary, concise and full-rubric prompts, as well as correctness-only, length and shuffled-reward training. Every arm faces the same unseen expressions. The original three-domain study and its failed thinking-mode pilot are preserved below.
+The [run matrix](reports/runs.md) compares Occam training with the unchanged model under ordinary, concise and full-rubric prompts, as well as correctness-only, length and shuffled-reward training. Within a panel, the policies face identical held-out expressions. The original three-domain study and its failed thinking-mode pilot are preserved below.
 
 A separate [step check and seed comparison](reports/amendment-006-step-control.md) asks whether the judge adds anything beyond checking every equation by program. It also checks how much the result changes when training starts from another random seed. These comparisons are descriptive. In the [explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain), select **Occam training seed** and a baseline to compare the answers on questions that only one of them solved.
 
 The three Occam runs failed in different ways on the four-term questions. The first made arithmetic mistakes. The second kept calculating after reaching the right total. The third omitted a term or reversed its sign. The [post hoc breakdown](reports/experiments/chain/experiment.md#which-operations-did-the-model-write) checks all policies and leaves the original scores unchanged.
 
-During training the model samples possible answers. The main test chooses its most likely next token each time. A [separate comparison](reports/amendment-007-sampled-accuracy.md) measures the chance of success with one sampled response on each of a fresh set of expressions. Each policy gets exactly one attempt per question.
+During training the model samples possible answers. The main test chooses its most likely next token each time. A [separate comparison](reports/amendment-007-sampled-accuracy.md) measures single-draw accuracy on fresh expressions. Each policy contributes one scored response per question. If a hardware check interrupts a batch, we retain its log and repeat the unsaved batch with the same seeds. [Retry details](reports/reviews/2026-12-26-chain-runtime.md)
+
+In the arithmetic study, Qwen can generate until it emits a stop token or fills the [profiled window](manifests/chain/preflight.json) shared by the prompt and response. There is no separate policy output cap. Repetition is logged and a full window without a stop counts as failure. The [training judge](docs/chain.md) keeps its separate structured response limit.
 
 After the unchanged model reached the ceiling on the main test, we registered an [exploratory eight-term follow-up](reports/amendment-008-longer-chains.md). It checks every running equation independently of the final answer tag. [Separate training and evaluation commands](docs/chain.md#eight-term-comparison) compare longer training examples with earlier adapters and unchanged Qwen on identical new questions.
 
@@ -160,7 +165,7 @@ A shuffled-simplicity control and held-out scoring by an independent [Gemma 4](h
 
 *Social-media summary (top) and conference-style poster (bottom). Every number, figure and example in both images is drawn by [`readme_assets.py`](src/occam_rl/readme_assets.py) from stored records.*
 
-## Status
+## Status of the original three-domain study
 
 **The exploratory Occam pilot finished its scheduled updates and saved a checkpoint, without a demonstrated learning signal.**
 - **Outputs.** All sampled traces hit the completion cap and failed verification. This does not establish that every mathematical statement in them was wrong.

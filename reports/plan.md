@@ -1,5 +1,7 @@
 # Implementation and experiment plan
 
+The [current progress](progress.md#generated-results) tracks completed phases, remaining work, saved milestones and measured compute for the arithmetic experiments.
+
 **2026-12-26 update.** The user resumed model experiments for a direct benchmark comparison. The [Chain Sum amendment](amendment-005-chain-sum.md) and [run matrix](runs.md) govern that separate study. Preserve the earlier plan and evidence below as history.
 
 The timing pilot established an optimizer signal. The [additional controls](amendment-006-step-control.md) were specified during retained training before any held-out policy scores were collected. Complete the original arithmetic matrix first, then isolate the deterministic step bonus and check seed sensitivity. The user's current usage allowance applies throughout this benchmark.

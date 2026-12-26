@@ -1,13 +1,6 @@
 # Benchmark progress · 2026-12-26
 
-The [arithmetic design](amendment-005-chain-sum.md) separates training signal, answer verification and explicit reasoning. The [matrix](runs.md) starts with a new pilot and requires published retained Occam weights before any baselines. See the [generated status](#generated-results) for completed phases, resources and the timing rule.
-
-## Scientific audit progress · 2026-11-26
-
-The original registration, pilot, task splits and judge responses are frozen. The audit branch records the regression specifications before the implementation. The generated review records the reference decisions, measurements, and untested hypotheses. The reproducible CPU suite and publication receipt record separate implementation and distribution checks. [Amendment](amendment-004-scoring.md) · [Scientific review](reviews/2026-11-26-scientific-audit.md) · [CPU checks](../results/tests/scientific-cpu.xml)
-
-Scientific prerequisites outstanding are adjudication of disputed physics targets, qualification on counterbalanced judge stimuli, a retained training run and independent matched evaluations. The stored records provide no basis for estimating when those experiments will finish.
-
+The [arithmetic design](amendment-005-chain-sum.md) separates training signal, answer verification and explicit reasoning. The [matrix](runs.md) starts with a pilot and requires published retained Occam weights before any baselines. [Run-by-run breakdown](experiments/chain/experiment.md#run-progress-and-resources) · [Local live view](http://127.0.0.1:8765/?live=1#chain) · [Published explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain)
 
 ## Generated results
 
@@ -177,3 +170,9 @@ Device readings include other applications. Each utilization sample covers a sho
 [Paired comparisons](experiments/chain/experiment.md)
 
 <!-- CHAIN:END -->
+
+## Original study audit progress · 2026-11-26
+
+The original registration, pilot, task splits and judge responses are frozen. The audit branch records the regression specifications before the implementation. The generated review records the reference decisions, measurements, and untested hypotheses. The reproducible CPU suite and publication receipt record separate implementation and distribution checks. [Amendment](amendment-004-scoring.md) · [Scientific review](reviews/2026-11-26-scientific-audit.md) · [CPU checks](../results/tests/scientific-cpu.xml)
+
+Scientific prerequisites outstanding are adjudication of disputed physics targets, qualification on counterbalanced judge stimuli, a retained training run and independent matched evaluations in the original protocol. The stored records provide no basis for estimating when those experiments will finish.
