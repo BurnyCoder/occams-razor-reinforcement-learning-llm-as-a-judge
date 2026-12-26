@@ -22,6 +22,8 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
+![Occam scores and differences from the unchanged, correctness-only and step-only baselines by seed and question panel](site/figures/chain-matched.png)
+
 ![First-seed arithmetic scores against unchanged and correctness-only Qwen, with paired differences and group reward variation](site/figures/chain-summary.png)
 
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
