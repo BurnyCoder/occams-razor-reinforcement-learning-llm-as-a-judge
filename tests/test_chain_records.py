@@ -136,3 +136,27 @@ def test_committed_responses_and_totals():
                     if key in stats:
                         assert sum(r[key] for r in rows) == stats[key]
     print(f"Checked {total} responses with {contexts} context failures")
+
+
+def test_published_pair_counts_from_sets_of_successful_task_ids():
+    """Reconstruct discordances without relying on row positions or importing analysis."""
+    data = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
+    for split in PANELS:
+        rows = {arm: {r["task_id"]: r for r in records(RESULTS / arm / f"{split}.jsonl")}
+                for arm in data["panels"][split]}
+        key = "equations" if split == "long_test" else "correct"
+        solved = {arm: {i for i, r in panel.items() if r[key]} for arm, panel in rows.items()}
+        focal = "long_occam" if split == "long_test" else "occam"
+        groups = [(focal, data["comparisons"][split]), *data["extra_pairs"].get(split, {}).items()]
+        for ref, pairs in groups:
+            for other, result in pairs.items():
+                assert rows[ref].keys() == rows[other].keys()
+                wins, losses = solved[ref] - solved[other], solved[other] - solved[ref]
+                assert (result["wins"], result["losses"]) == (len(wins), len(losses))
+                assert result["difference"] == (len(wins) - len(losses)) / len(rows[ref])
+                if key == "correct":
+                    d = result["discordant"]
+                    for side, ids, loser in (("wins", wins, other), ("losses", losses, ref)):
+                        wrong = sum(rows[loser][i]["submitted"] for i in ids)
+                        assert d[side+"_wrong"] == wrong and d[side+"_missing"] == len(ids)-wrong
+                        assert d[side+"_loose"] == sum(rows[loser][i]["last_integer"] for i in ids)

@@ -8,7 +8,7 @@ The new [Chain Sum experiment](reports/amendment-005-chain-sum.md) asks a small 
 
 The [run matrix](reports/runs.md) compares Occam training with the unchanged model under ordinary, concise and full-rubric prompts, as well as correctness-only, length and shuffled-reward training. Every arm faces the same unseen expressions. The original three-domain study and its failed thinking-mode pilot are preserved below.
 
-A separate [step check and seed comparison](reports/amendment-006-step-control.md) asks whether the judge adds anything beyond checking every equation by program. It also checks how much the result changes when training starts from another random seed. These comparisons are descriptive.
+A separate [step check and seed comparison](reports/amendment-006-step-control.md) asks whether the judge adds anything beyond checking every equation by program. It also checks how much the result changes when training starts from another random seed. These comparisons are descriptive. In the [explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain), select **Occam training seed** and a baseline to compare the answers on questions that only one of them solved.
 
 During training the model samples possible answers. The main test chooses its most likely next token each time. A [separate comparison](reports/amendment-007-sampled-accuracy.md) measures the chance of success with one sampled response on each of a fresh set of expressions. Each policy gets exactly one attempt per question.
 

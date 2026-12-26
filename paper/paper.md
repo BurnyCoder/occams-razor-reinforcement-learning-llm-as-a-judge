@@ -145,15 +145,19 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Formal length | 20 | 4 | +6.2 | +2.7 to +9.8 | 0.00154 | 0.00772 |
 | Shuffled | 5 | 3 | +0.8 | -1.2 to +3.1 | 0.727 | 0.75 |
 
-| Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
-|---|---:|---:|---:|---:|---:|
-| Unchanged | 250/256 | 0 | 0 | 4 | 0 |
-| Concise | 252/256 | 0 | 0 | 4 | 0 |
-| Full rubric | 251/256 | 0 | 0 | 4 | 0 |
-| Correctness | 230/256 | 22 | 0 | 4 | 0 |
-| Token length | 251/256 | 1 | 0 | 4 | 0 |
-| Formal length | 232/256 | 20 | 0 | 4 | 0 |
-| Shuffled | 248/256 | 5 | 0 | 3 | 0 |
+| Occam seed | Comparator | Same text | Wins | Wrong | Missing | Loose | Losses | Wrong | Missing | Loose |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 17 | Unchanged | 250/256 | 0 | 0 | 0 | 0 | 4 | 4 | 0 | 0 |
+| 17 | Concise | 252/256 | 0 | 0 | 0 | 0 | 4 | 4 | 0 | 0 |
+| 17 | Full rubric | 251/256 | 0 | 0 | 0 | 0 | 4 | 4 | 0 | 0 |
+| 17 | Correctness | 230/256 | 22 | 22 | 0 | 0 | 4 | 4 | 0 | 0 |
+| 17 | Token length | 251/256 | 1 | 1 | 0 | 0 | 4 | 4 | 0 | 0 |
+| 17 | Formal length | 232/256 | 20 | 20 | 0 | 0 | 4 | 4 | 0 | 0 |
+| 17 | Shuffled | 248/256 | 5 | 5 | 0 | 0 | 3 | 3 | 0 | 0 |
+| 17 | Step bonus | 252/256 | 3 | 3 | 0 | 0 | 1 | 1 | 0 | 0 |
+| 29 | Unchanged | 2/256 | 0 | 0 | 0 | 0 | 55 | 55 | 0 | 0 |
+| 29 | Correctness 29 | 2/256 | 1 | 1 | 0 | 0 | 54 | 54 | 0 | 0 |
+| 29 | Step bonus 29 | 0/256 | 9 | 9 | 0 | 0 | 50 | 50 | 0 | 0 |
 
 ### Six terms · length transfer
 
@@ -178,15 +182,19 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Formal length | 7 | 1 | +9.4 | +1.6 to +18.8 | 0.0703 | — |
 | Shuffled | 4 | 0 | +6.2 | +1.6 to +12.5 | 0.125 | — |
 
-| Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |
-|---|---:|---:|---:|---:|---:|
-| Unchanged | 41/64 | 2 | 4 | 1 | 0 |
-| Concise | 59/64 | 1 | 0 | 1 | 0 |
-| Full rubric | 59/64 | 4 | 0 | 1 | 0 |
-| Correctness | 60/64 | 3 | 0 | 1 | 0 |
-| Token length | 62/64 | 1 | 0 | 0 | 0 |
-| Formal length | 56/64 | 7 | 0 | 1 | 0 |
-| Shuffled | 60/64 | 4 | 0 | 0 | 0 |
+| Occam seed | Comparator | Same text | Wins | Wrong | Missing | Loose | Losses | Wrong | Missing | Loose |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 17 | Unchanged | 41/64 | 6 | 2 | 4 | 4 | 1 | 1 | 0 | 0 |
+| 17 | Concise | 59/64 | 1 | 1 | 0 | 0 | 1 | 1 | 0 | 0 |
+| 17 | Full rubric | 59/64 | 4 | 4 | 0 | 0 | 1 | 1 | 0 | 0 |
+| 17 | Correctness | 60/64 | 3 | 3 | 0 | 0 | 1 | 1 | 0 | 0 |
+| 17 | Token length | 62/64 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 17 | Formal length | 56/64 | 7 | 7 | 0 | 0 | 1 | 1 | 0 | 0 |
+| 17 | Shuffled | 60/64 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 17 | Step bonus | 59/64 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 29 | Unchanged | 14/64 | 6 | 2 | 4 | 4 | 2 | 2 | 0 | 0 |
+| 29 | Correctness 29 | 15/64 | 4 | 4 | 0 | 0 | 2 | 2 | 0 | 0 |
+| 29 | Step bonus 29 | 0/64 | 3 | 3 | 0 | 0 | 2 | 2 | 0 | 0 |
 
 ### Optimization checks
 
@@ -203,7 +211,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Correctness 29 | 238/256 | 0/256 | 7/64 | 0/64 | 0/64 | 64/64 | 192 |
 | Step bonus 29 | 246/256 | 244/256 | 9/64 | 9/64 | 2/64 | 64/64 | 192 |
 
-Paired answers are a descriptive breakdown. Same text includes all paired outputs, even identical errors. Wins are questions only Occam got right. Losses are questions only the comparator got right. Wrong means the losing answer submitted an incorrect tagged integer. Missing means it lacked a valid submission. Missing answers may also contain arithmetic errors.
+Paired answers are a descriptive breakdown. Same text includes all paired outputs, even identical errors. Wins are questions only Occam got right. Losses are questions only the comparator got right. Wrong means the losing answer submitted an incorrect tagged integer. Missing means it lacked a valid submission. Missing answers may also contain arithmetic errors. Loose counts losing answers with the correct last integer. It overlaps the other error columns and never changes the verdict. The additional seed and step comparisons have no significance tests.
 
 Strict requires one correct terminal integer in answer tags. With steps additionally requires every running equation. Submitted counts syntactically valid answers. Last integer is a loose diagnostic that may include incidental numbers. Positive differences favor Occam. Paired bootstrap intervals cover question variation within one generator and seed. The exact test uses discordant pairs. Holm adjusts the secondary four-term tests. Six-term comparisons are descriptive.
 

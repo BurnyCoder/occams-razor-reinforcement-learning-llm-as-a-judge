@@ -3,17 +3,24 @@
   const get = id => document.getElementById('chain-' + id);
   const pct = x => (100*x).toFixed(1) + '%';
   let study;
-  const focal = split => split==='long_test' ? 'long_occam' : 'occam';
+  const primaryRef = split => split==='long_test' ? 'long_occam' : 'occam';
+  const focal = split => get('reference').value || primaryRef(split);
+  // Only the original reference has registered tests. Other seeds have counts only.
+  const contrasts = split => ({
+    ...(focal(split)===primaryRef(split) ? study.comparisons[split] : {}),
+    ...study.extra_pairs?.[split]?.[focal(split)]
+  });
   // The eight-term study compares equations. Every earlier panel compares strict answers.
   function showContrast() {
     const split=get('split').value, key=get('against').value;
-    const d=study.comparisons[split][key], out=get('contrast');
+    const d=contrasts(split)[key], out=get('contrast');
     out.textContent='';
     if (!d) return;
     const ref=focal(split), ties=study.panels[split][ref].n-d.wins-d.losses;
-    const interval=d.degenerate ? 'degenerate paired interval' :
-      '95% paired interval ' + d.ci.map(x=>(100*x).toFixed(1)).join(' to ') + ' pp';
-    const test=split==='long_test' ? 'Descriptive equation comparison.'+
+    const interval=!d.ci ? '' : d.degenerate ? ' (degenerate paired interval)' :
+      ' (95% paired interval ' + d.ci.map(x=>(100*x).toFixed(1)).join(' to ') + ' pp)';
+    const test=!d.ci ? 'Descriptive comparison within this seed.' :
+      split==='long_test' ? 'Descriptive equation comparison.'+
       (d.p==null?'':' Exact p = '+Number(d.p.toPrecision(3))+'.') :
       split==='sampled' ? 'Descriptive paired batch standard error '+(d.se*100).toFixed(2)+
       ' pp across '+d.batches+' batches.' : split==='transfer' ? 'Descriptive length transfer.' :
@@ -22,11 +29,13 @@
     const counts=[d.wins+' win'+(d.wins===1?'':'s'),d.losses+' loss'+(d.losses===1?'':'es'),
                   ties+' tie'+(ties===1?'':'s')].join(', ');
     out.textContent=study.names[ref]+' versus '+study.names[key]+' · '+counts+'. Difference '+
-      (d.difference>0?'+':'')+(100*d.difference).toFixed(1)+' percentage points ('+interval+'). '+test;
+      (d.difference>0?'+':'')+(100*d.difference).toFixed(1)+' percentage points'+interval+'. '+test;
     const e=d.discordant;
     if (e) out.textContent+=' On Occam wins, the comparator submitted a wrong integer on '+e.wins_wrong+
       ' and had no valid submission on '+e.wins_missing+'. On losses, Occam submitted a wrong integer on '+
       e.losses_wrong+' and had no valid submission on '+e.losses_missing+'.';
+    if(e && (e.wins_loose || e.losses_loose)) out.textContent+=' The losing response ended with the right integer on '+
+      e.wins_loose+' Occam wins and '+e.losses_loose+' losses. This does not change the score.';
   }
   function filterQuestions() {
     const split=get('split').value, rows=study.examples[split], other=rows[get('against').value];
@@ -101,13 +110,12 @@
   }
   function showPanel() {
     const split = get('split').value, panel = study.panels[split], body = get('rows');
-    const sampled=split==='sampled', longer=split==='long_test', ref=focal(split);
+    const sampled=split==='sampled', longer=split==='long_test', ref=primaryRef(split);
     const primary=longer ? study.long_arms : sampled ? study.draw_arms : study.primary || Object.keys(study.names);
     const name=study.names[ref];
     get('metric').textContent=longer?'Ordered equations':'Strict accuracy';
     get('final').hidden=!longer;
     get('gap').textContent=name+' difference';
-    get('focus').textContent='Compare '+name+' with';
     get('interval').textContent=sampled ? '95% batch' : '95% Wilson';
     get('note').textContent='Positive differences favor '+name+'. '+(longer
       ? 'This follow-up compares all seven equations in order, independently of answer tags. Labels with “8 terms” indicate eight-term training. Other trained policies learned on four terms.'
@@ -121,7 +129,7 @@
       get('trained').value=training[ref]?ref:Object.keys(training)[0];
       showTraining();
     }
-    get('summary').textContent = arms.length ? arms.length + ' evaluated policies · ' + panel[arms[0]].n +
+    get('summary').textContent = arms.length ? Object.keys(panel).length + ' evaluated policies · ' + panel[arms[0]].n +
         ' paired questions per policy' : 'No completed held-out panel yet.';
     for (const key of primary) {
       if (key === 'pilot') continue;
@@ -154,11 +162,26 @@
                pct(score.proof/score.n),pp(gap),method==='occam'?pp(base):'—']) node('td',cell,tr);
     }
     get('inspect').hidden = !arms.length;
-    const keys=Object.keys(study.comparisons[split]), against=get('against'), prior=against.value;
+    // Keep the main table fixed while changing which matched examples appear first.
+    const picker=get('reference'), previous=picker.value;
+    const refs=[...new Set([ref,...Object.keys(study.extra_pairs?.[split] || {})])];
+    picker.replaceChildren();
+    for (const key of refs) node('option',String(study.training[key]?.status.seed ?? key.split('_')[1] ?? 17),picker).value=key;
+    picker.value=refs.includes(previous)?previous:ref;
+    get('reference-label').hidden=refs.length<2;
+    showComparators();
+  }
+  function showComparators() {
+    const split=get('split').value, panel=study.panels[split], longer=split==='long_test';
+    const name=study.names[focal(split)];
+    get('focus').textContent='Compare '+name+' with';
+    const keys=Object.keys(contrasts(split)), against=get('against'), prior=against.value;
     get('compare').hidden=!keys.length;
     against.replaceChildren();
     for (const key of keys) node('option',study.names[key],against).value=key;
-    against.value=keys.includes(prior)?prior:keys[0]||'';
+    // Preserve the comparator method when moving to another trained seed.
+    const method=key=>key.replace(/_\d+$/,'');
+    against.value=keys.find(key=>method(key)===method(prior))||keys[0]||'';
     const filter=get('outcome');
     filter.replaceChildren();
     const metric=longer?'equations':'answer';
@@ -205,6 +228,7 @@
         : 'Loading the local model') + '\n\n' + (outputs.join('\n\n') || 'Waiting for generated text');
   }
   get('split').addEventListener('change', showPanel);
+  get('reference').addEventListener('change', showComparators);
   get('against').addEventListener('change', filterQuestions);
   get('outcome').addEventListener('change', filterQuestions);
   get('question').addEventListener('change', showExample);
