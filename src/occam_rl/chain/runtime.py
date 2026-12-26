@@ -37,7 +37,7 @@ class BatchStream:
         self.log.emit("batch_end")
 
 
-def generate_batch(model, tokenizer, prompts, cfg, log, *, sample):
+def generate_batch(model, tokenizer, prompts, cfg, log, *, sample, draw=None):
     """Use all remaining context. The same template and EOS rules apply to all arms."""
     import torch
     assert_gpu_model(model)
@@ -50,7 +50,7 @@ def generate_batch(model, tokenizer, prompts, cfg, log, *, sample):
     padded = tokenizer.pad({"input_ids": encoded}, padding=True, return_tensors="pt",
                            return_attention_mask=True).to("cuda")
     log.emit("llm_prompt", role="policy", messages=prompts, prompt_ids=encoded,
-             thinking=cfg["policy_thinking"], eos_token_ids=eos, sample=sample, width=width)
+             thinking=cfg["policy_thinking"], eos_token_ids=eos, sample=sample, width=width, **(draw or {}))
     sampling = dict(do_sample=True, temperature=cfg["temperature"], top_p=cfg["top_p"],
                     top_k=cfg["top_k"], min_p=0.) if sample else dict(do_sample=False)
     start = time.monotonic()
@@ -58,6 +58,12 @@ def generate_batch(model, tokenizer, prompts, cfg, log, *, sample):
     model.eval()
     try:
         with torch.inference_mode():
+            if draw is not None:
+                # Restart the shared stream only for sampled evaluation batches.
+                # https://docs.pytorch.org/docs/2.14/generated/torch.cuda.manual_seed_all.html
+                if not sample or any(sampling[k] != draw[k] for k in ("top_k", "top_p", "temperature")):
+                    raise ValueError("Unexpected one-draw sampling parameters")
+                torch.cuda.manual_seed_all(draw["draw_seed"])
             output = model.generate(input_ids=padded.input_ids, attention_mask=padded.attention_mask,
                 max_new_tokens=cfg["sequence_window"] - width, pad_token_id=tokenizer.pad_token_id,
                 eos_token_id=eos, repetition_penalty=1., use_cache=True, streamer=BatchStream(log, tokenizer),

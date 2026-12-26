@@ -15,6 +15,7 @@ from ..training import fit_grpo, require_qualification
 from .data import MANIFEST, messages, normalizers, tasks_for, score
 from .design import SEED, assignment, chain_reward, label_for, needs_judge
 from .runtime import SerializedJudge, generate_batch
+from .sampling import ARMS, draw_settings
 
 
 def directory(arm):
@@ -177,12 +178,16 @@ def train(cfg, log, commit, label, resume=False):
         judge.close()
 
 
-def evaluate(cfg, log, commit, arm):
-    """One deterministic pass with no reference or judge visible at generation time."""
+def evaluate(cfg, log, commit, arm, *, sampled=False):
+    """One pass with no reference or judge visible, isolating the optional fresh panel."""
     ready(cfg, commit, baseline=True)
     _, seed = assignment(arm)
     adapter = None if arm in PROMPT_ARMS else published(cfg, arm)
     splits = (["calibration"] if arm == "prompt_ordinary" else []) + ["test", "transfer"]
+    if sampled:
+        if arm not in ARMS:
+            raise ValueError("Unregistered sampled comparison")
+        splits = ["sampled"]
     panels = {s: tasks_for(cfg, s) for s in splits}
     start = time.monotonic()
     with MemoryMonitor(cfg["headroom_mib"], log, "chain_evaluation") as monitor:
@@ -194,6 +199,8 @@ def evaluate(cfg, log, commit, arm):
                             model=file_hash(adapter / "adapter_model.safetensors") if adapter else cfg["policy"],
                             prompt_hash=digest([messages(t, arm) for t in tasks]),
                             revision=read_json(ROOT / "manifests/revisions.json")["revisions"][cfg["policy"]])
+            if sampled:
+                identity["first_draw"] = draw_settings(cfg, 0)
             stamp = path / "identity.json"
             if stamp.exists() and read_json(stamp) != identity:
                 raise RuntimeError("Incompatible evaluation resume")
@@ -203,14 +210,15 @@ def evaluate(cfg, log, commit, arm):
                 block = path / f"batch-{offset:04d}.json"
                 if block.exists():
                     continue
+                draw = draw_settings(cfg, offset) if sampled else None
                 generations = generate_batch(model, tokenizer, [messages(t, arm) for t in group],
-                                             cfg, log, sample=False)
+                                             cfg, log, sample=sampled, draw=draw)
                 rows = []
                 for task, result in zip(group, generations, strict=True):
                     grade = score(task, result["trace"], result["stop"])
                     rows.append(log.emit("evaluation", task_id=task.id, question=task.question,
                         target=task.answer, arm=arm, split=split, git_commit=commit,
-                        formal_length=formal_length(result["trace"]), **result, **grade))
+                        formal_length=formal_length(result["trace"]), **result, **grade, **(draw or {})))
                 monitor.check()
                 write_json(block, rows)
             rows = [r for f in sorted(path.glob("batch-*.json")) for r in read_json(f)]
