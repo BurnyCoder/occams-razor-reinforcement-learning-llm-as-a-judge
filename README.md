@@ -30,7 +30,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 | Token length | 61.3 | 255/256 | 62/64 | — | — | — |
 | Formal length | 56.3 | 236/256 | 57/64 | — | — | — |
 | Shuffled | 55.1 | 250/256 | 59/64 | — | — | — |
-| Step bonus | Pending | Pending | Pending | Pending | Pending | Pending |
+| Step bonus | 6.7 | Pending | Pending | Pending | Pending | Pending |
 | Occam (8 terms) | Pending | — | — | — | Pending | Pending |
 | Correctness (8 terms) | Pending | — | — | — | Pending | Pending |
 | Step bonus (8 terms) | Pending | — | — | — | Pending | Pending |
@@ -61,6 +61,31 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Token length | 1 | 4 | -1.2 | -3.1 to +0.4 | 0.375 | 0.75 |
 | Formal length | 20 | 4 | +6.2 | +2.7 to +9.8 | 0.00154 | 0.00772 |
 | Shuffled | 5 | 3 | +0.8 | -1.2 to +3.1 | 0.727 | 0.75 |
+
+### Step bonus and seed sensitivity
+
+The step bonus pays the full extra reward for a correct answer with all verified equations. It skips the judge. Four and Six give strict counts for each question length. With steps also requires every equation. Gaps are Occam minus the row in percentage points within that seed. Unchanged is a single shared greedy baseline. All seeds reuse the same test items.
+
+| Seed | Method | Four | With steps | Six | With steps | Gap four | Gap six |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 17 | Occam | 252/256 | 252/256 | 63/64 | 63/64 | — | — |
+| 17 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | -1.6 | +7.8 |
+| 17 | Correctness | 234/256 | 234/256 | 61/64 | 61/64 | +7.0 | +3.1 |
+| 17 | Step bonus | Pending | Pending | Pending | Pending | — | — |
+| 29 | Occam | Pending | Pending | Pending | Pending | — | — |
+| 29 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | — | — |
+| 29 | Correctness | Pending | Pending | Pending | Pending | — | — |
+| 29 | Step bonus | Pending | Pending | Pending | Pending | — | — |
+| 43 | Occam | Pending | Pending | Pending | Pending | — | — |
+| 43 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | — | — |
+| 43 | Correctness | Pending | Pending | Pending | Pending | — | — |
+| 43 | Step bonus | Pending | Pending | Pending | Pending | — | — |
+
+Against unchanged, Occam was strictly higher on four terms in 0/1 available seed comparisons. Observed differences ranged from -1.6 to -1.6 pp.
+
+Against correctness, Occam was strictly higher on four terms in 1/1 available seed comparisons. Observed differences ranged from +7.0 to +7.0 pp.
+
+These are descriptive ranges. Changing the training seed can change both the initial adapter and which training expressions are selected. No questions are pooled across seeds.
 
 ![Chain Sum examples](site/figures/chain-examples.png)
 
