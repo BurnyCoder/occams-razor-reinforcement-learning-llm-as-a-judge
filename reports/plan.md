@@ -1,5 +1,7 @@
 # Implementation and experiment plan
 
+**2026-12-26 update.** The user resumed model experiments for a direct benchmark comparison. The [Chain Sum amendment](amendment-005-chain-sum.md) and [run matrix](runs.md) govern that separate study. Preserve the earlier plan and evidence below as history.
+
 Updated 2026-11-19. Preserve the preregistration; record deviations separately. Model experiments remain paused. The active task is the independent evidence audit below; it authorizes no training or inference.
 
 The user explicitly overrides the weekly usage reserve for this audit. The ordinary reserve instruction still applies to future model work. Scientific success criteria are unchanged.

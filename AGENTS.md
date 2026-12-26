@@ -1,5 +1,7 @@
 # Project working instructions
 
+The 2026-12-26 user request authorizes an exploratory [Chain Sum comparison](reports/amendment-005-chain-sum.md). Keep its publication receipts and panels separate. The audit-only execution restrictions below describe historical audits. This study requires a published retained Occam seed 17 before any standalone baseline and uses exact arithmetic for evaluation. Independent semantic judgments remain gated.
+
 Follow the user's complete scientific and execution-order instructions supplied in the chat. This file records the operational rules needed by future contributors.
 
 - Think like a scientist: preregister, cite primary sources, retain failures, separate exploratory from confirmatory results, and avoid unsupported claims.

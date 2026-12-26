@@ -1,5 +1,7 @@
 # Resume point
 
+The user resumed work on 2026-12-26 for a standalone benchmark comparison. Follow the [new protocol](amendment-005-chain-sum.md) for Chain Sum. The pause and proposed multitask retry below are historical.
+
 Original resume point: 2026-11-17; evidence correction: 2026-11-19. Model experiments remain stopped. The independently authorized audit uses existing records and overrides the usage reserve only for that audit. This is an incomplete research project, not a successful training result.
 
 ## Preserved state
