@@ -1,0 +1,19 @@
+{
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "total_mib": 8151,
+    "free_mib": 6214,
+    "driver": "617.42"
+  },
+  "operation_log": "2026-12-26T00-44-33.818+00-00-chain-profile.jsonl",
+  "backward_minimum_free_mib": 5144,
+  "judge_roundtrip": true,
+  "switch_weights_unchanged": true,
+  "switch_rng_unchanged": true,
+  "generation_minimum_free_mib": 3710,
+  "optimizer_roundtrip": true,
+  "passed": true,
+  "config_hash": "400c46e14e852473c3bb08bc529f425a800d27e6198a8a96fb09ae678976f57d",
+  "window": 3584,
+  "generation_batch": 8
+}
