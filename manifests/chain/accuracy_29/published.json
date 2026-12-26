@@ -1,0 +1,15 @@
+{
+  "study": "chain",
+  "arm": "accuracy_29",
+  "seed": 29,
+  "config_hash": "400c46e14e852473c3bb08bc529f425a800d27e6198a8a96fb09ae678976f57d",
+  "collection": "BurnyCoder/occam-rl-adequate-and-parsimonious-reasoning-6afbab26f5969584c8f781e5",
+  "git_commit": "42166da7c4ac042decb06b484581043b4cb8bdb4",
+  "repo": "BurnyCoder/occam-rl-chain-accuracy-seed29",
+  "hf_commit": "44b648cfb38364e06cfbff771ef761dd36578a78",
+  "complete": true,
+  "pilot": false,
+  "adapter_hash": "189be266407ab85cb32d5aa697c0c40ca1801dc3e281f7c2f9a3c610befcb883",
+  "adapter_config_hash": "fd1335c2561a4cb813fa90f19ff8c33cd722b8f9e61e174c695fca6e69c1805b",
+  "log_commit": "6535f8f65e4ede0f8378eefa54a446fc6dc96cd1"
+}

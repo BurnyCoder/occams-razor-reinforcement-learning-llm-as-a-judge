@@ -99,6 +99,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Shuffled | 229/256 | 175/256 | 8/64 | 6/64 | 0/64 | 64/64 | 192 |
 | Step bonus | 231/256 | 230/256 | 10/64 | 10/64 | 1/64 | 64/64 | 192 |
 | Occam 29 | 244/256 | 216/256 | 8/64 | 6/64 | 2/64 | 64/64 | 192 |
+| Correctness 29 | 238/256 | 0/256 | 7/64 | 0/64 | 0/64 | 64/64 | 192 |
 
 Paired answers are a descriptive breakdown. Same text includes all paired outputs, even identical errors. Wins are questions only Occam got right. Losses are questions only the comparator got right. Wrong means the losing answer submitted an incorrect tagged integer. Missing means it lacked a valid submission. Missing answers may also contain arithmetic errors.
 
@@ -118,6 +119,7 @@ Training counts use sampled completions for correctness and bonus payments. Othe
 | Shuffled | 52 | 8 | 4 | 58 | 6 | 0 | 47/47 |
 | Step bonus | 52 | 9 | 3 | 54 | 9 | 1 | — |
 | Occam 29 | 57 | 6 | 1 | 58 | 4 | 2 | 60/60 |
+| Correctness 29 | 55 | 7 | 2 | 64 | 0 | 0 | — |
 
 The first three counts classify groups by final correctness. The next three compare the assigned reward with correctness alone on those same outputs. No change means the bonus vanishes after subtracting the group mean. Rescaled means it increases the gap between right and wrong without separating correct answers. Separated means correct answers received different rewards. Max rating counts adequate judge calls that received the highest score, excluding repeated uses of each call. The two partitions each sum to the update count. This replay holds responses fixed and cannot predict the trajectory from retraining.
 
@@ -145,6 +147,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Shuffled | 229 | 0 | 0 | 0 | 0 |
 | Step bonus | 230 | 0 | 0 | 0 | 0 |
 | Occam 29 | 243 | 1 | 1 | 2 | 2 |
+| Correctness 29 | 236 | 1 | 0 | 2 | 2 |
 
 ### When did training samples first differ?
 
@@ -156,6 +159,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Occam | Shuffled | 229/256 | 24 | None | 1.518e-05 / 1.52e-05 |
 | Occam | Step bonus | 234/256 | 3 | 2 | 1.518e-05 / 1.517e-05 |
 | Correctness | Step bonus | 213/256 | 2 | None | 1.506e-05 / 1.517e-05 |
+| Occam 29 | Correctness 29 | 58/256 | 4 | 2 | 0.000192 / 0.0001983 |
 
 Post hoc diagnostic. Rows match initial adapter tensors, seed, questions and sample positions. Same text counts all identical completions. Group numbers start at one. Prior credit change gives the first group with different centered rewards among consecutive identical groups at the start. A constant reward offset cancels. Once any text differs we stop this credit comparison. The first gradient norms include the reference penalty. Matching the seed does not guarantee identical updates. An early difference cannot be explained by a later bonus.
 
@@ -219,9 +223,11 @@ Step bonus completed 64 updates in 6.7 training minutes. Minimum sampled free GP
 
 Occam 29 completed 64 updates in 47.1 training minutes. Minimum sampled free GPU memory was 4122 MiB. 0 responses exhausted context. 8/68 judge calls were invalid, affecting 27/243 eligible candidate samples after reusing identical judgments within a question. Of 6 groups with both a success and a strict failure, 5 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 245/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 2/64 groups. Among eligible responses, the paid scores differed in 0/64 groups.
 
+Correctness 29 completed 64 updates in 5.9 training minutes. Minimum sampled free GPU memory was 5730 MiB. No samples were judged. Of 7 groups with both a success and a strict failure, 6 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 239/256 ended with the right last integer under the loose diagnostic.
+
 ### Run progress and resources
 
-11/16 initial runs complete, 5 remaining in that matrix. Completed training phases total 8. Policies evaluated on both panels total 10. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+11/16 initial runs complete, 5 remaining in that matrix. Completed training phases total 9. Policies evaluated on both panels total 10. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -247,6 +253,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Step bonus evaluate | 2.4 | 129.0 | 3329 | 5652 |
 | Occam 29 train | 48.1 | 2841.1 | 9412 | 4122 |
 | Occam 29 evaluate | 2.6 | 131.1 | 3342 | 5578 |
+| Correctness 29 train | 6.9 | 371.0 | 3678 | 5730 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
