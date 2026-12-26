@@ -42,11 +42,11 @@ Strict requires one correct terminal integer in answer tags. With steps addition
 
 Training counts use sampled completions for correctness and bonus payments. Other counts use groups or updates. Among correct counts groups where two correct samples earned different rewards. Grad > 0 counts positive gradient norms, including possible KL contributions.
 
-Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1 groups. Among eligible responses, the paid scores differed in 0 groups.
+Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
 ### Run progress and resources
 
-1/9 runs complete, 8 remaining. 1 training phases and 0 paired-panel evaluations have finished. A retained run requires both panels. The pilot has no evaluation.
+1/9 runs complete, 8 remaining. Completed training phases total 1. Policies evaluated on both panels total 0. A retained run requires both panels. The pilot has no evaluation.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
