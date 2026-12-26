@@ -9,13 +9,53 @@ from ..schema import PROMPT_ARMS
 from ..statistics import holm, wilson
 from .analysis import compare, optimization, disagreements
 from .data import MANIFEST, messages, tasks_for, score
-from .study import SEED, directory
+from .design import EXTRA, SEEDS, assignment, label_for
+from .study import directory
 from .validation import check_batch, check_group, bonus_sources
 
 RESULTS = ROOT / "results/chain"
-NAMES = {"pilot": "Pilot", "occam": "Occam", "prompt_ordinary": "Unchanged",
+PRIMARY = {"pilot": "Pilot", "occam": "Occam", "prompt_ordinary": "Unchanged",
          "prompt_concise": "Concise", "prompt_occam": "Full rubric", "accuracy": "Correctness",
          "token": "Token length", "formal": "Formal length", "shuffled": "Shuffled"}
+NAMES = PRIMARY | {"steps": "Step bonus"}
+NAMES.update({k: f"{NAMES[arm]} {seed}" for k, (arm, seed) in EXTRA.items() if k != "steps"})
+
+
+def secondary_arms():
+    """Preserve the original six Holm tests when adding descriptive controls."""
+    return [a for a in PRIMARY if a not in ("pilot", "occam", "prompt_ordinary")]
+
+
+def matched_training(runs):
+    """Verify matched starts and prompt order within each seed, never across seeds."""
+    for label, run in runs.items():
+        if label == "pilot":
+            continue
+        _, seed = assignment(label)
+        base = runs.get(label_for("occam", seed))
+        if (not base or run["status"]["initialization"] != base["status"]["initialization"]
+                or [g["task_id"] for g in run["groups"]] != [g["task_id"] for g in base["groups"]]):
+            raise ValueError(f"Unmatched training initialization or question order in {label}")
+
+
+def seed_table_data(panels):
+    """Keep the original denominators, with the same unchanged-policy row per seed."""
+    results = {}
+    for seed in SEEDS:
+        occam = label_for("occam", seed)
+        if not all(occam in scores for scores in panels.values()):
+            continue
+        pairs = results[str(seed)] = {}
+        for control in ("prompt_ordinary", "accuracy", "steps"):
+            label = control if control == "prompt_ordinary" else label_for(control, seed)
+            if all(label in scores for scores in panels.values()):
+                pairs[control] = {}
+                for split, scores in panels.items():
+                    base, other = scores[occam], scores[label]
+                    if base["n"] != other["n"]:
+                        raise ValueError("Unmatched test counts")
+                    pairs[control][split] = (base["correct"] - other["correct"]) / base["n"]
+    return results
 
 
 def write_rows(path, rows):
@@ -63,7 +103,7 @@ def panel(cfg, arm, split):
     tasks = tasks_for(cfg, split)
     weights = cfg["policy"] if arm in PROMPT_ARMS else read_json(RESULTS / arm / "status.json")["adapter_hash"]
     if (manifest["arm"] != arm or manifest["split"] != split or manifest["config_hash"] != digest(cfg)
-            or manifest["seed"] != SEED
+            or manifest["seed"] != assignment(arm)[1]
             or manifest["model"] != weights or manifest["data"] != file_hash(MANIFEST / f"{split}.jsonl")
             or manifest["rows_hash"] != digest(rows) or manifest["n"] != len(tasks)
             or manifest["prompt_hash"] != digest([messages(t, arm) for t in tasks])
@@ -90,14 +130,14 @@ def summarize_training(cfg, arm):
     events = read_jsonl(RESULTS / arm / "events.jsonl")
     identity = read_json(RESULTS / arm / "run.json")
     pilot = arm == "pilot"
-    actual = "occam" if pilot else arm
+    actual, seed = assignment(arm)
     scales = read_json(MANIFEST / "normalizers.json") if actual in ("token", "formal") else {}
     window = cfg["pilot_updates"] if pilot else read_json(MANIFEST / "budget.json")["updates"]
     if (identity["fingerprint"] != digest({k:v for k,v in identity.items() if k not in ("fingerprint", "git_commit")})
             or status["fingerprint"] != identity["fingerprint"] or identity["config"] != cfg
             or identity["scales"] != scales or status["steps"] != window or not status["complete"]
-            or status["arm"] != actual or status["pilot"] != pilot or status["seed"] != SEED
-            or identity["arm"] != actual or identity["seed"] != SEED or identity["pilot"] != pilot
+            or status["arm"] != actual or status["pilot"] != pilot or status["seed"] != seed
+            or identity["arm"] != actual or identity["seed"] != seed or identity["pilot"] != pilot
             or not events or events[-1]["event"] != "phase_complete"):
         raise ValueError(f"Unverified training identity for {arm}")
     groups = [e for e in events if e["event"] == "group"]
@@ -122,7 +162,7 @@ def summarize_training(cfg, arm):
         if any(s[k] != r[k] for s, r in zip(rows, raw, strict=True)
                for k in ("trace", "tokens", "repeated", "stop")):
             raise ValueError("Graded sample differs from generated text")
-        check_group(task, actual, rows, group, cfg, scales)
+        check_group(task, actual, rows, group, cfg, scales, seed)
     stats = dict(status=status, groups=groups, metrics=metrics, n=len(samples),
                  correct=sum(r["correct"] for r in samples), proof=sum(r["proof"] for r in samples),
                  judged=sum(r["judged"] for r in samples), invalid=sum(r["judged"] and not r["judgment"] for r in samples),
@@ -145,7 +185,7 @@ def summarize_training(cfg, arm):
 def snapshot(cfg):
     """Use complete panels only, with all missing comparisons explicitly pending."""
     data = {"names": NAMES, "training": {}, "panels": {}, "comparisons": {}, "examples": {},
-            "resources": []}
+            "resources": [], "primary": list(PRIMARY)}
     for arm in NAMES:
         if (RESULTS / arm / "status.json").exists():
             data["training"][arm] = summarize_training(cfg, arm)
@@ -162,14 +202,7 @@ def snapshot(cfg):
             data["resources"].append(dict(arm=arm, phase=phase, minimum_free_mib=free,
                 started=events[0]["time"], finished=end["time"], seconds=end["seconds"],
                 peak_process_mib=end["peak_process_mib"], cpu_seconds=end["cpu_seconds"]))
-    if "occam" in data["training"]:
-        base = data["training"]["occam"]
-        for arm, run in data["training"].items():
-            if arm == "pilot":
-                continue
-            if (run["status"]["initialization"] != base["status"]["initialization"] or
-                    [g["task_id"] for g in run["groups"]] != [g["task_id"] for g in base["groups"]]):
-                raise ValueError(f"Unmatched training initialization or question order in {arm}")
+    matched_training(data["training"])
     for split in ("test", "transfer"):
         records, summaries, comparisons = {}, {}, {}
         for arm in NAMES:
@@ -182,8 +215,8 @@ def snapshot(cfg):
         if "occam" in records:
             comparisons = {a: dict(**compare(records["occam"], rows),
                                    discordant=disagreements(records["occam"], rows))
-                           for a, rows in records.items() if a != "occam"}
-            secondary = [a for a in NAMES if a not in ("pilot", "occam", "prompt_ordinary")]
+                           for a, rows in records.items() if a in PRIMARY and a != "occam"}
+            secondary = secondary_arms()
             if split == "test":
                 for a, p in zip(secondary, holm([comparisons.get(a, {}).get("p", 1.) for a in secondary])):
                     if a in comparisons:
@@ -191,6 +224,7 @@ def snapshot(cfg):
         data["panels"][split], data["comparisons"][split] = summaries, comparisons
         data["examples"][split] = {a: [{k: r[k] for k in ("task_id", "question", "target", "trace",
             "correct", "proof", "stop", "tokens")} for r in rows] for a, rows in records.items()}
+    data["sensitivity"] = seed_table_data(data["panels"])
     return data
 
 
