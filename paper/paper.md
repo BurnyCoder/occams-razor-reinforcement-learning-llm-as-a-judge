@@ -8,7 +8,7 @@ Libor “Burny” Burian · Hypercurious Lab · burian.lib@gmail.com
 
 We study whether a local language-model judge can encourage simpler solutions without rewarding missing reasoning. The proposed reward adds a semantic simplicity bonus only when a deterministic verifier accepts the answer and a frozen judge finds the reasoning adequate. Mathematics, introductory physics, and Python functions share a small Qwen3.5 policy. Planned comparisons include correctness-only reinforcement learning, token and formal-length rewards, shuffled simplicity, and three unchanged-model prompt-only treatments. Independent Gemma 4 qualification and held-out evaluation remain pending. The completed exploratory pilot yielded no verifier-accepted trace or recorded trainable-tensor change. The registered test requires both quality superiority over length baselines and accuracy noninferiority. Current analysis status: pending. Pending cells are missing experiments, not zero performance.
 
-Separate arithmetic experiment. On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 2 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+Separate arithmetic experiment. On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 ## Context, motivation, and introduction
 
@@ -101,7 +101,7 @@ No claim should be inferred from an unfilled cell. Complete comparisons, when av
 
 This exploratory experiment uses Reasoning Gym expressions with two-digit operands, explicit equations and exact answer checks. Qwen3.5-0.8B uses non-thinking mode and greedy evaluation on the same held-out items. The Occam bonus requires correct steps and a positive adequacy verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. Source and design details appear at https://arxiv.org/abs/2505.24760 and https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md with additional controls at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-006-step-control.md and the separate sampling protocol at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-007-sampled-accuracy.md. Following a ceiling on the primary panel, we registered an exploratory eight-term comparison of ordered equations independently of the final answer at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-008-longer-chains.md
 
-On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 2 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
@@ -159,6 +159,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | 29 | Correctness 29 | 2/256 | 1 | 1 | 0 | 0 | 54 | 54 | 0 | 0 |
 | 29 | Step bonus 29 | 0/256 | 9 | 9 | 0 | 0 | 50 | 50 | 0 | 0 |
 | 43 | Unchanged | 247/256 | 0 | 0 | 0 | 0 | 7 | 7 | 0 | 0 |
+| 43 | Correctness 43 | 248/256 | 1 | 1 | 0 | 0 | 7 | 7 | 0 | 0 |
 
 ### Six terms · length transfer
 
@@ -197,6 +198,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | 29 | Correctness 29 | 15/64 | 4 | 4 | 0 | 0 | 2 | 2 | 0 | 0 |
 | 29 | Step bonus 29 | 0/64 | 3 | 3 | 0 | 0 | 2 | 2 | 0 | 0 |
 | 43 | Unchanged | 40/64 | 4 | 2 | 2 | 2 | 3 | 3 | 0 | 0 |
+| 43 | Correctness 43 | 59/64 | 1 | 1 | 0 | 0 | 4 | 4 | 0 | 0 |
 
 ### Optimization checks
 
@@ -303,12 +305,12 @@ The step bonus pays the full extra reward for a correct answer with all verified
 | 29 | Step bonus | 242/256 | 242/256 | 61/64 | 61/64 | -16.0 | +1.6 |
 | 43 | Occam | 249/256 | 249/256 | 59/64 | 59/64 | — | — |
 | 43 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | -2.7 | +1.6 |
-| 43 | Correctness | Pending | Pending | Pending | Pending | — | — |
+| 43 | Correctness | 255/256 | 255/256 | 62/64 | 62/64 | -2.3 | -4.7 |
 | 43 | Step bonus | Pending | Pending | Pending | Pending | — | — |
 
 Against unchanged, Occam was strictly higher on four terms in 0/3 available seed comparisons. Observed differences ranged from -21.5 to -1.6 pp.
 
-Against correctness, Occam was strictly higher on four terms in 1/2 available seed comparisons. Observed differences ranged from -20.7 to +7.0 pp.
+Against correctness, Occam was strictly higher on four terms in 1/3 available seed comparisons. Observed differences ranged from -20.7 to +7.0 pp.
 
 Against step bonus, Occam was strictly higher on four terms in 1/2 available seed comparisons. Observed differences ranged from -16.0 to +0.8 pp.
 
@@ -333,6 +335,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Correctness 29 | 0/2 | 0/4 | — | — |
 | Step bonus 29 | 0/14 | 1/3 | — | — |
 | Occam 43 | 0/7 | 0/5 | — | — |
+| Correctness 43 | 0/1 | 0/2 | — | — |
 
 ### Which operations did the model write?
 
@@ -353,6 +356,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Correctness 29 | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
 | Step bonus 29 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Occam 43 | 7 | 0 | 0 | 0 | 3 | 4 | 0 |
+| Correctness 43 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 | Six terms | Failed | Missing | Extra | Arithmetic | Omitted | Flipped | Other |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -369,6 +373,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Correctness 29 | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | Step bonus 29 | 3 | 0 | 1 | 2 | 0 | 0 | 0 |
 | Occam 43 | 5 | 0 | 0 | 0 | 3 | 2 | 0 |
+| Correctness 43 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
