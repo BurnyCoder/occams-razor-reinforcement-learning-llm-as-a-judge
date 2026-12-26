@@ -134519,7 +134519,15 @@
       "sampling_error": true,
       "attempt": 1,
       "reissued": 0,
-      "changed": 0
+      "changed": 0,
+      "device": {
+        "n": 51,
+        "utilization": 7.764705882352941,
+        "peak_used_mib": 3936,
+        "mean_watts": 9.431960784313725,
+        "max_c": 60,
+        "max_gap_seconds": 236.081
+      }
     },
     {
       "arm": "prompt_ordinary",
@@ -134532,7 +134540,15 @@
       "minimum_free_mib": 3985,
       "attempt": 2,
       "reissued": 8,
-      "changed": 0
+      "changed": 0,
+      "device": {
+        "n": 21,
+        "utilization": 0.19047619047619047,
+        "peak_used_mib": 3907,
+        "mean_watts": 4.563809523809524,
+        "max_c": 51,
+        "max_gap_seconds": 1991.306
+      }
     },
     {
       "arm": "prompt_concise",
@@ -135263,7 +135279,7 @@
   },
   "progress": {
     "status": "30/44 model phases complete (68%), 14 remaining. Training and each evaluation count separately. Durations vary.",
-    "compute": "Successful phases used 7.91 wall hours and 7.41 CPU hours (0.94 cores on average). Peak process RAM was 11.76 GiB. Across 29/30 phases with device samples, mean reported GPU utilization was 8.9% and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.",
+    "compute": "Successful phases used 7.91 wall hours and 7.41 CPU hours (0.94 cores on average). Peak process RAM was 11.76 GiB. Across 30/30 phases with device samples, mean reported GPU utilization was 8.9% and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.",
     "stages": "Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 2/4 · Eight-term training 0/3 · Eight-term evaluations 0/9",
     "last": "Last completed at 2026-12-26 12:01 UTC — Unchanged, one sampled answer per question.",
     "next": "Next outstanding phase — Correctness, one sampled answer per question."
