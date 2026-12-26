@@ -51,7 +51,7 @@ Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU mem
 
 Occam completed 64 updates in 60.2 training minutes. Minimum sampled free GPU memory was 4124 MiB. 0 responses exhausted context. 15/63 judge calls were invalid, affecting 52/226 eligible candidate samples after reusing identical judgments within a question. Of 11 groups with both a success and a strict failure, 9 included a wrong tagged integer alongside a correct one. 253/256 responses had a valid submission and 231/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/64 groups. Among eligible responses, the paid scores differed in 0/64 groups.
 
-1/16 runs complete, 15 remaining. Completed training phases total 2. Policies evaluated on both panels total 0. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
+2/16 runs complete, 14 remaining. Completed training phases total 2. Policies evaluated on both panels total 1. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -59,6 +59,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 |---|---:|---:|---:|---:|
 | Pilot train | 11.9 | 701.9 | 10680 | 3848 |
 | Occam train | 61.4 | 3818.8 | 12039 | 4124 |
+| Occam evaluate | 2.5 | 144.5 | 3353 | 5696 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
