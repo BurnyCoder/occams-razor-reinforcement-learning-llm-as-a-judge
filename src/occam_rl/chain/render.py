@@ -9,6 +9,7 @@ from ..readme_assets import replace_block
 from ..reporting import build_pdf
 from .design import SEEDS, label_for
 from .plots import paired_figure, examples_figure
+from .sampling import ARMS
 from .report import NAMES, PRIMARY, RESULTS
 
 
@@ -25,32 +26,39 @@ def training_table(training):
 
 
 def score_table(data, split):
-    """Show denominators explicitly, with Wilson intervals and the two diagnostic readouts."""
-    lines = ["| Policy | Strict | Accuracy | 95% Wilson | With steps | Submitted | Last integer | Mean tokens |",
+    """Keep the one-draw batch intervals distinct from the original Wilson intervals."""
+    sampled = split == "sampled"
+    interval = "95% batch" if sampled else "95% Wilson"
+    lines = [f"| Policy | Strict | Accuracy | {interval} | With steps | Submitted | Last integer | Mean tokens |",
              "|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for arm, name in PRIMARY.items():
+    for arm in (ARMS if sampled else PRIMARY):
         if arm == "pilot":
             continue
+        name = NAMES[arm]
         r = data["panels"][split].get(arm)
         if not r:
             lines.append(f"| {name} | Pending | — | — | — | — | — | — |")
             continue
         n = r["n"]
+        bounds = "no spread" if r.get("degenerate") else f"{r['ci'][0]:.1%} to {r['ci'][1]:.1%}"
         lines.append(f"| {name} | {r['correct']}/{n} | {r['correct']/n:.1%} | "
-                     f"{r['ci'][0]:.1%} to {r['ci'][1]:.1%} | {r['proof']}/{n} | {r['submitted']}/{n} | "
+                     f"{bounds} | {r['proof']}/{n} | {r['submitted']}/{n} | "
                      f"{r['last_integer']}/{n} | {r['tokens']:.1f} |")
     return "\n".join(lines)
 
 
 def contrasts(data, split):
     """Positive values favor Occam. Only the four-term ordinary comparison is primary."""
-    lines = ["| Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |",
+    sampled = split == "sampled"
+    fields = "SE (pp) | Batches" if sampled else "Exact p | Holm p"
+    lines = [f"| Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | {fields} |",
              "|---|---:|---:|---:|---:|---:|---:|"]
     for arm, r in data["comparisons"][split].items():
         interval = "degenerate" if r["degenerate"] else f"{100*r['ci'][0]:+.1f} to {100*r['ci'][1]:+.1f}"
         adjusted = f"{r['adjusted']:.3g}" if "adjusted" in r else "—"
+        tail = f"{100*r['se']:.2f} | {r['batches']}" if sampled else f"{r['p']:.3g} | {adjusted}"
         lines.append(f"| {NAMES[arm]} | {r['wins']} | {r['losses']} | {100*r['difference']:+.1f} | "
-                     f"{interval} | {r['p']:.3g} | {adjusted} |")
+                     f"{interval} | {tail} |")
     return "\n".join(lines) if len(lines) > 2 else "No complete pair yet."
 
 
@@ -186,6 +194,20 @@ def seed_comparison(data):
     return "\n\n".join(result)
 
 
+def sampled_results(data):
+    """Report one sampled attempt separately from the most likely token policy."""
+    scores = data["panels"]["sampled"]
+    if not scores:
+        return ""
+    exhausted = ", ".join(f"{NAMES[a]} {s['exhausted']}/{s['n']}" for a, s in scores.items())
+    return "\n\n".join(["### One sampled answer on fresh four-term questions",
+        "Each policy gets one draw using the training sampler on each new question. The paired intervals "
+        "use the variation across batches of questions with shared random seeds. SE is the standard error "
+        "in percentage points. The greedy and sampled panels use different questions. This descriptive "
+        "check cannot isolate the effect of decoding. Context exhaustion counts are " + exhausted + ".",
+        score_table(data, "sampled"), contrasts(data, "sampled"), error_breakdown(data, "sampled")])
+
+
 def run_progress(cfg, data):
     """Report separate optimization and evaluation counts and measured local costs."""
     from ..io import read_json
@@ -197,7 +219,8 @@ def run_progress(cfg, data):
     lines = [f"{complete}/{planned} runs complete, {remaining} remaining. "
              f"Completed training phases total {len(data['training'])}. "
              f"Policies evaluated on both panels total {len(evaluated)}. "
-             "A retained run requires both panels. The pilot has no evaluation."]
+             "A retained run requires both greedy panels. The pilot has no evaluation. "
+             f"Additional sampled evaluations complete {len(data['panels']['sampled'])}/{len(ARMS)}."]
     path = MANIFEST / "budget.json"
     if path.exists():
         budget = read_json(path)
@@ -258,7 +281,8 @@ def render(cfg, data):
                    "or updates. Among correct counts groups where two correct samples earned different rewards. "
                    "Grad > 0 counts positive gradient norms, including possible KL contributions.")
     sensitivity = seed_comparison(data)
-    section = "\n\n".join(part for part in [*details, sensitivity] if part)
+    sample_check = sampled_results(data)
+    section = "\n\n".join(part for part in [*details, sensitivity, sample_check] if part)
     url = base + "reports/amendment-005-chain-sum.md"
     report = ROOT / "reports/experiments/chain"
     report.mkdir(parents=True, exist_ok=True)
@@ -296,6 +320,9 @@ def render(cfg, data):
                 f"{training_table({arm:r})}\n\n")
         if rows:
             card += f"Four-term strict accuracy was {sum(e['correct'] for e in rows)}/{len(rows)}.\n\n"
+        sampled = data["panels"]["sampled"].get(arm)
+        if sampled:
+            card += f"With one sampled answer per fresh expression, strict accuracy was {sampled['correct']}/{sampled['n']}.\n\n"
         (RESULTS / arm / "card.md").write_text(card + f"## First {kind} example\n\n{example(selected)}\n", encoding="utf-8")
     (report / "experiment.md").write_text("# Chain Sum\n\n" + section + "\n\n" + "\n\n".join(more) +
         "\n\n### Run progress and resources\n\n" + progress +
@@ -310,6 +337,8 @@ def render(cfg, data):
                     "Holm adjusts the secondary tests.\n\n" + contrasts(data, "test"))
     if sensitivity:
         compact += "\n\n" + sensitivity
+    if sample_check:
+        compact += "\n\n" + sample_check
     for path in reversed(paths):
         compact += f"\n\n![Chain Sum {path.stem.split('-')[-1]}](site/figures/{path.name})"
     compact += "\n\n[All paired results and examples](reports/experiments/chain/experiment.md) · [Raw records](results/chain)"
@@ -328,7 +357,8 @@ def render(cfg, data):
               "evaluation on the same held-out items. The Occam bonus requires correct steps and a positive adequacy "
               "verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. "
               "Source and design details appear at https://arxiv.org/abs/2505.24760 and " + url +
-              " with additional controls at " + base + "reports/amendment-006-step-control.md")
+              " with additional controls at " + base + "reports/amendment-006-step-control.md and the "
+              "separate sampling protocol at " + base + "reports/amendment-007-sampled-accuracy.md")
     # Keep the abstract and the originally pending semantic table separate.
     before = before.replace("### Policy comparisons", "### Original three-domain policy comparisons")
     intro = "\n## Context, motivation, and introduction"
