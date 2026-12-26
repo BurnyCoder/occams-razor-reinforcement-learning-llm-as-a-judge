@@ -1,6 +1,6 @@
 """Verify that the first table compares like with like and never fills in missing data."""
 
-from occam_rl.chain.overview import overview, highlights
+from occam_rl.chain.overview import overview, highlights, follow_up
 
 
 def example():
@@ -37,3 +37,18 @@ def test_summary_never_calls_an_advantage_over_a_trained_control_a_base_gain():
     assert "Correctness-only" in highlights(data)
     data["sensitivity"] = {"17":{"accuracy":{"test":.2}}, "29":{"accuracy":{"test":-.1}}}
     assert "1 of 2" in highlights(data)
+
+
+def test_exploratory_interpretation_cannot_be_chosen_by_the_better_endpoint():
+    data = example()
+    assert not follow_up(data)
+    data["comparisons"]["sampled"] = {"prompt_ordinary":{"difference":.03}}
+    eight = data["comparisons"]["long_test"]
+    eight["prompt_ordinary"] = dict(difference=-.04, ci=[-.08, -.01], p=.04)
+    assert "+3.00" in follow_up(data) and "did not appear" in follow_up(data)
+    eight["prompt_ordinary"] = dict(difference=.04, ci=[0, .08], p=.04)
+    assert "uncertain" in follow_up(data)
+    eight["prompt_ordinary"] = dict(difference=.04, ci=[.01, .08], p=.06)
+    assert "uncertain" in follow_up(data)
+    eight["prompt_ordinary"] = dict(difference=.04, ci=[.01, .08], p=.04)
+    assert "exploratory" in follow_up(data)

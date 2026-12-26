@@ -1,0 +1,84 @@
+"""Summarize measured comparisons without pooling policies, panels or training seeds."""
+
+from ..schema import PROMPT_ARMS
+
+
+def overview(data):
+    """Keep the original baseline visible even when the new comparison is more favorable."""
+    earlier = [arm for arm in data["primary"] if arm != "pilot"] + ["steps"]
+    longer = data["long_arms"]
+    columns = [("test", earlier, "correct"), ("transfer", earlier, "correct"),
+               ("sampled", data["draw_arms"], "correct"), ("long_test", longer, "correct"),
+               ("long_test", longer, "equations")]
+    lines = ["| Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |",
+             "|---|---:|---:|---:|---:|---:|---:|"]
+    for arm in dict.fromkeys(earlier + longer):
+        run = data["training"].get(arm)
+        cost = ("—" if arm in PROMPT_ARMS else "Pending" if run is None
+                else f"{run['status']['seconds']/60:.1f}")
+        values = [data["names"][arm], cost]
+        for split, scheduled, key in columns:
+            row = data["panels"][split].get(arm)
+            values.append("—" if arm not in scheduled else "Pending" if not row
+                          else f"{row[key]}/{row['n']}")
+        lines.append("| " + " | ".join(values) + " |")
+    return "\n".join(lines)
+
+
+def highlights(data):
+    """State the exact primary decision before discussing trained comparators."""
+    text = []
+    pairs = data["comparisons"]["test"]
+    base = pairs.get("prompt_ordinary")
+    if base:
+        rows = data["panels"]["test"]
+        n = rows["occam"]["n"]
+        if rows["prompt_ordinary"]["correct"] == n:
+            text.append(f"On the main four-term test, the unchanged model solved every question. "
+                        f"Occam solved {rows['occam']['correct']} of {n}.")
+        else:
+            text.append(f"On the main four-term test, Occam solved {rows['occam']['correct']}/{n} "
+                        f"and unchanged Qwen solved {rows['prompt_ordinary']['correct']}/{n}.")
+        decision = ("Improvement is unresolved" if base["p"] >= .05 else
+                    "Accuracy increased" if base["difference"] > 0 else "Accuracy decreased")
+        text.append(f"{decision} at seed 17 ({base['wins']} wins, {base['losses']} losses, "
+                    f"two-sided exact McNemar p = {base['p']:.3g}).")
+    else:
+        text.append("The primary comparison with the unchanged policy is pending.")
+    if "accuracy" in pairs:
+        other = pairs["accuracy"]
+        gap = other["difference"]
+        contrast = (f"scored {abs(100*gap):.2f} percentage points " +
+                    ("lower than" if gap > 0 else "higher than")) if gap else "tied"
+        text.append(f"Correctness-only training {contrast} Occam on those questions "
+                    f"(Holm-adjusted p = {other['adjusted']:.3g}).")
+        if gap == 0:
+            text.append("A tie cannot establish equivalence.")
+        values = [s["accuracy"]["test"] for s in data["sensitivity"].values() if "accuracy" in s]
+        if len(values) > 1:
+            text.append(f"Occam beat correctness-only training in {sum(v>0 for v in values)} of "
+                        f"{len(values)} matched seeds on this panel.")
+    return " ".join(text)
+
+
+def follow_up(data):
+    """The one-draw and longer studies have different metrics and have no joint test."""
+    text = []
+    for split, title in (("sampled", "With one sampled response per fresh four-term question"),
+                         ("long_test", "On complete ordered equations for the eight-term follow-up")):
+        effects = data["comparisons"][split]
+        if "prompt_ordinary" not in effects:
+            continue
+        prefix = "long_" if split == "long_test" else ""
+        names = {"prompt_ordinary":"unchanged", prefix+"accuracy":"correctness only", prefix+"steps":"step bonus"}
+        gaps = [f"{100*effects[k]['difference']:+.2f} versus {v}" for k, v in names.items() if k in effects]
+        text.append(f"{title}, Occam's differences in percentage points were " + ", ".join(gaps) + ".")
+        if split == "long_test":
+            d = effects["prompt_ordinary"]
+            if d["difference"] <= 0:
+                text.append("The predicted equation gain did not appear.")
+            elif d["ci"][0] <= 0 or d["p"] >= .05:
+                text.append("The estimated equation gain remains uncertain.")
+            else:
+                text.append("The equation comparison favors the longer-trained policy in this exploratory run.")
+    return " ".join(text)
