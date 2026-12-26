@@ -15,10 +15,24 @@
   <div class="table-wrap"><table><thead><tr><th>Policy</th><th>Strict accuracy</th><th>95% Wilson</th><th>With steps</th><th>Submitted</th><th>Tokens</th><th>Occam difference</th></tr></thead><tbody id="chain-rows"></tbody></table></div>
   <p class="caption">Positive differences favor Occam. Intervals describe new questions from one generator for this training seed. Longer questions measure transfer within the same problem family.</p>
   <div id="chain-inspect" hidden>
+    <div id="chain-compare" hidden>
+      <div class="section-title"><h3>Where did the answers change?</h3>
+        <label>Compare Occam with <select id="chain-against"></select></label>
+      </div>
+      <p id="chain-contrast" role="status"></p>
+      <label>Show questions <select id="chain-outcome">
+        <option value="all">All outcomes</option>
+        <option value="win">Only Occam correct</option>
+        <option value="loss">Only comparator correct</option>
+        <option value="both">Both correct</option>
+        <option value="neither">Neither correct</option>
+        <option value="steps">Different step verdicts</option>
+      </select></label>
+    </div>
     <div class="section-title"><h3>Compare the same question</h3><label>Question <select id="chain-question"></select></label></div>
     <p id="chain-oracle"></p><div id="chain-pair" class="chain-pair"></div>
   </div>
-  <details id="chain-learning" hidden><summary>Training signal and optimizer measurements</summary><img src="figures/chain-training.png" alt="Accuracy, reward, gradient norm and loss for the new Occam training run" loading="lazy" style="max-width:100%"></details>
+  <details id="chain-learning" hidden><summary>Training signal and optimizer measurements</summary><p id="chain-signal"></p><img src="figures/chain-training.png" alt="Accuracy, reward, gradient norm and loss for the displayed training run" loading="lazy" style="max-width:100%"></details>
   <div id="chain-live" hidden><h3>Live local run</h3><p id="chain-count"></p><details open><summary>Current prompt and streaming outputs</summary><pre id="chain-stream"></pre></details></div>
   <p><a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/experiments/chain/experiment.md">Paired statistics and examples ↗</a></p>
 </section>

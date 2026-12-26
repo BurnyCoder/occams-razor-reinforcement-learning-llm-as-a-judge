@@ -8,3 +8,14 @@
 .chain-pair article h3,.chain-pair article p{margin:0 0 .5rem}
 .chain-pair pre,#chain-stream{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto}
 #chain-question{max-width:100%}
+#chain-compare{background:#e8eee8;margin:2rem 0 1.5rem;padding:1.25rem;border-left:4px solid #116754}
+#chain-compare h3{margin:0}
+#chain-compare label, #chain-inspect label{min-width:0;max-width:100%}
+#chain-compare select{max-width:100%}
+#chain-contrast{font-variant-numeric:tabular-nums;max-width:76ch}
+#chain .chain-pair .is-occam{border-top:4px solid var(--accent)}
+#chain .chain-pair .is-comparator{border-top:4px solid #116754}
+#chain .chain-pair pre{padding:.8rem;margin-bottom:0;tab-size:2}
+#chain .chain-pair .is-wrong{color:#8e341f}
+#chain .chain-pair .is-right{color:#116754}
+@media(max-width:700px){#chain .section-title{align-items:flex-start;flex-direction:column;gap:.45rem}}
