@@ -236,7 +236,7 @@ def snapshot(cfg):
                         comparisons[a]["adjusted"] = p
         data["panels"][split], data["comparisons"][split] = summaries, comparisons
         data["examples"][split] = {a: [{k: r[k] for k in ("task_id", "question", "target", "trace",
-            "correct", "proof", "stop", "tokens")} for r in rows] for a, rows in records.items()}
+            "correct", "proof", "submitted", "stop", "tokens")} for r in rows] for a, rows in records.items()}
     data["sensitivity"] = seed_table_data(data["panels"])
     return data
 
