@@ -65,6 +65,7 @@ test('Chain Sum filters compare paired outcomes and retain failures and ties',as
   const scores = {correct:2,n:3,ci:[.21,.94],tokens:8,proof:2,submitted:3};
   const examples = {occam:[row('A',1),row('B',0),row('C',1)],
                     prompt_ordinary:[row('A',0),row('B',1),row('C',1)]};
+  Object.assign(examples.occam[1],{stop:'context',tokens:84,trace:'unfinished'});
   examples.prompt_ordinary[0].continued=true;
   const payload = {training:{},names:{pilot:'Pilot',occam:'Occam',prompt_ordinary:'Unchanged'},
     panels:{test:{occam:scores,prompt_ordinary:scores},transfer:{}},
@@ -83,7 +84,11 @@ test('Chain Sum filters compare paired outcomes and retain failures and ties',as
   assert.match(get('contrast').text,/wrong integer on 1.*no valid submission on 0/);
   assert.equal(get('question').children.length,3);
   assert.equal(get('pair').children[0].children.at(-1).textContent,examples.occam[0].trace);
-  for(const [filter,target] of [['loss','B'],['win','A'],['both','C'],['wrong','A'],['missing','B'],['continued','A']]){
+  assert.match(get('outcome').text,/Context exhausted/);
+  const lengths=get('lengths').children;
+  assert.deepEqual(lengths[0].children.map(c=>c.text),['Occam','2/3','1/3','8','84','8','84.0%']);
+  assert.deepEqual(lengths[1].children.map(c=>c.text),['Unchanged','3/3','0/3','8','8','8','0.0%']);
+  for(const [filter,target] of [['loss','B'],['win','A'],['both','C'],['wrong','A'],['missing','B'],['context','B'],['continued','A']]){
     get('outcome').value=filter;get('outcome').events.change();
     assert.equal(get('question').children.length,1);
     assert.ok(get('oracle').textContent.startsWith(target));
@@ -95,6 +100,8 @@ test('Chain Sum filters compare paired outcomes and retain failures and ties',as
   get('split').value='transfer';get('split').events.change();
   assert.equal(get('inspect').hidden,true);
   assert.equal(get('compare').hidden,true);
+  assert.equal(get('stopping').hidden,true);
+  assert.equal(get('lengths').children.length,0);
   assert.equal(get('contrast').textContent,'');
 });
 
