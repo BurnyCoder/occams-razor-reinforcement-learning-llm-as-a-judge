@@ -13,7 +13,7 @@ from .analysis import length_check, step_counterfactual
 from .data import MANIFEST, manifest_path, messages, normalizers, tasks_for, score
 from .design import EXTRA, SEEDS, STREAMS, assignment, label_for, stream_for, training_split
 from .longer import LONG, ORDER, equation_effects
-from .resources import device_samples
+from .resources import device_samples, phase_resources
 from .sampling import ARMS, batch_interval, draw_settings, paired_draws
 from .study import directory
 from .validation import check_batch, check_group, bonus_sources
@@ -249,15 +249,8 @@ def snapshot(cfg):
             path = RESULTS / arm / (name + ".jsonl")
             if not path.exists():
                 continue
-            events = read_jsonl(path)
-            end = events[-1]
-            if end["event"] != "phase_complete" or end["phase"] != phase:
-                raise ValueError(f"Incomplete phase log for {arm}")
-            free = (data["training"][arm]["status"]["minimum_free_mib"] if phase == "train"
-                    else min(e["minimum_free_mib"] for e in events if e["event"] == "gpu_peak"))
-            data["resources"].append(dict(arm=arm, phase=phase, minimum_free_mib=free,
-                started=events[0]["time"], finished=end["time"], seconds=end["seconds"],
-                peak_process_mib=end["peak_process_mib"], cpu_seconds=end["cpu_seconds"]))
+            free = data["training"][arm]["status"]["minimum_free_mib"] if phase == "train" else None
+            data["resources"].extend(phase_resources(arm, phase, read_jsonl(path), free))
     if (RESULTS / "device.csv").exists():
         device_samples(RESULTS / "device.csv", data["resources"])
     matched_training(data["training"])

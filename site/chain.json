@@ -27164,92 +27164,92 @@
     {
       "arm": "pilot",
       "phase": "train",
-      "minimum_free_mib": 3848,
       "started": "2026-12-26T00:53:55.002+00:00",
       "finished": "2026-12-26T01:06:14.805+00:00",
       "seconds": 715.4953098410001,
       "peak_process_mib": 10679.82421875,
-      "cpu_seconds": 701.8653860000001
+      "cpu_seconds": 701.8653860000001,
+      "minimum_free_mib": 3848
     },
     {
       "arm": "occam",
       "phase": "train",
-      "minimum_free_mib": 4124,
       "started": "2026-12-26T01:11:26.070+00:00",
       "finished": "2026-12-26T02:15:27.592+00:00",
       "seconds": 3686.0482763010004,
       "peak_process_mib": 12039.1796875,
-      "cpu_seconds": 3818.755455
+      "cpu_seconds": 3818.755455,
+      "minimum_free_mib": 4124
     },
     {
       "arm": "occam",
       "phase": "evaluate",
-      "minimum_free_mib": 5696,
       "started": "2026-12-26T02:20:31.101+00:00",
       "finished": "2026-12-26T02:23:04.395+00:00",
       "seconds": 147.2131078450002,
       "peak_process_mib": 3352.91796875,
-      "cpu_seconds": 144.50490299999998
+      "cpu_seconds": 144.50490299999998,
+      "minimum_free_mib": 5696
     },
     {
       "arm": "prompt_ordinary",
       "phase": "evaluate",
-      "minimum_free_mib": 5706,
       "started": "2026-12-26T02:25:38.664+00:00",
       "finished": "2026-12-26T02:27:53.958+00:00",
       "seconds": 129.32103664500028,
       "peak_process_mib": 3353.6484375,
-      "cpu_seconds": 129.512687
+      "cpu_seconds": 129.512687,
+      "minimum_free_mib": 5706
     },
     {
       "arm": "prompt_concise",
       "phase": "evaluate",
-      "minimum_free_mib": 5674,
       "started": "2026-12-26T02:31:18.689+00:00",
       "finished": "2026-12-26T02:33:27.117+00:00",
       "seconds": 122.26043027299875,
       "peak_process_mib": 3354.04296875,
-      "cpu_seconds": 121.720218
+      "cpu_seconds": 121.720218,
+      "minimum_free_mib": 5674
     },
     {
       "arm": "prompt_occam",
       "phase": "evaluate",
-      "minimum_free_mib": 5194,
       "started": "2026-12-26T02:38:42.344+00:00",
       "finished": "2026-12-26T02:41:01.070+00:00",
       "seconds": 132.27299821999986,
       "peak_process_mib": 3360.31640625,
-      "cpu_seconds": 129.171782
+      "cpu_seconds": 129.171782,
+      "minimum_free_mib": 5194
     },
     {
       "arm": "accuracy",
       "phase": "train",
-      "minimum_free_mib": 5738,
       "started": "2026-12-26T02:44:14.944+00:00",
       "finished": "2026-12-26T02:51:03.203+00:00",
       "seconds": 389.4510002320003,
       "peak_process_mib": 3718.625,
-      "cpu_seconds": 403.27126400000003
+      "cpu_seconds": 403.27126400000003,
+      "minimum_free_mib": 5738
     },
     {
       "arm": "accuracy",
       "phase": "evaluate",
-      "minimum_free_mib": 5652,
       "started": "2026-12-26T02:55:35.183+00:00",
       "finished": "2026-12-26T02:57:42.805+00:00",
       "seconds": 121.22482540199962,
       "peak_process_mib": 3336.74609375,
-      "cpu_seconds": 123.139346
+      "cpu_seconds": 123.139346,
+      "minimum_free_mib": 5652
     },
     {
       "arm": "token",
       "phase": "train",
-      "minimum_free_mib": 4084,
       "started": "2026-12-26T03:00:27.600+00:00",
       "finished": "2026-12-26T04:06:03.657+00:00",
       "seconds": 3741.8400221640004,
       "peak_process_mib": 11682.00390625,
-      "cpu_seconds": 3877.222923
+      "cpu_seconds": 3877.222923,
+      "minimum_free_mib": 4084
     }
   ],
   "primary": [
