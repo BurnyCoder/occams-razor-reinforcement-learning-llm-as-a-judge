@@ -103,14 +103,14 @@ This exploratory experiment uses Reasoning Gym expressions with two-digit operan
 
 On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
-On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
+On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged. With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged.
 
-29/44 model phases complete (66%), 15 remaining. Training and each evaluation count separately. Durations vary.
+30/44 model phases complete (68%), 14 remaining. Training and each evaluation count separately. Durations vary.
 
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|
 | Occam | 60.2 | 252/256 | 63/64 | 1979/2048 | Pending | Pending |
-| Unchanged | — | 256/256 | 58/64 | Pending | Pending | Pending |
+| Unchanged | — | 256/256 | 58/64 | 1878/2048 | Pending | Pending |
 | Concise | — | 256/256 | 63/64 | — | Pending | Pending |
 | Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
 | Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
@@ -327,18 +327,22 @@ These are descriptive ranges. Changing the training seed can change both the ini
 
 ### One sampled answer on fresh four-term questions
 
-Each policy gets one draw using the training sampler on each new question. The paired intervals use the variation across batches of questions with shared random seeds. SE is the standard error in percentage points. The greedy and sampled panels use different questions. This descriptive check cannot isolate the effect of decoding. Context exhaustion counts are Occam 0/2048.
+Each policy gets one draw using the training sampler on each new question. The paired intervals use the variation across batches of questions with shared random seeds. SE is the standard error in percentage points. The greedy and sampled panels use different questions. This descriptive check cannot isolate the effect of decoding. Context exhaustion counts are Occam 0/2048, Unchanged 7/2048.
 
 | Policy | Strict | Accuracy | 95% batch | With steps | Submitted | Last integer | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 1979/2048 | 96.6% | 95.8% to 97.5% | 1976/2048 | 2045/2048 | 1980/2048 | 50.3 |
-| Unchanged | Pending | — | — | — | — | — | — |
+| Unchanged | 1878/2048 | 91.7% | 90.5% to 92.9% | 1838/2048 | 1915/2048 | 2001/2048 | 63.7 |
 | Correctness | Pending | — | — | — | — | — | — |
 | Step bonus | Pending | — | — | — | — | — | — |
 
-No complete pair yet.
+| Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | SE (pp) | Batches |
+|---|---:|---:|---:|---:|---:|---:|
+| Unchanged | 162 | 61 | +4.9 | +3.5 to +6.4 | 0.73 | 256 |
 
-
+| Occam seed | Comparator | Same text | Wins | Wrong | Missing | Loose | Losses | Wrong | Missing | Loose |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 17 | Unchanged | 1391/2048 | 162 | 33 | 129 | 122 | 61 | 60 | 1 | 0 |
 
 ### Wrong answers after an extra operation
 
@@ -347,7 +351,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Policy | Four | Six | Four, sampled | Eight |
 |---|---:|---:|---:|---:|
 | Occam | 0/4 | 0/1 | 0/69 | — |
-| Unchanged | No errors | 0/6 | — | — |
+| Unchanged | No errors | 0/6 | 0/170 | — |
 | Concise | No errors | 0/1 | — | — |
 | Full rubric | No errors | 0/4 | — | — |
 | Correctness | 0/22 | 0/3 | — | — |
@@ -405,8 +409,9 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | One draw | Failed | Missing | Extra | Arithmetic | Omitted | Flipped | Other |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 69 | 3 | 0 | 61 | 0 | 0 | 5 |
+| Unchanged | 170 | 133 | 0 | 19 | 0 | 0 | 18 |
 
-Successful phases used 7.18 wall hours and 7.13 CPU hours (0.99 cores on average). Peak process RAM was 11.76 GiB. Across 29/29 phases with device samples, mean reported GPU utilization was 8.9% and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
+Successful phases used 7.91 wall hours and 7.41 CPU hours (0.94 cores on average). Peak process RAM was 11.76 GiB. Across 29/30 phases with device samples, mean reported GPU utilization was 8.9% and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 

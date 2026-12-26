@@ -5,5 +5,11 @@
     "policy_outputs": 352,
     "judge_calls": 0,
     "invalid": 0
+  },
+  "sampling": {
+    "sha256": "ff3aee27548ca367f3dd7e523c74eba0973cb72c7efbd005ee42896b43746d6c",
+    "policy_outputs": 2048,
+    "judge_calls": 0,
+    "invalid": 0
   }
 }
