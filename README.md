@@ -10,9 +10,13 @@ The [run matrix](reports/runs.md) compares Occam training with the unchanged mod
 
 <!-- CHAIN:START -->
 
-The primary comparison with the unchanged policy is pending. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+The primary comparison with the unchanged policy is pending. The pilot passed the optimization check. The bonus differed among correct answers in 1/8 groups. Scores differed between two eligible answers in 0/8 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
-No completed Chain Sum training runs yet.
+| Training | Correct | Bonus paid | Varying reward | Bonus varies | Among correct | Grad > 0 | Changed tensors |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Pilot | 29/32 | 24/32 | 3/8 | 3/8 | 1/8 | 8/8 | 192 |
+
+![Chain Sum training](site/figures/chain-training.png)
 
 [All paired results and examples](reports/experiments/chain/experiment.md) · [Raw records](results/chain)
 
