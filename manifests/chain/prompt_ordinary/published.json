@@ -4,10 +4,10 @@
   "seed": 17,
   "config_hash": "400c46e14e852473c3bb08bc529f425a800d27e6198a8a96fb09ae678976f57d",
   "collection": "BurnyCoder/occam-rl-adequate-and-parsimonious-reasoning-6afbab26f5969584c8f781e5",
-  "git_commit": "3a127f9d7bb5f769638bdaebe9166e9b56dbadb3",
+  "git_commit": "039b7a065df35e6f2e43172d3bbef490512c20de",
   "repo": "BurnyCoder/occam-rl-artifacts",
   "complete": true,
   "artifact_type": "evaluation",
-  "hf_commit": "24074c47e1d1d2c025cd524aba9245a497529098",
-  "log_commit": "24074c47e1d1d2c025cd524aba9245a497529098"
+  "hf_commit": "17218fff75af584ecc54d7a25a6be52a0927e18e",
+  "log_commit": "17218fff75af584ecc54d7a25a6be52a0927e18e"
 }
