@@ -35,8 +35,8 @@ def test_reject_incomplete_or_impossible_readings(tmp_path, line):
 
 def test_retried_evaluation_separates_attempts_and_idle_time(tmp_path):
     """Keep aborted work, repeated generations and successful timing distinct."""
-    def event(kind, seconds, **fields):
-        return dict(event=kind, time=f"2026-12-26T01:00:{seconds:02d}Z", **fields)
+    def event(kind, offset, **fields):
+        return dict(event=kind, time=f"2026-12-26T01:00:{offset:02d}Z", **fields)
 
     events = [event("phase_start", 0), event("evaluation", 3, task_id="a", completion_ids=[1]),
               event("evaluation", 4, task_id="b", completion_ids=[2]),
