@@ -240,7 +240,14 @@ def build_pdf(markdown: str, paths: list[Path]) -> None:
 
     def flush_table():
         if table_rows:
-            widths = [110, 55, 30, 55, 55, 60, 55, 65] if len(table_rows[0]) == 8 else None
+            # The eight-column benchmark panels contain different fields than the
+            # original score table. Allocate enough space for each heading and count.
+            heading = table_rows[0][0].strip()
+            widths = {"Policy": [78, 55, 52, 83, 53, 60, 56, 55],
+                      "Training": [75, 58, 60, 58, 58, 57, 55, 66],
+                      "Comparator": [82, 44, 44, 76, 100, 58, 58]}.get(heading)
+            if widths is None and len(table_rows[0]) == 8:
+                widths = [110, 55, 30, 55, 55, 60, 55, 65]
             table = Table([[Paragraph(escape(cell.strip()).replace("—", "-"), styles["BodyText"]) for cell in row] for row in table_rows], repeatRows=1, colWidths=widths)
             table.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#e5eee8")),
                                       ("VALIGN", (0,0), (-1,-1), "TOP"), ("GRID", (0,0), (-1,-1), .3, colors.lightgrey)]))

@@ -8,6 +8,15 @@ Use the project root in WSL. For CPU-only reproduction of the published arithmet
 .venv/bin/python -m occam_rl.chain report
 ~~~
 
+On the original laptop the Windows checkout remains the source root. The external disk was slow for small file access, so the active benchmark environment, model cache and runs use the same project name under WSL. For this host set the following process variables before invoking the commands, use the Python interpreter in that environment, and retain the existing ignored .env file for the frozen data paths. The locked packages and the two Transformers import backports match the existing [patch manifest](../manifests/runtime-patch.json).
+
+~~~sh
+project="$HOME/projects/occams-razor-reinforcement-learning-llm-as-a-judge"
+export OCCAM_RUNS="$project/runs" HF_HUB_CACHE="$project/hf/hub"
+export HF_HUB_DISABLE_XET=1
+chain() { "$project/.venv/bin/python" -m occam_rl.chain "$@"; }
+~~~
+
 The report verifies the frozen expressions, exact answers, required equations, model identities and paired IDs. Results live in the [raw records directory](../results/chain). Event timestamps are UTC. Full token streams and the original initialization accompany the [Hub artifacts](https://huggingface.co/datasets/BurnyCoder/occam-rl-artifacts). The [explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain) shows each question across all completed policies. Start the dashboard locally with the following command and open [live monitoring](http://127.0.0.1:8765/?live=1#chain).
 
 ~~~sh
