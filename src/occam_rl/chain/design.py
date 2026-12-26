@@ -2,16 +2,34 @@
 
 from ..rewards import reward
 from ..schema import PROMPT_ARMS, TRAINED_ARMS
+from .longer import LONG
 
 SEED = 17
 SEEDS = (SEED, 29, 43)
 REPLICATES = ("occam", "accuracy", "steps")
 EXTRA = {"steps": ("steps", SEED), **{
     f"{method}_{seed}": (method, seed) for seed in SEEDS[1:] for method in REPLICATES}}
+STREAMS = {"evaluation": ("calibration", "test", "transfer"), "sampling": ("sampled",),
+           "long": ("long_test",)}
+
+
+def stream_for(split):
+    """Route evidence to a single registered evaluation, even on a reused policy."""
+    for stream, names in STREAMS.items():
+        if split in names:
+            return stream
+    raise ValueError(f"Unregistered evaluation split {split}")
+
+
+def training_split(label):
+    """Isolate eight-term updates from all earlier training and evaluation data."""
+    return "long_train" if label in LONG else "pilot" if label == "pilot" else "train"
 
 
 def assignment(label):
     """Only allow runs specified by the arithmetic amendments."""
+    if label in LONG:
+        return LONG[label], SEED
     if label in EXTRA:
         return EXTRA[label]
     if label in (*TRAINED_ARMS, *PROMPT_ARMS, "pilot"):
