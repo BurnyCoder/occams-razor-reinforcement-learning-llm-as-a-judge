@@ -4,7 +4,7 @@ import subprocess
 import threading
 import time
 
-# Some nvidia-smi reads on WSL take over a minute during long generations.
+# We observed nvidia-smi sampling gaps over a minute on WSL during generation.
 # Wait for the reading, never suppress TimeoutExpired or a low-memory result.
 # https://docs.python.org/3.12/library/subprocess.html#subprocess.check_output
 QUERY_TIMEOUT = 180
