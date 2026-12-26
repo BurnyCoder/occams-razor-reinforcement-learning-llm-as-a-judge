@@ -58,3 +58,38 @@ test('live completed pilot and chart indices do not imply learning',async()=>{
   assert.equal(p.get('loss-chart').children[1].children[1].textContent,'0.01');
   assert.equal(p.get('accuracy-chart').children[1].children.filter(c=>c.tag==='circle').length,1);
 });
+
+test('Chain Sum filters compare paired outcomes and retain failures and ties',async()=>{
+  const row = (task, correct) => ({task_id:task,question:task,target:'-5',trace:'<answer>-5</answer>',
+    correct,proof:correct,tokens:8,stop:'eos'});
+  const scores = {correct:2,n:3,ci:[.21,.94],tokens:8,proof:2,submitted:3};
+  const examples = {occam:[row('A',1),row('B',0),row('C',1)],
+                    prompt_ordinary:[row('A',0),row('B',1),row('C',1)]};
+  const payload = {training:{},names:{pilot:'Pilot',occam:'Occam',prompt_ordinary:'Unchanged'},
+    panels:{test:{occam:scores,prompt_ordinary:scores},transfer:{}},
+    comparisons:{test:{prompt_ordinary:{wins:1,losses:1,difference:0,ci:[-.67,.67],p:1}},transfer:{}},
+    examples:{test:examples,transfer:{}}};
+  const pageState=await page({runs:[],evaluations:[],examples:[]});
+  const get=id=>pageState.get('chain-'+id);
+  for(const id of ['question','against','outcome','split']) get(id).tag='select';
+  get('split').value='test';
+  get('outcome').value='all';
+  pageState.context.fetch=async()=>({ok:true,json:async()=>payload});
+  vm.runInContext(readFileSync('site/chain.js','utf8'),pageState.context);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.match(get('contrast').text,/1 win.*1 loss.*1 tie/);
+  assert.equal(get('question').children.length,3);
+  assert.equal(get('pair').children[0].children.at(-1).textContent,examples.occam[0].trace);
+  for(const [filter,target] of [['loss','B'],['win','A'],['both','C']]){
+    get('outcome').value=filter;get('outcome').events.change();
+    assert.equal(get('question').children.length,1);
+    assert.ok(get('oracle').textContent.startsWith(target));
+  }
+  get('outcome').value='neither';get('outcome').events.change();
+  assert.equal(get('pair').children.length,0);
+  assert.match(get('oracle').textContent,/No questions/);
+  get('split').value='transfer';get('split').events.change();
+  assert.equal(get('inspect').hidden,true);
+  assert.equal(get('compare').hidden,true);
+  assert.equal(get('contrast').textContent,'');
+});

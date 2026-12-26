@@ -50,6 +50,20 @@ def contrasts(data, split):
     return "\n".join(lines) if len(lines) > 2 else "No complete pair yet."
 
 
+def error_breakdown(data, split):
+    """Show whether the losing answer was malformed or submitted an incorrect integer."""
+    if not data["comparisons"][split]:
+        return ""
+    n = data["panels"][split]["occam"]["n"]
+    lines = ["| Paired answers | Same text | Wins, wrong | Wins, missing | Losses, wrong | Losses, missing |",
+             "|---|---:|---:|---:|---:|---:|"]
+    for arm, r in data["comparisons"][split].items():
+        d = r["discordant"]
+        lines.append(f"| {NAMES[arm]} | {d['same_text']}/{n} | {d['wins_wrong']} | {d['wins_missing']} | "
+                     f"{d['losses_wrong']} | {d['losses_missing']} |")
+    return "\n".join(lines)
+
+
 def headline(data):
     """Limit claims to the preregistered endpoint in this one-seed experiment."""
     text = []
@@ -169,8 +183,16 @@ def render(cfg, data):
     short = headline(data)
     progress = run_progress(cfg, data)
     details = [short, "### Four terms · held-out questions", score_table(data, "test"),
-               contrasts(data, "test"), "### Six terms · length transfer", score_table(data, "transfer"),
-               contrasts(data, "transfer"), "### Optimization checks", training_table(training)]
+               contrasts(data, "test"), error_breakdown(data, "test"),
+               "### Six terms · length transfer", score_table(data, "transfer"),
+               contrasts(data, "transfer"), error_breakdown(data, "transfer"),
+               "### Optimization checks", training_table(training)]
+    if data["comparisons"]["test"]:
+        details.append("Paired answers are a descriptive breakdown. Same text includes all paired outputs, even "
+                       "identical errors. Wins are questions only Occam got right. Losses are questions only "
+                       "the comparator got right. Wrong means the losing answer submitted an incorrect tagged "
+                       "integer. Missing means it lacked a valid submission. Missing answers may also contain "
+                       "arithmetic errors.")
     details.append("Strict requires one correct terminal integer in answer tags. With steps additionally requires every "
                    "running equation. Submitted counts syntactically valid answers. Last integer is a loose diagnostic "
                    "that may include incidental numbers. Positive differences favor Occam. Paired bootstrap intervals "
