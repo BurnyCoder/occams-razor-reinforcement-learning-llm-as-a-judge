@@ -29409,7 +29409,10 @@
         ],
         "tokens": 50.29296875,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "arithmetic": 4
+        }
       },
       "prompt_ordinary": {
         "n": 256,
@@ -29424,7 +29427,8 @@
         ],
         "tokens": 50.29296875,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {}
       },
       "prompt_concise": {
         "n": 256,
@@ -29439,7 +29443,8 @@
         ],
         "tokens": 50.29296875,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {}
       },
       "prompt_occam": {
         "n": 256,
@@ -29454,7 +29459,8 @@
         ],
         "tokens": 50.296875,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {}
       },
       "accuracy": {
         "n": 256,
@@ -29469,7 +29475,11 @@
         ],
         "tokens": 50.08984375,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "arithmetic": 19,
+          "omitted": 3
+        }
       },
       "token": {
         "n": 256,
@@ -29484,7 +29494,10 @@
         ],
         "tokens": 50.55859375,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "arithmetic": 1
+        }
       },
       "formal": {
         "n": 256,
@@ -29499,7 +29512,10 @@
         ],
         "tokens": 50.2734375,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "arithmetic": 20
+        }
       },
       "shuffled": {
         "n": 256,
@@ -29514,7 +29530,11 @@
         ],
         "tokens": 50.23046875,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "arithmetic": 5,
+          "omitted": 1
+        }
       },
       "steps": {
         "n": 256,
@@ -29529,7 +29549,10 @@
         ],
         "tokens": 50.29296875,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "arithmetic": 6
+        }
       },
       "occam_29": {
         "n": 256,
@@ -29544,7 +29567,10 @@
         ],
         "tokens": 53.37109375,
         "exhausted": 0,
-        "continued": 55
+        "continued": 55,
+        "failures": {
+          "continued": 55
+        }
       },
       "accuracy_29": {
         "n": 256,
@@ -29559,7 +29585,10 @@
         ],
         "tokens": 50.30859375,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "arithmetic": 2
+        }
       },
       "steps_29": {
         "n": 256,
@@ -29574,7 +29603,10 @@
         ],
         "tokens": 50.31640625,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "arithmetic": 14
+        }
       },
       "occam_43": {
         "n": 256,
@@ -29589,7 +29621,11 @@
         ],
         "tokens": 50.18359375,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "flipped": 4,
+          "omitted": 3
+        }
       }
     },
     "transfer": {
@@ -29606,7 +29642,10 @@
         ],
         "tokens": 79.484375,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "arithmetic": 1
+        }
       },
       "prompt_ordinary": {
         "n": 64,
@@ -29621,7 +29660,12 @@
         ],
         "tokens": 79.1875,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "missing": 4,
+          "flipped": 1,
+          "omitted": 1
+        }
       },
       "prompt_concise": {
         "n": 64,
@@ -29636,7 +29680,10 @@
         ],
         "tokens": 79.25,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "omitted": 1
+        }
       },
       "prompt_occam": {
         "n": 64,
@@ -29651,7 +29698,13 @@
         ],
         "tokens": 78.875,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "omitted": 1,
+          "flipped": 1,
+          "arithmetic": 1,
+          "other": 1
+        }
       },
       "accuracy": {
         "n": 64,
@@ -29666,7 +29719,10 @@
         ],
         "tokens": 79.390625,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "arithmetic": 3
+        }
       },
       "token": {
         "n": 64,
@@ -29681,7 +29737,11 @@
         ],
         "tokens": 132.09375,
         "exhausted": 1,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "missing": 1,
+          "arithmetic": 1
+        }
       },
       "formal": {
         "n": 64,
@@ -29696,7 +29756,11 @@
         ],
         "tokens": 82.1875,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "arithmetic": 6,
+          "other": 1
+        }
       },
       "shuffled": {
         "n": 64,
@@ -29711,7 +29775,11 @@
         ],
         "tokens": 79.484375,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "flipped": 1,
+          "arithmetic": 4
+        }
       },
       "steps": {
         "n": 64,
@@ -29726,7 +29794,11 @@
         ],
         "tokens": 79.265625,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "omitted": 1,
+          "arithmetic": 5
+        }
       },
       "occam_29": {
         "n": 64,
@@ -29741,7 +29813,10 @@
         ],
         "tokens": 81,
         "exhausted": 0,
-        "continued": 2
+        "continued": 2,
+        "failures": {
+          "continued": 2
+        }
       },
       "accuracy_29": {
         "n": 64,
@@ -29756,7 +29831,10 @@
         ],
         "tokens": 79.484375,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "arithmetic": 4
+        }
       },
       "steps_29": {
         "n": 64,
@@ -29771,7 +29849,11 @@
         ],
         "tokens": 80.671875,
         "exhausted": 0,
-        "continued": 1
+        "continued": 1,
+        "failures": {
+          "arithmetic": 2,
+          "continued": 1
+        }
       },
       "occam_43": {
         "n": 64,
@@ -29786,7 +29868,11 @@
         ],
         "tokens": 78.765625,
         "exhausted": 0,
-        "continued": 0
+        "continued": 0,
+        "failures": {
+          "omitted": 3,
+          "flipped": 2
+        }
       }
     },
     "sampled": {},
@@ -30890,7 +30976,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0073",
@@ -31121,7 +31208,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0094",
@@ -31935,7 +32023,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0168",
@@ -32012,7 +32101,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0175",
@@ -41370,7 +41460,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 48
+          "tokens": 48,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0001",
@@ -41425,7 +41516,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0006",
@@ -41623,7 +41715,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0024",
@@ -41744,7 +41837,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 48
+          "tokens": 48,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0035",
@@ -41887,7 +41981,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 48
+          "tokens": 48,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0048",
@@ -42019,7 +42114,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 48
+          "tokens": 48,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0060",
@@ -42052,7 +42148,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0063",
@@ -42118,7 +42215,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0069",
@@ -42140,7 +42238,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0071",
@@ -42349,7 +42448,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0090",
@@ -42448,7 +42548,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0099",
@@ -42470,7 +42571,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 48
+          "tokens": 48,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0101",
@@ -42877,7 +42979,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0138",
@@ -42921,7 +43024,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0142",
@@ -43493,7 +43597,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 34
+          "tokens": 34,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/test/0194",
@@ -43691,7 +43796,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 48
+          "tokens": 48,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0212",
@@ -43746,7 +43852,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0217",
@@ -43867,7 +43974,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 33
+          "tokens": 33,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/test/0228",
@@ -43911,7 +44019,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0232",
@@ -44010,7 +44119,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 36
+          "tokens": 36,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/test/0241",
@@ -44076,7 +44186,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0247",
@@ -44087,7 +44198,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0248",
@@ -44914,7 +45026,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 48
+          "tokens": 48,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0067",
@@ -47006,7 +47119,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 48
+          "tokens": 48,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0001",
@@ -47182,7 +47296,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0017",
@@ -47259,7 +47374,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0024",
@@ -47523,7 +47639,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 48
+          "tokens": 48,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0048",
@@ -47600,7 +47717,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 46
+          "tokens": 46,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0055",
@@ -47776,7 +47894,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0071",
@@ -47875,7 +47994,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0080",
@@ -48084,7 +48204,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0099",
@@ -48106,7 +48227,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 48
+          "tokens": 48,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0101",
@@ -48260,7 +48382,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0115",
@@ -48337,7 +48460,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0122",
@@ -48513,7 +48637,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0138",
@@ -48557,7 +48682,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0142",
@@ -49008,7 +49134,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0183",
@@ -49074,7 +49201,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0189",
@@ -49118,7 +49246,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0193",
@@ -49162,7 +49291,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0197",
@@ -49261,7 +49391,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 48
+          "tokens": 48,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0206",
@@ -49316,7 +49447,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0211",
@@ -49767,7 +49899,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0252",
@@ -50000,7 +50133,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0017",
@@ -51331,7 +51465,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0138",
@@ -51738,7 +51873,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0175",
@@ -52288,7 +52424,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0225",
@@ -52321,7 +52458,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 33
+          "tokens": 33,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/test/0228",
@@ -52398,7 +52536,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0235",
@@ -52741,7 +52880,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0010",
@@ -53434,7 +53574,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0073",
@@ -53665,7 +53806,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0094",
@@ -54380,7 +54522,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0159",
@@ -54556,7 +54699,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0175",
@@ -55106,7 +55250,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0225",
@@ -55549,7 +55694,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 60,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0009",
@@ -55594,7 +55740,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 67,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0013",
@@ -55606,7 +55753,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 58,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0014",
@@ -55629,7 +55777,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 64,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0016",
@@ -55641,7 +55790,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0017",
@@ -55675,7 +55825,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 65,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0020",
@@ -55687,7 +55838,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 61,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0021",
@@ -55754,7 +55906,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0027",
@@ -55810,7 +55963,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0032",
@@ -55866,7 +56020,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 62,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0037",
@@ -55911,7 +56066,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 62,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0041",
@@ -56044,7 +56200,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 65,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0053",
@@ -56089,7 +56246,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 64,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0057",
@@ -56112,7 +56270,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0059",
@@ -56135,7 +56294,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0061",
@@ -56169,7 +56329,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 60,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0064",
@@ -56203,7 +56364,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0067",
@@ -56292,7 +56454,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 60,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0075",
@@ -56315,7 +56478,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0077",
@@ -56327,7 +56491,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0078",
@@ -56405,7 +56570,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 62,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0085",
@@ -56417,7 +56583,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 59,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0086",
@@ -56627,7 +56794,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 67,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0105",
@@ -56650,7 +56818,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 59,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0107",
@@ -56684,7 +56853,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0110",
@@ -56718,7 +56888,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 66,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0113",
@@ -56741,7 +56912,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 65,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0115",
@@ -56786,7 +56958,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 65,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0119",
@@ -56886,7 +57059,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 62,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0128",
@@ -56898,7 +57072,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 65,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0129",
@@ -56921,7 +57096,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 65,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0131",
@@ -56944,7 +57120,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 65,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0133",
@@ -57209,7 +57386,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 65,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0157",
@@ -57287,7 +57465,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 67,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0164",
@@ -57299,7 +57478,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 62,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0165",
@@ -57322,7 +57502,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 65,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0167",
@@ -57367,7 +57548,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 66,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0171",
@@ -57401,7 +57583,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0174",
@@ -57512,7 +57695,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0184",
@@ -57535,7 +57719,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 62,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0186",
@@ -57547,7 +57732,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 62,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0187",
@@ -57592,7 +57778,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 64,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0191",
@@ -57604,7 +57791,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 68,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0192",
@@ -57770,7 +57958,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 67,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0207",
@@ -57804,7 +57993,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0210",
@@ -57893,7 +58083,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 65,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0218",
@@ -57905,7 +58096,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 64,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0219",
@@ -57917,7 +58109,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 61,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0220",
@@ -57973,7 +58166,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 63,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0225",
@@ -57996,7 +58190,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 74,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0227",
@@ -58008,7 +58203,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 62,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0228",
@@ -58086,7 +58282,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 67,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0235",
@@ -58153,7 +58350,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 64,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0241",
@@ -58231,7 +58429,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 67,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0248",
@@ -58287,7 +58486,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 66,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/test/0253",
@@ -59345,7 +59545,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0093",
@@ -59763,7 +59964,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 51
+          "tokens": 51,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0131",
@@ -61184,7 +61386,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0004",
@@ -61327,7 +61530,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0017",
@@ -61789,7 +61993,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0059",
@@ -61921,7 +62126,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0071",
@@ -62020,7 +62226,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0080",
@@ -62163,7 +62370,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0093",
@@ -62207,7 +62415,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0097",
@@ -62581,7 +62790,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 51
+          "tokens": 51,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0131",
@@ -62889,7 +63099,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0159",
@@ -62900,7 +63111,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 48
+          "tokens": 48,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0160",
@@ -62977,7 +63189,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 49
+          "tokens": 49,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0167",
@@ -63285,7 +63498,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0195",
@@ -63615,7 +63829,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0225",
@@ -63692,7 +63907,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/test/0232",
@@ -63991,7 +64207,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 54
+          "tokens": 54,
+          "failure": "flipped"
         },
         {
           "task_id": "chain/test/0003",
@@ -64244,7 +64461,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 52
+          "tokens": 52,
+          "failure": "flipped"
         },
         {
           "task_id": "chain/test/0026",
@@ -64343,7 +64561,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 35
+          "tokens": 35,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/test/0035",
@@ -65245,7 +65464,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "flipped"
         },
         {
           "task_id": "chain/test/0117",
@@ -66213,7 +66433,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 50
+          "tokens": 50,
+          "failure": "flipped"
         },
         {
           "task_id": "chain/test/0205",
@@ -66444,7 +66665,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 35
+          "tokens": 35,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/test/0226",
@@ -66466,7 +66688,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 33
+          "tokens": 33,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/test/0228",
@@ -67042,7 +67265,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 84
+          "tokens": 84,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0024",
@@ -67671,7 +67895,8 @@
           "proof": 0,
           "submitted": 0,
           "stop": "eos",
-          "tokens": 78
+          "tokens": 78,
+          "failure": "missing"
         },
         {
           "task_id": "chain/transfer/0017",
@@ -67682,7 +67907,8 @@
           "proof": 0,
           "submitted": 0,
           "stop": "eos",
-          "tokens": 71
+          "tokens": 71,
+          "failure": "missing"
         },
         {
           "task_id": "chain/transfer/0018",
@@ -67704,7 +67930,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 82
+          "tokens": 82,
+          "failure": "flipped"
         },
         {
           "task_id": "chain/transfer/0020",
@@ -67913,7 +68140,8 @@
           "proof": 0,
           "submitted": 0,
           "stop": "eos",
-          "tokens": 80
+          "tokens": 80,
+          "failure": "missing"
         },
         {
           "task_id": "chain/transfer/0039",
@@ -67924,7 +68152,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/transfer/0040",
@@ -68067,7 +68296,8 @@
           "proof": 0,
           "submitted": 0,
           "stop": "eos",
-          "tokens": 70
+          "tokens": 70,
+          "failure": "missing"
         },
         {
           "task_id": "chain/transfer/0053",
@@ -68630,7 +68860,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/transfer/0040",
@@ -69116,7 +69347,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 69
+          "tokens": 69,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/transfer/0020",
@@ -69248,7 +69480,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 76
+          "tokens": 76,
+          "failure": "flipped"
         },
         {
           "task_id": "chain/transfer/0032",
@@ -69325,7 +69558,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 83
+          "tokens": 83,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0039",
@@ -69589,7 +69823,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 61
+          "tokens": 61,
+          "failure": "other"
         },
         {
           "task_id": "chain/transfer/0063",
@@ -69921,7 +70156,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 80
+          "tokens": 80,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0029",
@@ -69932,7 +70168,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 75
+          "tokens": 75,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0030",
@@ -70262,7 +70499,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 80
+          "tokens": 80,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0060",
@@ -70572,7 +70810,8 @@
           "proof": 0,
           "submitted": 0,
           "stop": "context",
-          "tokens": 3451
+          "tokens": 3451,
+          "failure": "missing"
         },
         {
           "task_id": "chain/transfer/0024",
@@ -70737,7 +70976,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 83
+          "tokens": 83,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0039",
@@ -71025,7 +71265,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 79
+          "tokens": 79,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0001",
@@ -71146,7 +71387,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 80
+          "tokens": 80,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0012",
@@ -71190,7 +71432,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 259
+          "tokens": 259,
+          "failure": "other"
         },
         {
           "task_id": "chain/transfer/0016",
@@ -71256,7 +71499,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 76
+          "tokens": 76,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0022",
@@ -71333,7 +71577,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 80
+          "tokens": 80,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0029",
@@ -71575,7 +71820,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 84
+          "tokens": 84,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0051",
@@ -71674,7 +71920,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 80
+          "tokens": 80,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0060",
@@ -71940,7 +72187,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 82
+          "tokens": 82,
+          "failure": "flipped"
         },
         {
           "task_id": "chain/transfer/0020",
@@ -71984,7 +72232,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 84
+          "tokens": 84,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0024",
@@ -72050,7 +72299,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 75
+          "tokens": 75,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0030",
@@ -72072,7 +72322,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 79
+          "tokens": 79,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0032",
@@ -72391,7 +72642,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 82
+          "tokens": 82,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0061",
@@ -72470,7 +72722,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/transfer/0004",
@@ -72690,7 +72943,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 84
+          "tokens": 84,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0024",
@@ -72712,7 +72966,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 82
+          "tokens": 82,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0026",
@@ -72745,7 +73000,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 82
+          "tokens": 82,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0029",
@@ -72778,7 +73034,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 79
+          "tokens": 79,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0032",
@@ -73097,7 +73354,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 80
+          "tokens": 80,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0061",
@@ -73210,7 +73468,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 88,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/transfer/0007",
@@ -73266,7 +73525,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 164,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/transfer/0012",
@@ -74093,7 +74353,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 82
+          "tokens": 82,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0023",
@@ -74225,7 +74486,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 75
+          "tokens": 75,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0035",
@@ -74269,7 +74531,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 83
+          "tokens": 83,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0039",
@@ -74291,7 +74554,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 86
+          "tokens": 86,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0041",
@@ -74667,7 +74931,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 84
+          "tokens": 84,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0011",
@@ -74932,7 +75197,8 @@
           "submitted": 1,
           "stop": "eos",
           "tokens": 151,
-          "continued": true
+          "continued": true,
+          "failure": "continued"
         },
         {
           "task_id": "chain/transfer/0035",
@@ -74976,7 +75242,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 83
+          "tokens": 83,
+          "failure": "arithmetic"
         },
         {
           "task_id": "chain/transfer/0039",
@@ -75385,7 +75652,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 61
+          "tokens": 61,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/transfer/0012",
@@ -75440,7 +75708,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 67
+          "tokens": 67,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/transfer/0017",
@@ -75495,7 +75764,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 62
+          "tokens": 62,
+          "failure": "omitted"
         },
         {
           "task_id": "chain/transfer/0022",
@@ -75561,7 +75831,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 78
+          "tokens": 78,
+          "failure": "flipped"
         },
         {
           "task_id": "chain/transfer/0028",
@@ -75836,7 +76107,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 81
+          "tokens": 81,
+          "failure": "flipped"
         },
         {
           "task_id": "chain/transfer/0053",

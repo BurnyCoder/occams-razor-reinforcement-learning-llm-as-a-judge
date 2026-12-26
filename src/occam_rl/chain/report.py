@@ -14,6 +14,7 @@ from .analysis import length_check, step_counterfactual
 from .data import MANIFEST, equations, manifest_path, messages, normalizers, tasks_for, score
 from .design import EXTRA, SEEDS, STREAMS, assignment, label_for, stream_for, training_split
 from .longer import LONG, ORDER, equation_effects
+from .errors import label_failures
 from .resources import compact_evaluation, device_samples, phase_resources
 from .sampling import ARMS, batch_interval, draw_settings, paired_draws
 from .study import directory
@@ -338,6 +339,7 @@ def snapshot(cfg):
             for row in matches:
                 row["continued"] = True
             summaries[arm]["continued"] = len(matches)
+            summaries[arm]["failures"] = label_failures(examples)
     data["sensitivity"] = seed_table_data({s:data["panels"][s] for s in ("test", "transfer")})
     data["draw_arms"] = list(ARMS)
     data["long_arms"] = list(ORDER)

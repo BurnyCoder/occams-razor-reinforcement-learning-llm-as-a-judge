@@ -115,6 +115,38 @@ def additional_operations(data):
             + "\n".join(table))
 
 
+def error_table(data):
+    """Partition strict failures only. The eight-term equation endpoint is separate."""
+    if "occam_43" not in data["panels"]["test"]:
+        return ""
+    sections = ["### Which operations did the model write?",
+        "Post hoc after inspecting the third Occam seed. Count each strict answer failure once. "
+        "Missing includes invalid submissions and exhausted contexts. Extra uses the preceding "
+        "additional-operation check. For the next three categories, require one plain or dollar-marked "
+        "equation per nonempty line, starting at the first number, carrying each result forward and "
+        "ending at the submitted integer. Arithmetic means the model kept the requested operations "
+        "and wrote at least one false equality. Omitted and Flipped require every equality to be true "
+        "but one signed term after the first to be absent or have its sign reversed. Other includes "
+        "mixed errors and unrecognized formats. A locally valid calculation can use the wrong input. "
+        "These are observations about text. They cannot identify the cause of the errors. For related "
+        "work on inspecting individual steps see https://aclanthology.org/2025.acl-long.50.pdf."]
+    keys = ("missing", "continued", "arithmetic", "omitted", "flipped", "other")
+    for split, title in (("test", "Four terms"), ("transfer", "Six terms"),
+                         ("sampled", "One draw"), ("long_test", "Eight terms")):
+        rows = data["panels"][split]
+        if not rows:
+            continue
+        lines = [f"| {title} | Failed | Missing | Extra | Arithmetic | Omitted | Flipped | Other |",
+                 "|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for arm, row in rows.items():
+            counts = [row["failures"].get(k, 0) for k in keys]
+            if sum(counts) != row["n"]-row["correct"] or counts[1] != row["continued"]:
+                raise ValueError(f"Unreconciled strict failures in {arm} on {split}")
+            lines.append("| " + " | ".join([data["names"][arm], str(sum(counts)), *map(str, counts)]) + " |")
+        sections.append("\n".join(lines))
+    return "\n\n".join(sections)
+
+
 def reward_audit(data):
     """Explain what the model judge changes beyond rewarding complete ordered work."""
     judged = ["| Occam run | Invalid | Denied | Discounted | Changed groups | Invalid only | Valid only | Both |",

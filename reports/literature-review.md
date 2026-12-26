@@ -69,3 +69,7 @@ ConciseRL's reward and judge prompts explicitly address correctness, reasoning c
 ## Continuing after the requested equations
 
 [Caldarella et al. (2026), sections 2–3 and appendices C–D](https://arxiv.org/pdf/2606.02835) probe generated prefixes by prompting the model to terminate and answer. They distinguish redundant working from later deviations and explain why identifying a first correct prefix with the reference is an oracle procedure. Their intervention, model families and answer extractor differ from this study. Here the specified running equations make it possible to inspect what was actually written. A correct running total before a later wrong submission does not establish what Qwen would have answered under an earlier stopping rule.
+
+## Local arithmetic and fidelity to the question
+
+[Zheng et al., ProcessBench, §3.1](https://aclanthology.org/2025.acl-long.50.pdf) ask where the first mistake occurs. Later deductions can be locally sound given a false premise. Their [benchmark](https://huggingface.co/datasets/Qwen/ProcessBench) uses human annotations and does not require the annotators to assign error types. In our much narrower task, [exact integer checks](../src/occam_rl/chain/errors.py) let us ask whether a recorded response is a valid calculation on a different signed sequence. We report that as a post hoc property of the text. We do not run ProcessBench or use its scores.

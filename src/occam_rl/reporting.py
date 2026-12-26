@@ -249,6 +249,8 @@ def build_pdf(markdown: str, paths: list[Path]) -> None:
                       "Occam seed": [47, 87, 50, 36, 42, 44, 38, 41, 42, 44, 38],
                       "Seed": [42, 87, 60, 60, 60, 60, 57, 57],
                       "Comparator": [82, 44, 44, 76, 100, 58, 58]}.get(heading)
+            if len(table_rows[0]) == 8 and table_rows[0][1].strip() == "Failed":
+                widths = [120, 47, 53, 42, 63, 53, 51, 45]
             if widths is None and len(table_rows[0]) == 8:
                 widths = [110, 55, 30, 55, 55, 60, 55, 65]
             table = Table([[Paragraph(escape(cell.strip()).replace("—", "-"), styles["BodyText"]) for cell in row] for row in table_rows], repeatRows=1, colWidths=widths)

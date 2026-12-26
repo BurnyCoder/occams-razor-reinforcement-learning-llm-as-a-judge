@@ -10,7 +10,7 @@ from ..reporting import build_pdf
 from .design import SEEDS, assignment, label_for
 from .graphics import share_figures
 from .longer import LONG, ORDER
-from .overview import additional_operations, follow_up, highlights, overview, reward_audit
+from .overview import additional_operations, error_table, follow_up, highlights, overview, reward_audit
 from .plots import paired_figure, examples_figure, longer_figure
 from .sampling import ARMS
 from .report import ALL_NAMES as NAMES, PRIMARY, RESULTS
@@ -427,7 +427,7 @@ def render(cfg, data):
     longer = longer_results(data)
     paths_table = trajectory_table(data)
     audit = reward_audit(data)
-    extra = additional_operations(data)
+    extra = "\n\n".join(part for part in (additional_operations(data), error_table(data)) if part)
     section = "\n\n".join(part for part in [*details, audit, paths_table, sensitivity, sample_check, longer, extra] if part)
     url = base + "reports/amendment-005-chain-sum.md"
     long_url = base + "reports/amendment-008-longer-chains.md"
