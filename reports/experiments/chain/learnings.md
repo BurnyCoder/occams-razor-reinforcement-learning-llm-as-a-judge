@@ -4,6 +4,8 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 
 [Group counts and examples](experiment.md) · [Interpretation](../../reviews/2026-12-26-chain-signal.md) · [Design and limitations](../../reviews/2026-12-26-chain-design.md)
 
+On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
+
 ### What did the judge change beyond a programmatic step bonus?
 
 Post hoc replay on the same sampled answers. Compare Occam with paying the full bonus for every correct tagged answer with all required equations. Count samples with invalid judgments, valid denials or reduced ratings on adequate answers. A changed group has different rewards after subtracting each rule's group mean. Classify those groups by the source of the reduction. A uniform reduction cancels, even when it affects every sample. These calculations cannot predict the responses of a separately trained model.
@@ -41,6 +43,23 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Correctness | Step bonus | 213/256 | 2 | None | 1.506e-05 / 1.517e-05 |
 
 Post hoc diagnostic. Rows match initial adapter tensors, seed, questions and sample positions. Same text counts all identical completions. Group numbers start at one. Prior credit change gives the first group with different centered rewards among consecutive identical groups at the start. A constant reward offset cancels. Once any text differs we stop this credit comparison. The first gradient norms include the reference penalty. Matching the seed does not guarantee identical updates. An early difference cannot be explained by a later bonus.
+
+### Wrong answers after an extra operation
+
+Post hoc after inspecting Occam seed 29. Each count gives matches out of strict final-answer errors. The response starts with the exact reference equations in dollar signs, then immediately writes another marked binary equation starting at the right total and submits a wrong integer. Alternative renderings may escape this check. Dashes mean no observation. A correct prefix does not establish the effect of an earlier stop. Compare https://arxiv.org/abs/2606.02835.
+
+| Policy | Four | Six | Four, sampled | Eight |
+|---|---:|---:|---:|---:|
+| Occam | 0/4 | 0/1 | — | — |
+| Unchanged | No errors | 0/6 | — | — |
+| Concise | No errors | 0/1 | — | — |
+| Full rubric | No errors | 0/4 | — | — |
+| Correctness | 0/22 | 0/3 | — | — |
+| Token length | 0/1 | 0/2 | — | — |
+| Formal length | 0/20 | 0/7 | — | — |
+| Shuffled | 0/6 | 0/5 | — | — |
+| Step bonus | 0/6 | 0/6 | — | — |
+| Occam 29 | 55/55 | 2/2 | — | — |
 
 ### Pilot · training update 1
 

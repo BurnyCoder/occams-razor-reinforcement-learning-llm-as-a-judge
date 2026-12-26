@@ -10,7 +10,7 @@ from ..reporting import build_pdf
 from .design import SEEDS, label_for
 from .graphics import share_figures
 from .longer import LONG, ORDER
-from .overview import follow_up, highlights, overview, reward_audit
+from .overview import additional_operations, follow_up, highlights, overview, reward_audit
 from .plots import paired_figure, examples_figure, longer_figure
 from .sampling import ARMS
 from .report import ALL_NAMES as NAMES, PRIMARY, RESULTS
@@ -419,7 +419,8 @@ def render(cfg, data):
     longer = longer_results(data)
     paths_table = trajectory_table(data)
     audit = reward_audit(data)
-    section = "\n\n".join(part for part in [*details, audit, paths_table, sensitivity, sample_check, longer] if part)
+    extra = additional_operations(data)
+    section = "\n\n".join(part for part in [*details, audit, paths_table, sensitivity, sample_check, longer, extra] if part)
     url = base + "reports/amendment-005-chain-sum.md"
     long_url = base + "reports/amendment-008-longer-chains.md"
     report = ROOT / "reports/experiments/chain"
@@ -477,7 +478,7 @@ def render(cfg, data):
         "\n\n[Group counts and examples](experiment.md) · "
         "[Interpretation](../../reviews/2026-12-26-chain-signal.md) · "
         "[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n\n"
-        + "\n\n".join(part for part in (extensions, audit, paths_table, training_examples(training)) if part)
+        + "\n\n".join(part for part in (extensions, audit, paths_table, extra, training_examples(training)) if part)
         + "\n", encoding="utf-8")
     compact = "\n\n".join(part for part in (short, extensions) if part)
     if "accuracy" in data["comparisons"]["test"]:

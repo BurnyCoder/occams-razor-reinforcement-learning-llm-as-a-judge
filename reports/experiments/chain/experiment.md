@@ -2,6 +2,8 @@
 
 On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
+On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
+
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|
 | Occam | 60.2 | 252/256 | 63/64 | Pending | Pending | Pending |
@@ -183,6 +185,23 @@ Against correctness, Occam was strictly higher on four terms in 1/1 available se
 Against step bonus, Occam was strictly higher on four terms in 1/1 available seed comparisons. Observed differences ranged from +0.8 to +0.8 pp.
 
 These are descriptive ranges. Changing the training seed can change both the initial adapter and which training expressions are selected. No questions are pooled across seeds.
+
+### Wrong answers after an extra operation
+
+Post hoc after inspecting Occam seed 29. Each count gives matches out of strict final-answer errors. The response starts with the exact reference equations in dollar signs, then immediately writes another marked binary equation starting at the right total and submits a wrong integer. Alternative renderings may escape this check. Dashes mean no observation. A correct prefix does not establish the effect of an earlier stop. Compare https://arxiv.org/abs/2606.02835.
+
+| Policy | Four | Six | Four, sampled | Eight |
+|---|---:|---:|---:|---:|
+| Occam | 0/4 | 0/1 | — | — |
+| Unchanged | No errors | 0/6 | — | — |
+| Concise | No errors | 0/1 | — | — |
+| Full rubric | No errors | 0/4 | — | — |
+| Correctness | 0/22 | 0/3 | — | — |
+| Token length | 0/1 | 0/2 | — | — |
+| Formal length | 0/20 | 0/7 | — | — |
+| Shuffled | 0/6 | 0/5 | — | — |
+| Step bonus | 0/6 | 0/6 | — | — |
+| Occam 29 | 55/55 | 2/2 | — | — |
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 

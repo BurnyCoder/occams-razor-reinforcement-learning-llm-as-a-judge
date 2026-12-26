@@ -20808,7 +20808,8 @@
           0.9939074017966336
         ],
         "tokens": 50.29296875,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "prompt_ordinary": {
         "n": 256,
@@ -20822,7 +20823,8 @@
           0.9999999999999999
         ],
         "tokens": 50.29296875,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "prompt_concise": {
         "n": 256,
@@ -20836,7 +20838,8 @@
           0.9999999999999999
         ],
         "tokens": 50.29296875,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "prompt_occam": {
         "n": 256,
@@ -20850,7 +20853,8 @@
           0.9999999999999999
         ],
         "tokens": 50.296875,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "accuracy": {
         "n": 256,
@@ -20864,7 +20868,8 @@
           0.9425644209637334
         ],
         "tokens": 50.08984375,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "token": {
         "n": 256,
@@ -20878,7 +20883,8 @@
           0.9993101178330381
         ],
         "tokens": 50.55859375,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "formal": {
         "n": 256,
@@ -20892,7 +20898,8 @@
           0.9488593594315697
         ],
         "tokens": 50.2734375,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "shuffled": {
         "n": 256,
@@ -20906,7 +20913,8 @@
           0.9892151324441424
         ],
         "tokens": 50.23046875,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "steps": {
         "n": 256,
@@ -20920,7 +20928,8 @@
           0.9892151324441424
         ],
         "tokens": 50.29296875,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "occam_29": {
         "n": 256,
@@ -20934,7 +20943,8 @@
           0.8310564119102367
         ],
         "tokens": 53.37109375,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 55
       }
     },
     "transfer": {
@@ -20950,7 +20960,8 @@
           0.9972364580766624
         ],
         "tokens": 79.484375,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "prompt_ordinary": {
         "n": 64,
@@ -20964,7 +20975,8 @@
           0.9563217474148016
         ],
         "tokens": 79.1875,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "prompt_concise": {
         "n": 64,
@@ -20978,7 +20990,8 @@
           0.9972364580766624
         ],
         "tokens": 79.25,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "prompt_occam": {
         "n": 64,
@@ -20992,7 +21005,8 @@
           0.9754287986033819
         ],
         "tokens": 78.875,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "accuracy": {
         "n": 64,
@@ -21006,7 +21020,8 @@
           0.983930983213707
         ],
         "tokens": 79.390625,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "token": {
         "n": 64,
@@ -21020,7 +21035,8 @@
           0.9913878616538281
         ],
         "tokens": 132.09375,
-        "exhausted": 1
+        "exhausted": 1,
+        "continued": 0
       },
       "formal": {
         "n": 64,
@@ -21034,7 +21050,8 @@
           0.945998866555832
         ],
         "tokens": 82.1875,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "shuffled": {
         "n": 64,
@@ -21048,7 +21065,8 @@
           0.9661688230914496
         ],
         "tokens": 79.484375,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "steps": {
         "n": 64,
@@ -21062,7 +21080,8 @@
           0.9563217474148016
         ],
         "tokens": 79.265625,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 0
       },
       "occam_29": {
         "n": 64,
@@ -21076,7 +21095,8 @@
           0.9913878616538281
         ],
         "tokens": 81,
-        "exhausted": 0
+        "exhausted": 0,
+        "continued": 2
       }
     },
     "sampled": {},
@@ -46838,7 +46858,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 60
+          "tokens": 60,
+          "continued": true
         },
         {
           "task_id": "chain/test/0009",
@@ -46882,7 +46903,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 67
+          "tokens": 67,
+          "continued": true
         },
         {
           "task_id": "chain/test/0013",
@@ -46893,7 +46915,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 58
+          "tokens": 58,
+          "continued": true
         },
         {
           "task_id": "chain/test/0014",
@@ -46915,7 +46938,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 64
+          "tokens": 64,
+          "continued": true
         },
         {
           "task_id": "chain/test/0016",
@@ -46926,7 +46950,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0017",
@@ -46959,7 +46984,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 65
+          "tokens": 65,
+          "continued": true
         },
         {
           "task_id": "chain/test/0020",
@@ -46970,7 +46996,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 61
+          "tokens": 61,
+          "continued": true
         },
         {
           "task_id": "chain/test/0021",
@@ -47036,7 +47063,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0027",
@@ -47091,7 +47119,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0032",
@@ -47146,7 +47175,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 62
+          "tokens": 62,
+          "continued": true
         },
         {
           "task_id": "chain/test/0037",
@@ -47190,7 +47220,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 62
+          "tokens": 62,
+          "continued": true
         },
         {
           "task_id": "chain/test/0041",
@@ -47322,7 +47353,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 65
+          "tokens": 65,
+          "continued": true
         },
         {
           "task_id": "chain/test/0053",
@@ -47366,7 +47398,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 64
+          "tokens": 64,
+          "continued": true
         },
         {
           "task_id": "chain/test/0057",
@@ -47388,7 +47421,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0059",
@@ -47410,7 +47444,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0061",
@@ -47443,7 +47478,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 60
+          "tokens": 60,
+          "continued": true
         },
         {
           "task_id": "chain/test/0064",
@@ -47476,7 +47512,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0067",
@@ -47564,7 +47601,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 60
+          "tokens": 60,
+          "continued": true
         },
         {
           "task_id": "chain/test/0075",
@@ -47586,7 +47624,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0077",
@@ -47597,7 +47636,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0078",
@@ -47674,7 +47714,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 62
+          "tokens": 62,
+          "continued": true
         },
         {
           "task_id": "chain/test/0085",
@@ -47685,7 +47726,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 59
+          "tokens": 59,
+          "continued": true
         },
         {
           "task_id": "chain/test/0086",
@@ -47894,7 +47936,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 67
+          "tokens": 67,
+          "continued": true
         },
         {
           "task_id": "chain/test/0105",
@@ -47916,7 +47959,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 59
+          "tokens": 59,
+          "continued": true
         },
         {
           "task_id": "chain/test/0107",
@@ -47949,7 +47993,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0110",
@@ -47982,7 +48027,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 66
+          "tokens": 66,
+          "continued": true
         },
         {
           "task_id": "chain/test/0113",
@@ -48004,7 +48050,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 65
+          "tokens": 65,
+          "continued": true
         },
         {
           "task_id": "chain/test/0115",
@@ -48048,7 +48095,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 65
+          "tokens": 65,
+          "continued": true
         },
         {
           "task_id": "chain/test/0119",
@@ -48147,7 +48195,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 62
+          "tokens": 62,
+          "continued": true
         },
         {
           "task_id": "chain/test/0128",
@@ -48158,7 +48207,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 65
+          "tokens": 65,
+          "continued": true
         },
         {
           "task_id": "chain/test/0129",
@@ -48180,7 +48230,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 65
+          "tokens": 65,
+          "continued": true
         },
         {
           "task_id": "chain/test/0131",
@@ -48202,7 +48253,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 65
+          "tokens": 65,
+          "continued": true
         },
         {
           "task_id": "chain/test/0133",
@@ -48466,7 +48518,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 65
+          "tokens": 65,
+          "continued": true
         },
         {
           "task_id": "chain/test/0157",
@@ -48543,7 +48596,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 67
+          "tokens": 67,
+          "continued": true
         },
         {
           "task_id": "chain/test/0164",
@@ -48554,7 +48608,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 62
+          "tokens": 62,
+          "continued": true
         },
         {
           "task_id": "chain/test/0165",
@@ -48576,7 +48631,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 65
+          "tokens": 65,
+          "continued": true
         },
         {
           "task_id": "chain/test/0167",
@@ -48620,7 +48676,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 66
+          "tokens": 66,
+          "continued": true
         },
         {
           "task_id": "chain/test/0171",
@@ -48653,7 +48710,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0174",
@@ -48763,7 +48821,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0184",
@@ -48785,7 +48844,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 62
+          "tokens": 62,
+          "continued": true
         },
         {
           "task_id": "chain/test/0186",
@@ -48796,7 +48856,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 62
+          "tokens": 62,
+          "continued": true
         },
         {
           "task_id": "chain/test/0187",
@@ -48840,7 +48901,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 64
+          "tokens": 64,
+          "continued": true
         },
         {
           "task_id": "chain/test/0191",
@@ -48851,7 +48913,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 68
+          "tokens": 68,
+          "continued": true
         },
         {
           "task_id": "chain/test/0192",
@@ -49016,7 +49079,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 67
+          "tokens": 67,
+          "continued": true
         },
         {
           "task_id": "chain/test/0207",
@@ -49049,7 +49113,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0210",
@@ -49137,7 +49202,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 65
+          "tokens": 65,
+          "continued": true
         },
         {
           "task_id": "chain/test/0218",
@@ -49148,7 +49214,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 64
+          "tokens": 64,
+          "continued": true
         },
         {
           "task_id": "chain/test/0219",
@@ -49159,7 +49226,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 61
+          "tokens": 61,
+          "continued": true
         },
         {
           "task_id": "chain/test/0220",
@@ -49214,7 +49282,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 63
+          "tokens": 63,
+          "continued": true
         },
         {
           "task_id": "chain/test/0225",
@@ -49236,7 +49305,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 74
+          "tokens": 74,
+          "continued": true
         },
         {
           "task_id": "chain/test/0227",
@@ -49247,7 +49317,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 62
+          "tokens": 62,
+          "continued": true
         },
         {
           "task_id": "chain/test/0228",
@@ -49324,7 +49395,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 67
+          "tokens": 67,
+          "continued": true
         },
         {
           "task_id": "chain/test/0235",
@@ -49390,7 +49462,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 64
+          "tokens": 64,
+          "continued": true
         },
         {
           "task_id": "chain/test/0241",
@@ -49467,7 +49540,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 67
+          "tokens": 67,
+          "continued": true
         },
         {
           "task_id": "chain/test/0248",
@@ -49522,7 +49596,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 66
+          "tokens": 66,
+          "continued": true
         },
         {
           "task_id": "chain/test/0253",
@@ -55990,7 +56065,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 88
+          "tokens": 88,
+          "continued": true
         },
         {
           "task_id": "chain/transfer/0007",
@@ -56045,7 +56121,8 @@
           "proof": 0,
           "submitted": 1,
           "stop": "eos",
-          "tokens": 164
+          "tokens": 164,
+          "continued": true
         },
         {
           "task_id": "chain/transfer/0012",

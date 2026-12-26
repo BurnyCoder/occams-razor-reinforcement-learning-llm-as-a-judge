@@ -69,6 +69,12 @@ def highlights(data):
 def follow_up(data):
     """The one-draw and longer studies have different metrics and have no joint test."""
     text = []
+    second = data["panels"]["test"].get("occam_29")
+    if second and second.get("continued"):
+        text.append(f"On four terms, Occam seed 29 solved {second['correct']}/{second['n']}. "
+                    f"In {second['continued']} of its {second['n']-second['correct']} failures, "
+                    "it wrote every requested equation correctly, continued with an extra operation "
+                    "and submitted a wrong integer. This post hoc observation leaves all scores unchanged.")
     for split, title in (("sampled", "With one sampled response per fresh four-term question"),
                          ("long_test", "On complete ordered equations for the eight-term follow-up")):
         effects = data["comparisons"][split]
@@ -87,6 +93,26 @@ def follow_up(data):
             else:
                 text.append("The equation comparison favors the longer-trained policy in this exploratory run.")
     return " ".join(text)
+
+
+def additional_operations(data):
+    """Show the post hoc diagnostic on all available panels, including zero counts."""
+    if "occam_29" not in data["panels"]["test"]:
+        return ""
+    table = ["| Policy | Four | Six | Four, sampled | Eight |", "|---|---:|---:|---:|---:|"]
+    for arm, name in data["names"].items():
+        counts = [data["panels"][s].get(arm) for s in ("test", "transfer", "sampled", "long_test")]
+        if any(counts):
+            cells = [f"{r['continued']}/{r['n']-r['correct']}" if r and r["correct"] < r["n"]
+                     else "No errors" if r else "—" for r in counts]
+            table.append("| " + " | ".join([name, *cells]) + " |")
+    return ("### Wrong answers after an extra operation\n\n"
+            "Post hoc after inspecting Occam seed 29. Each count gives matches out of strict final-answer "
+            "errors. The response starts with the exact reference equations in dollar signs, then immediately "
+            "writes another marked binary equation starting at the right total and submits a wrong integer. "
+            "Alternative renderings may escape this check. Dashes mean no observation. A correct prefix "
+            "does not establish the effect of an earlier stop. Compare https://arxiv.org/abs/2606.02835.\n\n"
+            + "\n".join(table))
 
 
 def reward_audit(data):
