@@ -270,9 +270,10 @@ def render(cfg, data):
         rows = data["examples"]["test"].get(arm)
         selected = rows[0] if rows else r["example"]
         kind = "held-out" if rows else "training"
+        qualification = "The training judge did not qualify. " if r["judged"] else ""
         card = (f"---\nbase_model: {cfg['policy']}\nlibrary_name: peft\nlicense: apache-2.0\n"
                 f"tags:\n- reinforcement-learning\n- lora\n---\n# Chain Sum · {NAMES[arm]}\n\n"
-                f"Exploratory seed {s['seed']} adapter. {note} The training judge did not qualify. "
+                f"Exploratory seed {s['seed']} adapter. {note} {qualification}"
                 f"[Protocol]({url}) · [All comparisons]({base}reports/experiments/chain/experiment.md)\n\n"
                 f"{training_table({arm:r})}\n\n")
         if rows:

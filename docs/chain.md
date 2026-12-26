@@ -48,6 +48,22 @@ Repeat evaluate, collect and publish for prompt_ordinary, prompt_concise and pro
 
 Each four-sample group shares an expression. Rewards are centered within the group. Strict correctness earns one unit. Eligible judged bonuses add at most one fifth of a unit. A question with identical rewards has no centered task signal. The loss still includes the KL term measuring departure from the frozen policy. This is why the analysis checks the gradient and parameter changes as well as reward variation. [TRL reference](https://huggingface.co/docs/trl/grpo_trainer) · [Task generator](https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py).
 
+## Separate step and seed checks
+
+After the original comparison, use the same train, collect, publish, evaluate, collect and publish sequence for each label in [amendment 006](../reports/amendment-006-step-control.md), in the order below. Use the same intermediate Git and Hub publication steps as for the original Occam run.
+
+| Label | Extra reward after a correct final answer | Training seed |
+|---|---|---:|
+| `steps` | Full bonus for all verified equations | 17 |
+| `occam_29` | Judged simplicity conditional on verified equations and adequacy | 29 |
+| `accuracy_29` | None | 29 |
+| `steps_29` | Full bonus for all verified equations | 29 |
+| `occam_43` | As for Occam above | 43 |
+| `accuracy_43` | None | 43 |
+| `steps_43` | Full bonus for all verified equations | 43 |
+
+For example, `chain train steps_29` writes to `$OCCAM_RUNS/chain/chain-steps-seed29`. Its publication receipt lives in `manifests/chain/steps_29/published.json`. The [identity mapping](../src/occam_rl/chain/design.py) keeps these runs separate. Changing the seed can change both the initial adapter and the sampled training expressions. Compare only matched starts and prompt orders within each seed. The exact step bonus pays once per complete response and uses no model judge. The held-out questions and the unchanged-model comparison are shared. Do not treat repeated evaluations of those questions as independent new data.
+
 ## What is reproducible from the archived text?
 
 The [replay checks](../src/occam_rl/chain/validation.py) compare the actual messages and token batches with the expected tasks, check the first declared stop and the padded context boundary, and recompute every arithmetic verdict and reward. They verify the deterministic shuffle, calibration scales, group averages and whether sampled rewards differ. They validate the arithmetic and the recorded scores. They cannot establish that the judge's reasoning is reliable.
