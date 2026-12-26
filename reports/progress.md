@@ -12,7 +12,7 @@ The [arithmetic design](amendment-005-chain-sum.md) separates training signal, a
 
 Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 4/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
 
-Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Next outstanding phase — Occam (8 terms), training. At 2026-12-26 13:09 UTC, 12/64 updates logged. Partial results are excluded from comparisons.
+Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Next outstanding phase — Occam (8 terms), training. At 2026-12-26 13:27 UTC, 29/64 updates logged. Partial results are excluded from comparisons.
 
 On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
