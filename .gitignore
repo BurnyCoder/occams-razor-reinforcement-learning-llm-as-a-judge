@@ -22,3 +22,4 @@ checkpoints/
 .local/
 unsloth_compiled_cache/
 wandb/
+logs/

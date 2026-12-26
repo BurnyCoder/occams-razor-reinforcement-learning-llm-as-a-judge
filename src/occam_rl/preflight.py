@@ -122,9 +122,10 @@ def profile(cfg: dict, log) -> None:
     from transformers import set_seed
     set_seed(991)
     optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=cfg["learning_rate"])
-    evidence = {}
+    chain = cfg.get("study") == "chain"
+    evidence = {"gpu": gpu_info(), "operation_log": log.path.name}
     try:
-        length = cfg["max_prompt_tokens"] + cfg["max_completion_tokens"]
+        length = cfg.get("sequence_window", cfg["max_prompt_tokens"] + cfg["max_completion_tokens"])
         # Synthetic repeated tokens are exclusively a memory/load test, not training data.
         token = tokenizer.encode(" calculation", add_special_tokens=False)[0]
         inputs = torch.full((1, length), token, device="cuda", dtype=torch.long)
@@ -138,26 +139,45 @@ def profile(cfg: dict, log) -> None:
         del loss, inputs
         state = {n: p.detach().cpu().clone() for n,p in model.named_parameters() if p.requires_grad}
         rng_before = torch.cuda.get_rng_state().clone()
-        with parked_policy(model):
-            with QwenJudge(cfg, log) as judge:
-                task = Task(id="resource/qwen", domain="math", family="resource", split="resource",
-                            question="Solve 2x=6.", reference="Divide by two: x=3.")
+        task = Task(id="resource/qwen", domain="math", family="resource", split="resource",
+                    question="Solve 2x=6.", reference="Divide by two: x=3.")
+        if chain:
+            from .chain.runtime import SerializedJudge
+            runtime = SerializedJudge(cfg, log)
+            with runtime.active(model) as judge:
+                judge.assess(task, "A calculation step is repeated. " * 700 + "<answer>3</answer>")
+                # Exercise the actual resident, parked and reactivated quantized judge.
+                probe = torch.tensor([[token, token]], device="cuda")
+                with torch.inference_mode():
+                    before = judge.model(input_ids=probe, use_cache=False).logits.clone()
+            with runtime.active(model) as judge, torch.inference_mode():
+                after = judge.model(input_ids=probe, use_cache=False).logits
+                evidence["judge_roundtrip"] = torch.equal(before, after)
+                del before, after, probe
+            runtime.close()
+        else:
+            with parked_policy(model), QwenJudge(cfg, log) as judge:
                 judge.assess(task, "A calculation step is repeated. " * 700 + "<answer>3</answer>")
         evidence["switch_weights_unchanged"] = all(torch.equal(state[n], p.detach().cpu()) for n,p in model.named_parameters() if p.requires_grad)
         evidence["switch_rng_unchanged"] = torch.equal(rng_before, torch.cuda.get_rng_state())
         # Force the full generation length to measure cache growth independent of EOS.
-        prompt = torch.full((1, cfg["max_prompt_tokens"]), token, device="cuda", dtype=torch.long)
+        shape = (cfg["eval_batch"], 8) if chain else (1, cfg["max_prompt_tokens"])
+        prompt = torch.full(shape, token, device="cuda", dtype=torch.long)
+        output_length = length - prompt.shape[-1]
         model.eval()
-        log.emit("resource_prompt", purpose="worst-case generation", input_ids=prompt[0].tolist())
+        log.emit("resource_prompt", purpose="worst-case generation", input_ids=prompt[0].tolist(), shape=shape)
         with torch.inference_mode(), MemoryMonitor(cfg["headroom_mib"], log, "profile_generation") as generation:
             from .models import stream_logger
+            from .chain.runtime import BatchStream
             result = model.generate(prompt, attention_mask=torch.ones_like(prompt), do_sample=False,
-                min_new_tokens=cfg["max_completion_tokens"], max_new_tokens=cfg["max_completion_tokens"],
-                streamer=stream_logger(tokenizer, log, "resource"), use_cache=True)
+                min_new_tokens=output_length, max_new_tokens=output_length,
+                streamer=BatchStream(log) if chain else stream_logger(tokenizer, log, "resource"), use_cache=True)
+            if tuple(result.shape) != (shape[0], length):
+                raise RuntimeError("Incomplete context stress test")
         evidence["generation_minimum_free_mib"] = generation.minimum
-        log.emit("resource_output", text=tokenizer.decode(result[0].tolist(), skip_special_tokens=False))
+        log.emit("resource_output", text=tokenizer.batch_decode(result.tolist(), skip_special_tokens=False))
         # Validate serialization of state as an independent prerequisite to long runs.
-        checkpoint = runs_dir() / "preflight/optimizer.pt"
+        checkpoint = runs_dir() / ("chain/preflight/optimizer.pt" if chain else "preflight/optimizer.pt")
         checkpoint.parent.mkdir(parents=True, exist_ok=True)
         torch.save({"optimizer": optimizer.state_dict(), "rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state_all()}, checkpoint)
         restored = torch.load(checkpoint, weights_only=True)
@@ -165,7 +185,10 @@ def profile(cfg: dict, log) -> None:
         evidence["optimizer_roundtrip"] = len(optimizer.state_dict()["state"]) == len(restored["optimizer"]["state"])
         evidence["passed"] = all(evidence[k] for k in ("switch_weights_unchanged", "switch_rng_unchanged", "optimizer_roundtrip"))
         evidence["config_hash"] = digest(cfg)
-        write_json(ROOT / "manifests/preflight.json", evidence)
+        if chain:
+            evidence["passed"] &= evidence["judge_roundtrip"]
+            evidence.update(window=length, generation_batch=shape[0])
+        write_json(ROOT / ("manifests/chain/preflight.json" if chain else "manifests/preflight.json"), evidence)
         log.emit("preflight_complete", **evidence)
     finally:
         del optimizer, model, tokenizer
