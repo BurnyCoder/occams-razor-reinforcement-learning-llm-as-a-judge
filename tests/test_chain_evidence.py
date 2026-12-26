@@ -90,3 +90,18 @@ def test_paired_examples_distinguish_arithmetic_and_submission():
                           losses_wrong=1, losses_missing=1, losses_loose=0)
     with pytest.raises(ValueError):
         disagreements(occam, other[::-1])
+
+
+def test_centered_bonus_can_cancel_rescale_or_separate_correct_answers():
+    from occam_rl.chain.analysis import reward_diagnostics
+
+    def group(accuracy, varies, ranks=False):
+        return dict(accuracy=accuracy, bonus_spread=.2 if varies else 0., correct_spread=ranks)
+
+    groups = [group(1., False), group(0., False), group(.75, True),
+              group(.25, False), group(1., True, True), group(.5, True, True)]
+    calls = [dict(event="judgment", simplicity=s, judgment=dict(adequate=ok))
+             for s, ok in [(1., True), (.75, True), (1., False)]]
+    audit = reward_diagnostics(groups, calls + [dict(event="judge_invalid")])
+    assert audit == dict(all_correct=2, all_failed=1, rescaled=1, separated=2,
+                         canceled=3, adequate_calls=2, maximal_calls=1)

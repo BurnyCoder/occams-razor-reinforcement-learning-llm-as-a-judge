@@ -4,6 +4,22 @@ import math
 import numpy as np
 
 
+def reward_diagnostics(groups, events):
+    """Partition the effect of the bonus on centered rewards for exactly these samples.
+
+    If all correct responses get the same positive bonus b and failures get zero,
+    the centered reward is (1+b) times centered correctness. In a uniform group
+    the constant bonus cancels. Different payments to correct answers break ties.
+    """
+    separated = sum(g["correct_spread"] for g in groups)
+    rescaled = sum(g["bonus_spread"] > 0 and not g["correct_spread"] for g in groups)
+    adequate = [e for e in events if e["event"] == "judgment" and e["judgment"]["adequate"]]
+    return dict(all_correct=sum(g["accuracy"] == 1 for g in groups),
+                all_failed=sum(g["accuracy"] == 0 for g in groups),
+                rescaled=rescaled, separated=separated, canceled=len(groups)-rescaled-separated,
+                adequate_calls=len(adequate), maximal_calls=sum(e["simplicity"] == 1 for e in adequate))
+
+
 def optimization(groups, logs, changed):
     """Trainer rewards use zero-based steps and gradients use completed update counts."""
     gradients = {r["step"]: float(r["grad_norm"]) for r in logs if "grad_norm" in r}

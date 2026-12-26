@@ -245,6 +245,7 @@ def build_pdf(markdown: str, paths: list[Path]) -> None:
             heading = table_rows[0][0].strip()
             widths = {"Policy": [78, 55, 52, 83, 53, 60, 56, 55],
                       "Training": [75, 58, 60, 58, 58, 57, 55, 66],
+                      "Groups": [92, 56, 48, 56, 64, 62, 70, 65],
                       "Paired answers": [94, 70, 74, 79, 79, 86],
                       "Seed": [42, 87, 60, 60, 60, 60, 57, 57],
                       "Comparator": [82, 44, 44, 76, 100, 58, 58]}.get(heading)

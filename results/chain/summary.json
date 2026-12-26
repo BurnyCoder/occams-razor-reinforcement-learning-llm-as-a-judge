@@ -439,6 +439,15 @@
       "wrong_vs_right": 1,
       "requests": 8,
       "rejected": 1,
+      "effects": {
+        "all_correct": 6,
+        "all_failed": 0,
+        "rescaled": 2,
+        "separated": 1,
+        "canceled": 5,
+        "adequate_calls": 7,
+        "maximal_calls": 7
+      },
       "eligibility": 1,
       "among_eligible": 0,
       "nontrivial_shuffle": 0,
