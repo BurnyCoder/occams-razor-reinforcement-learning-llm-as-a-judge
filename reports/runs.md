@@ -2,7 +2,7 @@
 
 [Protocol and stopping rule](amendment-005-chain-sum.md) · [Earlier experiments](experiments.md) · [Live progress](progress.md)
 
-All rows use the same local Qwen3.5-0.8B base, explicit equations and non-thinking decoding. Only training samples stochastically. Final comparisons are greedy and paired on the same four-term and six-term panels. Planned counts below are design inputs. Measured counts, runtime and resources come from the generated study report.
+All rows use the same local Qwen3.5-0.8B base, explicit equations and non-thinking decoding. The initial matrix uses stochastic training and paired greedy evaluations on the same four-term and six-term panels. The [separate sampling diagnostic](#additional-evaluation-only) also uses stochastic evaluation. Planned counts below are design inputs. Measured counts, runtime and resources come from the generated study report.
 
 | Order | Run | Difference | Initial state |
 |---|---|---|---|

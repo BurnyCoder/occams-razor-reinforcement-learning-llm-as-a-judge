@@ -113,7 +113,7 @@ A shuffled-simplicity control and held-out scoring by an independent [Gemma 4](h
 - **Outputs.** All sampled traces hit the completion cap and failed verification. This does not establish that every mathematical statement in them was wrong.
 - **Learning signal.** The log records zero reward variation and zero gradients, and the runtime comparison records no changed trainable tensors. Initial tensors were not saved separately, so that comparison cannot be reconstructed independently. See the [generated results](#key-results) and the [independent fact-check](reports/independent-fact-check.md).
 - **Data and judge.** Data splits are frozen. The training judge still fails qualification; the training-only waiver preserves that failure.
-- **Comparisons.** No retained training run or benchmark comparison is complete.
+- **Comparisons.** The original three-domain study still awaits a retained run and benchmark comparisons. The [arithmetic study](#can-the-model-learn-to-show-its-arithmetic) has a separate protocol and results.
 - **Reward rule.** Under the [reward rule](docs/rubric.md), correct answers missing essential reasoning earn correctness credit but **no simplicity bonus**.
 - **Execution order.** Model execution is configured for the local GPU. Retained Occam training must precede standalone baseline inference and baseline training.
 
@@ -122,7 +122,7 @@ A shuffled-simplicity control and held-out scoring by an independent [Gemma 4](h
 - The completed retry repeatedly reached the output limit without a finished answer. The correctness gate never admitted a trace to the training judge, so this pilot **did not test whether the semantic reward works**.
 - See the [pilot report](reports/experiment-occam-seed17-pilot.md) and the [complete raw log](results/runtime/occam-pilot-thinking-events.jsonl).
 
-**Candidate explanation (untested).** [Qwen's model card](https://huggingface.co/Qwen/Qwen3.5-0.8B#thinking-mode) documents that this small model is prone to thinking loops. The selected code-task output in [docs/examples.md](docs/examples.md) ends inside a repeated paragraph, which is one observed example, not a tested cause. The next proposed experiment disables thinking mode while keeping explicit necessary reasoning and the other pilot settings. It requires a published amendment and a separate run identity, and it has not been implemented or run.
+**Candidate explanation (untested).** [Qwen's model card](https://huggingface.co/Qwen/Qwen3.5-0.8B#thinking-mode) documents that this small model is prone to thinking loops. The selected code-task output in [docs/examples.md](docs/examples.md) ends inside a repeated paragraph. An isolated test of thinking mode would keep the task mixture, explicit reasoning requirement and other pilot settings fixed. That comparison still requires a published amendment and a separate run. [Chain Sum](reports/amendment-005-chain-sum.md) disables thinking mode but also changes the task, prompts and scoring, so it cannot isolate the cause of the earlier failure.
 
 **Historical pause.** The [resume instructions](reports/resume.md) preserve the earlier proposal for a controlled multitask restart. The separate arithmetic study changes several factors at once. The [pilot adapter and checkpoint files](https://huggingface.co/BurnyCoder/occam-rl-occam-seed17-pilot) remain available as a negative research artifact.
 
