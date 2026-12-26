@@ -7,5 +7,11 @@
     "policy_outputs": 256,
     "judge_calls": 0,
     "invalid": 0
+  },
+  "evaluation": {
+    "sha256": "6e941f6e052b0f399256a63990715c86a379fdb54d068676663f0691a018d459",
+    "policy_outputs": 320,
+    "judge_calls": 0,
+    "invalid": 0
   }
 }
