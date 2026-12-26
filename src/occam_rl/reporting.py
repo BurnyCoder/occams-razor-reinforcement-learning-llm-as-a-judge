@@ -240,15 +240,20 @@ def build_pdf(markdown: str, paths: list[Path]) -> None:
 
     def flush_table():
         if table_rows:
-            # The eight-column benchmark panels contain different fields than the
-            # original score table. Allocate enough space for each heading and count.
-            heading = table_rows[0][0].strip()
-            widths = {"Policy": [78, 55, 52, 83, 53, 60, 56, 55],
+            # ReportLab includes cell padding within each width. Match both heading and
+            # column count so the long sampled fractions have room in every panel.
+            # https://docs.reportlab.com/reportlab/userguide/ch7_tables/
+            heading, columns = table_rows[0][0].strip(), len(table_rows[0])
+            widths = {"Policy": {4: [96, 139, 139, 139],
+                                 5: [115, 93, 90, 106, 90],
+                                 7: [108, 57, 59, 53, 80, 57, 95],
+                                 8: [76, 60, 55, 83, 60, 60, 60, 55]}.get(columns),
                       "Training": [75, 58, 60, 58, 58, 57, 55, 66],
                       "Groups": [92, 56, 48, 56, 64, 62, 70, 65],
-                      "Occam seed": [47, 87, 50, 36, 42, 44, 38, 41, 42, 44, 38],
+                      "Occam seed": [45, 80, 59, 36, 42, 44, 38, 41, 42, 44, 38],
                       "Seed": [42, 87, 60, 60, 60, 60, 57, 57],
-                      "Comparator": [82, 44, 44, 76, 100, 58, 58]}.get(heading)
+                      "Comparator": ([111, 50, 55, 75, 130, 62] if columns == 6 else
+                                     [82, 44, 44, 76, 100, 58, 58])}.get(heading)
             if len(table_rows[0]) == 8 and table_rows[0][1].strip() == "Failed":
                 widths = [120, 47, 53, 42, 63, 53, 51, 45]
             if widths is None and len(table_rows[0]) == 8:
