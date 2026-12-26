@@ -2,11 +2,11 @@
 
 <!-- PHASES:START -->
 
-**Chain Sum progress** · 31/44 model phases complete (70%), 13 remaining. Training and each evaluation count separately. Durations vary.
+**Chain Sum progress** · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.
 
-Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 3/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
+Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 4/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
 
-Last completed at 2026-12-26 12:29 UTC — Correctness, one sampled answer per question. Next outstanding phase — Step bonus, one sampled answer per question.
+Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Next outstanding phase — Occam (8 terms), training.
 
 [Timings and hardware](reports/progress.md#generated-results) · [Run matrix](reports/runs.md) · [Latest results](#can-the-model-learn-to-show-its-arithmetic)
 
@@ -38,9 +38,9 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
-With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged, +6.30 versus correctness only. The paired 95% batch interval against unchanged Qwen was +3.50 to +6.36 percentage points. On 129 of 162 Occam wins, the unchanged model had no valid submission. The direction reverses under the last-integer check. The final integer matched on 1980/2048 for Occam and 2001/2048 for unchanged Qwen. This loose check can pick up incidental numbers. Omitting the answer tags changes the strict score even when the arithmetic is the same.
+With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged, +6.30 versus correctness only, +2.49 versus step bonus. The paired 95% batch interval against unchanged Qwen was +3.50 to +6.36 percentage points. On 129 of 162 Occam wins, the unchanged model had no valid submission. The direction reverses under the last-integer check. The final integer matched on 1980/2048 for Occam and 2001/2048 for unchanged Qwen. This loose check can pick up incidental numbers. Omitting the answer tags changes the strict score even when the arithmetic is the same.
 
-Against correctness-only training, the control submitted a wrong number in 190 of 191 Occam wins and Occam submitted a wrong number in 59 of 62 Occam losses. The remaining disagreements involved a missing or invalid submission. These comparisons use one training seed.
+Against correctness-only training, the control submitted a wrong number in 190 of 191 Occam wins and Occam submitted a wrong number in 59 of 62 Occam losses. Against the deterministic step bonus, the control submitted a wrong number in 78 of 78 Occam wins and Occam submitted a wrong number in 24 of 27 Occam losses. The remaining disagreements involved a missing or invalid submission. These comparisons use one training seed.
 
 ![Occam scores and differences from the unchanged, correctness-only and step-only baselines by seed and question panel](site/figures/chain-matched.png)
 
@@ -56,7 +56,7 @@ Against correctness-only training, the control submitted a wrong number in 190 o
 | Token length | 61.3 | 255/256 | 62/64 | — | — | — |
 | Formal length | 56.3 | 236/256 | 57/64 | — | — | — |
 | Shuffled | 55.1 | 250/256 | 59/64 | — | — | — |
-| Step bonus | 6.7 | 250/256 | 58/64 | Pending | Pending | Pending |
+| Step bonus | 6.7 | 250/256 | 58/64 | 1928/2048 | Pending | Pending |
 | Occam (8 terms) | Pending | — | — | — | Pending | Pending |
 | Correctness (8 terms) | Pending | — | — | — | Pending | Pending |
 | Step bonus (8 terms) | Pending | — | — | — | Pending | Pending |
@@ -117,24 +117,26 @@ These are descriptive ranges. Changing the training seed can change both the ini
 
 ### One sampled answer on fresh four-term questions
 
-Each policy gets one draw using the training sampler on each new question. The paired intervals use the variation across batches of questions with shared random seeds. SE is the standard error in percentage points. The greedy and sampled panels use different questions. This descriptive check cannot isolate the effect of decoding. Context exhaustion counts are Occam 0/2048, Unchanged 7/2048, Correctness 1/2048.
+Each policy gets one draw using the training sampler on each new question. The paired intervals use the variation across batches of questions with shared random seeds. SE is the standard error in percentage points. The greedy and sampled panels use different questions. This descriptive check cannot isolate the effect of decoding. Context exhaustion counts are Occam 0/2048, Unchanged 7/2048, Correctness 1/2048, Step bonus 0/2048.
 
 | Policy | Strict | Accuracy | 95% batch | With steps | Submitted | Last integer | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 1979/2048 | 96.6% | 95.8% to 97.5% | 1976/2048 | 2045/2048 | 1980/2048 | 50.3 |
 | Unchanged | 1878/2048 | 91.7% | 90.5% to 92.9% | 1838/2048 | 1915/2048 | 2001/2048 | 63.7 |
 | Correctness | 1850/2048 | 90.3% | 89.1% to 91.6% | 1603/2048 | 2047/2048 | 1850/2048 | 52.5 |
-| Step bonus | Pending | — | — | — | — | — | — |
+| Step bonus | 1928/2048 | 94.1% | 93.1% to 95.1% | 1920/2048 | 2048/2048 | 1928/2048 | 50.2 |
 
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | SE (pp) | Batches |
 |---|---:|---:|---:|---:|---:|---:|
 | Unchanged | 162 | 61 | +4.9 | +3.5 to +6.4 | 0.73 | 256 |
 | Correctness | 191 | 62 | +6.3 | +4.8 to +7.8 | 0.76 | 256 |
+| Step bonus | 78 | 27 | +2.5 | +1.5 to +3.4 | 0.48 | 256 |
 
 | Occam seed | Comparator | Same text | Wins | Wrong | Missing | Loose | Losses | Wrong | Missing | Loose |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 17 | Unchanged | 1391/2048 | 162 | 33 | 129 | 122 | 61 | 60 | 1 | 0 |
 | 17 | Correctness | 1541/2048 | 191 | 190 | 1 | 0 | 62 | 59 | 3 | 1 |
+| 17 | Step bonus | 1922/2048 | 78 | 78 | 0 | 0 | 27 | 24 | 3 | 1 |
 
 ![Chain Sum examples](site/figures/chain-examples.png)
 

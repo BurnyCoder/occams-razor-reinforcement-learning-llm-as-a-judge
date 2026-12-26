@@ -6,9 +6,9 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
-With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged, +6.30 versus correctness only. The paired 95% batch interval against unchanged Qwen was +3.50 to +6.36 percentage points. On 129 of 162 Occam wins, the unchanged model had no valid submission. The direction reverses under the last-integer check. The final integer matched on 1980/2048 for Occam and 2001/2048 for unchanged Qwen. This loose check can pick up incidental numbers. Omitting the answer tags changes the strict score even when the arithmetic is the same.
+With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged, +6.30 versus correctness only, +2.49 versus step bonus. The paired 95% batch interval against unchanged Qwen was +3.50 to +6.36 percentage points. On 129 of 162 Occam wins, the unchanged model had no valid submission. The direction reverses under the last-integer check. The final integer matched on 1980/2048 for Occam and 2001/2048 for unchanged Qwen. This loose check can pick up incidental numbers. Omitting the answer tags changes the strict score even when the arithmetic is the same.
 
-Against correctness-only training, the control submitted a wrong number in 190 of 191 Occam wins and Occam submitted a wrong number in 59 of 62 Occam losses. The remaining disagreements involved a missing or invalid submission. These comparisons use one training seed.
+Against correctness-only training, the control submitted a wrong number in 190 of 191 Occam wins and Occam submitted a wrong number in 59 of 62 Occam losses. Against the deterministic step bonus, the control submitted a wrong number in 78 of 78 Occam wins and Occam submitted a wrong number in 24 of 27 Occam losses. The remaining disagreements involved a missing or invalid submission. These comparisons use one training seed.
 
 ### What did the judge change beyond a programmatic step bonus?
 
@@ -74,7 +74,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Token length | 0/1 | 0/2 | — | — |
 | Formal length | 0/20 | 0/7 | — | — |
 | Shuffled | 0/6 | 0/5 | — | — |
-| Step bonus | 0/6 | 0/6 | — | — |
+| Step bonus | 0/6 | 0/6 | 0/120 | — |
 | Occam 29 | 55/55 | 2/2 | — | — |
 | Correctness 29 | 0/2 | 0/4 | — | — |
 | Step bonus 29 | 0/14 | 1/3 | — | — |
@@ -127,6 +127,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Occam | 69 | 3 | 0 | 61 | 0 | 0 | 5 |
 | Unchanged | 170 | 133 | 0 | 19 | 0 | 0 | 18 |
 | Correctness | 198 | 1 | 0 | 110 | 13 | 7 | 67 |
+| Step bonus | 120 | 0 | 0 | 103 | 0 | 1 | 16 |
 
 ### Pilot · training update 1
 
