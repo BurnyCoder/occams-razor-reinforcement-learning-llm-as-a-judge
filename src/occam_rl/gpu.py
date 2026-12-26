@@ -12,6 +12,9 @@ from contextlib import contextmanager
 # This deadline concerns telemetry only. A timeout still invalidates the batch.
 # https://docs.python.org/3.12/library/subprocess.html#subprocess.check_output
 QUERY_TIMEOUT = 600
+# Nested guards in one training thread can share its continuous hardware readings.
+# https://docs.python.org/3.12/library/threading.html#thread-local-data
+_active = threading.local()
 
 
 def gpu_info(timeout: int = 10) -> dict:
@@ -56,6 +59,12 @@ def memory_reader():
             yield lambda: read_free(process.stdout), 0.001
         finally:
             process.terminate()
+            # A WSL driver call stalled during cleanup after the last batch was saved.
+            # No reading is pending here. The context manager waits for the child.
+            try:
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                process.kill()
 
 
 class MemoryMonitor:
@@ -67,6 +76,8 @@ class MemoryMonitor:
         self.stop = threading.Event()
         self.pending = threading.Lock()
         self.longest_query_seconds = 0.0
+        self.parent = None
+        self.windows = []
 
     def _sample(self):
         """Record a low-water mark without writing thousands of duplicate samples."""
@@ -76,45 +87,77 @@ class MemoryMonitor:
                     with self.pending:
                         start = time.monotonic()
                         try:
-                            self.minimum = min(self.minimum, read())
-                            self.samples += 1
+                            self.latest = read()
+                            elapsed = time.monotonic() - start
+                            # The enclosing phase and each active role keep separate minima.
+                            for window in (self, *self.windows):
+                                window.minimum = min(window.minimum, self.latest)
+                                window.samples += 1
+                                window.longest_query_seconds = max(window.longest_query_seconds, elapsed)
                         except Exception as exc:
                             # Publish failure before releasing a waiting batch check.
-                            self.error = str(exc)
-                            return
-                        finally:
+                            self.error = str(exc) or type(exc).__name__
                             self.longest_query_seconds = max(self.longest_query_seconds, time.monotonic()-start)
+                            return
                     self.stop.wait(delay)
         except Exception as exc:
-            self.error = str(exc)
+            self.error = str(exc) or type(exc).__name__
+
+    @contextmanager
+    def _boundary(self):
+        """Join any pending reading before registering, detaching or checking a role."""
+        if not self.pending.acquire(timeout=QUERY_TIMEOUT+5):
+            self.error = "GPU memory sample did not return"
+            raise RuntimeError(f"GPU fit failed for {self.label}: {self.error}")
+        try:
+            if self.parent and self.parent.error:
+                self.error = self.parent.error
+            yield
+        finally:
+            self.pending.release()
 
     def __enter__(self):
-        self.minimum = gpu_info()["free_mib"]
+        self.parent = getattr(_active, "monitor", None)
+        if self.parent:
+            self.pending = self.parent.pending
+            with self._boundary():
+                self.parent._require_fit()
+                self.minimum = self.parent.latest
+                self.parent.windows.append(self)
+            return self
+        self.latest = self.minimum = gpu_info()["free_mib"]
         self.worker = threading.Thread(target=self._sample, daemon=True)
         self.worker.start()
+        if use_stream():
+            _active.monitor = self
         return self
 
     def __exit__(self, kind, value, traceback):
-        self.stop.set()
-        # A timed join alone does not guarantee completion.
-        # https://docs.python.org/3.12/library/threading.html#threading.Thread.join
-        self.worker.join(timeout=QUERY_TIMEOUT+5)
-        if self.worker.is_alive():
-            self.error = "GPU sampling thread did not finish"
+        if self.parent:
+            with self._boundary():
+                self.parent.windows.remove(self)
+        else:
+            _active.monitor = None
+            self.stop.set()
+            # A timed join alone does not guarantee completion.
+            # https://docs.python.org/3.12/library/threading.html#threading.Thread.join
+            self.worker.join(timeout=QUERY_TIMEOUT+5)
+            if self.worker.is_alive():
+                self.error = "GPU sampling thread did not finish"
+        backend = "shared" if self.parent else "loop" if use_stream() else "single"
         self.log.emit("gpu_peak", label=self.label, minimum_free_mib=self.minimum,
-                      backend="loop" if use_stream() else "single", timeout_seconds=QUERY_TIMEOUT,
+                      backend=backend, timeout_seconds=QUERY_TIMEOUT,
                       longest_query_seconds=self.longest_query_seconds,
                       samples=self.samples, required_free_mib=self.headroom, sampling_error=self.error)
         if kind is None:
-            self.check()
+            self._require_fit()
+
+    def _require_fit(self):
+        """Reject a driver failure or a low reading at this guard's own threshold."""
+        if self.error or self.minimum < self.headroom:
+            raise RuntimeError(f"GPU fit failed for {self.label}: free minimum {self.minimum} MiB; {self.error or ''}")
 
     def check(self):
         """Fail explicitly when fit is unverified or measured headroom is insufficient."""
-        # Wait for the current reading before allowing a batch to be committed.
-        if not self.error:
-            if not self.pending.acquire(timeout=QUERY_TIMEOUT+5):
-                self.error = "GPU memory sample did not return"
-            else:
-                self.pending.release()
-        if self.error or self.minimum < self.headroom:
-            raise RuntimeError(f"GPU fit failed for {self.label}: free minimum {self.minimum} MiB; {self.error or ''}")
+        with self._boundary():
+            self._require_fit()
