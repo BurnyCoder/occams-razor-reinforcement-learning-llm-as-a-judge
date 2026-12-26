@@ -8,7 +8,7 @@ from ..io import ROOT, digest, file_hash, read_json, read_jsonl, write_json
 from ..schema import PROMPT_ARMS
 from ..rewards import formal_length
 from ..statistics import holm, wilson
-from .analysis import compare, optimization, disagreements, reward_diagnostics
+from .analysis import compare, optimization, disagreements, reward_diagnostics, first_bonus_pair
 from .data import MANIFEST, messages, normalizers, tasks_for, score
 from .design import EXTRA, SEEDS, assignment, label_for
 from .resources import device_samples
@@ -196,6 +196,7 @@ def summarize_training(cfg, arm):
                  requests=sum(e["event"] in ("judgment", "judge_invalid") for e in events),
                  rejected=sum(e["event"] == "judge_invalid" for e in events),
                  effects=reward_diagnostics(groups, events),
+                 pair=first_bonus_pair(samples, size),
                  **bonus_sources(samples, size))
     return stats
 

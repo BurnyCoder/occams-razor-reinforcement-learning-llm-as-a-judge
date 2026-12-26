@@ -1,7 +1,17 @@
 """Training diagnostics and paired binary outcomes for one fixed model and generator."""
 
 import math
+from itertools import combinations
 import numpy as np
+
+
+def first_bonus_pair(samples, size):
+    """Choose the first two correct samples earning different rewards in a single group."""
+    for i in range(0, len(samples), size):
+        for a, b in combinations(samples[i:i+size], 2):
+            if a["correct"] and b["correct"] and a["reward"] != b["reward"]:
+                return [a, b]
+    return []
 
 
 def reward_diagnostics(groups, events):
