@@ -7,7 +7,7 @@ import statistics
 from ..io import ROOT, digest, file_hash, read_json, read_jsonl, write_json
 from ..schema import PROMPT_ARMS
 from ..statistics import holm, wilson
-from .analysis import compare, optimization
+from .analysis import compare, optimization, disagreements
 from .data import MANIFEST, messages, tasks_for, score
 from .study import SEED, directory
 from .validation import check_batch, check_group, bonus_sources
@@ -180,7 +180,9 @@ def snapshot(cfg):
             summaries[arm] = dict(n=len(rows), **counts, ci=wilson(counts["correct"], len(rows)),
                 tokens=statistics.mean(r["tokens"] for r in rows), exhausted=sum(r["stop"] != "eos" for r in rows))
         if "occam" in records:
-            comparisons = {a: compare(records["occam"], rows) for a, rows in records.items() if a != "occam"}
+            comparisons = {a: dict(**compare(records["occam"], rows),
+                                   discordant=disagreements(records["occam"], rows))
+                           for a, rows in records.items() if a != "occam"}
             secondary = [a for a in NAMES if a not in ("pilot", "occam", "prompt_ordinary")]
             if split == "test":
                 for a, p in zip(secondary, holm([comparisons.get(a, {}).get("p", 1.) for a in secondary])):

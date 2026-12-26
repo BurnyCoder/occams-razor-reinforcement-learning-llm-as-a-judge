@@ -11,6 +11,25 @@ def optimization(groups, logs, changed):
             and any(g["reward_spread"] > 0 and gradients.get(g["step"]+1, 0) > 0 for g in groups))
 
 
+def disagreements(occam, baseline):
+    """Count what the losing answer did in each discordant pair, without regrading.
+
+    This is descriptive. A correct last integer can be incidental. A missing
+    submission can coexist with an arithmetic error.
+    """
+    counts = dict(same_text=0, wins_wrong=0, wins_missing=0, wins_loose=0,
+                  losses_wrong=0, losses_missing=0, losses_loose=0)
+    for left, right in zip(occam, baseline, strict=True):
+        if left["task_id"] != right["task_id"]:
+            raise ValueError("Mismatched item order")
+        counts["same_text"] += int(left["trace"] == right["trace"])
+        if left["correct"] != right["correct"]:
+            side, failed = ("wins", right) if left["correct"] else ("losses", left)
+            counts[side + ("_wrong" if failed["submitted"] else "_missing")] += 1
+            counts[side + "_loose"] += failed["last_integer"]
+    return counts
+
+
 def compare(left, right, key="correct"):
     """Exact two-sided McNemar test and percentile interval resampling paired questions.
 
