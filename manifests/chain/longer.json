@@ -1,0 +1,23 @@
+{
+  "files": {
+    "long_train": {
+      "sha256": "a5437392d5542cc9991bf7537c43870e2d21c8cb19680c3a23fd0278f31e7b84",
+      "size": 256,
+      "terms": 8,
+      "seed": 68000000
+    },
+    "long_test": {
+      "sha256": "85b4022ef43c9014f564237c271c8953d2db0b9494c25932535892c69e1c6673",
+      "size": 512,
+      "terms": 8,
+      "seed": 69000000
+    }
+  },
+  "unique": 768,
+  "version": "0.1.25",
+  "source": "reasoning-gym/chain_sum",
+  "instruction_hash": "a3de54468728165c5dd949b6957375a97c7b330a0f9fe80e62402c580c7b5e04",
+  "previous": 2664,
+  "original_sha256": "dabf670356eb5de3d1bb9084c60f7d206c971d18df3f2bef61e551122eff0481",
+  "sampling_sha256": "919dd0f6ad8e7c785b3d060fcb8642b3000819ed4fe27ebd6c2278338c8e4b12"
+}

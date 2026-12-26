@@ -15,7 +15,10 @@
     "steps_29": "Step bonus 29",
     "occam_43": "Occam 43",
     "accuracy_43": "Correctness 43",
-    "steps_43": "Step bonus 43"
+    "steps_43": "Step bonus 43",
+    "long_occam": "Occam (8 terms)",
+    "long_accuracy": "Correctness (8 terms)",
+    "long_steps": "Step bonus (8 terms)"
   },
   "training": {
     "pilot": {
@@ -3538,7 +3541,8 @@
         "exhausted": 0
       }
     },
-    "sampled": {}
+    "sampled": {},
+    "long_test": {}
   },
   "comparisons": {
     "test": {
@@ -3667,7 +3671,8 @@
         }
       }
     },
-    "sampled": {}
+    "sampled": {},
+    "long_test": {}
   },
   "examples": {
     "test": {
@@ -17770,7 +17775,8 @@
         }
       ]
     },
-    "sampled": {}
+    "sampled": {},
+    "long_test": {}
   },
   "resources": [
     {
@@ -17858,5 +17864,16 @@
     "prompt_ordinary",
     "accuracy",
     "steps"
+  ],
+  "long_arms": [
+    "long_occam",
+    "prompt_ordinary",
+    "prompt_concise",
+    "prompt_occam",
+    "occam",
+    "accuracy",
+    "steps",
+    "long_accuracy",
+    "long_steps"
   ]
 }

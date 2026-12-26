@@ -9,8 +9,9 @@ from ..schema import PROMPT_ARMS
 from ..rewards import formal_length
 from ..statistics import holm, wilson
 from .analysis import compare, optimization, disagreements, reward_diagnostics, first_bonus_pair
-from .data import MANIFEST, messages, normalizers, tasks_for, score
-from .design import EXTRA, SEEDS, assignment, label_for
+from .data import MANIFEST, manifest_path, messages, normalizers, tasks_for, score
+from .design import EXTRA, SEEDS, STREAMS, assignment, label_for, stream_for, training_split
+from .longer import LONG, ORDER, equation_effects
 from .resources import device_samples
 from .sampling import ARMS, batch_interval, draw_settings, paired_draws
 from .study import directory
@@ -22,6 +23,7 @@ PRIMARY = {"pilot": "Pilot", "occam": "Occam", "prompt_ordinary": "Unchanged",
          "token": "Token length", "formal": "Formal length", "shuffled": "Shuffled"}
 NAMES = PRIMARY | {"steps": "Step bonus"}
 NAMES.update({k: f"{NAMES[arm]} {seed}" for k, (arm, seed) in EXTRA.items() if k != "steps"})
+ALL_NAMES = NAMES | {label: f"{NAMES[arm]} (8 terms)" for label, arm in LONG.items()}
 
 
 def secondary_arms():
@@ -35,8 +37,9 @@ def matched_training(runs):
         if label == "pilot":
             continue
         _, seed = assignment(label)
-        base = runs.get(label_for("occam", seed))
-        if (not base or run["status"]["initialization"] != base["status"]["initialization"]
+        initial = runs.get(label_for("occam", seed))
+        base = runs.get("long_occam") if label in LONG else initial
+        if (not base or not initial or run["status"]["initialization"] != initial["status"]["initialization"]
                 or [g["task_id"] for g in run["groups"]] != [g["task_id"] for g in base["groups"]]):
             raise ValueError(f"Unmatched training initialization or question order in {label}")
 
@@ -86,7 +89,8 @@ def collect(cfg, arm):
         write_rows(target / "events.jsonl", [e for e in events if e["event"] not in
                    {"llm_stream", "batch_tokens", "gpu_peak"} and
                    (e["event"] not in {"llm_prompt", "llm_output"} or e["role"] == "policy")])
-    for name in ("evaluation.jsonl", "sampling.jsonl"):
+    for stream in STREAMS:
+        name = f"{stream}.jsonl"
         if not (run / name).exists():
             continue
         events = read_jsonl(run / name)
@@ -112,6 +116,8 @@ def panel(cfg, arm, split):
     tasks = tasks_for(cfg, split)
     if sampled and (arm not in ARMS or manifest["first_draw"] != draw_settings(cfg, 0)):
         raise ValueError("Unregistered sampled comparison or seed")
+    if (split == "long_test" and arm not in ORDER) or (arm in LONG and split != "long_test"):
+        raise ValueError("Unregistered eight-term evaluation")
     weights = cfg["policy"] if arm in PROMPT_ARMS else read_json(RESULTS / arm / "status.json")["adapter_hash"]
     if (manifest["arm"] != arm or manifest["split"] != split or manifest["config_hash"] != digest(cfg)
             or manifest["seed"] != assignment(arm)[1]
@@ -122,7 +128,7 @@ def panel(cfg, arm, split):
         raise ValueError("Panel provenance mismatch")
     # Identify batches by the first expression so an interrupted evaluation can
     # reissue a batch without counting any question twice.
-    log = "sampling.jsonl" if sampled else "evaluation.jsonl"
+    log = stream_for(split) + ".jsonl"
     prompts = {e["messages"][0][-1]["content"]: e for e in read_jsonl(RESULTS / arm / log)
                if e["event"] == "llm_prompt"}
     size = cfg["eval_batch"]
@@ -165,7 +171,11 @@ def summarize_training(cfg, arm):
             or [e["step"] for e in metrics] != list(range(1, steps+1))
             or optimization(groups, metrics, status["changed_parameter_tensors"]) != status["optimization"]):
         raise ValueError(f"Invalid training trajectory for {arm}")
-    tasks = {t.id: t for t in tasks_for(cfg, "pilot" if arm == "pilot" else "train")}
+    split = training_split(arm)
+    tasks = {t.id: t for t in tasks_for(cfg, split)}
+    if (identity["data"] != read_json(manifest_path(split))["files"][split]
+            or identity["prompts"] != digest([messages(t, actual) for t in tasks.values()])):
+        raise ValueError(f"Unmatched training pool for {arm}")
     prompts = [e for e in events if e["event"] == "llm_prompt" and e["role"] == "policy"]
     outputs = [e for e in events if e["event"] == "llm_output" and e["role"] == "policy"]
     size = cfg["group_size"]
@@ -203,12 +213,12 @@ def summarize_training(cfg, arm):
 
 def snapshot(cfg):
     """Use complete panels only, with all missing comparisons explicitly pending."""
-    data = {"names": NAMES, "training": {}, "panels": {}, "comparisons": {}, "examples": {},
+    data = {"names": ALL_NAMES, "training": {}, "panels": {}, "comparisons": {}, "examples": {},
             "resources": [], "primary": list(PRIMARY)}
-    for arm in NAMES:
+    for arm in ALL_NAMES:
         if (RESULTS / arm / "status.json").exists():
             data["training"][arm] = summarize_training(cfg, arm)
-        for phase, name in (("train", "events"), ("evaluate", "evaluation"), ("sample", "sampling")):
+        for phase, name in (("train", "events"), ("evaluate", "evaluation"), ("sample", "sampling"), ("long", "long")):
             path = RESULTS / arm / (name + ".jsonl")
             if not path.exists():
                 continue
@@ -229,10 +239,10 @@ def snapshot(cfg):
         rows = panel(cfg, "prompt_ordinary", "calibration")
         if normalizers(cfg, rows) != read_json(MANIFEST / "normalizers.json"):
             raise ValueError("Length scales disagree with ordinary-prompt calibration")
-    for split in ("test", "transfer", "sampled"):
-        sampled = split == "sampled"
+    for split in ("test", "transfer", "sampled", "long_test"):
+        sampled, longer = split == "sampled", split == "long_test"
         records, summaries, comparisons = {}, {}, {}
-        for arm in NAMES:
+        for arm in ORDER if longer else NAMES:
             if not (RESULTS / arm / f"{split}.json").exists():
                 continue
             rows = records[arm] = panel(cfg, arm, split)
@@ -241,7 +251,13 @@ def snapshot(cfg):
                         else dict(ci=wilson(counts["correct"], len(rows))))
             summaries[arm] = dict(n=len(rows), **counts, **interval,
                 tokens=statistics.mean(r["tokens"] for r in rows), exhausted=sum(r["stop"] != "eos" for r in rows))
-        if "occam" in records:
+            if longer:
+                complete = sum(r["equations"] for r in rows)
+                summaries[arm].update(equations=complete, equation_ci=wilson(complete, len(rows)),
+                                     proof_ci=wilson(counts["proof"], len(rows)))
+        if longer:
+            comparisons = equation_effects(records)
+        elif "occam" in records:
             def effect(left, right):
                 return paired_draws(left, right, cfg["eval_batch"]) if sampled else compare(left, right)
             comparisons = {a: dict(**effect(records["occam"], rows),
@@ -253,10 +269,13 @@ def snapshot(cfg):
                     if a in comparisons:
                         comparisons[a]["adjusted"] = p
         data["panels"][split], data["comparisons"][split] = summaries, comparisons
-        data["examples"][split] = {a: [{k: r[k] for k in ("task_id", "question", "target", "trace",
-            "correct", "proof", "submitted", "stop", "tokens")} for r in rows] for a, rows in records.items()}
+        fields = ("task_id", "question", "target", "trace", "correct", "proof", "submitted", "stop", "tokens")
+        if longer:
+            fields += ("equations",)
+        data["examples"][split] = {a: [{k: r[k] for k in fields} for r in rows] for a, rows in records.items()}
     data["sensitivity"] = seed_table_data({s:data["panels"][s] for s in ("test", "transfer")})
     data["draw_arms"] = list(ARMS)
+    data["long_arms"] = list(ORDER)
     return data
 
 

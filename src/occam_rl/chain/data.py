@@ -7,6 +7,7 @@ from itertools import accumulate
 from ..io import ROOT, config, digest, file_hash, read_json, read_jsonl, write_json
 from ..prompts import SOLVE, policy_messages
 from ..schema import Task
+from .longer import SPECS
 from .sampling import SPEC
 
 MANIFEST = ROOT / "manifests/chain"
@@ -51,7 +52,7 @@ def make_task(split, index, expression, answer):
 
 
 def messages(task, arm):
-    """Use one worked format example disjoint from all four- and six-term tasks."""
+    """Use one worked three-term example disjoint from every scored task."""
     prompt = policy_messages(task, arm)
     prompt[0]["content"] = prompt[0]["content"].replace(SOLVE, INSTRUCTION + "\n")
     return prompt
@@ -65,19 +66,29 @@ def normalizers(cfg, rows):
                 positive_formal=sum(r["formal_length"] > 0 for r in rows))
 
 
-def previous_questions(cfg):
-    """Revalidate the earlier splits to exclude shared expressions from the one-draw panel."""
-    return {t.question for split in cfg["splits"] for t in tasks_for(cfg, split)}
+def previous_questions(cfg, *, include_sampled=False):
+    """Revalidate all preceding splits before drawing or checking a new panel."""
+    splits = [*cfg["splits"], *(["sampled"] if include_sampled else [])]
+    return {t.question for split in splits for t in tasks_for(cfg, split)}
 
 
-def prepare(cfg, log, *, sampled=False):
+def manifest_path(split):
+    """Keep immutable earlier manifests separate from both extensions."""
+    name = "longer" if split in SPECS else "sampling" if split == "sampled" else "data"
+    return MANIFEST / f"{name}.json"
+
+
+def prepare(cfg, log, *, sampled=False, longer=False):
     """Freeze the actual JSONL bytes and disjoint question IDs in Git and on the Hub."""
     import reasoning_gym
     from importlib.metadata import version
     MANIFEST.mkdir(parents=True, exist_ok=True)
-    seen, files = previous_questions(cfg) if sampled else set(), {}
+    if sampled and longer:
+        raise ValueError("Publish one amendment at a time")
+    seen = previous_questions(cfg, include_sampled=longer) if sampled or longer else set()
+    files = {}
     earlier = len(seen)
-    specs = {"sampled": SPEC} if sampled else cfg["splits"]
+    specs = SPECS if longer else {"sampled": SPEC} if sampled else cfg["splits"]
     for split, (seed, size, terms) in specs.items():
         # https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py
         dataset = reasoning_gym.create_dataset("chain_sum", seed=seed, size=size,
@@ -98,30 +109,37 @@ def prepare(cfg, log, *, sampled=False):
         files[split] = {"sha256": file_hash(path), "size": size, "terms": terms, "seed": seed}
     record = dict(files=files, unique=len(seen)-earlier, version=version("reasoning-gym"),
                   source="reasoning-gym/chain_sum", instruction_hash=digest(INSTRUCTION))
-    if sampled:
+    if sampled or longer:
         record.update(previous=earlier, original_sha256=file_hash(MANIFEST / "data.json"))
-    write_json(MANIFEST / ("sampling.json" if sampled else "data.json"), record)
+    if longer:
+        record.update(sampling_sha256=file_hash(MANIFEST / "sampling.json"))
+    write_json(manifest_path(next(iter(specs))), record)
     log.emit("data_ready", **record)
 
 
 def tasks_for(cfg, split):
     """Reject changed data, configuration or example formatting before use."""
-    sampled = split == "sampled"
-    manifest = read_json(MANIFEST / ("sampling.json" if sampled else "data.json"))
+    sampled, longer = split == "sampled", split in SPECS
+    manifest = read_json(manifest_path(split))
+    spec = SPECS[split] if longer else SPEC if sampled else cfg["splits"][split]
     meta = manifest["files"][split]
     path = MANIFEST / f"{split}.jsonl"
     if (meta["sha256"] != file_hash(path) or manifest["instruction_hash"] != digest(INSTRUCTION)
-            or [meta[k] for k in ("seed", "size", "terms")] != (SPEC if sampled else cfg["splits"][split])):
+            or [meta[k] for k in ("seed", "size", "terms")] != spec):
         raise RuntimeError("Chain Sum data do not match the published manifest")
     rows = [Task.model_validate(row) for row in read_jsonl(path)]
     if len(rows) != meta["size"] or any(t.split != split for t in rows):
         raise ValueError(f"Incomplete or mixed {split} split")
-    if sampled:
+    if sampled or longer:
         new = {t.question for t in rows}
-        earlier = previous_questions(cfg)
+        earlier = previous_questions(cfg, include_sampled=longer)
         if (manifest["original_sha256"] != file_hash(MANIFEST / "data.json")
                 or len(new) != len(rows) or len(earlier) != manifest["previous"] or earlier & new):
-            raise ValueError("Sampling data mismatch or overlap")
+            raise ValueError("New panel data mismatch or overlap")
+        if longer and manifest["sampling_sha256"] != file_hash(MANIFEST / "sampling.json"):
+            raise ValueError("Preceding sampled panel changed")
+        if split == "long_test" and any(t.question in new for t in tasks_for(cfg, "long_train")):
+            raise ValueError("Eight-term test overlaps training")
     return rows
 
 
@@ -137,8 +155,12 @@ def score(task, trace, stop):
     found = re.findall(r"(?<![\d.+-])([+-]?\d+)\s*([+-])\s*(\d+)\s*=\s*([+-]?\d+)(?!\d|\.\d)", text)
     observed = [(int(a), op, int(b), int(c)) for a, op, b, c in found]
     expected = equations(task.question)
-    proof = correct and text.count("=") == len(expected) and observed == expected
+    complete = stop == "eos" and text.count("=") == len(expected) and observed == expected
+    proof = correct and complete
     integers = re.findall(r"(?<![\d.])[+-]?[0-9]+(?!\d|\.\d)", text)
+    # Preserve the archived row schema and hashes on all earlier tasks.
+    extra = dict(equations=int(complete)) if task.split == "long_test" else {}
     return dict(correct=int(correct), proof=int(proof), submitted=int(valid), extracted=answer,
                 last_integer=int(bool(integers) and int(integers[-1]) == int(task.answer)),
-                reason="matched" if correct else "mismatch" if valid else stop if stop != "eos" else "format")
+                reason="matched" if correct else "mismatch" if valid else stop if stop != "eos" else "format",
+                **extra)

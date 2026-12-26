@@ -132,3 +132,29 @@ test('one-draw comparisons use the separate panel and paired batch uncertainty',
   assert.match(get('interval').text,/batch/);
   assert.equal(get('extension').hidden,true);
 });
+
+test('eight terms use equations for pairing even when only the other answer is tagged',async()=>{
+  const score={correct:0,n:1,ci:[0,.8],tokens:8,proof:0,submitted:0,equations:1,equation_ci:[.2,1]};
+  const row={question:'A',target:'1',trace:'$-2 + 3 = 1$',correct:0,equations:1,proof:0,tokens:8,stop:'eos'};
+  const data={long_arms:['long_occam','occam'], training:{},
+    names:{occam:'Occam',long_occam:'Occam (8 terms)'},
+    panels:{long_test:{long_occam:score,occam:{...score,correct:1,equations:0,submitted:1}}},
+    comparisons:{long_test:{occam:{wins:1,losses:0,difference:1,ci:[1,1],degenerate:true}}},
+    examples:{long_test:{long_occam:[row],occam:[{...row,equations:0,correct:1,submitted:1}]}}};
+  const state=await page({runs:[],evaluations:[],examples:[]});
+  const get=id=>state.get('chain-'+id);
+  get('split').value='long_test';
+  state.context.fetch=async()=>({ok:true,json:async()=>data});
+  vm.runInContext(readFileSync('site/chain.js','utf8'),state.context);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(get('rows').children.length,2);
+  assert.match(get('metric').text,/equations/i);
+  assert.match(get('contrast').text,/1 win.*0 losses/);
+  assert.doesNotMatch(get('contrast').text,/Exact p/);
+  assert.match(get('rows').children[0].text,/Occam \(8 terms\).*1\/1/);
+  get('outcome').value='win';get('outcome').events.change();
+  assert.equal(get('pair').children[0].className,'is-occam');
+  assert.match(get('pair').children[0].text,/Equations correct.*No valid submission/);
+  get('outcome').value='loss';get('outcome').events.change();
+  assert.equal(get('pair').children.length,0);
+});

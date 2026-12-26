@@ -74,7 +74,7 @@ Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU mem
 
 Occam completed 64 updates in 60.2 training minutes. Minimum sampled free GPU memory was 4124 MiB. 0 responses exhausted context. 15/63 judge calls were invalid, affecting 52/226 eligible candidate samples after reusing identical judgments within a question. Of 11 groups with both a success and a strict failure, 9 included a wrong tagged integer alongside a correct one. 253/256 responses had a valid submission and 231/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/64 groups. Among eligible responses, the paid scores differed in 0/64 groups.
 
-5/16 runs complete, 11 remaining. Completed training phases total 2. Policies evaluated on both panels total 4. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
+5/16 initial runs complete, 11 remaining in that matrix. Completed training phases total 2. Policies evaluated on both panels total 4. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 

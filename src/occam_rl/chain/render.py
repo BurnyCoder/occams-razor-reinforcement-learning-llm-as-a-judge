@@ -8,9 +8,10 @@ from ..io import ROOT, now
 from ..readme_assets import replace_block
 from ..reporting import build_pdf
 from .design import SEEDS, label_for
-from .plots import paired_figure, examples_figure
+from .longer import LONG, ORDER
+from .plots import paired_figure, examples_figure, longer_figure
 from .sampling import ARMS
-from .report import NAMES, PRIMARY, RESULTS
+from .report import ALL_NAMES as NAMES, PRIMARY, RESULTS
 
 
 def training_table(training):
@@ -126,8 +127,10 @@ def figures(data):
     import matplotlib.pyplot as plt
     folder = ROOT / "site/figures"
     paths = []
-    if data["training"]:
-        arm = "occam" if "occam" in data["training"] else "pilot"
+    primary = "occam" if "occam" in data["training"] else "pilot"
+    for arm in (primary, "long_occam"):
+        if arm not in data["training"]:
+            continue
         run = data["training"][arm]
         fig, axes = plt.subplots(2, 2, figsize=(11, 6), layout="constrained")
         for ax, key, title, source in zip(axes.flat, ("accuracy", "reward", "grad_norm", "loss"),
@@ -141,7 +144,7 @@ def figures(data):
             if key != "loss":
                 ax.set_ylim(bottom=0, top={"accuracy":1.05, "reward":1.25}.get(key))
         fig.suptitle(f"Chain Sum  /  {NAMES[arm]} training groups  /  seed 17")
-        paths.append(folder / "chain-training.png")
+        paths.append(folder / ("chain-long-training.png" if arm == "long_occam" else "chain-training.png"))
         fig.savefig(paths[-1], dpi=160)
         plt.close(fig)
     if data["panels"]["test"]:
@@ -166,6 +169,8 @@ def figures(data):
     if data["comparisons"]["test"]:
         paths.append(paired_figure(plt, data, folder))
         paths.append(examples_figure(plt, data, folder))
+    if data["panels"]["long_test"]:
+        paths.append(longer_figure(plt, data, folder))
     return paths
 
 
@@ -245,19 +250,64 @@ def sampled_results(data):
         score_table(data, "sampled"), contrasts(data, "sampled"), error_breakdown(data, "sampled")])
 
 
+def longer_results(data):
+    """Report each of the registered eight-term endpoints without pooling lengths."""
+    scores = data["panels"]["long_test"]
+    if not scores:
+        return ""
+    result = ["### Eight terms · exploratory calculation check",
+              "The unchanged model reached the ceiling on the main test. This follow-up compares the "
+              "seven ordered equations even when the final answer is missing or wrong. A correct answer "
+              "can also have incorrect working or a different order. Both means the two checks pass "
+              "together. All three percentages have 95% Wilson intervals. A label ending in (8 terms) "
+              "identifies training on longer chains. The other trained policies used four-term examples."]
+    table = ["| Policy | Equations | Tagged answer | Both |", "|---|---:|---:|---:|"]
+    diagnostics = ["| Policy | Submitted | Last integer | Mean tokens | Exhausted |", "|---|---:|---:|---:|"]
+    for arm in ORDER:
+        name, row = data["names"][arm], scores.get(arm)
+        if not row:
+            table.append(f"| {name} | Pending | — | — |")
+            continue
+        n = row["n"]
+        cells = []
+        for key, ci in (("equations", "equation_ci"), ("correct", "ci"), ("proof", "proof_ci")):
+            value, (low, high) = row[key], row[ci]
+            cells.append(f"{value}/{n} · {value/n:.1%} ({low:.1%} to {high:.1%})")
+        table.append(f"| {name} | " + " | ".join(cells) + " |")
+        diagnostics.append(f"| {name} | {row['submitted']}/{n} | {row['last_integer']}/{n} | "
+                           f"{row['tokens']:.1f} | {row['exhausted']}/{n} |")
+    result.extend(["\n".join(table), "\n".join(diagnostics)])
+    effects = data["comparisons"]["long_test"]
+    if effects:
+        result.append("Positive differences favor eight-term Occam on ordered equations. Intervals use paired "
+                      "question resampling. The exact test against unchanged ordinary prompting is descriptive.")
+        pairs = ["| Comparator | Wins | Losses | Gap (pp) | 95% paired interval (pp) | Exact p |",
+                 "|---|---:|---:|---:|---:|---:|"]
+        for arm, d in effects.items():
+            low, high = d["ci"]
+            bounds = "no spread" if d["degenerate"] else f"{100*low:+.1f} to {100*high:+.1f}"
+            p = f"{d['p']:.3g}" if "p" in d else "—"
+            pairs.append(f"| {data['names'][arm]} | {d['wins']} | {d['losses']} | "
+                         f"{100*d['difference']:+.1f} | {bounds} | {p} |")
+        result.append("\n".join(pairs))
+    return "\n\n".join(result)
+
+
 def run_progress(cfg, data):
     """Report separate optimization and evaluation counts and measured local costs."""
     from ..io import read_json
     from .data import MANIFEST
-    planned = len(NAMES)
+    planned = len(NAMES) - len(LONG)
     evaluated = set(data["panels"]["test"]) & set(data["panels"]["transfer"])
     complete = int("pilot" in data["training"]) + len(evaluated)
     remaining = planned - complete
-    lines = [f"{complete}/{planned} runs complete, {remaining} remaining. "
+    lines = [f"{complete}/{planned} initial runs complete, {remaining} remaining in that matrix. "
              f"Completed training phases total {len(data['training'])}. "
              f"Policies evaluated on both panels total {len(evaluated)}. "
              "A retained run requires both greedy panels. The pilot has no evaluation. "
-             f"Additional sampled evaluations complete {len(data['panels']['sampled'])}/{len(ARMS)}."]
+             f"Additional sampled evaluations complete {len(data['panels']['sampled'])}/{len(ARMS)}. "
+             f"Eight-term training complete {len(set(LONG) & data['training'].keys())}/{len(LONG)}. "
+             f"Eight-term evaluations complete {len(data['panels']['long_test'])}/{len(ORDER)}."]
     path = MANIFEST / "budget.json"
     if path.exists():
         budget = read_json(path)
@@ -328,11 +378,15 @@ def render(cfg, data):
             "the trajectory from retraining."])
     sensitivity = seed_comparison(data)
     sample_check = sampled_results(data)
-    section = "\n\n".join(part for part in [*details, sensitivity, sample_check] if part)
+    longer = longer_results(data)
+    section = "\n\n".join(part for part in [*details, sensitivity, sample_check, longer] if part)
     url = base + "reports/amendment-005-chain-sum.md"
+    long_url = base + "reports/amendment-008-longer-chains.md"
     report = ROOT / "reports/experiments/chain"
     report.mkdir(parents=True, exist_ok=True)
     samples = [f"### {NAMES[a]}\n\n{example(rows[0])}" for a, rows in data["examples"]["test"].items()]
+    samples.extend(f"### Eight terms · {NAMES[a]}\n\n{example(rows[0])}"
+                   for a, rows in data["examples"]["long_test"].items())
     more = []
     for arm, r in training.items():
         s = r["status"]
@@ -355,20 +409,25 @@ def render(cfg, data):
             note += (f" Shuffling changed {r['changed_scores']}/{r['n']} assigned scores across "
                      f"{r['nontrivial_shuffle']}/{s['steps']} groups.")
         more.append(note)
-        rows = data["examples"]["test"].get(arm)
+        rows = data["examples"]["long_test" if arm in LONG else "test"].get(arm)
         selected = rows[0] if rows else r["example"]
         kind = "held-out" if rows else "training"
         qualification = "The training judge did not qualify. " if r["judged"] else ""
         card = (f"---\nbase_model: {cfg['policy']}\nlibrary_name: peft\nlicense: apache-2.0\n"
                 f"tags:\n- reinforcement-learning\n- lora\n---\n# Chain Sum · {NAMES[arm]}\n\n"
                 f"Exploratory seed {s['seed']} adapter. {note} {qualification}"
-                f"[Protocol]({url}) · [All comparisons]({base}reports/experiments/chain/experiment.md)\n\n"
+                f"[Protocol]({long_url if arm in LONG else url}) · [All comparisons]({base}reports/experiments/chain/experiment.md)\n\n"
                 f"{training_table({arm:r})}\n\n")
-        if rows:
+        if rows and arm not in LONG:
             card += f"Four-term strict accuracy was {sum(e['correct'] for e in rows)}/{len(rows)}.\n\n"
         sampled = data["panels"]["sampled"].get(arm)
         if sampled:
             card += f"With one sampled answer per fresh expression, strict accuracy was {sampled['correct']}/{sampled['n']}.\n\n"
+        eight = data["panels"]["long_test"].get(arm)
+        if eight:
+            card += (f"On the [eight-term follow-up]({long_url}), {eight['equations']}/{eight['n']} "
+                     f"had all ordered equations, {eight['correct']}/{eight['n']} gave the right tagged answer "
+                     f"and {eight['proof']}/{eight['n']} passed both checks.\n\n")
         (RESULTS / arm / "card.md").write_text(card + f"## First {kind} example\n\n{example(selected)}\n", encoding="utf-8")
     (report / "experiment.md").write_text("# Chain Sum\n\n" + section + "\n\n" + "\n\n".join(more) +
         "\n\n### Run progress and resources\n\n" + progress +
@@ -388,6 +447,8 @@ def render(cfg, data):
         compact += "\n\n" + sensitivity
     if sample_check:
         compact += "\n\n" + sample_check
+    if longer:
+        compact += "\n\n" + longer
     for path in reversed(paths):
         compact += f"\n\n![Chain Sum {path.stem.split('-')[-1]}](site/figures/{path.name})"
     compact += ("\n\n[All paired results and examples](reports/experiments/chain/experiment.md) · "
@@ -408,7 +469,9 @@ def render(cfg, data):
               "verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. "
               "Source and design details appear at https://arxiv.org/abs/2505.24760 and " + url +
               " with additional controls at " + base + "reports/amendment-006-step-control.md and the "
-              "separate sampling protocol at " + base + "reports/amendment-007-sampled-accuracy.md")
+              "separate sampling protocol at " + base + "reports/amendment-007-sampled-accuracy.md. "
+              "Following a ceiling on the primary panel, we registered an exploratory eight-term "
+              "comparison of ordered equations independently of the final answer at " + long_url)
     # Keep the abstract and the originally pending semantic table separate.
     before = before.replace("### Policy comparisons", "### Original three-domain policy comparisons")
     intro = "\n## Context, motivation, and introduction"

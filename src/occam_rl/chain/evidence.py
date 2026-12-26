@@ -7,6 +7,7 @@ from ..prompts import judge_messages
 from ..schema import PROMPT_ARMS
 from ..study_audit import parse_judgment
 from .data import tasks_for
+from .design import STREAMS, stream_for, training_split
 from .study import directory
 
 
@@ -96,10 +97,12 @@ def replay(cfg, label):
         result.update(changed=changed, tensors_checked=total)
 
     streams = ["events"] if label not in PROMPT_ARMS else []
-    if label in PROMPT_ARMS or (root / "evaluation.jsonl").exists():
-        streams.append("evaluation")
-    if (root / "sampling.jsonl").exists():
-        streams.append("sampling")
+    streams.extend(s for s in STREAMS if (root / f"{s}.jsonl").exists())
+    if label in PROMPT_ARMS and "evaluation" not in streams:
+        raise ValueError("Missing unchanged-policy evaluation")
+    if any(stream_for(p.parent.name.removeprefix("eval-")) not in streams
+           for p in root.glob("eval-*/complete.json")):
+        raise ValueError("Missing raw stream for a completed panel")
     for stream in streams:
         path = root / (stream + ".jsonl")
         events = read_jsonl(path)
@@ -128,7 +131,7 @@ def replay(cfg, label):
             if kind in ("rollout", "evaluation"):
                 samples.append(e)
         if stream == "events":
-            tasks = tasks_for(cfg, "pilot" if label == "pilot" else "train")
+            tasks = tasks_for(cfg, training_split(label))
             check_judges({t.id: t for t in tasks}, samples, prompts, outputs, decisions)
         elif prompts or outputs or decisions:
             raise ValueError("Unexpected judgment during exact evaluation")
@@ -138,7 +141,7 @@ def replay(cfg, label):
             issued = {tuple(r["prompt_ids"]): r for r in policy}
             graded = {s["task_id"]: s for s in samples}
             samples = [r for f in sorted(root.glob("eval-*/batch-*.json"))
-                       if (f.parent.name == "eval-sampled") == (stream == "sampling") for r in read_json(f)]
+                       if stream_for(f.parent.name.removeprefix("eval-")) == stream for r in read_json(f)]
             if not samples or any(graded[s["task_id"]] != s for s in samples):
                 raise ValueError("Retained evaluation differs from raw log")
             policy = [issued[tuple(s["prompt_ids"])] for s in samples]

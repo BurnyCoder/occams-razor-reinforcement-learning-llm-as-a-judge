@@ -80,7 +80,7 @@ Occam completed 64 updates in 60.2 training minutes. Minimum sampled free GPU me
 
 ### Run progress and resources
 
-5/16 runs complete, 11 remaining. Completed training phases total 2. Policies evaluated on both panels total 4. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
+5/16 initial runs complete, 11 remaining in that matrix. Completed training phases total 2. Policies evaluated on both panels total 4. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 

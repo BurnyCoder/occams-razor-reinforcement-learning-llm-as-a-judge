@@ -12,7 +12,7 @@ A separate [step check and seed comparison](reports/amendment-006-step-control.m
 
 During training the model samples possible answers. The main test chooses its most likely next token each time. A [separate comparison](reports/amendment-007-sampled-accuracy.md) measures the chance of success with one sampled response on each of a fresh set of expressions. Each policy gets exactly one attempt per question.
 
-After the unchanged model reached the ceiling on the main test, we registered an [exploratory eight-term follow-up](reports/amendment-008-longer-chains.md). It checks every running equation independently of the final answer tag. This separates mistakes in the calculation from a common output formatting error.
+After the unchanged model reached the ceiling on the main test, we registered an [exploratory eight-term follow-up](reports/amendment-008-longer-chains.md). It checks every running equation independently of the final answer tag. [Separate training and evaluation commands](docs/chain.md#eight-term-comparison) compare longer training examples with earlier adapters and unchanged Qwen on identical new questions.
 
 <!-- CHAIN:START -->
 

@@ -10,6 +10,7 @@ from ..publication import assert_published, require_hf_publication
 from ..schema import PROMPT_ARMS, TRAINED_ARMS
 from .data import settings, prepare
 from .design import EXTRA
+from .longer import LONG, ORDER
 from .sampling import ARMS
 from .study import directory, train, evaluate, freeze_budget
 
@@ -18,16 +19,17 @@ def main():
     """Keep live logs out of the committed tree until the corresponding phase closes."""
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="phase", required=True)
-    for action in ("prepare", "prepare-sampling", "profile", "budget", "report"):
+    for action in ("prepare", "prepare-sampling", "prepare-long", "profile", "budget", "report"):
         commands.add_parser(action)
     commands.add_parser("sample").add_argument("arm", choices=ARMS)
+    commands.add_parser("long").add_argument("arm", choices=ORDER)
     for action in ("train", "evaluate", "collect", "verify", "publish"):
         command = commands.add_parser(action)
         choices = [*TRAINED_ARMS, *EXTRA]
         if action != "train":
             choices.extend(PROMPT_ARMS)
         if action != "evaluate":
-            choices.append("pilot")
+            choices.extend(["pilot", *LONG])
         command.add_argument("arm", choices=choices)
         if action == "train":
             command.add_argument("--resume", action="store_true")
@@ -41,12 +43,14 @@ def main():
         path = directory(args.arm) / "evaluation.jsonl"
     elif args.phase == "sample":
         path = directory(args.arm) / "sampling.jsonl"
+    elif args.phase == "long":
+        path = directory(args.arm) / "long.jsonl"
     log = EventLog(path)
     start = time.monotonic()
     log.emit("phase_start", arguments=vars(args), git_commit=commit, study="chain")
     try:
-        if args.phase in ("prepare", "prepare-sampling"):
-            prepare(cfg, log, sampled=args.phase == "prepare-sampling")
+        if args.phase in ("prepare", "prepare-sampling", "prepare-long"):
+            prepare(cfg, log, sampled=args.phase == "prepare-sampling", longer=args.phase == "prepare-long")
         elif args.phase == "profile":
             from ..preflight import profile
             from ..gpu import MemoryMonitor
@@ -57,8 +61,8 @@ def main():
             freeze_budget(cfg, log)
         elif args.phase == "train":
             train(cfg, log, commit, args.arm, args.resume)
-        elif args.phase in ("evaluate", "sample"):
-            evaluate(cfg, log, commit, args.arm, sampled=args.phase == "sample")
+        elif args.phase in ("evaluate", "sample", "long"):
+            evaluate(cfg, log, commit, args.arm, sampled=args.phase == "sample", longer=args.phase == "long")
         elif args.phase == "collect":
             from .report import collect, report
             collect(cfg, args.arm)

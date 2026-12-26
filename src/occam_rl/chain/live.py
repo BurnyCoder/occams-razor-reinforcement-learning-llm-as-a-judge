@@ -1,6 +1,7 @@
 """Read-only local progress for the most recently active benchmark phase."""
 
 from ..io import read_jsonl, runs_dir
+from .design import STREAMS
 
 
 def current_outputs(rows):
@@ -29,7 +30,7 @@ def current_outputs(rows):
 def latest():
     """Expose the current prompt, latest completed answer and cumulative progress."""
     root = runs_dir() / "chain"
-    paths = [*root.glob("*/events.jsonl"), *root.glob("*/evaluation.jsonl"), *root.glob("*/sampling.jsonl")]
+    paths = [path for name in ("events", *STREAMS) for path in root.glob(f"*/{name}.jsonl")]
     if not paths:
         return {}
     path = max(paths, key=lambda p: p.stat().st_mtime)

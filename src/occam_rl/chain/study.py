@@ -12,8 +12,9 @@ from ..publication import require_hf_publication
 from ..rewards import formal_length
 from ..schema import Task, PROMPT_ARMS
 from ..training import fit_grpo, require_qualification
-from .data import MANIFEST, messages, normalizers, tasks_for, score
-from .design import SEED, assignment, chain_reward, label_for, needs_judge
+from .data import MANIFEST, manifest_path, messages, normalizers, tasks_for, score
+from .design import SEED, assignment, chain_reward, label_for, needs_judge, training_split
+from .longer import LONG, ORDER
 from .runtime import SerializedJudge, generate_batch
 from .sampling import ARMS, draw_settings
 
@@ -21,7 +22,7 @@ from .sampling import ARMS, draw_settings
 def directory(arm):
     """Keep these runs outside the multitask study's run discovery pattern."""
     method, seed = assignment(arm)
-    name = "pilot" if arm == "pilot" else method.replace("_", "-")
+    name = (arm if arm == "pilot" or arm in LONG else method).replace("_", "-")
     return runs_dir() / "chain" / f"chain-{name}-seed{seed}"
 
 
@@ -78,13 +79,15 @@ def train(cfg, log, commit, label, resume=False):
     pilot = label == "pilot"
     arm, seed = assignment(label)
     ready(cfg, commit, baseline=label not in ("occam", "pilot"))
+    if label in LONG and label != "long_occam":
+        published(cfg, "long_occam")
     if seed != SEED and arm != "occam":
         published(cfg, label_for("occam", seed))
     audit = require_qualification("qwen", cfg, allow_unqualified=cfg["allow_unqualified_training_judge"])
     if not audit["passed"]:
         log.emit("training_only_waiver", passed=False, judge_used=needs_judge(arm),
                  model=audit["model"], audit_hash=audit["audit_hash"])
-    split = "pilot" if pilot else "train"
+    split = training_split(label)
     tasks = tasks_for(cfg, split)
     budget = None if pilot else read_json(MANIFEST / "budget.json")
     if not pilot and budget["config_hash"] != digest(cfg):
@@ -93,7 +96,7 @@ def train(cfg, log, commit, label, resume=False):
     if scales and scales["config_hash"] != digest(cfg):
         raise RuntimeError("Stale calibration")
     identity = dict(config=cfg, arm=arm, pilot=pilot, seed=seed, budget=budget, scales=scales,
-                    judge=digest(audit), data=read_json(MANIFEST / "data.json")["files"][split],
+                    judge=digest(audit), data=read_json(manifest_path(split))["files"][split],
                     revisions=read_json(ROOT / "manifests/revisions.json"),
                     prompts=digest([messages(t, arm) for t in tasks]))
     output = directory(label)
@@ -178,13 +181,21 @@ def train(cfg, log, commit, label, resume=False):
         judge.close()
 
 
-def evaluate(cfg, log, commit, arm, *, sampled=False):
+def evaluate(cfg, log, commit, arm, *, sampled=False, longer=False):
     """One pass with no reference or judge visible, isolating the optional fresh panel."""
     ready(cfg, commit, baseline=True)
+    if longer:
+        if sampled or arm not in ORDER:
+            raise ValueError("Unregistered eight-term comparison")
+        published(cfg, "long_occam")
+    elif arm in LONG:
+        raise ValueError("Eight-term adapters require the separate long panel")
     _, seed = assignment(arm)
     adapter = None if arm in PROMPT_ARMS else published(cfg, arm)
     splits = (["calibration"] if arm == "prompt_ordinary" else []) + ["test", "transfer"]
-    if sampled:
+    if longer:
+        splits = ["long_test"]
+    elif sampled:
         if arm not in ARMS:
             raise ValueError("Unregistered sampled comparison")
         splits = ["sampled"]
