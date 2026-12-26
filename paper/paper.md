@@ -198,6 +198,25 @@ Training counts use sampled completions for correctness and bonus payments. Othe
 
 The first three counts classify groups by final correctness. The next three compare the assigned reward with correctness alone on those same outputs. No change means the bonus vanishes after subtracting the group mean. Rescaled means it increases the gap between right and wrong without separating correct answers. Separated means correct answers received different rewards. Max rating counts adequate judge calls that received the highest score, excluding repeated uses of each call. The two partitions each sum to the update count. This replay holds responses fixed and cannot predict the trajectory from retraining.
 
+### What did the judge change beyond a programmatic step bonus?
+
+Post hoc replay on the same sampled answers. Compare Occam with paying the full bonus for every correct tagged answer with all required equations. Count samples with invalid judgments, valid denials or reduced ratings on adequate answers. A changed group has different rewards after subtracting each rule's group mean. Classify those groups by the source of the reduction. A uniform reduction cancels, even when it affects every sample. These calculations cannot predict the responses of a separately trained model.
+
+| Occam run | Invalid | Denied | Discounted | Changed groups | Invalid only | Valid only | Both |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Pilot | 4 | 0 | 0 | 0/8 | 0 | 0 | 0 |
+| Occam | 52 | 0 | 0 | 4/64 | 4 | 0 | 0 |
+
+### Can a length reward distinguish correct calculations?
+
+Verified counts samples with the correct tagged answer and ordered equations. Below reference counts those with fewer marked mathematical symbols than the fully marked reference equations. Omitting math delimiters can reduce this count. Paid below counts such cases that earned a bonus. The last columns count questions with different token or symbol counts among verified samples. The same length across a group cannot rank its members by that length.
+
+| Training | Verified | Below reference | Paid below | Token count varies | Symbol count varies |
+|---|---:|---:|---:|---:|---:|
+| Pilot | 28 | 0 | 0 | 0 | 0 |
+| Occam | 226 | 0 | 0 | 0 | 0 |
+| Correctness | 233 | 0 | 0 | 0 | 0 |
+
 ### When did training samples first differ?
 
 | Reference | Comparison | Same text | First different group | Prior credit change | First gradient norms |
