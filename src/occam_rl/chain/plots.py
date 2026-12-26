@@ -24,7 +24,8 @@ def paired_figure(plt, data, folder):
     """Plot paired differences on a common symmetric scale, including zero and all intervals."""
     panels = data["comparisons"]
     arms = list(panels["test"])
-    bound = max(1., *(abs(x)*100 for split in panels.values() for d in split.values() for x in d["ci"]))
+    bound = max(1., *(abs(x)*100 for split in ("test", "transfer")
+                      for d in panels[split].values() for x in d["ci"]))
     fig, axes = plt.subplots(1, 2, sharey=True, figsize=(11, 2.4+.68*len(arms)), layout="constrained")
     for ax, split, title in zip(axes, ("test", "transfer"), ("Four terms", "Six terms · descriptive")):
         ax.axvline(0, color="#727f8a", ls="--", lw=1)
