@@ -8,6 +8,8 @@ Use the project root in WSL. For CPU-only reproduction of the published arithmet
 .venv/bin/python -m occam_rl.chain report
 ~~~
 
+For a second, CPU-only audit of the published records, run `.venv/bin/python -m pytest -q -s tests/test_chain_records.py`. This [test](../tests/test_chain_records.py) imports no project code. It sums signed prefixes, checks for reordered duplicate operands with their signs attached, matches the reference equations literally, parses the answer tag and reconciles every published score count it checks. See [the scope of the audit](../reports/reviews/2026-12-26-chain-results.md#independent-arithmetic-check).
+
 On the original laptop the Windows checkout remains the source root. The external disk was slow for small file access, so the active benchmark environment, model cache and runs use the same project name under WSL. For this host set the following process variables before invoking the commands, use the Python interpreter in that environment, and retain the existing ignored .env file for the frozen data paths. The locked packages and the two Transformers import backports match the existing [patch manifest](../manifests/runtime-patch.json).
 
 ~~~sh
