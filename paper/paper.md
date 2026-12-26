@@ -112,7 +112,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 | Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
 | Token length | 61.3 | 255/256 | 62/64 | — | — | — |
 | Formal length | 56.3 | 236/256 | 57/64 | — | — | — |
-| Shuffled | Pending | Pending | Pending | — | — | — |
+| Shuffled | 55.1 | Pending | Pending | — | — | — |
 | Step bonus | Pending | Pending | Pending | Pending | Pending | Pending |
 | Occam (8 terms) | Pending | — | — | — | Pending | Pending |
 | Correctness (8 terms) | Pending | — | — | — | Pending | Pending |
@@ -191,6 +191,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Correctness | 237/256 | 0/256 | 9/64 | 0/64 | 0/64 | 64/64 | 192 |
 | Token length | 237/256 | 177/256 | 20/64 | 16/64 | 11/64 | 64/64 | 192 |
 | Formal length | 238/256 | 186/256 | 7/64 | 5/64 | 2/64 | 64/64 | 192 |
+| Shuffled | 229/256 | 175/256 | 8/64 | 6/64 | 0/64 | 64/64 | 192 |
 
 Paired answers are a descriptive breakdown. Same text includes all paired outputs, even identical errors. Wins are questions only Occam got right. Losses are questions only the comparator got right. Wrong means the losing answer submitted an incorrect tagged integer. Missing means it lacked a valid submission. Missing answers may also contain arithmetic errors.
 
@@ -207,6 +208,7 @@ Training counts use sampled completions for correctness and bonus payments. Othe
 | Correctness | 54 | 9 | 1 | 64 | 0 | 0 | — |
 | Token length | 52 | 12 | 0 | 48 | 5 | 11 | 54/54 |
 | Formal length | 56 | 5 | 3 | 59 | 3 | 2 | 50/50 |
+| Shuffled | 52 | 8 | 4 | 58 | 6 | 0 | 47/47 |
 
 The first three counts classify groups by final correctness. The next three compare the assigned reward with correctness alone on those same outputs. No change means the bonus vanishes after subtracting the group mean. Rescaled means it increases the gap between right and wrong without separating correct answers. Separated means correct answers received different rewards. Max rating counts adequate judge calls that received the highest score, excluding repeated uses of each call. The two partitions each sum to the update count. This replay holds responses fixed and cannot predict the trajectory from retraining.
 
@@ -230,6 +232,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Correctness | 233 | 0 | 0 | 0 | 0 |
 | Token length | 227 | 3 | 2 | 6 | 6 |
 | Formal length | 235 | 0 | 0 | 0 | 0 |
+| Shuffled | 229 | 0 | 0 | 0 | 0 |
 
 ### When did training samples first differ?
 
@@ -238,6 +241,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Occam | Correctness | 211/256 | 2 | None | 1.518e-05 / 1.506e-05 |
 | Occam | Token length | 202/256 | 3 | None | 1.518e-05 / 1.555e-05 |
 | Occam | Formal length | 207/256 | 2 | None | 1.518e-05 / 1.555e-05 |
+| Occam | Shuffled | 229/256 | 24 | None | 1.518e-05 / 1.52e-05 |
 
 Post hoc diagnostic. Rows match initial adapter tensors, seed, questions and sample positions. Same text counts all identical completions. Group numbers start at one. Prior credit change gives the first group with different centered rewards among consecutive identical groups at the start. A constant reward offset cancels. Once any text differs we stop this credit comparison. The first gradient norms include the reference penalty. Matching the seed does not guarantee identical updates. An early difference cannot be explained by a later bonus.
 
@@ -250,6 +254,8 @@ Correctness completed 64 updates in 5.5 training minutes. Minimum sampled free G
 Token length completed 64 updates in 61.3 training minutes. Minimum sampled free GPU memory was 4084 MiB. 0 responses exhausted context. 16/70 judge calls were invalid, affecting 50/227 eligible candidate samples after reusing identical judgments within a question. Of 12 groups with both a success and a strict failure, 11 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 238/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 8/64 groups. Among eligible responses, the paid scores differed in 3/64 groups.
 
 Formal length completed 64 updates in 56.3 training minutes. Minimum sampled free GPU memory was 4106 MiB. 0 responses exhausted context. 14/64 judge calls were invalid, affecting 49/235 eligible candidate samples after reusing identical judgments within a question. Of 5 groups with both a success and a strict failure, 4 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 239/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 2/64 groups. Among eligible responses, the paid scores differed in 0/64 groups.
+
+Shuffled completed 64 updates in 55.1 training minutes. Minimum sampled free GPU memory was 4126 MiB. 0 responses exhausted context. 15/62 judge calls were invalid, affecting 54/229 eligible candidate samples after reusing identical judgments within a question. Of 8 groups with both a success and a strict failure, 7 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 230/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 0/64 groups. Among eligible responses, the paid scores differed in 0/64 groups. Shuffling changed 0/256 assigned scores across 0/64 groups.
 
 ## Claims, implications, and discussion
 
