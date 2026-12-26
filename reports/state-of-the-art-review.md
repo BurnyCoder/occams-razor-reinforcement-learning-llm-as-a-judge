@@ -2,6 +2,8 @@
 
 ## Bounded arithmetic follow-up · 2026-12-26
 
+The [evaluation literature](https://www.anthropic.com/research/statistical-approach-to-model-evals) distinguishes an average over the model's answers from a single deterministic decoding policy. [Transformers generation](https://huggingface.co/docs/transformers/main_classes/text_generation) already provides both behaviors. The sampled check reuses the training sampler and the deterministic answer checker. We do not select a best answer or credit the model for any success from multiple attempts.
+
 [GRPO-VPS, §§3–4](https://arxiv.org/pdf/2604.20659) studies verifiable feedback with segmentation and finer credit assignment. Our narrower question can be addressed with a terminal indicator that every required transition is present. We use a single scalar per completion throughout the comparison and cannot claim to replicate per-step advantage estimation.
 
 [TinyZero](https://github.com/Jiayi-Pan/TinyZero) demonstrates a compact verifiable-reward setup for Countdown. [Reasoning Gym](https://github.com/open-thought/reasoning-gym) lets us freeze a narrower difficulty band and check each operation without searching over equivalent expression trees. The new comparison targets small-model trainability on this task. It makes no leaderboard or general reasoning claim. [TRL](https://huggingface.co/docs/trl/grpo_trainer) supplies the optimizer loop, constant-denominator loss, reference-policy term and reward centering. The project keeps its failed judge qualification visible. Exact arithmetic offers a separate evaluation endpoint while independent semantic evaluation remains blocked.

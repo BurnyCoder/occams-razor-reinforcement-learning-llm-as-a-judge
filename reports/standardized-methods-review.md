@@ -2,6 +2,8 @@
 
 Libor “Burny” Burian · Hypercurious Lab · 2026-12-26
 
+For the [separate sampling diagnostic](amendment-007-sampled-accuracy.md), [Miller (2024), Eq. 7 and Appendix C](https://arxiv.org/pdf/2411.00640) motivates pairing item scores and accounting for dependence. All batches have the same size, so the mean of batch means equals the mean across questions. Compute uncertainty from the independent batch means and retain the same batch assignment and seeds across all four policies. This includes variation from the draw and from the questions. It does not isolate either source or estimate variation from retraining.
+
 [Agarwal et al., §4](https://proceedings.neurips.cc/paper_files/paper/2021/file/f514cec81cb148559cf475e7426eed5e-Paper.pdf) discuss uncertainty when few RL runs are available and resampling runs within tasks for multi-task aggregates. Here the generator is fixed, the same test questions reappear under each seed and the unchanged greedy comparator is shared. Retain the single-seed paired question intervals. For the [additional controls](amendment-006-step-control.md), report all seed-level contrasts and their observed ranges. Do not treat repeated questions or seeds as independent tasks or interpret the ranges as population uncertainty intervals.
 
 - **Unit of analysis.** Generate new expressions with the [Reasoning Gym library](https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py). Require unique expressions and disjoint seeds. Reconstruct the reference left to right with integer arithmetic. Repeated answers alone are permissible. Explicit running equations are a task-specific addition to the upstream question, so these scores cannot be read as stock benchmark scores.
