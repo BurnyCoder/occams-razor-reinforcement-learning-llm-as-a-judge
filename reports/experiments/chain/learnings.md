@@ -4,6 +4,8 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 
 [Group counts and examples](experiment.md) · [Interpretation](../../reviews/2026-12-26-chain-signal.md) · [Design and limitations](../../reviews/2026-12-26-chain-design.md)
 
+
+
 ### Pilot · training update 1
 
 Both answers to `24 + 29 - 66 + 98` returned `85`. This is the first pair of correct responses with different rewards in the same group.

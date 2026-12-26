@@ -62,3 +62,21 @@ def test_seed_rows_do_not_pool_repeated_questions():
     assert data["29"]["steps"]["test"] == pytest.approx(-.4)
     assert data["29"]["prompt_ordinary"]["test"] == pytest.approx(.2)
     assert "accuracy" not in data["29"] and "43" not in data
+
+
+def test_training_pair_does_not_attribute_divergence_to_later_reward_changes():
+    from occam_rl.chain.analysis import trajectory
+
+    left = [dict(step=i//2, sample=i%2, task_id=str(i//2), trace=str(i), reward=r)
+            for i, r in enumerate([1.2, 1.2, 0., 1.2, 1., 1.2])]
+    right = [row | dict(reward=min(1., row["reward"])) for row in left]
+    same = trajectory(left, right, 2)
+    assert same["same"] == 6 and same["first_output"] is None
+    assert same["first_advantage"] == 2
+    right[2] = right[2] | dict(trace="different")
+    result = trajectory(left, right, 2)
+    assert result["first_output"] == 2 and result["same"] == 5
+    assert result["first_advantage"] is None
+    for bad in (right[:-1], list(reversed(right)), [right[0] | dict(task_id="other"), *right[1:]]):
+        with pytest.raises(ValueError):
+            trajectory(left, bad, 2)

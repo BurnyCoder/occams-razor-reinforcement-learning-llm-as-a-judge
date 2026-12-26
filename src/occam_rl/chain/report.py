@@ -8,7 +8,7 @@ from ..io import ROOT, digest, file_hash, read_json, read_jsonl, write_json
 from ..schema import PROMPT_ARMS
 from ..rewards import formal_length
 from ..statistics import holm, wilson
-from .analysis import compare, optimization, disagreements, reward_diagnostics, first_bonus_pair
+from .analysis import compare, optimization, disagreements, reward_diagnostics, first_bonus_pair, trajectory
 from .data import MANIFEST, manifest_path, messages, normalizers, tasks_for, score
 from .design import EXTRA, SEEDS, STREAMS, assignment, label_for, stream_for, training_split
 from .longer import LONG, ORDER, equation_effects
@@ -42,6 +42,29 @@ def matched_training(runs):
         if (not base or not initial or run["status"]["initialization"] != initial["status"]["initialization"]
                 or [g["task_id"] for g in run["groups"]] != [g["task_id"] for g in base["groups"]]):
             raise ValueError(f"Unmatched training initialization or question order in {label}")
+
+
+def training_pairs(training, size):
+    """Compare within a fixed training pool and seed, including both unjudged controls."""
+    pairs, saved = [], {}
+
+    def samples(arm):
+        if arm not in saved:
+            saved[arm] = [r for r in read_jsonl(RESULTS / arm / "events.jsonl") if r["event"] == "rollout"]
+        return saved[arm]
+
+    for label in training:
+        method, seed = assignment(label)
+        if method == "occam":
+            continue
+        for reference in (("occam", "accuracy") if method == "steps" else ("occam",)):
+            main = "long_" + reference if label in LONG else label_for(reference, seed)
+            if main not in training:
+                continue
+            effect = trajectory(samples(main), samples(label), size)
+            grad = [training[k]["metrics"][0]["grad_norm"] for k in (main, label)]
+            pairs.append(dict(left=main, right=label, initial_gradient=grad, **effect))
+    return pairs
 
 
 def seed_table_data(panels):
@@ -234,6 +257,7 @@ def snapshot(cfg):
     if (RESULTS / "device.csv").exists():
         device_samples(RESULTS / "device.csv", data["resources"])
     matched_training(data["training"])
+    data["training_pairs"] = training_pairs(data["training"], cfg["group_size"])
     if (RESULTS / "prompt_ordinary" / "test.json").exists() or any(
             method in data["training"] for method in ("token", "formal")):
         rows = panel(cfg, "prompt_ordinary", "calibration")

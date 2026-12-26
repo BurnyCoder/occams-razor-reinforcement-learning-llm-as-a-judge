@@ -5,6 +5,35 @@ from itertools import combinations
 import numpy as np
 
 
+def trajectory(left, right, size):
+    """Compare relative rewards only up to the first nonidentical group.
+
+    With no reward scaling, GRPO advantages agree iff the two reward vectors
+    differ by a constant. https://huggingface.co/docs/trl/grpo_trainer
+    """
+    if size < 2 or not left or len(left) != len(right) or len(left) % size:
+        raise ValueError("Incomplete paired training records")
+    first_output = first_advantage = None
+    same = 0
+    for start in range(0, len(left), size):
+        index = start // size
+        changes, differences = 0, []
+        for i in range(size):
+            a, b = left[start+i], right[start+i]
+            if any((row["task_id"], row["step"], row["sample"]) != (left[start]["task_id"], index, i)
+                   for row in (a, b)):
+                raise ValueError("Mismatched training samples")
+            changes += a["trace"] != b["trace"]
+            differences.append(a["reward"]-b["reward"])
+        same += size - changes
+        if changes and first_output is None:
+            first_output = index+1
+        if (first_output is None and first_advantage is None
+                and max(differences) - min(differences) > 1e-12):
+            first_advantage = index+1
+    return dict(n=len(left), same=same, first_output=first_output, first_advantage=first_advantage)
+
+
 def first_bonus_pair(samples, size):
     """Choose the first two correct samples earning different rewards in a single group."""
     for i in range(0, len(samples), size):
