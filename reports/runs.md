@@ -53,7 +53,7 @@ This adds three training and nine evaluation phases. Longer answers take more ti
 
 ### Chain Sum
 
-On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 2 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
@@ -113,7 +113,7 @@ Occam 43 completed 64 updates in 46.2 training minutes. Minimum sampled free GPU
 
 Correctness 43 completed 64 updates in 4.9 training minutes. Minimum sampled free GPU memory was 5613 MiB. No samples were judged. Of 8 groups with both a success and a strict failure, 6 included a wrong tagged integer alongside a correct one. 252/256 responses had a valid submission and 248/256 ended with the right last integer under the loose diagnostic.
 
-14/16 initial runs complete, 2 remaining in that matrix. Completed training phases total 12. Policies evaluated on both panels total 13. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+15/16 initial runs complete, 1 remaining in that matrix. Completed training phases total 12. Policies evaluated on both panels total 14. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -147,6 +147,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Occam 43 train | 47.5 | 2882.9 | 9548 | 3719 |
 | Occam 43 evaluate | 2.6 | 143.6 | 3343 | 5534 |
 | Correctness 43 train | 5.8 | 323.1 | 3705 | 5613 |
+| Correctness 43 evaluate | 2.2 | 123.1 | 3338 | 5535 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 

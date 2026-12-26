@@ -1,6 +1,6 @@
 # What the experiment shows
 
-On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 2 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 [Group counts and examples](experiment.md) · [Interpretation](../../reviews/2026-12-26-chain-signal.md) · [Design and limitations](../../reviews/2026-12-26-chain-design.md)
 
@@ -72,6 +72,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Correctness 29 | 0/2 | 0/4 | — | — |
 | Step bonus 29 | 0/14 | 1/3 | — | — |
 | Occam 43 | 0/7 | 0/5 | — | — |
+| Correctness 43 | 0/1 | 0/2 | — | — |
 
 ### Which operations did the model write?
 
@@ -92,6 +93,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Correctness 29 | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
 | Step bonus 29 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Occam 43 | 7 | 0 | 0 | 0 | 3 | 4 | 0 |
+| Correctness 43 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 | Six terms | Failed | Missing | Extra | Arithmetic | Omitted | Flipped | Other |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -108,6 +110,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Correctness 29 | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | Step bonus 29 | 3 | 0 | 1 | 2 | 0 | 0 | 0 |
 | Occam 43 | 5 | 0 | 0 | 0 | 3 | 2 | 0 |
+| Correctness 43 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
 
 ### Pilot · training update 1
 
