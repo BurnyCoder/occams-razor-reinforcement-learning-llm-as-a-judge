@@ -80,3 +80,38 @@ def test_training_pair_does_not_attribute_divergence_to_later_reward_changes():
     for bad in (right[:-1], list(reversed(right)), [right[0] | dict(task_id="other"), *right[1:]]):
         with pytest.raises(ValueError):
             trajectory(left, bad, 2)
+
+
+def test_replaying_step_credit_distinguishes_invalid_output_from_valid_rating():
+    from occam_rl.chain.analysis import step_counterfactual
+
+    failed = dict(correct=0, proof=0, judged=False, judgment=None, reward=0.)
+    invalid = dict(correct=1, proof=1, judged=True, judgment=None, reward=1.)
+    highest = dict(correct=1, proof=1, judged=True, judgment={"adequate":True}, reward=1.2)
+    lower = highest | dict(reward=1.1)
+    denied = invalid | dict(judgment={"adequate":False})
+    # In the last group the same amount is withheld for two different reasons.
+    pairs = [invalid, invalid, failed, highest, failed, invalid, highest, lower,
+             highest, denied, invalid, lower, invalid, denied]
+    result = step_counterfactual(pairs, 2, .2)
+    assert result == dict(groups=7, changed=4, invalid_only=1, valid_only=2, mixed=1,
+                          invalid=5, denied=2, discounted=2)
+    with pytest.raises(ValueError):
+        step_counterfactual(pairs[:-1], 2, .2)
+    with pytest.raises(ValueError):
+        step_counterfactual([highest, invalid | dict(reward=1.2)], 2, .2)
+
+
+def test_length_check_detects_omitted_dollars_without_regrading():
+    from occam_rl.chain.analysis import length_check
+    from occam_rl.chain.data import make_task
+    from occam_rl.rewards import formal_length
+
+    task = make_task("train", 0, "33 - 91 - 24 + 59", "-23")
+    marked = "\n".join(f"${eq}$" for eq in task.reference.splitlines())
+    def row(trace, value):
+        return dict(proof=True, trace=trace, task_id=task.id, reward=value,
+                    formal_length=formal_length(trace), tokens=len(trace))
+    samples = [row(marked, 1.1), row(task.reference, 1.2), row(marked+" ", 1.1),row(marked, 1.)]
+    result = length_check(samples, {task.id:task}, 4)
+    assert result == dict(verified=4, shorter=1, paid_shorter=1, varied_tokens=1, varied_symbols=1)
