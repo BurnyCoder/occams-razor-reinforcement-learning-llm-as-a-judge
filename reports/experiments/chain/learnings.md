@@ -66,6 +66,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Step bonus | 0/6 | 0/6 | — | — |
 | Occam 29 | 55/55 | 2/2 | — | — |
 | Correctness 29 | 0/2 | 0/4 | — | — |
+| Step bonus 29 | 0/14 | 1/3 | — | — |
 
 ### Pilot · training update 1
 

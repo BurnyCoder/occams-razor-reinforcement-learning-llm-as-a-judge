@@ -282,7 +282,7 @@ The step bonus pays the full extra reward for a correct answer with all verified
 | 29 | Occam | 201/256 | 201/256 | 62/64 | 62/64 | — | — |
 | 29 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | -21.5 | +6.2 |
 | 29 | Correctness | 254/256 | 254/256 | 60/64 | 59/64 | -20.7 | +3.1 |
-| 29 | Step bonus | Pending | Pending | Pending | Pending | — | — |
+| 29 | Step bonus | 242/256 | 242/256 | 61/64 | 61/64 | -16.0 | +1.6 |
 | 43 | Occam | Pending | Pending | Pending | Pending | — | — |
 | 43 | Unchanged | 256/256 | 256/256 | 58/64 | 57/64 | — | — |
 | 43 | Correctness | Pending | Pending | Pending | Pending | — | — |
@@ -292,7 +292,7 @@ Against unchanged, Occam was strictly higher on four terms in 0/2 available seed
 
 Against correctness, Occam was strictly higher on four terms in 1/2 available seed comparisons. Observed differences ranged from -20.7 to +7.0 pp.
 
-Against step bonus, Occam was strictly higher on four terms in 1/1 available seed comparisons. Observed differences ranged from +0.8 to +0.8 pp.
+Against step bonus, Occam was strictly higher on four terms in 1/2 available seed comparisons. Observed differences ranged from -16.0 to +0.8 pp.
 
 These are descriptive ranges. Changing the training seed can change both the initial adapter and which training expressions are selected. No questions are pooled across seeds.
 
@@ -313,6 +313,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Step bonus | 0/6 | 0/6 | — | — |
 | Occam 29 | 55/55 | 2/2 | — | — |
 | Correctness 29 | 0/2 | 0/4 | — | — |
+| Step bonus 29 | 0/14 | 1/3 | — | — |
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 

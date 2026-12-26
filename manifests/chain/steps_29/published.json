@@ -4,12 +4,12 @@
   "seed": 29,
   "config_hash": "400c46e14e852473c3bb08bc529f425a800d27e6198a8a96fb09ae678976f57d",
   "collection": "BurnyCoder/occam-rl-adequate-and-parsimonious-reasoning-6afbab26f5969584c8f781e5",
-  "git_commit": "7d3411a87c93763a9a9e3a1a48fab3e8963e3589",
+  "git_commit": "31399333af4e049c1674d77d5bb7b7bfe83ea572",
   "repo": "BurnyCoder/occam-rl-chain-steps-seed29",
-  "hf_commit": "c67368413377f6c47cc94e4590cfe92a9326d3ea",
+  "hf_commit": "4f5fb94adb8f94a5d416c86fef0be0197905097b",
   "complete": true,
   "pilot": false,
   "adapter_hash": "c83a6f52b33ea97b97b0775015711d9b6b31248633ed764b2554aefaddbbcafb",
   "adapter_config_hash": "fd1335c2561a4cb813fa90f19ff8c33cd722b8f9e61e174c695fca6e69c1805b",
-  "log_commit": "ddc2925f9c920e468bd5961740149ad87c2ad482"
+  "log_commit": "8ae1ea101cc4c38d35ba736c126d7d940f39677d"
 }
