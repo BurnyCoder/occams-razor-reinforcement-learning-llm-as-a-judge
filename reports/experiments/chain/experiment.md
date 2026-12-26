@@ -4,9 +4,9 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
-With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged. The paired 95% batch interval against unchanged Qwen was +3.50 to +6.36 percentage points. On 129 of 162 Occam wins, the unchanged model had no valid submission. The direction reverses under the last-integer check. The final integer matched on 1980/2048 for Occam and 2001/2048 for unchanged Qwen. This loose check can pick up incidental numbers. Omitting the answer tags changes the strict score even when the arithmetic is the same.
+With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged, +6.30 versus correctness only. The paired 95% batch interval against unchanged Qwen was +3.50 to +6.36 percentage points. On 129 of 162 Occam wins, the unchanged model had no valid submission. The direction reverses under the last-integer check. The final integer matched on 1980/2048 for Occam and 2001/2048 for unchanged Qwen. This loose check can pick up incidental numbers. Omitting the answer tags changes the strict score even when the arithmetic is the same.
 
-30/44 model phases complete (68%), 14 remaining. Training and each evaluation count separately. Durations vary.
+31/44 model phases complete (70%), 13 remaining. Training and each evaluation count separately. Durations vary.
 
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|
@@ -14,7 +14,7 @@ With one sampled response per fresh four-term question, Occam's differences in p
 | Unchanged | — | 256/256 | 58/64 | 1878/2048 | Pending | Pending |
 | Concise | — | 256/256 | 63/64 | — | Pending | Pending |
 | Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
-| Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
+| Correctness | 5.5 | 234/256 | 61/64 | 1850/2048 | Pending | Pending |
 | Token length | 61.3 | 255/256 | 62/64 | — | — | — |
 | Formal length | 56.3 | 236/256 | 57/64 | — | — | — |
 | Shuffled | 55.1 | 250/256 | 59/64 | — | — | — |
@@ -228,22 +228,24 @@ These are descriptive ranges. Changing the training seed can change both the ini
 
 ### One sampled answer on fresh four-term questions
 
-Each policy gets one draw using the training sampler on each new question. The paired intervals use the variation across batches of questions with shared random seeds. SE is the standard error in percentage points. The greedy and sampled panels use different questions. This descriptive check cannot isolate the effect of decoding. Context exhaustion counts are Occam 0/2048, Unchanged 7/2048.
+Each policy gets one draw using the training sampler on each new question. The paired intervals use the variation across batches of questions with shared random seeds. SE is the standard error in percentage points. The greedy and sampled panels use different questions. This descriptive check cannot isolate the effect of decoding. Context exhaustion counts are Occam 0/2048, Unchanged 7/2048, Correctness 1/2048.
 
 | Policy | Strict | Accuracy | 95% batch | With steps | Submitted | Last integer | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 1979/2048 | 96.6% | 95.8% to 97.5% | 1976/2048 | 2045/2048 | 1980/2048 | 50.3 |
 | Unchanged | 1878/2048 | 91.7% | 90.5% to 92.9% | 1838/2048 | 1915/2048 | 2001/2048 | 63.7 |
-| Correctness | Pending | — | — | — | — | — | — |
+| Correctness | 1850/2048 | 90.3% | 89.1% to 91.6% | 1603/2048 | 2047/2048 | 1850/2048 | 52.5 |
 | Step bonus | Pending | — | — | — | — | — | — |
 
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | SE (pp) | Batches |
 |---|---:|---:|---:|---:|---:|---:|
 | Unchanged | 162 | 61 | +4.9 | +3.5 to +6.4 | 0.73 | 256 |
+| Correctness | 191 | 62 | +6.3 | +4.8 to +7.8 | 0.76 | 256 |
 
 | Occam seed | Comparator | Same text | Wins | Wrong | Missing | Loose | Losses | Wrong | Missing | Loose |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 17 | Unchanged | 1391/2048 | 162 | 33 | 129 | 122 | 61 | 60 | 1 | 0 |
+| 17 | Correctness | 1541/2048 | 191 | 190 | 1 | 0 | 62 | 59 | 3 | 1 |
 
 ### Wrong answers after an extra operation
 
@@ -255,7 +257,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Unchanged | No errors | 0/6 | 0/170 | — |
 | Concise | No errors | 0/1 | — | — |
 | Full rubric | No errors | 0/4 | — | — |
-| Correctness | 0/22 | 0/3 | — | — |
+| Correctness | 0/22 | 0/3 | 0/198 | — |
 | Token length | 0/1 | 0/2 | — | — |
 | Formal length | 0/20 | 0/7 | — | — |
 | Shuffled | 0/6 | 0/5 | — | — |
@@ -311,6 +313,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 69 | 3 | 0 | 61 | 0 | 0 | 5 |
 | Unchanged | 170 | 133 | 0 | 19 | 0 | 0 | 18 |
+| Correctness | 198 | 1 | 0 | 110 | 13 | 7 | 67 |
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
@@ -340,9 +343,9 @@ Step bonus 43 completed 64 updates in 4.8 training minutes. Minimum sampled free
 
 ### Run progress and resources
 
-16/16 initial runs complete, 0 remaining in that matrix. Completed training phases total 13. Policies evaluated on both panels total 15. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 2/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+16/16 initial runs complete, 0 remaining in that matrix. Completed training phases total 13. Policies evaluated on both panels total 15. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 3/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
-Successful phases used 7.91 wall hours and 7.41 CPU hours (0.94 cores on average). Peak process RAM was 11.76 GiB. Across 30/30 phases with device samples, mean reported GPU utilization was 8.9% and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
+Successful phases used 8.29 wall hours and 7.64 CPU hours (0.92 cores on average). Peak process RAM was 11.76 GiB. Across 30/31 phases with device samples, mean reported GPU utilization was 8.9% and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -382,6 +385,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Occam sample | 10.5 | 419.1 | 3338 | 5494 |
 | Unchanged sample #1 (interrupted) | 11.9 UTC | — | — | 3956 |
 | Unchanged sample #2 | 44.0 | 1001.5 | 3349 | 3985 |
+| Correctness sample | 22.5 | 819.0 | 3339 | 3965 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 

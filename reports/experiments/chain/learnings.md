@@ -6,7 +6,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
-With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged. The paired 95% batch interval against unchanged Qwen was +3.50 to +6.36 percentage points. On 129 of 162 Occam wins, the unchanged model had no valid submission. The direction reverses under the last-integer check. The final integer matched on 1980/2048 for Occam and 2001/2048 for unchanged Qwen. This loose check can pick up incidental numbers. Omitting the answer tags changes the strict score even when the arithmetic is the same.
+With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged, +6.30 versus correctness only. The paired 95% batch interval against unchanged Qwen was +3.50 to +6.36 percentage points. On 129 of 162 Occam wins, the unchanged model had no valid submission. The direction reverses under the last-integer check. The final integer matched on 1980/2048 for Occam and 2001/2048 for unchanged Qwen. This loose check can pick up incidental numbers. Omitting the answer tags changes the strict score even when the arithmetic is the same.
 
 ### What did the judge change beyond a programmatic step bonus?
 
@@ -68,7 +68,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Unchanged | No errors | 0/6 | 0/170 | — |
 | Concise | No errors | 0/1 | — | — |
 | Full rubric | No errors | 0/4 | — | — |
-| Correctness | 0/22 | 0/3 | — | — |
+| Correctness | 0/22 | 0/3 | 0/198 | — |
 | Token length | 0/1 | 0/2 | — | — |
 | Formal length | 0/20 | 0/7 | — | — |
 | Shuffled | 0/6 | 0/5 | — | — |
@@ -124,6 +124,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 69 | 3 | 0 | 61 | 0 | 0 | 5 |
 | Unchanged | 170 | 133 | 0 | 19 | 0 | 0 | 18 |
+| Correctness | 198 | 1 | 0 | 110 | 13 | 7 | 67 |
 
 ### Pilot · training update 1
 

@@ -63,17 +63,17 @@ See [readiness evidence](readiness.md) for data counts and individual audit repo
 
 ### Chain Sum
 
-**Chain Sum progress** · 30/44 model phases complete (68%), 14 remaining. Training and each evaluation count separately. Durations vary.
+**Chain Sum progress** · 31/44 model phases complete (70%), 13 remaining. Training and each evaluation count separately. Durations vary.
 
-Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 2/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
+Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 3/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
 
-Last completed at 2026-12-26 12:01 UTC — Unchanged, one sampled answer per question. Next outstanding phase — Correctness, one sampled answer per question.
+Last completed at 2026-12-26 12:29 UTC — Correctness, one sampled answer per question. Next outstanding phase — Step bonus, one sampled answer per question.
 
 On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
-With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged. The paired 95% batch interval against unchanged Qwen was +3.50 to +6.36 percentage points. On 129 of 162 Occam wins, the unchanged model had no valid submission. The direction reverses under the last-integer check. The final integer matched on 1980/2048 for Occam and 2001/2048 for unchanged Qwen. This loose check can pick up incidental numbers. Omitting the answer tags changes the strict score even when the arithmetic is the same.
+With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged, +6.30 versus correctness only. The paired 95% batch interval against unchanged Qwen was +3.50 to +6.36 percentage points. On 129 of 162 Occam wins, the unchanged model had no valid submission. The direction reverses under the last-integer check. The final integer matched on 1980/2048 for Occam and 2001/2048 for unchanged Qwen. This loose check can pick up incidental numbers. Omitting the answer tags changes the strict score even when the arithmetic is the same.
 
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|
@@ -81,7 +81,7 @@ With one sampled response per fresh four-term question, Occam's differences in p
 | Unchanged | — | 256/256 | 58/64 | 1878/2048 | Pending | Pending |
 | Concise | — | 256/256 | 63/64 | — | Pending | Pending |
 | Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
-| Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
+| Correctness | 5.5 | 234/256 | 61/64 | 1850/2048 | Pending | Pending |
 | Token length | 61.3 | 255/256 | 62/64 | — | — | — |
 | Formal length | 56.3 | 236/256 | 57/64 | — | — | — |
 | Shuffled | 55.1 | 250/256 | 59/64 | — | — | — |
@@ -134,9 +134,9 @@ Correctness 43 completed 64 updates in 4.9 training minutes. Minimum sampled fre
 
 Step bonus 43 completed 64 updates in 4.8 training minutes. Minimum sampled free GPU memory was 5615 MiB. No samples were judged. Of 8 groups with both a success and a strict failure, 6 included a wrong tagged integer alongside a correct one. 252/256 responses had a valid submission and 248/256 ended with the right last integer under the loose diagnostic.
 
-16/16 initial runs complete, 0 remaining in that matrix. Completed training phases total 13. Policies evaluated on both panels total 15. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 2/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+16/16 initial runs complete, 0 remaining in that matrix. Completed training phases total 13. Policies evaluated on both panels total 15. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 3/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
-Successful phases used 7.91 wall hours and 7.41 CPU hours (0.94 cores on average). Peak process RAM was 11.76 GiB. Across 30/30 phases with device samples, mean reported GPU utilization was 8.9% and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
+Successful phases used 8.29 wall hours and 7.64 CPU hours (0.92 cores on average). Peak process RAM was 11.76 GiB. Across 30/31 phases with device samples, mean reported GPU utilization was 8.9% and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -176,6 +176,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Occam sample | 10.5 | 419.1 | 3338 | 5494 |
 | Unchanged sample #1 (interrupted) | 11.9 UTC | — | — | 3956 |
 | Unchanged sample #2 | 44.0 | 1001.5 | 3349 | 3985 |
+| Correctness sample | 22.5 | 819.0 | 3339 | 3965 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
