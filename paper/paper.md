@@ -210,6 +210,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Occam 29 | 244/256 | 216/256 | 8/64 | 6/64 | 2/64 | 64/64 | 192 |
 | Correctness 29 | 238/256 | 0/256 | 7/64 | 0/64 | 0/64 | 64/64 | 192 |
 | Step bonus 29 | 246/256 | 244/256 | 9/64 | 9/64 | 2/64 | 64/64 | 192 |
+| Occam 43 | 240/256 | 190/256 | 12/64 | 10/64 | 0/64 | 64/64 | 192 |
 
 Paired answers are a descriptive breakdown. Same text includes all paired outputs, even identical errors. Wins are questions only Occam got right. Losses are questions only the comparator got right. Wrong means the losing answer submitted an incorrect tagged integer. Missing means it lacked a valid submission. Missing answers may also contain arithmetic errors. Loose counts losing answers with the correct last integer. It overlaps the other error columns and never changes the verdict. The additional seed and step comparisons have no significance tests.
 
@@ -231,6 +232,7 @@ Training counts use sampled completions for correctness and bonus payments. Othe
 | Occam 29 | 57 | 6 | 1 | 58 | 4 | 2 | 60/60 |
 | Correctness 29 | 55 | 7 | 2 | 64 | 0 | 0 | — |
 | Step bonus 29 | 57 | 7 | 0 | 55 | 7 | 2 | — |
+| Occam 43 | 52 | 12 | 0 | 54 | 10 | 0 | 54/54 |
 
 The first three counts classify groups by final correctness. The next three compare the assigned reward with correctness alone on those same outputs. No change means the bonus vanishes after subtracting the group mean. Rescaled means it increases the gap between right and wrong without separating correct answers. Separated means correct answers received different rewards. Max rating counts adequate judge calls that received the highest score, excluding repeated uses of each call. The two partitions each sum to the update count. This replay holds responses fixed and cannot predict the trajectory from retraining.
 
@@ -243,6 +245,7 @@ Post hoc replay on the same sampled answers. Compare Occam with paying the full 
 | Pilot | 4 | 0 | 0 | 0/8 | 0 | 0 | 0 |
 | Occam | 52 | 0 | 0 | 4/64 | 4 | 0 | 0 |
 | Occam 29 | 27 | 0 | 0 | 3/64 | 3 | 0 | 0 |
+| Occam 43 | 50 | 0 | 0 | 2/64 | 2 | 0 | 0 |
 
 ### Can a length reward distinguish correct calculations?
 
@@ -260,6 +263,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Occam 29 | 243 | 1 | 1 | 2 | 2 |
 | Correctness 29 | 236 | 1 | 0 | 2 | 2 |
 | Step bonus 29 | 244 | 2 | 2 | 3 | 3 |
+| Occam 43 | 240 | 1 | 1 | 3 | 1 |
 
 ### When did training samples first differ?
 
@@ -342,6 +346,8 @@ Occam 29 completed 64 updates in 47.1 training minutes. Minimum sampled free GPU
 Correctness 29 completed 64 updates in 5.9 training minutes. Minimum sampled free GPU memory was 5730 MiB. No samples were judged. Of 7 groups with both a success and a strict failure, 6 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 239/256 ended with the right last integer under the loose diagnostic.
 
 Step bonus 29 completed 64 updates in 5.7 training minutes. Minimum sampled free GPU memory was 5730 MiB. No samples were judged. Of 7 groups with both a success and a strict failure, 6 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 247/256 ended with the right last integer under the loose diagnostic.
+
+Occam 43 completed 64 updates in 46.2 training minutes. Minimum sampled free GPU memory was 3719 MiB. 0 responses exhausted context. 13/67 judge calls were invalid, affecting 50/240 eligible candidate samples after reusing identical judgments within a question. Of 12 groups with both a success and a strict failure, 8 included a wrong tagged integer alongside a correct one. 252/256 responses had a valid submission and 243/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 0/64 groups. Among eligible responses, the paid scores differed in 0/64 groups.
 
 ## Claims, implications, and discussion
 

@@ -1,0 +1,151 @@
+{
+  "git_commit": "7468180db869f5cec77903a2c34795d1e2d50d70",
+  "fingerprint": "8b2f55cd5db6293a9fd04b92eb0a03eeb1d272749b7375870092242112a41bdf",
+  "config": {
+    "policy": "Qwen/Qwen3.5-0.8B",
+    "judge": "Qwen/Qwen3.5-4B",
+    "qwen_audit": "configs/judge-audit-v3.json",
+    "allow_unqualified_training_judge": true,
+    "gemma_primary": "google/gemma-4-E4B-it-qat-q4_0-gguf",
+    "gemma_fallback": "google/gemma-4-E2B-it-qat-q4_0-gguf",
+    "headroom_mib": 750,
+    "max_prompt_tokens": 1536,
+    "max_completion_tokens": 3584,
+    "judge_context": 8192,
+    "judge_max_new_tokens": 384,
+    "group_size": 4,
+    "learning_rate": 5e-05,
+    "beta": 0.02,
+    "epsilon": 0.2,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "bonus": 0.2,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "updates": 64,
+    "pilot_updates": 8,
+    "checkpoint_updates": 10,
+    "train_per_domain": 512,
+    "dev_per_domain": 30,
+    "calibration_per_domain": 50,
+    "test_procedural_per_domain": 150,
+    "test_public_per_domain": 150,
+    "ood_per_domain": 60,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 1997,
+    "docker_image": "occam-verifier:1",
+    "github_repo": "BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge",
+    "hf_artifacts_repo": "BurnyCoder/occam-rl-artifacts",
+    "study": "chain",
+    "policy_thinking": false,
+    "sequence_window": 3584,
+    "eval_batch": 8,
+    "budget_seconds": 7200,
+    "choices": [
+      64,
+      128
+    ],
+    "splits": {
+      "pilot": [
+        61000000,
+        8,
+        4
+      ],
+      "train": [
+        62000000,
+        256,
+        4
+      ],
+      "calibration": [
+        63000000,
+        32,
+        4
+      ],
+      "test": [
+        64000000,
+        256,
+        4
+      ],
+      "transfer": [
+        65000000,
+        64,
+        6
+      ]
+    }
+  },
+  "arm": "occam",
+  "pilot": false,
+  "seed": 43,
+  "budget": {
+    "updates": 64,
+    "seconds_per_update": 79.38459919087495,
+    "pilot": {
+      "name": "chain-pilot-seed17",
+      "arm": "occam",
+      "seed": 17,
+      "pilot": true,
+      "steps": 8,
+      "judge_qualified": false,
+      "waiver_permitted": true,
+      "exploratory_judge_override": true,
+      "target_steps": 8,
+      "complete": true,
+      "seconds": 635.0767935269996,
+      "changed_parameter_tensors": 192,
+      "git_commit": "ef1889a6f4313769206a5218e29f889da08c74cf",
+      "fingerprint": "a72e2f369d9af612bfd1037e8a6c285cc309ce7b706c0f7e9f2e4af8e6c746ca",
+      "study": "chain",
+      "minimum_free_mib": 3848,
+      "initialization": "f95fe10573d8a58bde84153c86c46bf06addf6e306359479c4c9d7e236fef4c4",
+      "adapter_hash": "1a5b9f9eee2b188cd465f5fd797b2a350de7ce6b2e8b8aec521aeba3c18dd838",
+      "optimization": true
+    },
+    "config_hash": "400c46e14e852473c3bb08bc529f425a800d27e6198a8a96fb09ae678976f57d"
+  },
+  "scales": {},
+  "judge": "b967dc10cd1d0fb1e2dce72328a77c72c7aa44766a6841976db4e1efdfe6d0c5",
+  "data": {
+    "sha256": "c643e0d2783038eaae87d6783e129d27769d202e503d2def5130ddb0477c5e6f",
+    "size": 256,
+    "terms": 4,
+    "seed": 62000000
+  },
+  "revisions": {
+    "revisions": {
+      "Qwen/Qwen3.5-0.8B": "2fc06364715b967f1860aea9cf38778875588b17",
+      "Qwen/Qwen3.5-2B": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "Qwen/Qwen3.5-4B": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "google/gemma-4-E4B-it-qat-q4_0-gguf": "4b4a2c1d584be7264f87aac328a1bc739ce81b6c",
+      "google/gemma-4-E2B-it-qat-q4_0-gguf": "675cff42a74c774d6cb76f76d8eacb49b48c9b93",
+      "openai/gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+      "google-research-datasets/mbpp": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "UGPhysics/ugphysics": "523e71bc4e33356bb19de4af38c128796e8a8770"
+    },
+    "gguf_files": {
+      "google/gemma-4-E4B-it-qat-q4_0-gguf": "gemma-4-E4B_q4_0-it.gguf",
+      "google/gemma-4-E2B-it-qat-q4_0-gguf": "gemma-4-E2B_q4_0-it.gguf"
+    },
+    "llama_cpp_commit": "ef3848f9d7d4cf7b6b2abfc3b4c960b55d6d9e91",
+    "llama_release": "b12445",
+    "llama_assets": [
+      {
+        "name": "cudart-llama-b12445-bin-ubuntu-cuda-13.5-x64.tar.gz",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12445/cudart-llama-b12445-bin-ubuntu-cuda-13.5-x64.tar.gz",
+        "digest": "sha256:6762ab1e52f43028f1609ce97f358a749c52557124987ab3e304845d97183576"
+      },
+      {
+        "name": "llama-b12445-bin-ubuntu-cuda-13.5-x64.tar.gz",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12445/llama-b12445-bin-ubuntu-cuda-13.5-x64.tar.gz",
+        "digest": "sha256:cd48ba9e49dafb6005d145e2c1f34523f9fdf14ea7e22457c9bb558dfe428bf6"
+      }
+    ],
+    "evalplus_data_version": "v0.2.0"
+  },
+  "prompts": "69b542d8cea7d68399d31f591e3fe18f38f89f0e44ff7404dd9b60e8e388a8b3"
+}
