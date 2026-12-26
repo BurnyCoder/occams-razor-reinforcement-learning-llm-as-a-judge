@@ -137,7 +137,8 @@ def run_progress(cfg, data):
     complete = int("pilot" in data["training"]) + len(evaluated)
     remaining = planned - complete
     lines = [f"{complete}/{planned} runs complete, {remaining} remaining. "
-             f"{len(data['training'])} training phases and {len(evaluated)} paired-panel evaluations have finished. "
+             f"Completed training phases total {len(data['training'])}. "
+             f"Policies evaluated on both panels total {len(evaluated)}. "
              "A retained run requires both panels. The pilot has no evaluation."]
     path = MANIFEST / "budget.json"
     if path.exists():
@@ -198,11 +199,12 @@ def render(cfg, data):
                  f"{r['submitted']}/{r['n']} responses had a valid submission and {r['last_integer']}/{r['n']} "
                  "ended with the right last integer under the loose diagnostic.")
         if r["judged"]:
-            note += (f" Eligibility for a bonus differed among correct responses in {r['eligibility']} groups. "
-                     f"Among eligible responses, the paid scores differed in {r['among_eligible']} groups.")
+            note += (f" Eligibility for a bonus differed among correct responses in "
+                     f"{r['eligibility']}/{s['steps']} groups. Among eligible responses, "
+                     f"the paid scores differed in {r['among_eligible']}/{s['steps']} groups.")
         if arm == "shuffled":
-            note += (f" Shuffling actually changed {r['changed_scores']} assigned scores across "
-                     f"{r['nontrivial_shuffle']} groups.")
+            note += (f" Shuffling changed {r['changed_scores']}/{r['n']} assigned scores across "
+                     f"{r['nontrivial_shuffle']}/{s['steps']} groups.")
         more.append(note)
         rows = data["examples"]["test"].get(arm)
         selected = rows[0] if rows else r["example"]
