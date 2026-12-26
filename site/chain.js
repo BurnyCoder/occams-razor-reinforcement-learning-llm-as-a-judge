@@ -20,9 +20,9 @@
     out.textContent='Occam versus '+study.names[key]+' · '+counts+'. Difference '+
       (d.difference>0?'+':'')+(100*d.difference).toFixed(1)+' percentage points ('+interval+'). '+test;
     const e=d.discordant;
-    if (e) out.textContent+=' In Occam wins the other model had wrong integer '+e.wins_wrong+
-      ', missing submission '+e.wins_missing+'. In losses Occam had wrong integer '+e.losses_wrong+
-      ', missing submission '+e.losses_missing+'.';
+    if (e) out.textContent+=' On Occam wins, the comparator submitted a wrong integer on '+e.wins_wrong+
+      ' and had no valid submission on '+e.wins_missing+'. On losses, Occam submitted a wrong integer on '+
+      e.losses_wrong+' and had no valid submission on '+e.losses_missing+'.';
   }
   function filterQuestions() {
     const rows=study.examples[get('split').value], other=rows[get('against').value];

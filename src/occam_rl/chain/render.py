@@ -8,6 +8,7 @@ from ..io import ROOT, now
 from ..readme_assets import replace_block
 from ..reporting import build_pdf
 from .design import SEEDS, label_for
+from .plots import paired_figure, examples_figure
 from .report import NAMES, PRIMARY, RESULTS
 
 
@@ -137,6 +138,9 @@ def figures(data):
         paths.append(folder / "chain-accuracy.png")
         fig.savefig(paths[-1], dpi=160)
         plt.close(fig)
+    if data["comparisons"]["test"]:
+        paths.append(paired_figure(plt, data, folder))
+        paths.append(examples_figure(plt, data, folder))
     return paths
 
 
@@ -300,6 +304,10 @@ def render(cfg, data):
     (report / "learnings.md").write_text("# What the experiment shows\n\n" + short +
         "\n\n[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n", encoding="utf-8")
     compact = short + "\n\n" + (score_table(data, "test") if data["panels"]["test"] else training_table(training))
+    if data["comparisons"]["test"]:
+        compact += ("\n\n**Four-term paired comparison.** A win means only Occam got the question right. "
+                    "Positive gaps favor Occam. The unchanged model is the primary comparison. "
+                    "Holm adjusts the secondary tests.\n\n" + contrasts(data, "test"))
     if sensitivity:
         compact += "\n\n" + sensitivity
     for path in reversed(paths):
