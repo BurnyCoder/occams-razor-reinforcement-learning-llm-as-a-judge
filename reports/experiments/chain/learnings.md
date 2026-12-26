@@ -4,7 +4,7 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 
 [Group counts and examples](experiment.md) · [Interpretation](../../reviews/2026-12-26-chain-signal.md) · [Design and limitations](../../reviews/2026-12-26-chain-design.md)
 
-On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
+On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged. With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged.
 
 ### What did the judge change beyond a programmatic step bonus?
 
@@ -63,7 +63,7 @@ Post hoc after inspecting Occam seed 29. Each count gives matches out of strict 
 | Policy | Four | Six | Four, sampled | Eight |
 |---|---:|---:|---:|---:|
 | Occam | 0/4 | 0/1 | 0/69 | — |
-| Unchanged | No errors | 0/6 | — | — |
+| Unchanged | No errors | 0/6 | 0/170 | — |
 | Concise | No errors | 0/1 | — | — |
 | Full rubric | No errors | 0/4 | — | — |
 | Correctness | 0/22 | 0/3 | — | — |
@@ -121,6 +121,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | One draw | Failed | Missing | Extra | Arithmetic | Omitted | Flipped | Other |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 69 | 3 | 0 | 61 | 0 | 0 | 5 |
+| Unchanged | 170 | 133 | 0 | 19 | 0 | 0 | 18 |
 
 ### Pilot · training update 1
 

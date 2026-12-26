@@ -1,0 +1,21 @@
+{
+  "arm": "prompt_ordinary",
+  "seed": 17,
+  "split": "sampled",
+  "config_hash": "400c46e14e852473c3bb08bc529f425a800d27e6198a8a96fb09ae678976f57d",
+  "data": "dc5e9841da1fac32f9d5882a3bdb9f4e9185577605b7353c7bbe5651fd0568dd",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "prompt_hash": "aedc25d2cdcfb3c89e408c746a270fa3099d06b4791a98750905da412e00f743",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "first_draw": {
+    "draw_seed": 67000000,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "git_commit": "2fd8397e9f5748fdafaa525aa724b715ba0b4430",
+  "n": 2048,
+  "seconds_elapsed": 2522.113149470999,
+  "minimum_free_mib": 3985,
+  "rows_hash": "be4973289c3fc8db65288783544e5ab7f0dc26f1109114f4b59ad786b38d02ac"
+}

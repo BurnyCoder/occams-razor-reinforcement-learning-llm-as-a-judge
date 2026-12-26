@@ -2,11 +2,11 @@
 
 <!-- PHASES:START -->
 
-**Chain Sum progress** · 29/44 model phases complete (66%), 15 remaining. Training and each evaluation count separately. Durations vary.
+**Chain Sum progress** · 30/44 model phases complete (68%), 14 remaining. Training and each evaluation count separately. Durations vary.
 
-Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 1/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
+Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 2/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
 
-Last completed at 2026-12-26 10:50 UTC — Occam, one sampled answer per question. Next outstanding phase — Unchanged, one sampled answer per question. At 2026-12-26 11:18 UTC, 752/2048 answers saved. Partial results are excluded from comparisons.
+Last completed at 2026-12-26 12:01 UTC — Unchanged, one sampled answer per question. Next outstanding phase — Correctness, one sampled answer per question.
 
 [Timings and hardware](reports/progress.md#generated-results) · [Run matrix](reports/runs.md) · [Latest results](#can-the-model-learn-to-show-its-arithmetic)
 
@@ -36,7 +36,7 @@ After the unchanged model reached the ceiling on the main test, we registered an
 
 On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
-On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
+On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged. With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged.
 
 ![Occam scores and differences from the unchanged, correctness-only and step-only baselines by seed and question panel](site/figures/chain-matched.png)
 
@@ -45,7 +45,7 @@ On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote 
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|
 | Occam | 60.2 | 252/256 | 63/64 | 1979/2048 | Pending | Pending |
-| Unchanged | — | 256/256 | 58/64 | Pending | Pending | Pending |
+| Unchanged | — | 256/256 | 58/64 | 1878/2048 | Pending | Pending |
 | Concise | — | 256/256 | 63/64 | — | Pending | Pending |
 | Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
 | Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
@@ -113,18 +113,22 @@ These are descriptive ranges. Changing the training seed can change both the ini
 
 ### One sampled answer on fresh four-term questions
 
-Each policy gets one draw using the training sampler on each new question. The paired intervals use the variation across batches of questions with shared random seeds. SE is the standard error in percentage points. The greedy and sampled panels use different questions. This descriptive check cannot isolate the effect of decoding. Context exhaustion counts are Occam 0/2048.
+Each policy gets one draw using the training sampler on each new question. The paired intervals use the variation across batches of questions with shared random seeds. SE is the standard error in percentage points. The greedy and sampled panels use different questions. This descriptive check cannot isolate the effect of decoding. Context exhaustion counts are Occam 0/2048, Unchanged 7/2048.
 
 | Policy | Strict | Accuracy | 95% batch | With steps | Submitted | Last integer | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam | 1979/2048 | 96.6% | 95.8% to 97.5% | 1976/2048 | 2045/2048 | 1980/2048 | 50.3 |
-| Unchanged | Pending | — | — | — | — | — | — |
+| Unchanged | 1878/2048 | 91.7% | 90.5% to 92.9% | 1838/2048 | 1915/2048 | 2001/2048 | 63.7 |
 | Correctness | Pending | — | — | — | — | — | — |
 | Step bonus | Pending | — | — | — | — | — | — |
 
-No complete pair yet.
+| Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | SE (pp) | Batches |
+|---|---:|---:|---:|---:|---:|---:|
+| Unchanged | 162 | 61 | +4.9 | +3.5 to +6.4 | 0.73 | 256 |
 
-
+| Occam seed | Comparator | Same text | Wins | Wrong | Missing | Loose | Losses | Wrong | Missing | Loose |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 17 | Unchanged | 1391/2048 | 162 | 33 | 129 | 122 | 61 | 60 | 1 | 0 |
 
 ![Chain Sum examples](site/figures/chain-examples.png)
 
