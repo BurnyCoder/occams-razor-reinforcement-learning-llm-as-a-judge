@@ -1,6 +1,8 @@
 """Use the same verified counts for the paper, README, run reports and cards."""
 
+import os
 import shutil
+from datetime import datetime
 
 from ..io import ROOT, now
 from ..readme_assets import replace_block
@@ -330,9 +332,18 @@ def render(cfg, data):
                + "\n\n## Claims, implications" + after)
     content = content.replace("Libor “Burny” Burian\n", "Libor “Burny” Burian · Hypercurious Lab · burian.lib@gmail.com\n", 1)
     lines = content.splitlines()
-    lines[4] = now()[:10] + ". Living research report with preserved preregistration and dated amendments."
+    # Keep rebuilds stable for a given evidence snapshot. ReportLab honors the
+    # reproducible build convention at https://reproducible-builds.org/specs/source-date-epoch/
+    stamp = max((r["finished"] for r in data["resources"]), default=now())
+    lines[4] = stamp[:10] + ". Living research report with preserved preregistration and dated amendments."
     content = "\n".join(lines) + "\n"
     paper.write_text(content, encoding="utf-8")
     original = [ROOT / "site/figures" / name for name in ("architecture.png", "occam-seed17-pilot.png", "judge-comparison.png")]
-    build_pdf(content, original + paths)
+    inherited = "SOURCE_DATE_EPOCH" in os.environ
+    os.environ.setdefault("SOURCE_DATE_EPOCH", str(int(datetime.fromisoformat(stamp).timestamp())))
+    try:
+        build_pdf(content, original + paths)
+    finally:
+        if not inherited:
+            os.environ.pop("SOURCE_DATE_EPOCH")
     shutil.copyfile(ROOT / "output/pdf/paper.pdf", ROOT / "reports/paper.pdf")
