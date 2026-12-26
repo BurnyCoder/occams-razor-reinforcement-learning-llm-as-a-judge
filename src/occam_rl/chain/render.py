@@ -334,6 +334,8 @@ def run_progress(cfg, data):
              f"Additional sampled evaluations complete {len(data['panels']['sampled'])}/{len(ARMS)}. "
              f"Eight-term training complete {len(set(LONG) & data['training'].keys())}/{len(LONG)}. "
              f"Eight-term evaluations complete {len(data['panels']['long_test'])}/{len(ORDER)}."]
+    if data["progress"]["compute"]:
+        lines.append(data["progress"]["compute"])
     path = MANIFEST / "budget.json"
     if path.exists():
         budget = read_json(path)
@@ -394,7 +396,8 @@ def render(cfg, data):
            "decoding. Training minutes include optimization and judging inside the training loop. "
            "Dashes mean the phase is outside the schedule. Trained rows use seed 17.")
     summary = overview(data) + "\n\n" + key
-    details = [short, extensions, summary, "### Four terms · held-out questions", score_table(data, "test"),
+    details = [short, extensions, data["progress"]["status"], summary,
+               "### Four terms · held-out questions", score_table(data, "test"),
                contrasts(data, "test"), error_breakdown(data, "test"),
                "### Six terms · length transfer", score_table(data, "transfer"),
                contrasts(data, "transfer"), error_breakdown(data, "transfer"),
@@ -490,7 +493,8 @@ def render(cfg, data):
         "[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n\n"
         + "\n\n".join(part for part in (extensions, audit, paths_table, extra, training_examples(training)) if part)
         + "\n", encoding="utf-8")
-    compact = "\n\n".join(part for part in (short, extensions) if part)
+    compact = "\n\n".join(part for part in (short, extensions, data["progress"]["status"] +
+        " [Time and hardware](reports/progress.md#generated-results)") if part)
     if "steps_43" in data["panels"]["test"]:
         compact += ("\n\n![Occam scores and differences from the unchanged, correctness-only and step-only "
                     "baselines by seed and question panel](site/figures/chain-matched.png)")
@@ -524,7 +528,7 @@ def render(cfg, data):
     for name in ("summary", "experiments", "progress", "runs"):
         replace_block(ROOT / f"reports/{name}.md", "<!-- CHAIN:START -->", "<!-- CHAIN:END -->",
                       "### Chain Sum\n\n" + "\n\n".join(part for part in
-                      (short, extensions, summary, training_table(training)) if part) + "\n\n"
+                      (data["progress"]["status"], short, extensions, summary, training_table(training)) if part) + "\n\n"
                       + "\n\n".join(more) + "\n\n" + progress +
                       "\n\n[Paired comparisons](experiments/chain/experiment.md)")
     paper = ROOT / "paper/paper.md"
@@ -547,7 +551,8 @@ def render(cfg, data):
         abstract, body = before.split(intro, 1)
         abstract = abstract.split("\n\nSeparate arithmetic experiment.")[0].rstrip()
         before = abstract + "\n\nSeparate arithmetic experiment. " + short + "\n" + intro + body
-    content = (before + "\n" + method + "\n\n" + section + "\n\n" + "\n\n".join(more)
+    content = (before + "\n" + method + "\n\n" + section + "\n\n" + data["progress"]["compute"] +
+               "\n\n" + "\n\n".join(more)
                + "\n\n## Claims, implications" + after)
     content = content.replace("Libor “Burny” Burian\n", "Libor “Burny” Burian · Hypercurious Lab · burian.lib@gmail.com\n", 1)
     lines = content.splitlines()

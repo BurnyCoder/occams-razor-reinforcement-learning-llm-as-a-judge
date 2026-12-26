@@ -2,7 +2,7 @@
 
 import pytest
 
-from occam_rl.chain.resources import compact_evaluation, device_samples, phase_resources
+from occam_rl.chain.resources import compact_evaluation, device_samples, phase_resources, phase_totals
 
 
 HEADER = "timestamp, utilization.gpu [%], memory.used [MiB], memory.free [MiB], power.draw [W], temperature.gpu\n"
@@ -69,3 +69,26 @@ def test_compact_log_keeps_repeated_token_ids_and_omits_tracebacks():
     aborted = dict(event="phase_failed", time="2026-12-26T01:00:06Z", traceback="local path")
     compact = compact_evaluation([single, repeated, aborted, repeated])
     assert compact == [repeated, dict(event="phase_failed", time=aborted["time"]), repeated]
+
+
+def test_published_progress_counts_unique_finished_phases_and_preserves_partial_coverage():
+    """Interrupted work and gaps in device coverage must not inflate completed compute."""
+    plan = {"train": {"a"}, "sample": {"a", "b"}}
+    train = dict(phase="train", arm="a", seconds=2700, cpu_seconds=1800, peak_process_mib=8192,
+                 device=dict(peak_used_mib=3072, n=4, utilization=20))
+    failed = dict(phase="sample", arm="a", failed=True, elapsed_utc=900,
+                  device=dict(peak_used_mib=4096, n=1, utilization=80))
+    evaluation = dict(phase="sample", arm="a", seconds=900, cpu_seconds=900, peak_process_mib=2048)
+    result = phase_totals([train, failed, evaluation], plan)
+    assert "2/3" in result["status"] and "1 remaining" in result["status"]
+    assert "1.00 wall hours" in result["compute"] and "0.75 CPU hours" in result["compute"]
+    assert "8.00 GiB" in result["compute"] and "3.00 GiB" in result["compute"]
+    assert "1/2" in result["compute"] and "20.0%" in result["compute"]
+    assert not phase_totals([], plan)["compute"]
+    assert "GPU" not in phase_totals([evaluation], plan)["compute"]
+    evaluation["device"] = dict(peak_used_mib=1024, n=1, utilization=70)
+    assert "30.0%" in phase_totals([train, evaluation], plan)["compute"]
+    with pytest.raises(ValueError):
+        phase_totals([train, train], plan)
+    with pytest.raises(ValueError):
+        phase_totals([dict(train, arm="b")], plan)

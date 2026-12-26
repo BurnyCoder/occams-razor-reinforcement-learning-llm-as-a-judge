@@ -123,6 +123,7 @@ test('seed selection changes the paired filters without changing the registered 
   const descriptive={wins:1,losses:1,difference:0,
     discordant:{wins_wrong:1,wins_missing:0,losses_wrong:1,losses_missing:0,wins_loose:0,losses_loose:0}};
   const data={primary:['occam','prompt_ordinary'], training:{},
+    progress:{status:'2/3 model phases complete',compute:'1.00 wall hours'},
     names:{occam:'Occam',prompt_ordinary:'Unchanged',steps:'Step bonus',occam_29:'Occam 29',accuracy_29:'Correctness 29'},
     panels:{test:{occam:score,prompt_ordinary:score,steps:score,
       occam_29:{...score,failures:{omitted:1}},accuracy_29:score},transfer:{}},
@@ -137,6 +138,8 @@ test('seed selection changes the paired filters without changing the registered 
   vm.runInContext(readFileSync('site/chain.js','utf8'),state.context);
   await new Promise(resolve=>setImmediate(resolve));
   assert.match(get('summary').text,/5 evaluated policies/);
+  assert.match(get('progress').text,/2\/3 model phases complete/);
+  assert.match(get('compute').text,/1.00 wall hours/);
   assert.match(get('contrast').text,/primary comparison/);
   assert.match(get('against').text,/Step bonus/);
   assert.match(get('outcome').text,/Omitted one term/);

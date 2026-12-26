@@ -4,6 +4,8 @@ On the main four-term test, the unchanged model solved every question. Occam sol
 
 On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
+29/44 model phases complete (66%), 15 remaining. Training and each evaluation count separately. Durations vary.
+
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|
 | Occam | 60.2 | 252/256 | 63/64 | 1979/2048 | Pending | Pending |
@@ -333,6 +335,8 @@ Step bonus 43 completed 64 updates in 4.8 training minutes. Minimum sampled free
 
 16/16 initial runs complete, 0 remaining in that matrix. Completed training phases total 13. Policies evaluated on both panels total 15. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 1/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
+Successful phases used 7.18 wall hours and 7.13 CPU hours (0.99 cores on average). Peak process RAM was 11.76 GiB. Across 29/29 phases with device samples, mean GPU busy time was 8.9% and peak observed VRAM was 4.02 GiB. Readings include other applications and may miss peaks.
+
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
 | Policy and phase | Wall minutes | CPU seconds | Peak process MiB | Min free GPU MiB |
@@ -385,6 +389,43 @@ Token length evaluate #3 regenerated 8 answers. Token sequences differed from th
 Correctness 29 evaluate #1 (interrupted) had a GPU sampling error. The minimum covers available readings only.
 
 Correctness 29 evaluate #2 regenerated 8 answers. Token sequences differed from the previous attempt for 0.
+
+| Policy and phase | Samples | Mean GPU busy | Peak used MiB | Mean W | Max °C | Max gap (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| Pilot train | 147 | 7.2% | 4044 | 12.8 | 62 | 6.1 |
+| Occam train | 762 | 8.8% | 3768 | 17.2 | 67 | 6.7 |
+| Occam evaluate | 30 | 16.7% | 2196 | 17.2 | 66 | 6.3 |
+| Unchanged evaluate | 27 | 17.9% | 2186 | 21.2 | 67 | 6.4 |
+| Concise evaluate | 26 | 23.0% | 2218 | 19.8 | 66 | 6.4 |
+| Full rubric evaluate | 27 | 21.2% | 2698 | 23.5 | 67 | 6.6 |
+| Correctness train | 81 | 14.3% | 2154 | 20.6 | 66 | 6.5 |
+| Correctness evaluate | 25 | 17.7% | 2240 | 20.3 | 66 | 6.5 |
+| Token length train | 774 | 9.0% | 3808 | 17.4 | 63 | 7.5 |
+| Token length evaluate #1 (interrupted) | 33 | 18.9% | 3828 | 16.6 | 65 | 51.6 |
+| Token length evaluate #2 (interrupted) | 30 | 5.0% | 3868 | 7.5 | 61 | 51.2 |
+| Token length evaluate #3 | 20 | 5.6% | 3868 | 8.8 | 59 | 57.1 |
+| Formal length train | 702 | 8.3% | 3786 | 16.2 | 64 | 9.3 |
+| Formal length evaluate | 30 | 15.3% | 2314 | 17.9 | 65 | 6.7 |
+| Shuffled train | 639 | 8.0% | 3766 | 15.9 | 63 | 15.7 |
+| Shuffled evaluate | 30 | 10.7% | 2240 | 16.2 | 62 | 7.1 |
+| Step bonus train | 84 | 12.9% | 3466 | 17.4 | 69 | 13.4 |
+| Step bonus evaluate | 28 | 4.5% | 2240 | 15.7 | 64 | 9.0 |
+| Occam 29 train | 442 | 8.4% | 3770 | 13.9 | 63 | 103.1 |
+| Occam 29 evaluate | 31 | 10.0% | 2314 | 15.2 | 61 | 8.1 |
+| Correctness 29 train | 72 | 6.6% | 2162 | 11.1 | 63 | 12.2 |
+| Correctness 29 evaluate #1 (interrupted) | 18 | 3.6% | 2240 | 5.7 | 54 | 6.9 |
+| Correctness 29 evaluate #2 | 27 | 3.3% | 2240 | 15.9 | 56 | 6.9 |
+| Step bonus 29 train | 69 | 7.3% | 2162 | 11.2 | 62 | 10.8 |
+| Step bonus 29 evaluate | 30 | 0.8% | 2314 | 13.5 | 55 | 8.3 |
+| Occam 43 train | 536 | 8.7% | 4117 | 16.4 | 62 | 25.1 |
+| Occam 43 evaluate | 32 | 14.8% | 2358 | 15.3 | 62 | 8.4 |
+| Correctness 43 train | 65 | 8.8% | 2270 | 13.8 | 64 | 10.1 |
+| Correctness 43 evaluate | 27 | 12.9% | 2356 | 17.4 | 62 | 8.1 |
+| Step bonus 43 train | 63 | 10.2% | 2276 | 15.0 | 62 | 9.8 |
+| Step bonus 43 evaluate | 29 | 2.3% | 2431 | 11.2 | 54 | 7.7 |
+| Occam sample | 116 | 7.8% | 2398 | 11.7 | 67 | 9.6 |
+
+Device readings include other applications. Each utilization sample covers a short driver window. Means use the recorded samples. The maximum gap includes the phase boundaries. Memory peaks between samples can be missed. Unobserved phases are omitted here. See [NVIDIA's definitions](https://docs.nvidia.com/deploy/nvidia-smi/index.html).
 
 [Protocol](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md) · [Raw records](../../../results/chain)
 
