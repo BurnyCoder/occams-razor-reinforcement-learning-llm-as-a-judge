@@ -6,7 +6,7 @@
 
 Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 4/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
 
-Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Next outstanding phase — Occam (8 terms), training.
+Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Next outstanding phase — Occam (8 terms), training. At 2026-12-26 13:09 UTC, 12/64 updates logged. Partial results are excluded from comparisons.
 
 [Timings and hardware](reports/progress.md#generated-results) · [Run matrix](reports/runs.md) · [Latest results](#can-the-model-learn-to-show-its-arithmetic)
 
