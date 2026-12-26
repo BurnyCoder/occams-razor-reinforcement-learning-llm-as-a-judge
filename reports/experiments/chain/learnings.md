@@ -31,6 +31,7 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Step bonus | 230 | 0 | 0 | 0 | 0 |
 | Occam 29 | 243 | 1 | 1 | 2 | 2 |
 | Correctness 29 | 236 | 1 | 0 | 2 | 2 |
+| Step bonus 29 | 244 | 2 | 2 | 3 | 3 |
 
 ### When did training samples first differ?
 
@@ -43,6 +44,8 @@ Verified counts samples with the correct tagged answer and ordered equations. Be
 | Occam | Step bonus | 234/256 | 3 | 2 | 1.518e-05 / 1.517e-05 |
 | Correctness | Step bonus | 213/256 | 2 | None | 1.506e-05 / 1.517e-05 |
 | Occam 29 | Correctness 29 | 58/256 | 4 | 2 | 0.000192 / 0.0001983 |
+| Occam 29 | Step bonus 29 | 21/256 | 4 | 2 | 0.000192 / 0.000192 |
+| Correctness 29 | Step bonus 29 | 200/256 | 11 | 8 | 0.0001983 / 0.000192 |
 
 Post hoc diagnostic. Rows match initial adapter tensors, seed, questions and sample positions. Same text counts all identical completions. Group numbers start at one. Prior credit change gives the first group with different centered rewards among consecutive identical groups at the start. A constant reward offset cancels. Once any text differs we stop this credit comparison. The first gradient norms include the reference penalty. Matching the seed does not guarantee identical updates. An early difference cannot be explained by a later bonus.
 
@@ -224,4 +227,25 @@ $77 - 98 = -21$
 $-21 + 67 = 46$
 $46 - 17 = 29$
 <answer>29</answer><|im_end|>
+~~~
+
+### Step bonus 29 · training update 19
+
+Both answers to `66 + 91 - 80 + 35` returned `112`. This is the first pair of correct responses with different rewards in the same group.
+
+Reward 1.2 · steps verified
+
+~~~text
+$66 + 91 = 157$
+$157 - 80 = 77$
+$77 + 35 = 112$
+<answer>112</answer><|im_end|>
+~~~
+
+Reward 1 · step check failed
+
+~~~text
+$66 + 91 - 80 = 77$
+$77 + 35 = 112$
+<answer>112</answer><|im_end|>
 ~~~
