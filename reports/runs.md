@@ -53,7 +53,24 @@ This adds three training and nine evaluation phases. Longer answers take more ti
 
 ### Chain Sum
 
-Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). Occam minus correctness on four terms was +7.0 percentage points (22 wins, 4 losses). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+
+| Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
+|---|---:|---:|---:|---:|---:|---:|
+| Occam | 60.2 | 252/256 | 63/64 | Pending | Pending | Pending |
+| Unchanged | — | 256/256 | 58/64 | Pending | Pending | Pending |
+| Concise | — | 256/256 | 63/64 | — | Pending | Pending |
+| Full rubric | — | 256/256 | 60/64 | — | Pending | Pending |
+| Correctness | 5.5 | 234/256 | 61/64 | Pending | Pending | Pending |
+| Token length | Pending | Pending | Pending | — | — | — |
+| Formal length | Pending | Pending | Pending | — | — | — |
+| Shuffled | Pending | Pending | Pending | — | — | — |
+| Step bonus | Pending | Pending | Pending | Pending | Pending | Pending |
+| Occam (8 terms) | Pending | — | — | — | Pending | Pending |
+| Correctness (8 terms) | Pending | — | — | — | Pending | Pending |
+| Step bonus (8 terms) | Pending | — | — | — | Pending | Pending |
+
+Counts show correct tagged answers unless labeled equations. Columns give the number of terms. Each column uses the same questions across policies. Only the sampled column uses stochastic decoding. Training minutes include optimization and judging inside the training loop. Dashes mean the phase is outside the schedule. Trained rows use seed 17.
 
 | Training | Correct | Bonus paid | Varying reward | Bonus varies | Among correct | Grad > 0 | Changed tensors |
 |---|---:|---:|---:|---:|---:|---:|---:|
