@@ -8,7 +8,7 @@ from ..io import ROOT, now
 from ..readme_assets import replace_block
 from ..reporting import build_pdf
 from .design import SEEDS, assignment, label_for
-from .graphics import share_figures
+from .graphics import matched_figure, share_figures
 from .longer import LONG, ORDER
 from .overview import additional_operations, error_table, follow_up, highlights, overview, reward_audit
 from .plots import paired_figure, examples_figure, longer_figure
@@ -184,6 +184,8 @@ def figures(data):
         paths.append(examples_figure(plt, data, folder))
     if data["panels"]["long_test"]:
         paths.append(longer_figure(plt, data, folder))
+    if "steps_43" in data["panels"]["test"]:
+        paths.append(matched_figure(plt, data, folder))
     if "accuracy" in data["comparisons"]["test"]:
         # The PDF already contains all corresponding tables and intervals.
         share_figures(plt, data, folder)
@@ -489,6 +491,9 @@ def render(cfg, data):
         + "\n\n".join(part for part in (extensions, audit, paths_table, extra, training_examples(training)) if part)
         + "\n", encoding="utf-8")
     compact = "\n\n".join(part for part in (short, extensions) if part)
+    if "steps_43" in data["panels"]["test"]:
+        compact += ("\n\n![Occam scores and differences from the unchanged, correctness-only and step-only "
+                    "baselines by seed and question panel](site/figures/chain-matched.png)")
     if "accuracy" in data["comparisons"]["test"]:
         compact += ("\n\n![First-seed arithmetic scores against unchanged and correctness-only Qwen, "
                     "with paired differences and group reward variation](site/figures/chain-summary.png)")
@@ -508,7 +513,8 @@ def render(cfg, data):
     if longer:
         compact += "\n\n" + longer
     for path in reversed(paths):
-        compact += f"\n\n![Chain Sum {path.stem.split('-')[-1]}](site/figures/{path.name})"
+        if path.name != "chain-matched.png":
+            compact += f"\n\n![Chain Sum {path.stem.split('-')[-1]}](site/figures/{path.name})"
     if "accuracy" in data["comparisons"]["test"]:
         compact += ("\n\n![Chain Sum poster showing the reward mechanism and all first-seed "
                     "comparisons](site/figures/chain-poster.png)")

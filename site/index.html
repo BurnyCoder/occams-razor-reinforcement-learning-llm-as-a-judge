@@ -22,6 +22,10 @@
   </div>
   <p>Within each panel, every policy solves the same problems. Strict accuracy requires the correct final integer in answer tags. Joint accuracy also requires every running equation in order. The unqualified training judge has no vote in these scores.</p>
   <p id="chain-summary" role="status">Awaiting published benchmark records.</p>
+  <details><summary>Compare the same baselines across training seeds</summary>
+    <a href="figures/chain-matched.png"><img alt="Matched scores and Occam minus each baseline, by training seed and question panel" src="figures/chain-matched.png" loading="lazy" style="width:100%;height:auto"></a>
+    <p class="caption">Open the figure at full size or use the tables below. Each panel has its own questions. Within a panel, the same questions recur across training seeds.</p>
+  </details>
   <div class="table-wrap"><table><thead><tr><th>Policy</th><th id="chain-metric">Strict accuracy</th><th id="chain-interval">95% Wilson</th><th id="chain-final" hidden>Strict accuracy</th><th>Joint accuracy</th><th>Submitted</th><th>Tokens</th><th id="chain-gap">Occam difference</th></tr></thead><tbody id="chain-rows"></tbody></table></div>
   <p class="caption" id="chain-note"></p>
   <div id="chain-extension" hidden>

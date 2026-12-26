@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+from .design import SEED, SEEDS, label_for
 from .overview import overview_rows
 
 INK, MUTED, PAPER = "#10362F", "#3A5B56", "#F5F4EB"
@@ -24,6 +25,71 @@ def box(ax, x, y, width, height, color):
     """Use exact data coordinates so equal-sized blocks always represent one update."""
     from matplotlib.patches import Rectangle
     ax.add_patch(Rectangle((x, y), width, height, facecolor=color, edgecolor="none"))
+
+
+def matched_rows(data):
+    """Compare only policies with the same training seed on a single panel."""
+    for split, name in (("test", "Four terms"), ("transfer", "Six terms"),
+                        ("sampled", "Four · one draw"), ("long_test", "Eight · equations")):
+        panel = data["panels"][split]
+        longer = split == "long_test"
+        metric = "equations" if longer else "correct"
+        sizes = {r["n"] for r in panel.values()}
+        if len(sizes) > 1:
+            raise ValueError(f"Different denominators on {split}")
+        for seed in SEEDS if split in ("test", "transfer") else [SEED]:
+            # The unchanged model is shared across seeds, never across panels.
+            keys = ["long_"+arm if longer else label_for(arm, seed) for arm in ("occam", "accuracy", "steps")]
+            keys.insert(1, "prompt_ordinary")
+            yield name, seed, next(iter(sizes), None), [panel[k][metric] if k in panel else None for k in keys]
+
+
+def matched_figure(plt, data, folder):
+    """Show every point estimate, using the same signed color scale throughout.
+
+    https://matplotlib.org/stable/users/explain/colors/colormaps.html
+    https://matplotlib.org/stable/gallery/images_contours_and_fields/image_annotated_heatmap.html
+    """
+    from matplotlib.colors import LinearSegmentedColormap
+    rows = list(matched_rows(data))
+    gaps = [abs((values[0]-x)/n) for _, _, n, values in rows for x in values[1:]
+            if values[0] is not None and x is not None]
+    bound = max(gaps, default=0) or 1
+    palette = LinearSegmentedColormap.from_list("paired", ["#ecae94", "#fafaf7", "#7ecdbf"], N=257)
+    height = 335 + 80*len(rows)
+    fig = plt.figure(figsize=(16, height/100), dpi=100, facecolor=PAPER)
+    ax = fig.add_axes((0, 0, 1, 1), xlim=(0,1600), ylim=(height,0))
+    ax.set_axis_off()
+    box(ax, 0, 0, 1600, 64, INK)
+    label(ax, 48, 17, "CHAIN SUM     /     QWEN3.5     /     MATCHED QUESTIONS", 22, "white", True)
+    label(ax, 1550, 17, "TRAINING SEEDS", 22, GOLD, True, "right")
+    label(ax, 48, 86, "Occam versus three baselines across training seeds", 42, font="DejaVu Serif")
+    label(ax, 48, 149, "Each cell shows the baseline score and Occam minus that baseline in percentage points. Positive values favor Occam.", 23, MUTED)
+    columns = (48, 371, 565, 843, 1130, 1417)
+    for x, name in zip(columns, ("Panel", "Seed", "Occam", "Unchanged", "Correctness only", "Step bonus")):
+        label(ax, x, 203, name, 23, bold=True, align="left" if x==48 else "center")
+    for i, (name, seed, n, values) in enumerate(rows):
+        y = 242 + 80*i
+        top = i==0 or rows[i-1][0]!=name
+        box(ax, 40, y-3, 1518, 2, MUTED if top else "#d7e0da")
+        label(ax, 48, y+21, name, 25, INK, top)
+        label(ax, columns[1], y+21, str(seed), 25, MUTED, False, "center")
+        for j, score in enumerate(values):
+            x = columns[j+2]
+            count = "Pending" if score is None else f"{score}/{n}"
+            if not j or score is None or values[0] is None:
+                label(ax, x, y+21, count, 25, MUTED if score is None else INK, score is not None, "center")
+                continue
+            gap = (values[0]-score)/n
+            box(ax, x-138, y, 276, 74, palette(.5 + .5*gap/bound))
+            label(ax, x, y+6, count, 23, INK, False, "center")
+            label(ax, x, y+35, f"{100*gap:+.2f} pp" if gap else "Tie", 24, INK, True, "center")
+    label(ax, 48, height-78, "Strict tagged answers except for the eight-term row, which checks all seven equations after training on eight terms.", 21, MUTED)
+    label(ax, 48, height-45, "Greedy unless marked one draw. Unchanged answers are shared within a panel. Descriptive differences only. See paired intervals in the report.", 20, MUTED)
+    path = folder / "chain-matched.png"
+    fig.savefig(path)
+    plt.close(fig)
+    return path
 
 
 def main_scores(ax, data):
