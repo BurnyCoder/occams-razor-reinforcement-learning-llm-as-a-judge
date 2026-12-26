@@ -38,7 +38,8 @@ def paired_figure(plt, data, folder):
             note = f"{gap:+.1f} pp   ·   {d['wins']} W  /  {d['losses']} L"
             if d["degenerate"]:
                 note += "   ·   no spread"
-            ax.text(0, .23-i, note, ha="center", color=color, fontsize=9)
+            ax.text(0, .23-i, note, ha="center", color=color, fontsize=9,
+                    bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
         ax.set(title=title, xlim=(-bound*1.1, bound*1.1), ylim=(.45-len(arms), .63),
                xlabel="Occam minus comparator (percentage points)")
         ax.grid(axis="x", alpha=.15)
