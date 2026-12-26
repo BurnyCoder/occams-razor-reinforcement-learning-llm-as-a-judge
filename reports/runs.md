@@ -99,7 +99,7 @@ Step bonus completed 64 updates in 6.7 training minutes. Minimum sampled free GP
 
 Occam 29 completed 64 updates in 47.1 training minutes. Minimum sampled free GPU memory was 4122 MiB. 0 responses exhausted context. 8/68 judge calls were invalid, affecting 27/243 eligible candidate samples after reusing identical judgments within a question. Of 6 groups with both a success and a strict failure, 5 included a wrong tagged integer alongside a correct one. 255/256 responses had a valid submission and 245/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 2/64 groups. Among eligible responses, the paid scores differed in 0/64 groups.
 
-10/16 initial runs complete, 6 remaining in that matrix. Completed training phases total 8. Policies evaluated on both panels total 9. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
+11/16 initial runs complete, 5 remaining in that matrix. Completed training phases total 8. Policies evaluated on both panels total 10. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
@@ -124,6 +124,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Step bonus train | 7.7 | 424.6 | 3976 | 4426 |
 | Step bonus evaluate | 2.4 | 129.0 | 3329 | 5652 |
 | Occam 29 train | 48.1 | 2841.1 | 9412 | 4122 |
+| Occam 29 evaluate | 2.6 | 131.1 | 3342 | 5578 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 

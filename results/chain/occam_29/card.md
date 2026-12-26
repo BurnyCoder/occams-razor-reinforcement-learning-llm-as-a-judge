@@ -14,15 +14,18 @@ Exploratory seed 29 adapter. Occam 29 completed 64 updates in 47.1 training minu
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Occam 29 | 244/256 | 216/256 | 8/64 | 6/64 | 2/64 | 64/64 | 192 |
 
-## First training example
+Four-term strict accuracy was 201/256.
 
-Input: 31 + 82 + 95 + 63
+## First held-out example
 
-Reference: 271
+Input: 51 - 11 + 37 + 14
+
+Reference: 91
 
 ~~~text
-$31 + 82 = 113$
-$113 + 95 = 208$
-$208 + 63 = 271$
-<answer>271</answer><|im_end|>
+$51 - 11 = 40$
+$40 + 37 = 77$
+$77 + 14 = 91$
+
+<answer>91</answer><|im_end|>
 ~~~
