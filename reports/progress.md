@@ -1,6 +1,6 @@
 # Benchmark progress · 2026-12-26
 
-The [arithmetic design](amendment-005-chain-sum.md) separates training signal, answer verification and explicit reasoning. The [matrix](runs.md) starts with a new pilot and requires published retained Occam weights before any baselines. No training estimate is available until the timed pilot.
+The [arithmetic design](amendment-005-chain-sum.md) separates training signal, answer verification and explicit reasoning. The [matrix](runs.md) starts with a new pilot and requires published retained Occam weights before any baselines. See the [generated status](#generated-results) for completed phases, resources and the timing rule.
 
 ## Scientific audit progress · 2026-11-26
 

@@ -15,7 +15,7 @@ All rows use the same local Qwen3.5-0.8B base, explicit equations and non-thinki
 | 7–8 | Token and formal length | Same gate as Occam, length substitutes for judge score | After calibration |
 | 9 | Shuffled | Permute eligible scores within prompt | Last |
 
-No hosted provider or rental charge. Local electricity cost is unknown. Timing and resource projections await measured pilot data. Original three-domain runs remain separate and pending.
+This table preserves the initial schedule. The [generated results](#generated-results) below give the current state, including observed resource use. Original three-domain runs remain separate and pending.
 
 
 ## Generated results
