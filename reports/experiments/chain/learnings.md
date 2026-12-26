@@ -1,6 +1,6 @@
 # What the experiment shows
 
-The primary comparison with the unchanged policy is pending. The pilot passed the optimization check. Of 8 groups, the extra reward rescaled the correctness signal in 2 and distinguished correct answers in 1. Scores differed between eligible answers in 0/8 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+The primary comparison with the unchanged policy is pending. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 [Group counts and examples](experiment.md) · [Interpretation](../../reviews/2026-12-26-chain-signal.md) · [Design and limitations](../../reviews/2026-12-26-chain-design.md)
 
@@ -37,4 +37,27 @@ To solve the expression $24 + 29 - 66 + 98$ from left to right:
 The final result is 85.
 
 <answer>85</answer><|im_end|>
+~~~
+
+### Occam · training update 41
+
+Both answers to `79 - 99 + 49 + 64` returned `93`. This is the first pair of correct responses with different rewards in the same group.
+
+Reward 1 · step check failed
+
+~~~text
+$79 = 79$
+$79 - 99 = -20$
+$-20 + 49 = 29$
+$29 + 64 = 93$
+<answer>93</answer><|im_end|>
+~~~
+
+Reward 1.2 · steps verified, adequate
+
+~~~text
+$79 - 99 = -20$
+$-20 + 49 = 29$
+$29 + 64 = 93$
+<answer>93</answer><|im_end|>
 ~~~

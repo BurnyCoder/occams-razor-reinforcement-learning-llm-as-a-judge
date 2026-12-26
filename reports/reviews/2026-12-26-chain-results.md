@@ -1,0 +1,9 @@
+# Evidence review of the arithmetic comparisons
+
+## Retained Occam training
+
+The [retained run](../../results/chain/occam/status.json) passed the [registered optimization check](../amendment-005-chain-sum.md). [Token and parameter replay](../../results/chain/occam/replay.json) verified the actual arrays and matched each distinct judged trace to the saved request and answer. The independently checked initial file matches the training-only pilot's initial file, so the retained model did not start from the optimized pilot. The adapter was saved at the fixed endpoint. The [group counts](../experiments/chain/experiment.md) include all-wrong and all-right groups. Positive gradient norms in groups with uniform rewards cannot by themselves show learning from the task because the loss also includes a reference penalty.
+
+[The first pair distinguished by the bonus](../experiments/chain/learnings.md) differs by an extra identity equation. The program can count it without a model. Every adequate request received the highest rating. Some requests were invalid, so the effective objective also depends on judgment availability. Reusing an identical request spreads a single failure across identical samples. The recorded request count and the number of affected samples are different denominators. These data show a functioning optimization path but no within-question preference between eligible responses from the judge. See [the algebraic check](2026-12-26-chain-signal.md).
+
+The greedy comparison, matched training controls and separate sampling test address different questions. Do not select a checkpoint based on any of them. The original cross-domain hypotheses and the independent semantic evaluator remain outside this benchmark.

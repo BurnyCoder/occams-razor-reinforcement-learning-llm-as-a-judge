@@ -1,6 +1,6 @@
 # Chain Sum
 
-The primary comparison with the unchanged policy is pending. The pilot passed the optimization check. Of 8 groups, the extra reward rescaled the correctness signal in 2 and distinguished correct answers in 1. Scores differed between eligible answers in 0/8 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+The primary comparison with the unchanged policy is pending. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
 ### Four terms · held-out questions
 
@@ -37,6 +37,7 @@ No complete pair yet.
 | Training | Correct | Bonus paid | Varying reward | Bonus varies | Among correct | Grad > 0 | Changed tensors |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Pilot | 29/32 | 24/32 | 3/8 | 3/8 | 1/8 | 8/8 | 192 |
+| Occam | 229/256 | 174/256 | 12/64 | 10/64 | 1/64 | 64/64 | 192 |
 
 Strict requires one correct terminal integer in answer tags. With steps additionally requires every running equation. Submitted counts syntactically valid answers. Last integer is a loose diagnostic that may include incidental numbers. Positive differences favor Occam. Paired bootstrap intervals cover question variation within one generator and seed. The exact test uses discordant pairs. Holm adjusts the secondary four-term tests. Six-term comparisons are descriptive.
 
@@ -47,20 +48,24 @@ Training counts use sampled completions for correctness and bonus payments. Othe
 | Groups | All right | Mixed | All failed | No change | Rescaled | Separated | Max rating |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Pilot | 6 | 2 | 0 | 5 | 2 | 1 | 7/7 |
+| Occam | 50 | 11 | 3 | 54 | 9 | 1 | 48/48 |
 
 The first three counts classify groups by final correctness. The next three compare the assigned reward with correctness alone on those same outputs. No change means the bonus vanishes after subtracting the group mean. Rescaled means it increases the gap between right and wrong without separating correct answers. Separated means correct answers received different rewards. Max rating counts adequate judge calls that received the highest score, excluding repeated uses of each call. The two partitions each sum to the update count. This replay holds responses fixed and cannot predict the trajectory from retraining.
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
+Occam completed 64 updates in 60.2 training minutes. Minimum sampled free GPU memory was 4124 MiB. 0 responses exhausted context. 15/63 judge calls were invalid, affecting 52/226 eligible candidate samples after reusing identical judgments within a question. Of 11 groups with both a success and a strict failure, 9 included a wrong tagged integer alongside a correct one. 253/256 responses had a valid submission and 231/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/64 groups. Among eligible responses, the paid scores differed in 0/64 groups.
+
 ### Run progress and resources
 
-1/16 runs complete, 15 remaining. Completed training phases total 1. Policies evaluated on both panels total 0. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
+1/16 runs complete, 15 remaining. Completed training phases total 2. Policies evaluated on both panels total 0. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 0/4.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
 | Policy and phase | Wall minutes | CPU seconds | Peak process MiB | Min free GPU MiB |
 |---|---:|---:|---:|---:|
 | Pilot train | 11.9 | 701.9 | 10680 | 3848 |
+| Occam train | 61.4 | 3818.8 | 12039 | 4124 |
 
 Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 

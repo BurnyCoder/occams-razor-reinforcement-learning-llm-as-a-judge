@@ -1,0 +1,12 @@
+{
+  "changed": 192,
+  "tensors_checked": 192,
+  "policy_tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "judge_tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "events": {
+    "sha256": "7084a5ad26b97d025b8c553f8fb69cc0bfb9128dca0fa16b465fc934a943e436",
+    "policy_outputs": 256,
+    "judge_calls": 63,
+    "invalid": 15
+  }
+}
