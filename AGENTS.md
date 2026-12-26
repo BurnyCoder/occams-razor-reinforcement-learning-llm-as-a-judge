@@ -1,5 +1,7 @@
 # Project working instructions
 
+For the current Chain Sum continuation the user explicitly waived the weekly usage reserve. Let policy answers run to a declared stop token within the GPU-profiled combined window. Repetition is diagnostic only.
+
 The 2026-12-26 user request authorizes an exploratory [Chain Sum comparison](reports/amendment-005-chain-sum.md). Keep its publication receipts and panels separate. The audit-only execution restrictions below describe historical audits. This study requires a published retained Occam seed 17 before any standalone baseline and uses exact arithmetic for evaluation. Independent semantic judgments remain gated.
 
 Follow the user's complete scientific and execution-order instructions supplied in the chat. This file records the operational rules needed by future contributors.
