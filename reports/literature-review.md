@@ -2,6 +2,8 @@
 
 ## Chain Sum follow-up · 2026-12-26
 
+The [Reasoning Gym paper](https://arxiv.org/pdf/2505.24760) describes procedural generation and task-specific difficulty controls. Its [Chain Sum generator](https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py) exposes the number of terms separately from operand size. This makes it possible to increase the number of transitions while keeping the same range of inputs and the same benchmark family. [Lightman et al.](https://arxiv.org/pdf/2305.20050) distinguish process from final outcome. In this experiment a deterministic check can verify the specific binary transitions the prompt requires. It cannot certify arbitrary surrounding reasoning.
+
 [Miller (2024), §§2–5 and appendices](https://arxiv.org/pdf/2411.00640) separates variation in question difficulty from variation among answers sampled for each question. Changing decoding can change the quantity being estimated. Here a solution consists of an entire generated trajectory, so a first-token probability cannot replace checking an actual answer. We measure the greedy policy and a single draw under the training sampler separately. Procedural questions are cheap, so the latter uses new questions rather than many answers for each.
 
 The [step-by-step verification study, §§2–4](https://arxiv.org/pdf/2305.20050) compares reward models trained with human step labels or outcome supervision and measures solution selection. Its estimates cannot be imported as effects of a policy update. The arithmetic ablation gives one score to a completed response. The contrast asks what is lost or gained by consulting an imperfect judge after deterministic checks.

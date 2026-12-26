@@ -2,6 +2,8 @@
 
 ## Bounded arithmetic follow-up · 2026-12-26
 
+The [initial measured comparison](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/tree/04bc95d/results/chain) exhibits a ceiling for greedy questions with four operands and a formatting effect on longer questions. To address both limitations the [longer follow-up](amendment-008-longer-chains.md) changes chain length and separately verifies all required equations without using the final tag. It reuses the same [generator](https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py) and [training algorithm](https://huggingface.co/docs/trl/grpo_trainer).
+
 The [evaluation literature](https://www.anthropic.com/research/statistical-approach-to-model-evals) distinguishes an average over the model's answers from a single deterministic decoding policy. [Transformers generation](https://huggingface.co/docs/transformers/main_classes/text_generation) already provides both behaviors. The sampled check reuses the training sampler and the deterministic answer checker. We do not select a best answer or credit the model for any success from multiple attempts.
 
 [GRPO-VPS, §§3–4](https://arxiv.org/pdf/2604.20659) studies verifiable feedback with segmentation and finer credit assignment. Our narrower question can be addressed with a terminal indicator that every required transition is present. We use a single scalar per completion throughout the comparison and cannot claim to replicate per-step advantage estimation.
