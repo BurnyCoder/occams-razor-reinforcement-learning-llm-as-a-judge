@@ -1,6 +1,7 @@
 """Reproduce every benchmark table from raw committed traces without running a model."""
 
 import json
+import re
 import shutil
 import statistics
 
@@ -10,7 +11,7 @@ from ..rewards import formal_length
 from ..statistics import holm, wilson
 from .analysis import compare, optimization, disagreements, reward_diagnostics, first_bonus_pair, trajectory
 from .analysis import length_check, step_counterfactual
-from .data import MANIFEST, manifest_path, messages, normalizers, tasks_for, score
+from .data import MANIFEST, equations, manifest_path, messages, normalizers, tasks_for, score
 from .design import EXTRA, SEEDS, STREAMS, assignment, label_for, stream_for, training_split
 from .longer import LONG, ORDER, equation_effects
 from .resources import compact_evaluation, device_samples, phase_resources
@@ -237,6 +238,19 @@ def summarize_training(cfg, arm):
     return stats
 
 
+def continued_after_total(row):
+    """Post hoc inspection only. Reference information never affects generation."""
+    if row["correct"] or not row["submitted"]:
+        return False
+    expected = [f"${a} {op} {b} = {c}$" for a, op, b, c in equations(row["question"])]
+    lines = row["trace"].splitlines()
+    n = len(expected)
+    if len(lines) <= n or lines[:n] != expected:
+        return False
+    extra = rf"\${int(row['target'])} [+-] [0-9]+ = [+-]?[0-9]+\$"
+    return bool(re.fullmatch(extra, lines[n]))
+
+
 def snapshot(cfg):
     """Use complete panels only, with all missing comparisons explicitly pending."""
     data = {"names": ALL_NAMES, "training": {}, "panels": {}, "comparisons": {}, "examples": {},
@@ -293,6 +307,12 @@ def snapshot(cfg):
         if longer:
             fields += ("equations",)
         data["examples"][split] = {a: [{k: r[k] for k in fields} for r in rows] for a, rows in records.items()}
+        # Annotate the display copies only, after computing the frozen estimates.
+        for arm, examples in data["examples"][split].items():
+            matches = [r for r in examples if continued_after_total(r)]
+            for row in matches:
+                row["continued"] = True
+            summaries[arm]["continued"] = len(matches)
     data["sensitivity"] = seed_table_data({s:data["panels"][s] for s in ("test", "transfer")})
     data["draw_arms"] = list(ARMS)
     data["long_arms"] = list(ORDER)
