@@ -8,6 +8,7 @@ from ..io import ROOT, now
 from ..readme_assets import replace_block
 from ..reporting import build_pdf
 from .design import SEEDS, label_for
+from .graphics import share_figures
 from .longer import LONG, ORDER
 from .overview import follow_up, highlights, overview, reward_audit
 from .plots import paired_figure, examples_figure, longer_figure
@@ -177,6 +178,9 @@ def figures(data):
         paths.append(examples_figure(plt, data, folder))
     if data["panels"]["long_test"]:
         paths.append(longer_figure(plt, data, folder))
+    if "accuracy" in data["comparisons"]["test"]:
+        # The PDF already contains all corresponding tables and intervals.
+        share_figures(plt, data, folder)
     return paths
 
 
@@ -453,7 +457,11 @@ def render(cfg, data):
         "[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n\n"
         + "\n\n".join(part for part in (extensions, audit, paths_table, training_examples(training)) if part)
         + "\n", encoding="utf-8")
-    compact = "\n\n".join(part for part in (short, extensions, summary) if part)
+    compact = "\n\n".join(part for part in (short, extensions) if part)
+    if "accuracy" in data["comparisons"]["test"]:
+        compact += ("\n\n![First-seed arithmetic scores against unchanged and correctness-only Qwen, "
+                    "with paired differences and group reward variation](site/figures/chain-summary.png)")
+    compact += "\n\n" + summary
     compact += "\n\n### Four-term accuracy and uncertainty\n\n" + score_table(data, "test")
     if data["comparisons"]["test"]:
         compact += ("\n\n**Four-term paired comparison.** A win means only Occam got the question right. "
@@ -470,6 +478,9 @@ def render(cfg, data):
         compact += "\n\n" + longer
     for path in reversed(paths):
         compact += f"\n\n![Chain Sum {path.stem.split('-')[-1]}](site/figures/{path.name})"
+    if "accuracy" in data["comparisons"]["test"]:
+        compact += ("\n\n![Chain Sum poster showing the reward mechanism and all first-seed "
+                    "comparisons](site/figures/chain-poster.png)")
     compact += ("\n\n[All paired results and examples](reports/experiments/chain/experiment.md) · "
                 "[What earned a bonus](reports/experiments/chain/learnings.md) · [Raw records](results/chain)")
     replace_block(ROOT / "README.md", "<!-- CHAIN:START -->", "<!-- CHAIN:END -->", compact)
