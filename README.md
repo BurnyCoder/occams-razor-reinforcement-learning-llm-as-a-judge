@@ -23,7 +23,7 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 | Occam | 252/256 | 98.4% | 96.1% to 99.4% | 252/256 | 256/256 | 252/256 | 50.3 |
 | Unchanged | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
 | Concise | 256/256 | 100.0% | 98.5% to 100.0% | 256/256 | 256/256 | 256/256 | 50.3 |
-| Full rubric | Pending | — | — | — | — | — | — |
+| Full rubric | 256/256 | 100.0% | 98.5% to 100.0% | 255/256 | 256/256 | 256/256 | 50.3 |
 | Correctness | Pending | — | — | — | — | — | — |
 | Token length | Pending | — | — | — | — | — | — |
 | Formal length | Pending | — | — | — | — | — | — |
@@ -35,6 +35,7 @@ Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses
 |---|---:|---:|---:|---:|---:|---:|
 | Unchanged | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | — |
 | Concise | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.75 |
+| Full rubric | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | 0.75 |
 
 ![Chain Sum examples](site/figures/chain-examples.png)
 
