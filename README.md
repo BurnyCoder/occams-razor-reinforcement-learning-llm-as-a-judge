@@ -12,6 +12,8 @@ A separate [step check and seed comparison](reports/amendment-006-step-control.m
 
 During training the model samples possible answers. The main test chooses its most likely next token each time. A [separate comparison](reports/amendment-007-sampled-accuracy.md) measures the chance of success with one sampled response on each of a fresh set of expressions. Each policy gets exactly one attempt per question.
 
+After the unchanged model reached the ceiling on the main test, we registered an [exploratory eight-term follow-up](reports/amendment-008-longer-chains.md). It checks every running equation independently of the final answer tag. This separates mistakes in the calculation from a common output formatting error.
+
 <!-- CHAIN:START -->
 
 Occam minus unchanged on four terms was -1.6 percentage points (0 wins, 4 losses). Improvement is unresolved for this run (two-sided exact McNemar p = 0.125). The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.

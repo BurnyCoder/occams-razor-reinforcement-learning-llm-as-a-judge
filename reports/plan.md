@@ -6,6 +6,8 @@ The timing pilot established an optimizer signal. The [additional controls](amen
 
 Finally compare the four fixed seed 17 policies specified in the [sampling diagnostic](amendment-007-sampled-accuracy.md). This uses a new panel to measure a single draw with the same sampling settings used during training.
 
+The [first paired result](reviews/2026-12-26-chain-results.md) motivated an independent [eight-term experiment](amendment-008-longer-chains.md) after those runs. Freeze its new data and scoring separately. Test the longer training distribution with unchanged, shorter-training and matched longer-training controls. Keep the primary result visible even if the follow-up goes in a different direction.
+
 ## Historical plan
 
 Updated 2026-11-19. Preserve the preregistration; record deviations separately. Model experiments remain paused. The active task is the independent evidence audit below; it authorizes no training or inference.
