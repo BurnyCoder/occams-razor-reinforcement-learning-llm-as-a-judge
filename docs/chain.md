@@ -64,6 +64,10 @@ After the original comparison, use the same train, collect, publish, evaluate, c
 
 For example, `chain train steps_29` writes to `$OCCAM_RUNS/chain/chain-steps-seed29`. Its publication receipt lives in `manifests/chain/steps_29/published.json`. The [identity mapping](../src/occam_rl/chain/design.py) keeps these runs separate. Changing the seed can change both the initial adapter and the sampled training expressions. Compare only matched starts and prompt orders within each seed. The exact step bonus pays once per complete response and uses no model judge. The held-out questions and the unchanged-model comparison are shared. Do not treat repeated evaluations of those questions as independent new data.
 
+## One-draw comparison
+
+The [sampling protocol](../reports/amendment-007-sampled-accuracy.md) adds inference on a fresh panel. Use `chain prepare-sampling` to recreate [the manifest](../manifests/chain/sampling.json). Commit and publish the data independently of the original frozen splits. After the seed comparisons, use `chain sample occam`, then collect and publish as usual. Repeat for `prompt_ordinary`, `accuracy` and `steps`. No adapter is trained in this phase. The separate `sampling.jsonl` file and `eval-sampled/` directory allow a batch to resume without touching greedy batches. The [seed rule and paired uncertainty calculation](../src/occam_rl/chain/sampling.py) are independent of the primary endpoint. Both individual and paired approximate intervals use the standard error of equal-size batch means.
+
 ## What is reproducible from the archived text?
 
 The [replay checks](../src/occam_rl/chain/validation.py) compare the actual messages and token batches with the expected tasks, check the first declared stop and the padded context boundary, and recompute every arithmetic verdict and reward. They verify the deterministic shuffle, calibration scales, group averages and whether sampled rewards differ. They validate the arithmetic and the recorded scores. They cannot establish that the judge's reasoning is reliable.

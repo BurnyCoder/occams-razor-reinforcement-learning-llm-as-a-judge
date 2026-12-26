@@ -112,3 +112,23 @@ test('descriptive seed rows stay out of the primary table',async()=>{
   assert.match(get('seeds').text,/Occam 29/);
   assert.equal(get('extension').hidden,false);
 });
+
+test('one-draw comparisons use the separate panel and paired batch uncertainty',async()=>{
+  const score={correct:1,n:1,ci:[.21,1],tokens:8,proof:1,submitted:1};
+  const row={question:'A',target:'1',trace:'<answer>1</answer>',correct:1,proof:1,tokens:8,stop:'eos'};
+  const data={primary:['pilot','occam'], draw_arms:['occam','steps'], training:{},
+    names:{pilot:'Pilot',occam:'Occam',steps:'Step bonus'},panels:{sampled:{occam:score,steps:score}},
+    comparisons:{sampled:{steps:{wins:0,losses:0,difference:0,ci:[0,0],se:0,batches:2,degenerate:true}}},
+    examples:{sampled:{occam:[row],steps:[row]}}};
+  const state=await page({runs:[],evaluations:[],examples:[]});
+  const get=id=>state.get('chain-'+id);
+  get('split').value='sampled';
+  state.context.fetch=async()=>({ok:true,json:async()=>data});
+  vm.runInContext(readFileSync('site/chain.js','utf8'),state.context);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(get('rows').children.length,2);
+  assert.match(get('contrast').text,/batch standard error/);
+  assert.doesNotMatch(get('contrast').text,/Exact p/);
+  assert.match(get('interval').text,/batch/);
+  assert.equal(get('extension').hidden,true);
+});

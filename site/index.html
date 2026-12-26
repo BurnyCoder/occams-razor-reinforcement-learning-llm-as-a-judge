@@ -12,8 +12,8 @@
   </div>
   <p>Every policy solves the same problems. Strict accuracy requires the correct final integer in answer tags. The steps column also requires every running equation to match. The unqualified training judge has no vote in these scores.</p>
   <p id="chain-summary" role="status">Awaiting published benchmark records.</p>
-  <div class="table-wrap"><table><thead><tr><th>Policy</th><th>Strict accuracy</th><th>95% Wilson</th><th>With steps</th><th>Submitted</th><th>Tokens</th><th>Occam difference</th></tr></thead><tbody id="chain-rows"></tbody></table></div>
-  <p class="caption">Positive differences favor Occam. Intervals describe new questions from one generator for this training seed. Longer questions measure transfer within the same problem family.</p>
+  <div class="table-wrap"><table><thead><tr><th>Policy</th><th>Strict accuracy</th><th id="chain-interval">95% Wilson</th><th>With steps</th><th>Submitted</th><th>Tokens</th><th>Occam difference</th></tr></thead><tbody id="chain-rows"></tbody></table></div>
+  <p class="caption">Positive differences favor Occam. <span id="chain-note"></span></p>
   <div id="chain-extension" hidden>
     <h3>Additional controls and training seeds</h3>
     <p class="caption">The step bonus checks all equations without a judge. Gaps compare Occam within each seed. The unchanged prompt is shared. These comparisons are descriptive.</p>
