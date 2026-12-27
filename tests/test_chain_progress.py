@@ -41,3 +41,19 @@ def test_training_progress_counts_completed_updates_only():
     assert stamp["count"] == 2 and stamp["total"] == 64
     with pytest.raises(ValueError):
         milestone("train", "long_occam", rows+rows, 64)
+
+
+def test_pause_identifies_the_saved_step_and_expires_on_later_evidence():
+    """A pause is a dated status, never a completed training or evaluation result."""
+    plan = [("train", "long_occam"), ("long", "long_occam")]
+    note = dict(phase="train", arm="long_occam", time="2026-12-26T13:29:22Z", count=30, total=64,
+                paused_at="2026-12-27T21:15:00Z", checkpoint="checkpoint-30")
+    paused = status(plan, ALL_NAMES, [], [note])
+    assert paused["paused_at"] == note["paused_at"]
+    assert "30/64" in paused["next"] and "34 updates" in paused["next"]
+    assert "checkpoint-30" in paused["next"] and "automatic" in paused["next"]
+    assert "0/1" in paused["stages"]
+    resumed = dict(phase="train", arm="long_occam", time="2026-12-28T13:29:22Z", count=31, total=64)
+    assert "paused_at" not in status(plan, ALL_NAMES, [], [resumed, note])
+    done = dict(phase="train", arm="long_occam", finished="2026-12-28T14:00:00Z")
+    assert "paused_at" not in status(plan, ALL_NAMES, [done], [note])
