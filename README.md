@@ -402,6 +402,8 @@ All generated thinking and final text count. Required assumptions, units, bounda
 
 ## Run matrix
 
+The table below covers the original mathematics, physics and code study. The [arithmetic run matrix](reports/runs.md#generated-results) and [checkpoint record](reports/resume.md#chain-sum) track the separate Chain Sum comparison.
+
 The [plan](reports/plan.md) records the complete sequence, acceptance criteria and time budget. All trained arms share these settings ([preregistration](reports/preregistration.md), [configs/experiment.json](configs/experiment.json)):
 - base revision and data order for a given seed;
 - decoding, maximum completion length and update count;
@@ -420,7 +422,7 @@ The [plan](reports/plan.md) records the complete sequence, acceptance criteria a
 | Concise prompt | Original model | Request concise but complete solutions | Prompt-only baseline (H3) | Sampling seed per evaluation | Same | Pending prompt-only baseline |
 | Occam prompt | Original model | Full semantic rubric and necessary-reasoning requirement | Prompt-only baseline (H3) | Sampling seed per evaluation | Same | Pending prompt-only baseline |
 
-No measured comparison exists yet. The generated tables under [Key results](#key-results) will replace pending entries after evaluation.
+The original three-domain study still lacks independently judged held-out comparisons. The [arithmetic results](#can-the-model-learn-to-show-its-arithmetic) use exact integer checks.
 
 The order is fixed:
 1. The first **retained** Occam run must use seed 17 and be saved and published before standalone baseline inference or training. The completed exploratory pilot does not satisfy that requirement, and because no parameters changed it cannot be used to select a retained training budget.

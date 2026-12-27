@@ -1,6 +1,8 @@
 # Execution matrix · Chain Sum
 
-[Protocol and stopping rule](amendment-005-chain-sum.md) · [Earlier experiments](experiments.md) · [Live progress](progress.md)
+[Protocol and stopping rule](amendment-005-chain-sum.md) · [Earlier experiments](experiments.md) · [Published progress](progress.md)
+
+**Paused on 2026-12-27.** All greedy and single-draw arithmetic comparisons are complete. The [eight-term schedule](#new-study-after-observing-the-primary-ceiling) is postponed from the first training run onward. The [checkpoint](resume.md#chain-sum) has no held-out score. No restart is scheduled.
 
 All rows use the same local Qwen3.5-0.8B base, explicit equations and non-thinking decoding. The initial matrix uses stochastic training and paired greedy evaluations on the same four-term and six-term panels. The [separate sampling diagnostic](#additional-evaluation-only) also uses stochastic evaluation. Planned counts below are design inputs. Measured counts, runtime and resources come from the generated study report.
 

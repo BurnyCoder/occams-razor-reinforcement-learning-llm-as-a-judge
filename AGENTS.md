@@ -1,5 +1,7 @@
 # Project working instructions
 
+**2026-12-27 pause.** The user postponed all remaining model work. Do not start or resume training or evaluation until the user asks to continue. There is no scheduled restart. Keep the [saved checkpoint and unfinished log](reports/resume.md#chain-sum) separate from completed evidence.
+
 For the current Chain Sum continuation the user explicitly waived the weekly usage reserve. Let policy answers run to a declared stop token within the GPU-profiled combined window. Repetition is diagnostic only.
 
 The 2026-12-26 user request authorizes an exploratory [Chain Sum comparison](reports/amendment-005-chain-sum.md). Keep its publication receipts and panels separate. The audit-only execution restrictions below describe historical audits. This study requires a published retained Occam seed 17 before any standalone baseline and uses exact arithmetic for evaluation. Independent semantic judgments remain gated.

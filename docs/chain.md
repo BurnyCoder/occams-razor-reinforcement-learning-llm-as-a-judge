@@ -1,5 +1,7 @@
 # Reproduce the arithmetic comparison
 
+**Model work is paused.** The [checkpoint record](../reports/resume.md#chain-sum) describes the saved working state. The training commands below document the protocol. No restart is scheduled.
+
 Follow the [project installation and WSL setup](../README.md) with the locked uv environment and ignored local paths. Keep the pinned Qwen revisions from [the revision manifest](../manifests/revisions.json). The [protocol](../reports/amendment-005-chain-sum.md) explains why this benchmark is separate. The [configuration](../configs/chain.json) overlays the original model and optimizer settings. The training-only judge waiver remains in force. No semantic evaluation is performed.
 
 Use the project root in WSL. For CPU-only reproduction of the published arithmetic scores from committed traces, run the following command at a clean, pushed branch tip.
@@ -124,4 +126,6 @@ The arithmetic study records device observations from a separate terminal with t
 TZ=UTC nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,memory.free,power.draw,temperature.gpu --format=csv,nounits -l 5 -f logs/chain-gpu.csv
 ~~~
 
-The report date and default PDF metadata use the most recent completed phase in the arithmetic results. [SOURCE_DATE_EPOCH](https://reproducible-builds.org/specs/source-date-epoch/) is preserved if already set. This lets a second rebuild of the same snapshot use the same PDF creation timestamp.
+For stopped training, `chain progress train long_occam --paused` records a dated pause. It checks the latest logged step and budget against the Trainer state and hashes the local files. It does not change the checkpoint, start a model or include interim outcomes. A later update or completed phase supersedes the pause in generated views.
+
+The report date and default PDF metadata use the recorded pause when applicable and otherwise the most recent completed phase. [SOURCE_DATE_EPOCH](https://reproducible-builds.org/specs/source-date-epoch/) is preserved if already set. This lets a second rebuild of the same snapshot use the same PDF creation timestamp.

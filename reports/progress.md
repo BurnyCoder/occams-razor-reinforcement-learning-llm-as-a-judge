@@ -1,6 +1,8 @@
-# Benchmark progress · 2026-12-26
+# Benchmark progress
 
-The [arithmetic design](amendment-005-chain-sum.md) separates training signal, answer verification and explicit reasoning. The [matrix](runs.md) starts with a pilot and requires published retained Occam weights before any baselines. [Run-by-run breakdown](experiments/chain/experiment.md#run-progress-and-resources) · [Local live view](http://127.0.0.1:8765/?live=1#chain) · [Published explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain)
+The [arithmetic design](amendment-005-chain-sum.md) separates training signal, answer verification and explicit reasoning. The [run matrix](runs.md) lists the controls. The [checkpoint record](resume.md#chain-sum) explains where work stopped. Resource totals cover completed phases only. There is no completion estimate during the pause.
+
+[Run-by-run breakdown](experiments/chain/experiment.md#run-progress-and-resources) · [Published explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain)
 
 ## Generated results
 

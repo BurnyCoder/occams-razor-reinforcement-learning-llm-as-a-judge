@@ -1,6 +1,22 @@
 # Resume point
 
-The user resumed work on 2026-12-26 for a standalone benchmark comparison. Follow the [new protocol](amendment-005-chain-sum.md) for Chain Sum. The pause and proposed multitask retry below are historical.
+## Chain Sum
+
+**Paused at the user's request on 2026-12-27.** There is no automatic restart or scheduled continuation. The [progress report](progress.md#generated-results) and [checkpoint manifest](../results/chain/milestones/train-long_occam-0030-paused.json) record the exact stopping point. [Completed comparisons](experiments/chain/experiment.md) remain published. The partial eight-term adapter has no held-out score and no completion receipt.
+
+The local run is `$OCCAM_RUNS/chain/chain-long-occam-seed17` in the [original WSL environment](../docs/chain.md). The last optimizer step and the trainer state agree. The original log ends during a judge response in the following group. That group never produced a recorded update. Appending a retry directly to this log would leave unmatched prompts in the [replay check](../src/occam_rl/chain/evidence.py).
+
+The independent copy at `D:/AI/occam-rl/pause-20261227/` contains the complete run directory, terminal and device logs, and a `sha256.json` inventory. The adjacent `through-checkpoint.jsonl` ends at the saved step's metrics. Concatenating it with `unfinished-group.jsonl` reconstructs the original `events.jsonl` exactly. The original working directory has been left intact.
+
+### Only after an explicit request to continue
+
+1. Recheck the [milestone hashes](../results/chain/milestones/train-long_occam-0030-paused.json) and backup inventory. Preserve the full original log. Use a separate working copy of the run with the verified `through-checkpoint.jsonl` as its `events.jsonl`. Keep the unfinished group outside the scored stream. Keep the existing published four-term runs available under the same run root for the publication checks.
+2. Verify the frozen task manifest, model revisions, original initialization, optimizer state and run fingerprint. Follow the [publication procedure](../docs/chain.md) for the exact clean commit. The continuation command is `chain train long_occam --resume`. Verify that the first new group follows the last saved update, then keep the original budget and final-checkpoint rule. Report interrupted and resumed timing separately.
+3. Verify and publish the completed adapter before any evaluation. Follow the [registered eight-term order](amendment-008-longer-chains.md). No training resumption has been tested. See the [pause review](reviews/2026-12-27-chain-pause.md) for verification scope.
+
+## Historical three-domain study
+
+The user resumed work on 2026-12-26 for the separate [Chain Sum protocol](amendment-005-chain-sum.md). The earlier pause and proposed multitask retry below are historical.
 
 Original resume point: 2026-11-17; evidence correction: 2026-11-19. Model experiments remain stopped. The independently authorized audit uses existing records and overrides the usage reserve only for that audit. This is an incomplete research project, not a successful training result.
 
