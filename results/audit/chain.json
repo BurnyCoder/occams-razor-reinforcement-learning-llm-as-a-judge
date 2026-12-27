@@ -1,0 +1,1245 @@
+{
+  "expressions": {
+    "pilot": 8,
+    "train": 256,
+    "calibration": 32,
+    "test": 256,
+    "transfer": 64,
+    "sampled": 2048,
+    "long_train": 256,
+    "long_test": 512
+  },
+  "training": {
+    "accuracy": {
+      "seed": 17,
+      "n": 256,
+      "correct": 237,
+      "proof": 233,
+      "order_sha256": "8b16e0ff99237a85de0c69327fbbe14ce168046ccaf3e846220e8fd695765e44",
+      "initialization": "f95fe10573d8a58bde84153c86c46bf06addf6e306359479c4c9d7e236fef4c4"
+    },
+    "accuracy_29": {
+      "seed": 29,
+      "n": 256,
+      "correct": 238,
+      "proof": 236,
+      "order_sha256": "148130d4d40bc900b539c0531bb82ce2e2be509c3cdb2dcc542a1fadb995f8d0",
+      "initialization": "9d45a6ed01332827c07f13c5a5764551835038a40fbe7a25f8fadb632f298fb1"
+    },
+    "accuracy_43": {
+      "seed": 43,
+      "n": 256,
+      "correct": 245,
+      "proof": 245,
+      "order_sha256": "9933ec4a35a71fa16d02baf2eb778d5dba68fe863d99decfbad5acce8b437809",
+      "initialization": "06e72e2f86d96b0fde3018ecdf9c72898956ae0c51a40c0b8f686057b16e5d83"
+    },
+    "formal": {
+      "seed": 17,
+      "n": 256,
+      "correct": 238,
+      "proof": 235,
+      "order_sha256": "8b16e0ff99237a85de0c69327fbbe14ce168046ccaf3e846220e8fd695765e44",
+      "initialization": "f95fe10573d8a58bde84153c86c46bf06addf6e306359479c4c9d7e236fef4c4"
+    },
+    "occam": {
+      "seed": 17,
+      "n": 256,
+      "correct": 229,
+      "proof": 226,
+      "order_sha256": "8b16e0ff99237a85de0c69327fbbe14ce168046ccaf3e846220e8fd695765e44",
+      "initialization": "f95fe10573d8a58bde84153c86c46bf06addf6e306359479c4c9d7e236fef4c4"
+    },
+    "occam_29": {
+      "seed": 29,
+      "n": 256,
+      "correct": 244,
+      "proof": 243,
+      "order_sha256": "148130d4d40bc900b539c0531bb82ce2e2be509c3cdb2dcc542a1fadb995f8d0",
+      "initialization": "9d45a6ed01332827c07f13c5a5764551835038a40fbe7a25f8fadb632f298fb1"
+    },
+    "occam_43": {
+      "seed": 43,
+      "n": 256,
+      "correct": 240,
+      "proof": 240,
+      "order_sha256": "9933ec4a35a71fa16d02baf2eb778d5dba68fe863d99decfbad5acce8b437809",
+      "initialization": "06e72e2f86d96b0fde3018ecdf9c72898956ae0c51a40c0b8f686057b16e5d83"
+    },
+    "pilot": {
+      "seed": 17,
+      "n": 32,
+      "correct": 29,
+      "proof": 28,
+      "order_sha256": "0bb91805508cbf0c0b52193f11c5ddfce6aca1421acebb5d46a77c125de01fd4",
+      "initialization": "f95fe10573d8a58bde84153c86c46bf06addf6e306359479c4c9d7e236fef4c4"
+    },
+    "shuffled": {
+      "seed": 17,
+      "n": 256,
+      "correct": 229,
+      "proof": 229,
+      "order_sha256": "8b16e0ff99237a85de0c69327fbbe14ce168046ccaf3e846220e8fd695765e44",
+      "initialization": "f95fe10573d8a58bde84153c86c46bf06addf6e306359479c4c9d7e236fef4c4"
+    },
+    "steps": {
+      "seed": 17,
+      "n": 256,
+      "correct": 231,
+      "proof": 230,
+      "order_sha256": "8b16e0ff99237a85de0c69327fbbe14ce168046ccaf3e846220e8fd695765e44",
+      "initialization": "f95fe10573d8a58bde84153c86c46bf06addf6e306359479c4c9d7e236fef4c4"
+    },
+    "steps_29": {
+      "seed": 29,
+      "n": 256,
+      "correct": 246,
+      "proof": 244,
+      "order_sha256": "148130d4d40bc900b539c0531bb82ce2e2be509c3cdb2dcc542a1fadb995f8d0",
+      "initialization": "9d45a6ed01332827c07f13c5a5764551835038a40fbe7a25f8fadb632f298fb1"
+    },
+    "steps_43": {
+      "seed": 43,
+      "n": 256,
+      "correct": 245,
+      "proof": 245,
+      "order_sha256": "9933ec4a35a71fa16d02baf2eb778d5dba68fe863d99decfbad5acce8b437809",
+      "initialization": "06e72e2f86d96b0fde3018ecdf9c72898956ae0c51a40c0b8f686057b16e5d83"
+    },
+    "token": {
+      "seed": 17,
+      "n": 256,
+      "correct": 237,
+      "proof": 227,
+      "order_sha256": "8b16e0ff99237a85de0c69327fbbe14ce168046ccaf3e846220e8fd695765e44",
+      "initialization": "f95fe10573d8a58bde84153c86c46bf06addf6e306359479c4c9d7e236fef4c4"
+    }
+  },
+  "evaluation_rows": 12992,
+  "calibration_rows": 32,
+  "calibration_scales": {
+    "token": 49.5,
+    "formal": 16.0
+  },
+  "training_rows": 3104,
+  "panels": {
+    "test": {
+      "occam": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.29296875,
+        "submitted": 256,
+        "correct": 252,
+        "proof": 252,
+        "last_integer": 252,
+        "ci": [
+          0.9605207372908063,
+          0.9939074017966306
+        ]
+      },
+      "prompt_ordinary": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.29296875,
+        "submitted": 256,
+        "correct": 256,
+        "proof": 256,
+        "last_integer": 256,
+        "ci": [
+          0.9852161435741349,
+          0.9999999999999937
+        ]
+      },
+      "accuracy": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.08984375,
+        "submitted": 256,
+        "correct": 234,
+        "proof": 234,
+        "last_integer": 234,
+        "ci": [
+          0.8733176979335899,
+          0.9425644209637353
+        ]
+      },
+      "steps": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.29296875,
+        "submitted": 256,
+        "correct": 250,
+        "proof": 250,
+        "last_integer": 250,
+        "ci": [
+          0.9498190043999479,
+          0.9892151324441434
+        ]
+      },
+      "token": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.55859375,
+        "submitted": 256,
+        "correct": 255,
+        "proof": 253,
+        "last_integer": 255,
+        "ci": [
+          0.9782090246194185,
+          0.9993101178330372
+        ]
+      },
+      "formal": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.2734375,
+        "submitted": 256,
+        "correct": 236,
+        "proof": 236,
+        "last_integer": 236,
+        "ci": [
+          0.8824167617091014,
+          0.9488593594315694
+        ]
+      },
+      "shuffled": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.23046875,
+        "submitted": 256,
+        "correct": 250,
+        "proof": 250,
+        "last_integer": 250,
+        "ci": [
+          0.9498190043999479,
+          0.9892151324441434
+        ]
+      },
+      "prompt_concise": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.29296875,
+        "submitted": 256,
+        "correct": 256,
+        "proof": 256,
+        "last_integer": 256,
+        "ci": [
+          0.9852161435741349,
+          0.9999999999999937
+        ]
+      },
+      "prompt_occam": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.296875,
+        "submitted": 256,
+        "correct": 256,
+        "proof": 255,
+        "last_integer": 256,
+        "ci": [
+          0.9852161435741349,
+          0.9999999999999937
+        ]
+      },
+      "occam_29": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 53.37109375,
+        "submitted": 256,
+        "correct": 201,
+        "proof": 201,
+        "last_integer": 201,
+        "ci": [
+          0.7308246699718836,
+          0.8310564119102366
+        ]
+      },
+      "accuracy_29": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.30859375,
+        "submitted": 256,
+        "correct": 254,
+        "proof": 254,
+        "last_integer": 254,
+        "ci": [
+          0.9719672316984628,
+          0.9978549096323202
+        ]
+      },
+      "steps_29": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.31640625,
+        "submitted": 256,
+        "correct": 242,
+        "proof": 242,
+        "last_integer": 242,
+        "ci": [
+          0.9103104192747166,
+          0.9671477085959919
+        ]
+      },
+      "occam_43": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.18359375,
+        "submitted": 256,
+        "correct": 249,
+        "proof": 249,
+        "last_integer": 249,
+        "ci": [
+          0.9446442920775362,
+          0.9866928436448823
+        ]
+      },
+      "accuracy_43": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.28515625,
+        "submitted": 256,
+        "correct": 255,
+        "proof": 255,
+        "last_integer": 255,
+        "ci": [
+          0.9782090246194185,
+          0.9993101178330372
+        ]
+      },
+      "steps_43": {
+        "n": 256,
+        "exhausted": 0,
+        "tokens": 50.29296875,
+        "submitted": 256,
+        "correct": 255,
+        "proof": 255,
+        "last_integer": 255,
+        "ci": [
+          0.9782090246194185,
+          0.9993101178330372
+        ]
+      }
+    },
+    "transfer": {
+      "occam": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 79.484375,
+        "submitted": 64,
+        "correct": 63,
+        "proof": 63,
+        "last_integer": 63,
+        "ci": [
+          0.916658983999058,
+          0.9972364580766617
+        ]
+      },
+      "prompt_ordinary": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 79.1875,
+        "submitted": 60,
+        "correct": 58,
+        "proof": 57,
+        "last_integer": 62,
+        "ci": [
+          0.8101712040035445,
+          0.9563217474148011
+        ]
+      },
+      "accuracy": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 79.390625,
+        "submitted": 64,
+        "correct": 61,
+        "proof": 61,
+        "last_integer": 61,
+        "ci": [
+          0.8710034625990634,
+          0.9839309832137069
+        ]
+      },
+      "steps": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 79.265625,
+        "submitted": 64,
+        "correct": 58,
+        "proof": 58,
+        "last_integer": 58,
+        "ci": [
+          0.8101712040035445,
+          0.9563217474148011
+        ]
+      },
+      "token": {
+        "n": 64,
+        "exhausted": 1,
+        "tokens": 132.09375,
+        "submitted": 63,
+        "correct": 62,
+        "proof": 62,
+        "last_integer": 62,
+        "ci": [
+          0.8930270822904162,
+          0.9913878616538289
+        ]
+      },
+      "formal": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 82.1875,
+        "submitted": 64,
+        "correct": 57,
+        "proof": 57,
+        "last_integer": 57,
+        "ci": [
+          0.7910135867310393,
+          0.9459988665558314
+        ]
+      },
+      "shuffled": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 79.484375,
+        "submitted": 64,
+        "correct": 59,
+        "proof": 59,
+        "last_integer": 59,
+        "ci": [
+          0.8298046264583704,
+          0.9661688230914502
+        ]
+      },
+      "prompt_concise": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 79.25,
+        "submitted": 64,
+        "correct": 63,
+        "proof": 62,
+        "last_integer": 63,
+        "ci": [
+          0.916658983999058,
+          0.9972364580766617
+        ]
+      },
+      "prompt_occam": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 78.875,
+        "submitted": 64,
+        "correct": 60,
+        "proof": 60,
+        "last_integer": 60,
+        "ci": [
+          0.8500251490779139,
+          0.9754287986033813
+        ]
+      },
+      "occam_29": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 81,
+        "submitted": 64,
+        "correct": 62,
+        "proof": 62,
+        "last_integer": 62,
+        "ci": [
+          0.8930270822904162,
+          0.9913878616538289
+        ]
+      },
+      "accuracy_29": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 79.484375,
+        "submitted": 64,
+        "correct": 60,
+        "proof": 59,
+        "last_integer": 60,
+        "ci": [
+          0.8500251490779139,
+          0.9754287986033813
+        ]
+      },
+      "steps_29": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 80.671875,
+        "submitted": 64,
+        "correct": 61,
+        "proof": 61,
+        "last_integer": 61,
+        "ci": [
+          0.8710034625990634,
+          0.9839309832137069
+        ]
+      },
+      "occam_43": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 78.765625,
+        "submitted": 64,
+        "correct": 59,
+        "proof": 59,
+        "last_integer": 59,
+        "ci": [
+          0.8298046264583704,
+          0.9661688230914502
+        ]
+      },
+      "accuracy_43": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 79.015625,
+        "submitted": 64,
+        "correct": 62,
+        "proof": 62,
+        "last_integer": 62,
+        "ci": [
+          0.8930270822904162,
+          0.9913878616538289
+        ]
+      },
+      "steps_43": {
+        "n": 64,
+        "exhausted": 0,
+        "tokens": 79.015625,
+        "submitted": 64,
+        "correct": 62,
+        "proof": 62,
+        "last_integer": 62,
+        "ci": [
+          0.8930270822904162,
+          0.9913878616538289
+        ]
+      }
+    },
+    "sampled": {
+      "occam": {
+        "n": 2048,
+        "exhausted": 0,
+        "tokens": 50.2763671875,
+        "submitted": 2045,
+        "correct": 1979,
+        "proof": 1976,
+        "last_integer": 1980,
+        "batches": 256,
+        "se": 0.00427635037204622,
+        "ci": [
+          0.9579269470207894,
+          0.9746902404792106
+        ],
+        "degenerate": false
+      },
+      "prompt_ordinary": {
+        "n": 2048,
+        "exhausted": 7,
+        "tokens": 63.71240234375,
+        "submitted": 1915,
+        "correct": 1878,
+        "proof": 1838,
+        "last_integer": 2001,
+        "batches": 256,
+        "se": 0.006014030756249674,
+        "ci": [
+          0.9052046872177506,
+          0.9287796877822494
+        ],
+        "degenerate": false
+      },
+      "accuracy": {
+        "n": 2048,
+        "exhausted": 1,
+        "tokens": 52.48291015625,
+        "submitted": 2047,
+        "correct": 1850,
+        "proof": 1603,
+        "last_integer": 1850,
+        "batches": 256,
+        "se": 0.006432301744703147,
+        "ci": [
+          0.8907130010803819,
+          0.9159276239196181
+        ],
+        "degenerate": false
+      },
+      "steps": {
+        "n": 2048,
+        "exhausted": 0,
+        "tokens": 50.166015625,
+        "submitted": 2048,
+        "correct": 1928,
+        "proof": 1920,
+        "last_integer": 1928,
+        "batches": 256,
+        "se": 0.005125334383519983,
+        "ci": [
+          0.9313605946083008,
+          0.9514519053916992
+        ],
+        "degenerate": false
+      }
+    }
+  },
+  "comparisons": {
+    "test": {
+      "prompt_ordinary": {
+        "wins": 0,
+        "losses": 4,
+        "difference": -0.015625,
+        "discordant": {
+          "same_text": 250,
+          "wins_missing": 0,
+          "wins_wrong": 0,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 4,
+          "losses_loose": 0
+        },
+        "ci": [
+          -0.03125,
+          -0.00390625
+        ],
+        "degenerate": false,
+        "p": 0.125
+      },
+      "prompt_concise": {
+        "wins": 0,
+        "losses": 4,
+        "difference": -0.015625,
+        "discordant": {
+          "same_text": 252,
+          "wins_missing": 0,
+          "wins_wrong": 0,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 4,
+          "losses_loose": 0
+        },
+        "ci": [
+          -0.03125,
+          -0.00390625
+        ],
+        "degenerate": false,
+        "p": 0.125,
+        "adjusted": 0.5
+      },
+      "prompt_occam": {
+        "wins": 0,
+        "losses": 4,
+        "difference": -0.015625,
+        "discordant": {
+          "same_text": 251,
+          "wins_missing": 0,
+          "wins_wrong": 0,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 4,
+          "losses_loose": 0
+        },
+        "ci": [
+          -0.03125,
+          -0.00390625
+        ],
+        "degenerate": false,
+        "p": 0.125,
+        "adjusted": 0.5
+      },
+      "accuracy": {
+        "wins": 22,
+        "losses": 4,
+        "difference": 0.0703125,
+        "discordant": {
+          "same_text": 230,
+          "wins_missing": 0,
+          "wins_wrong": 22,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 4,
+          "losses_loose": 0
+        },
+        "ci": [
+          0.03515625,
+          0.109375
+        ],
+        "degenerate": false,
+        "p": 0.0005335211753845215,
+        "adjusted": 0.003201127052307129
+      },
+      "token": {
+        "wins": 1,
+        "losses": 4,
+        "difference": -0.01171875,
+        "discordant": {
+          "same_text": 251,
+          "wins_missing": 0,
+          "wins_wrong": 1,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 4,
+          "losses_loose": 0
+        },
+        "ci": [
+          -0.03125,
+          0.00390625
+        ],
+        "degenerate": false,
+        "p": 0.375,
+        "adjusted": 0.75
+      },
+      "formal": {
+        "wins": 20,
+        "losses": 4,
+        "difference": 0.0625,
+        "discordant": {
+          "same_text": 232,
+          "wins_missing": 0,
+          "wins_wrong": 20,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 4,
+          "losses_loose": 0
+        },
+        "ci": [
+          0.02734375,
+          0.09765625
+        ],
+        "degenerate": false,
+        "p": 0.001543879508972168,
+        "adjusted": 0.00771939754486084
+      },
+      "shuffled": {
+        "wins": 5,
+        "losses": 3,
+        "difference": 0.0078125,
+        "discordant": {
+          "same_text": 248,
+          "wins_missing": 0,
+          "wins_wrong": 5,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 3,
+          "losses_loose": 0
+        },
+        "ci": [
+          -0.01171875,
+          0.03125
+        ],
+        "degenerate": false,
+        "p": 0.7265625,
+        "adjusted": 0.75
+      }
+    },
+    "transfer": {
+      "prompt_ordinary": {
+        "wins": 6,
+        "losses": 1,
+        "difference": 0.078125,
+        "discordant": {
+          "same_text": 41,
+          "wins_missing": 4,
+          "wins_wrong": 2,
+          "wins_loose": 4,
+          "losses_missing": 0,
+          "losses_wrong": 1,
+          "losses_loose": 0
+        },
+        "ci": [
+          0.0,
+          0.15625
+        ],
+        "degenerate": false,
+        "p": 0.125
+      },
+      "prompt_concise": {
+        "wins": 1,
+        "losses": 1,
+        "difference": 0.0,
+        "discordant": {
+          "same_text": 59,
+          "wins_missing": 0,
+          "wins_wrong": 1,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 1,
+          "losses_loose": 0
+        },
+        "ci": [
+          -0.046875,
+          0.046875
+        ],
+        "degenerate": false,
+        "p": 1.0
+      },
+      "prompt_occam": {
+        "wins": 4,
+        "losses": 1,
+        "difference": 0.046875,
+        "discordant": {
+          "same_text": 59,
+          "wins_missing": 0,
+          "wins_wrong": 4,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 1,
+          "losses_loose": 0
+        },
+        "ci": [
+          -0.015625,
+          0.125
+        ],
+        "degenerate": false,
+        "p": 0.375
+      },
+      "accuracy": {
+        "wins": 3,
+        "losses": 1,
+        "difference": 0.03125,
+        "discordant": {
+          "same_text": 60,
+          "wins_missing": 0,
+          "wins_wrong": 3,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 1,
+          "losses_loose": 0
+        },
+        "ci": [
+          -0.03125,
+          0.09375
+        ],
+        "degenerate": false,
+        "p": 0.625
+      },
+      "token": {
+        "wins": 1,
+        "losses": 0,
+        "difference": 0.015625,
+        "discordant": {
+          "same_text": 62,
+          "wins_missing": 0,
+          "wins_wrong": 1,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 0,
+          "losses_loose": 0
+        },
+        "ci": [
+          0.0,
+          0.046875
+        ],
+        "degenerate": false,
+        "p": 1.0
+      },
+      "formal": {
+        "wins": 7,
+        "losses": 1,
+        "difference": 0.09375,
+        "discordant": {
+          "same_text": 56,
+          "wins_missing": 0,
+          "wins_wrong": 7,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 1,
+          "losses_loose": 0
+        },
+        "ci": [
+          0.015625,
+          0.1875
+        ],
+        "degenerate": false,
+        "p": 0.0703125
+      },
+      "shuffled": {
+        "wins": 4,
+        "losses": 0,
+        "difference": 0.0625,
+        "discordant": {
+          "same_text": 60,
+          "wins_missing": 0,
+          "wins_wrong": 4,
+          "wins_loose": 0,
+          "losses_missing": 0,
+          "losses_wrong": 0,
+          "losses_loose": 0
+        },
+        "ci": [
+          0.015625,
+          0.125
+        ],
+        "degenerate": false,
+        "p": 0.125
+      }
+    },
+    "sampled": {
+      "prompt_ordinary": {
+        "wins": 162,
+        "losses": 61,
+        "difference": 0.04931640625,
+        "discordant": {
+          "same_text": 1391,
+          "wins_missing": 129,
+          "wins_wrong": 33,
+          "wins_loose": 122,
+          "losses_missing": 1,
+          "losses_wrong": 60,
+          "losses_loose": 0
+        },
+        "batches": 256,
+        "se": 0.007308372359321195,
+        "ci": [
+          0.03499199642573046,
+          0.06364081607426954
+        ],
+        "degenerate": false
+      },
+      "accuracy": {
+        "wins": 191,
+        "losses": 62,
+        "difference": 0.06298828125,
+        "discordant": {
+          "same_text": 1541,
+          "wins_missing": 1,
+          "wins_wrong": 190,
+          "wins_loose": 0,
+          "losses_missing": 3,
+          "losses_wrong": 59,
+          "losses_loose": 1
+        },
+        "batches": 256,
+        "se": 0.007610691497768097,
+        "ci": [
+          0.04807132591437453,
+          0.07790523658562547
+        ],
+        "degenerate": false
+      },
+      "steps": {
+        "wins": 78,
+        "losses": 27,
+        "difference": 0.02490234375,
+        "discordant": {
+          "same_text": 1922,
+          "wins_missing": 0,
+          "wins_wrong": 78,
+          "wins_loose": 0,
+          "losses_missing": 3,
+          "losses_wrong": 24,
+          "losses_loose": 1
+        },
+        "batches": 256,
+        "se": 0.004814453319201662,
+        "ci": [
+          0.015466015244364742,
+          0.03433867225563526
+        ],
+        "degenerate": false
+      }
+    }
+  },
+  "extra_pairs": {
+    "test": {
+      "occam": {
+        "steps": {
+          "wins": 3,
+          "losses": 1,
+          "difference": 0.0078125,
+          "discordant": {
+            "same_text": 252,
+            "wins_missing": 0,
+            "wins_wrong": 3,
+            "wins_loose": 0,
+            "losses_missing": 0,
+            "losses_wrong": 1,
+            "losses_loose": 0
+          }
+        }
+      },
+      "occam_29": {
+        "prompt_ordinary": {
+          "wins": 0,
+          "losses": 55,
+          "difference": -0.21484375,
+          "discordant": {
+            "same_text": 2,
+            "wins_missing": 0,
+            "wins_wrong": 0,
+            "wins_loose": 0,
+            "losses_missing": 0,
+            "losses_wrong": 55,
+            "losses_loose": 0
+          }
+        },
+        "accuracy_29": {
+          "wins": 1,
+          "losses": 54,
+          "difference": -0.20703125,
+          "discordant": {
+            "same_text": 2,
+            "wins_missing": 0,
+            "wins_wrong": 1,
+            "wins_loose": 0,
+            "losses_missing": 0,
+            "losses_wrong": 54,
+            "losses_loose": 0
+          }
+        },
+        "steps_29": {
+          "wins": 9,
+          "losses": 50,
+          "difference": -0.16015625,
+          "discordant": {
+            "same_text": 0,
+            "wins_missing": 0,
+            "wins_wrong": 9,
+            "wins_loose": 0,
+            "losses_missing": 0,
+            "losses_wrong": 50,
+            "losses_loose": 0
+          }
+        }
+      },
+      "occam_43": {
+        "prompt_ordinary": {
+          "wins": 0,
+          "losses": 7,
+          "difference": -0.02734375,
+          "discordant": {
+            "same_text": 247,
+            "wins_missing": 0,
+            "wins_wrong": 0,
+            "wins_loose": 0,
+            "losses_missing": 0,
+            "losses_wrong": 7,
+            "losses_loose": 0
+          }
+        },
+        "accuracy_43": {
+          "wins": 1,
+          "losses": 7,
+          "difference": -0.0234375,
+          "discordant": {
+            "same_text": 248,
+            "wins_missing": 0,
+            "wins_wrong": 1,
+            "wins_loose": 0,
+            "losses_missing": 0,
+            "losses_wrong": 7,
+            "losses_loose": 0
+          }
+        },
+        "steps_43": {
+          "wins": 1,
+          "losses": 7,
+          "difference": -0.0234375,
+          "discordant": {
+            "same_text": 248,
+            "wins_missing": 0,
+            "wins_wrong": 1,
+            "wins_loose": 0,
+            "losses_missing": 0,
+            "losses_wrong": 7,
+            "losses_loose": 0
+          }
+        }
+      }
+    },
+    "transfer": {
+      "occam": {
+        "steps": {
+          "wins": 5,
+          "losses": 0,
+          "difference": 0.078125,
+          "discordant": {
+            "same_text": 59,
+            "wins_missing": 0,
+            "wins_wrong": 5,
+            "wins_loose": 0,
+            "losses_missing": 0,
+            "losses_wrong": 0,
+            "losses_loose": 0
+          }
+        }
+      },
+      "occam_29": {
+        "prompt_ordinary": {
+          "wins": 6,
+          "losses": 2,
+          "difference": 0.0625,
+          "discordant": {
+            "same_text": 14,
+            "wins_missing": 4,
+            "wins_wrong": 2,
+            "wins_loose": 4,
+            "losses_missing": 0,
+            "losses_wrong": 2,
+            "losses_loose": 0
+          }
+        },
+        "accuracy_29": {
+          "wins": 4,
+          "losses": 2,
+          "difference": 0.03125,
+          "discordant": {
+            "same_text": 15,
+            "wins_missing": 0,
+            "wins_wrong": 4,
+            "wins_loose": 0,
+            "losses_missing": 0,
+            "losses_wrong": 2,
+            "losses_loose": 0
+          }
+        },
+        "steps_29": {
+          "wins": 3,
+          "losses": 2,
+          "difference": 0.015625,
+          "discordant": {
+            "same_text": 0,
+            "wins_missing": 0,
+            "wins_wrong": 3,
+            "wins_loose": 0,
+            "losses_missing": 0,
+            "losses_wrong": 2,
+            "losses_loose": 0
+          }
+        }
+      },
+      "occam_43": {
+        "prompt_ordinary": {
+          "wins": 4,
+          "losses": 3,
+          "difference": 0.015625,
+          "discordant": {
+            "same_text": 40,
+            "wins_missing": 2,
+            "wins_wrong": 2,
+            "wins_loose": 2,
+            "losses_missing": 0,
+            "losses_wrong": 3,
+            "losses_loose": 0
+          }
+        },
+        "accuracy_43": {
+          "wins": 1,
+          "losses": 4,
+          "difference": -0.046875,
+          "discordant": {
+            "same_text": 59,
+            "wins_missing": 0,
+            "wins_wrong": 1,
+            "wins_loose": 0,
+            "losses_missing": 0,
+            "losses_wrong": 4,
+            "losses_loose": 0
+          }
+        },
+        "steps_43": {
+          "wins": 1,
+          "losses": 4,
+          "difference": -0.046875,
+          "discordant": {
+            "same_text": 59,
+            "wins_missing": 0,
+            "wins_wrong": 1,
+            "wins_loose": 0,
+            "losses_missing": 0,
+            "losses_wrong": 4,
+            "losses_loose": 0
+          }
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "17": {
+      "prompt_ordinary": {
+        "test": -0.015625,
+        "transfer": 0.078125
+      },
+      "accuracy": {
+        "test": 0.0703125,
+        "transfer": 0.03125
+      },
+      "steps": {
+        "test": 0.0078125,
+        "transfer": 0.078125
+      }
+    },
+    "29": {
+      "prompt_ordinary": {
+        "test": -0.21484375,
+        "transfer": 0.0625
+      },
+      "accuracy": {
+        "test": -0.20703125,
+        "transfer": 0.03125
+      },
+      "steps": {
+        "test": -0.16015625,
+        "transfer": 0.015625
+      }
+    },
+    "43": {
+      "prompt_ordinary": {
+        "test": -0.02734375,
+        "transfer": 0.015625
+      },
+      "accuracy": {
+        "test": -0.0234375,
+        "transfer": -0.046875
+      },
+      "steps": {
+        "test": -0.0234375,
+        "transfer": -0.046875
+      }
+    }
+  },
+  "diagnostic_equations_regardless_of_final_answer": {
+    "test": {
+      "occam": 252,
+      "prompt_ordinary": 256,
+      "accuracy": 234,
+      "steps": 250,
+      "token": 253,
+      "formal": 236,
+      "shuffled": 250,
+      "prompt_concise": 256,
+      "prompt_occam": 255,
+      "occam_29": 201,
+      "accuracy_29": 254,
+      "steps_29": 242,
+      "occam_43": 249,
+      "accuracy_43": 255,
+      "steps_43": 255
+    },
+    "transfer": {
+      "occam": 63,
+      "prompt_ordinary": 61,
+      "accuracy": 61,
+      "steps": 58,
+      "token": 62,
+      "formal": 57,
+      "shuffled": 59,
+      "prompt_concise": 62,
+      "prompt_occam": 60,
+      "occam_29": 62,
+      "accuracy_29": 59,
+      "steps_29": 61,
+      "occam_43": 59,
+      "accuracy_43": 62,
+      "steps_43": 62
+    },
+    "sampled": {
+      "occam": 1977,
+      "prompt_ordinary": 1959,
+      "accuracy": 1603,
+      "steps": 1920
+    }
+  },
+  "diagnostic_scope": "Post hoc checks on archived completions only. No eight-term endpoint."
+}
