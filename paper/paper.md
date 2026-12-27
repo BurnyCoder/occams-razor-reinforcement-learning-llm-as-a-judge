@@ -2,7 +2,7 @@
 
 Libor “Burny” Burian · Hypercurious Lab · burian.lib@gmail.com
 
-2026-12-26. Living research report with preserved preregistration and dated amendments.
+2026-12-27. Living research report with preserved preregistration and dated amendments.
 
 ## Abstract
 
@@ -109,7 +109,7 @@ With one sampled response per fresh four-term question, Occam's differences in p
 
 Against correctness-only training, the control submitted a wrong number in 190 of 191 Occam wins and Occam submitted a wrong number in 59 of 62 Occam losses. Against the deterministic step bonus, the control submitted a wrong number in 78 of 78 Occam wins and Occam submitted a wrong number in 24 of 27 Occam losses. The remaining disagreements involved a missing or invalid submission. These comparisons use one training seed.
 
-32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.
+Paused · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary. Paused on 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.
 
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|

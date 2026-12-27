@@ -180818,11 +180818,12 @@
     }
   },
   "progress": {
-    "status": "32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.",
+    "status": "Paused · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.",
     "compute": "Successful phases used 8.49 wall hours and 7.75 CPU hours (0.91 cores on average). Peak process RAM was 11.76 GiB. Across 32/32 phases with device samples, mean reported GPU utilization was 8.9% (5029/5031 readings available) and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.",
     "stages": "Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 4/4 · Eight-term training 0/3 · Eight-term evaluations 0/9",
     "last": "Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question.",
-    "next": "Next outstanding phase — Occam (8 terms), training. At 2026-12-26 13:27 UTC, 29/64 updates logged. Partial results are excluded from comparisons."
+    "next": "Paused on 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.",
+    "paused_at": "2026-12-27T21:17:01.278+00:00"
   },
   "training_pairs": [
     {

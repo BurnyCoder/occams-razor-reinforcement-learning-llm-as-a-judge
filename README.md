@@ -2,13 +2,13 @@
 
 <!-- PHASES:START -->
 
-**Chain Sum progress** · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.
+**Chain Sum progress** · Paused · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.
 
 Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 4/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
 
-Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Next outstanding phase — Occam (8 terms), training. At 2026-12-26 13:27 UTC, 29/64 updates logged. Partial results are excluded from comparisons.
+Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Paused on 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.
 
-[Timings and hardware](reports/progress.md#generated-results) · [Run matrix](reports/runs.md) · [Latest results](#can-the-model-learn-to-show-its-arithmetic)
+[Timings and hardware](reports/progress.md#generated-results) · [Run matrix](reports/runs.md) · [Latest results](#can-the-model-learn-to-show-its-arithmetic) · [Saved checkpoint](reports/resume.md#chain-sum)
 
 <!-- PHASES:END -->
 
