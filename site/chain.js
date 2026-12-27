@@ -28,17 +28,29 @@
       (d.p==null?'':' Exact p = '+Number(d.p.toPrecision(3))+'.') :
       split==='sampled' ? 'Descriptive paired batch standard error '+(d.se*100).toFixed(2)+
       ' pp across '+d.batches+' batches.' : split==='transfer' ? 'Descriptive length transfer.' :
-      'Exact p = ' + Number(d.p.toPrecision(3)) +
+      'Two-sided exact McNemar p = ' + Number(d.p.toPrecision(3)) +
       (d.adjusted == null ? ' (primary comparison).' : ', Holm p = ' + Number(d.adjusted.toPrecision(3)) + '.');
     const counts=[d.wins+' win'+(d.wins===1?'':'s'),d.losses+' loss'+(d.losses===1?'':'es'),
                   ties+' tie'+(ties===1?'':'s')].join(', ');
     out.textContent=study.names[ref]+' versus '+study.names[key]+' · '+counts+'. Difference '+
       (d.difference>0?'+':'')+(100*d.difference).toFixed(1)+' percentage points'+interval+'. '+test;
+    const equations=study.post_hoc_sampled_equations;
+    if (split==='sampled' && equations?.paired[key]) {
+      const pair=equations.paired[key], n=study.panels[split][ref].n;
+      const range=pair.degenerate ? 'no observed spread' :
+        '95% paired batch interval '+pair.ci.map(v=>(v*100).toFixed(2)).join(' to ')+' pp';
+      out.textContent+=' Post hoc, counting complete ordered equations regardless of the final answer gives '+
+        equations.counts[ref]+'/'+n+' versus '+equations.counts[key]+'/'+n+
+        ' ('+(100*pair.difference).toFixed(2)+' pp, '+range+'). The filters still use the original scores.';
+    }
+    // Resampling observed pairs cannot create discordance in the absent direction.
+    if (split==='test' && d.ci && d.wins+d.losses>0 && (!d.wins || !d.losses))
+      out.textContent+=' All disagreements favored one policy. The paired bootstrap cannot sample a reversal. Use the exact test for the decision.';
     const e=d.discordant;
     if (e) out.textContent+=' On Occam wins, the comparator submitted a wrong integer on '+e.wins_wrong+
       ' and had no valid submission on '+e.wins_missing+'. On losses, Occam submitted a wrong integer on '+
       e.losses_wrong+' and had no valid submission on '+e.losses_missing+'.';
-    if(e && (e.wins_loose || e.losses_loose)) out.textContent+=' The losing response ended with the right integer on '+
+    if(e && (e.wins_loose || e.losses_loose)) out.textContent+=' The last integer found in the losing response matched on '+
       e.wins_loose+' Occam wins and '+e.losses_loose+' losses. This does not change the score.';
   }
   function filterQuestions() {
@@ -145,7 +157,7 @@
       ? 'This follow-up compares all seven equations in order, independently of answer tags. Labels with “8 terms” indicate eight-term training. Other trained policies learned on four terms.'
       : sampled
       ? 'One draw per new question under the training sampler. Intervals use batch means. The greedy panels use different questions.'
-      : 'Greedy decoding. Intervals describe question variation at one training seed. Six terms measure length transfer.');
+      : 'Greedy decoding. Wilson intervals describe individual rates. Paired bootstrap intervals describe differences across questions for fixed policies. Six terms measure length transfer.');
     const arms = Object.keys(panel).filter(key=>primary.includes(key)), training = study.training;
     showLengths(split);
     body.replaceChildren();

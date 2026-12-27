@@ -44,7 +44,7 @@ Reading its appendix also provides a concrete caution. Figure 11 reaches the cor
 | [G-Eval](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/03/2303.16634.pdf) | Separates criteria, generated evaluation steps and form-based scoring, with probability-weighted ratings. Its evaluations concern summarization/dialogue and show sensitivity to evaluator design. | Clarify rating direction and evidence fields; this is not a replication of its scoring rule or proof of reliability for small local judges. |
 | [GFPO](https://arxiv.org/abs/2508.09726) | Further evidence that group-level filtering and efficient reasoning objectives are active research topics. | Novelty must be limited to this particular adequacy-gated semantic comparison, not length-aware RL generally. |
 
-The argument “complex explanations overfit” does not itself establish better generalization here. Statistical model complexity, explanatory complexity, and output length are different constructs. We test held-out tasks and template families rather than treating a bias–variance analogy as evidence.
+The argument “complex explanations overfit” does not itself establish better generalization here. Statistical model complexity, explanatory complexity, and output length are different constructs. The [original registration](preregistration.md) plans tests on held-out tasks and template families. Those comparisons [remain untested](reviews/2026-12-27-original-study.md).
 
 ## Reusable implementation and data
 

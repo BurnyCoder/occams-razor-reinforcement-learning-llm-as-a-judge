@@ -11,7 +11,7 @@ from ..rewards import formal_length
 from ..statistics import holm, wilson
 from .analysis import compare, optimization, disagreements, reward_diagnostics, first_bonus_pair, trajectory
 from .analysis import length_check, step_counterfactual
-from .data import MANIFEST, equations, manifest_path, messages, normalizers, tasks_for, score
+from .data import MANIFEST, complete_equations, equations, manifest_path, messages, normalizers, tasks_for, score
 from .design import EXTRA, SEEDS, STREAMS, assignment, label_for, stream_for, training_split
 from .longer import LONG, ORDER, equation_effects
 from .progress import MILESTONES, schedule, status
@@ -276,6 +276,16 @@ def continued_after_total(row):
     return bool(re.fullmatch(extra, lines[n]))
 
 
+def sampled_equations(records, size):
+    """Post hoc diagnostic only. Retain the same pairs and batch seeds as amendment 007."""
+    by_arm = {arm: [dict(task_id=r["task_id"], draw_seed=r["draw_seed"],
+                         correct=int(complete_equations(r["question"], r["trace"], r["stop"])))
+                    for r in rows] for arm, rows in records.items()}
+    return dict(counts={arm: sum(r["correct"] for r in rows) for arm, rows in by_arm.items()},
+                paired={arm: paired_draws(by_arm["occam"], rows, size)
+                        for arm, rows in by_arm.items() if arm != "occam"})
+
+
 def snapshot(cfg):
     """Use complete panels only, with all missing comparisons explicitly pending."""
     data = {"names": ALL_NAMES, "training": {}, "panels": {}, "comparisons": {}, "examples": {},
@@ -339,6 +349,8 @@ def snapshot(cfg):
         if split in ("test", "transfer"):
             data["extra_pairs"][split] = extra_pairs(records)
         data["panels"][split], data["comparisons"][split] = summaries, comparisons
+        if sampled and "occam" in records:
+            data["post_hoc_sampled_equations"] = sampled_equations(records, cfg["eval_batch"])
         fields = ("task_id", "question", "target", "trace", "correct", "proof", "submitted", "stop", "tokens")
         if longer:
             fields += ("equations",)

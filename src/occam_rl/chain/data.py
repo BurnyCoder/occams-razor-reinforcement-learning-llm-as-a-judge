@@ -143,6 +143,16 @@ def tasks_for(cfg, split):
     return rows
 
 
+def complete_equations(expression, text, stop):
+    """Apply the original ordered-equation rule independently of the final answer."""
+    text = text.replace("−", "-")
+    # A sign, decimal point or earlier digit cannot be consumed as a spurious prefix.
+    found = re.findall(r"(?<![\d.+-])([+-]?\d+)\s*([+-])\s*(\d+)\s*=\s*([+-]?\d+)(?!\d|\.\d)", text)
+    observed = [(int(a), op, int(b), int(c)) for a, op, b, c in found]
+    expected = equations(expression)
+    return stop == "eos" and text.count("=") == len(expected) and observed == expected
+
+
 def score(task, trace, stop):
     """Check a unique terminal integer and independently check every required equation."""
     text = re.sub(r"(?:<\|im_end\|>|<\|endoftext\|>)\s*$", "", trace.strip()).replace("−", "-")
@@ -151,11 +161,7 @@ def score(task, trace, stop):
              and len(re.findall(r"</?answer\b", text, re.I)) == 2)
     answer = match[1] if valid else ""
     correct = bool(answer) and int(answer) == int(task.answer)
-    # A sign, decimal point or earlier digit cannot be consumed as a spurious prefix.
-    found = re.findall(r"(?<![\d.+-])([+-]?\d+)\s*([+-])\s*(\d+)\s*=\s*([+-]?\d+)(?!\d|\.\d)", text)
-    observed = [(int(a), op, int(b), int(c)) for a, op, b, c in found]
-    expected = equations(task.question)
-    complete = stop == "eos" and text.count("=") == len(expected) and observed == expected
+    complete = complete_equations(task.question, text, stop)
     proof = correct and complete
     integers = re.findall(r"(?<![\d.])[+-]?[0-9]+(?!\d|\.\d)", text)
     # Preserve the archived row schema and hashes on all earlier tasks.

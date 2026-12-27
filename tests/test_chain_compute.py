@@ -106,7 +106,7 @@ def test_published_progress_counts_unique_finished_phases_and_preserves_partial_
     evaluation = dict(phase="sample", arm="a", seconds=900, cpu_seconds=900, peak_process_mib=2048)
     result = phase_totals([train, failed, evaluation], plan)
     assert "2/3" in result["status"] and "1 remaining" in result["status"]
-    assert "1.00 wall hours" in result["compute"] and "0.75 CPU hours" in result["compute"]
+    assert "1.00 hours on the monotonic clock" in result["compute"] and "0.75 CPU hours" in result["compute"]
     assert "8.00 GiB" in result["compute"] and "3.00 GiB" in result["compute"]
     assert "1/2" in result["compute"] and "20.0%" in result["compute"]
     assert not phase_totals([], plan)["compute"]

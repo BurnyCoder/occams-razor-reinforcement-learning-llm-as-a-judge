@@ -7,7 +7,7 @@ Follow the [project installation and WSL setup](../README.md) with the locked uv
 Use the project root in WSL. For CPU-only reproduction of the published arithmetic scores from committed traces, run the following command at a clean, pushed branch tip.
 
 ~~~sh
-.venv/bin/python -m occam_rl.chain report
+CUDA_VISIBLE_DEVICES=-1 .venv/bin/python -m occam_rl.chain report
 ~~~
 
 The published [status](../reports/progress.md#generated-results) is a dated snapshot. Each completed phase updates it during collection. For a long phase, a separate clean checkout at a published commit can also run `.venv/bin/python -m occam_rl.chain progress sample prompt_ordinary` or `.venv/bin/python -m occam_rl.chain progress train long_occam` with the same runs directory. This [progress command](../src/occam_rl/chain/progress.py) reads only saved batches or logged optimizer steps for the count. It never scores partial panels. A training milestone records completed updates and does not guarantee a checkpoint at exactly that step. A collected result supersedes its earlier milestones automatically. The [local view](http://127.0.0.1:8765/?live=1#chain) streams provisional results while the dashboard is running.
@@ -23,7 +23,9 @@ export HF_HUB_DISABLE_XET=1
 chain() { "$project/.venv/bin/python" -m occam_rl.chain "$@"; }
 ~~~
 
-The report verifies the frozen expressions, exact answers, required equations, model identities and paired IDs. Results live in the [raw records directory](../results/chain). Event timestamps are UTC. Full token streams and the original initialization accompany the [Hub artifacts](https://huggingface.co/datasets/BurnyCoder/occam-rl-artifacts). The [explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain) shows each question across all completed policies. Start the dashboard locally with the following command and open [live monitoring](http://127.0.0.1:8765/?live=1#chain).
+The [report](../src/occam_rl/chain/report.py) checks the frozen expressions, answers, required equations, recorded model identifiers and paired task IDs. It regenerates the [results](../results/chain) and [publication files](../src/occam_rl/chain/render.py). It does not reload the model weights. Event timestamps are UTC. The [publisher](../src/occam_rl/chain/publish.py) sends full token streams to the [Hub dataset](https://huggingface.co/datasets/BurnyCoder/occam-rl-artifacts) and the original initialization to each adapter's model repository. Use the per-run [receipts](../manifests/chain) for the corresponding revisions.
+
+The [explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain) shows the archived answers for policies with completed panels. Start the dashboard locally with the following command and open [live monitoring](http://127.0.0.1:8765/?live=1#chain).
 
 ~~~sh
 .venv/bin/python -m occam_rl.cli dashboard
@@ -52,7 +54,17 @@ chain publish occam
 
 Repeat evaluate, collect and publish for prompt_ordinary, prompt_concise and prompt_occam. The ordinary evaluation also freezes the calibration medians. Repeat train, collect, publish, evaluate, collect and publish for accuracy, token, formal and shuffled. Resume a stopped training phase with the same arguments and --resume. Existing evaluation batches are validated at collection. Never reuse an interrupted run with changed settings. The GPU profile uses synthetic inputs and a full combined sequence boundary. Only an emitted end token is a normal stop. An answer that reaches the boundary without a stop token is counted as a failure even if its arithmetic looks correct.
 
-Each four-sample group shares an expression. Rewards are centered within the group. Strict correctness earns one unit. Eligible judged bonuses add at most one fifth of a unit. A question with identical rewards has no centered task signal. The loss still includes the KL term measuring departure from the frozen policy. This is why the analysis checks the gradient and parameter changes as well as reward variation. [TRL reference](https://huggingface.co/docs/trl/grpo_trainer) · [Task generator](https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py).
+## What contributes to an update?
+
+Each group contains four responses to one expression. Strict correctness earns one unit. Occam can add at most one fifth of a unit for a correct response with all required equations and a valid, adequate judgment. The [reward hook](../src/occam_rl/chain/study.py) reuses the same judgment for identical eligible responses within a group. An invalid judgment therefore can withhold the bonus from several samples. The [task generator](https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py) supplies expressions. The [local task definition](../src/occam_rl/chain/data.py) supplies the worked prompt and scoring rules.
+
+The [trainer](../src/occam_rl/training.py) subtracts each group's mean reward. A common bonus cancels. Equal rewards leave no signal from that term, but the loss also includes a sampled Kullback–Leibler (KL) penalty for departure from the initial reference policy. A positive gradient norm alone cannot show that the judge changed the update. The [training check](../reports/reviews/2026-12-27-training.md) explains how the logged gradients, loss and KL statistic relate. To reproduce its [diagnostics](../results/audit/training.json) from Git alone, run the following command from the project root.
+
+~~~sh
+uv run --no-project --python 3.12 scripts/check_chain_training.py
+~~~
+
+The [decoding code](../src/occam_rl/chain/runtime.py) gives each response the combined window minus the longest prompt length in its batch. Left padding consumes part of that budget for shorter prompts. It keeps the first declared stop token and discards later batch padding. The model samples during training and the [one-draw comparison](../reports/amendment-007-sampled-accuracy.md). The [main evaluation](../reports/amendment-005-chain-sum.md#locked-readout) uses greedy decoding. See [Transformers generation options](https://huggingface.co/docs/transformers/main_classes/text_generation).
 
 ## Separate step and seed checks
 
@@ -84,7 +96,7 @@ The [scorer](../src/occam_rl/chain/data.py) checks seven signed additions or sub
 
 ## What is reproducible from the archived text?
 
-The [replay checks](../src/occam_rl/chain/validation.py) compare the actual messages and token batches with the expected tasks, check the first declared stop and the padded context boundary, and recompute every arithmetic verdict and reward. They verify the deterministic shuffle, calibration scales, group averages and whether sampled rewards differ. They validate the arithmetic and the recorded scores. They cannot establish that the judge's reasoning is reliable.
+The [validation functions](../src/occam_rl/chain/validation.py) compare recorded messages and token batches with the expected tasks, check the first declared stop and the padded context boundary, and recompute arithmetic verdicts and training rewards. The [report](../src/occam_rl/chain/report.py) also checks the deterministic shuffle, calibration scales, group averages and whether sampled rewards differ. These checks cannot establish that the judge's reasoning is reliable.
 
 Collection also runs a [full offline replay](../src/occam_rl/chain/evidence.py) and saves a per-run `replay.json`. To repeat this additional check run `chain verify occam` or substitute another run label. Keep the two pinned tokenizers in the local Hub cache and the complete logs and evaluation batches in the run directory. If restoring from the Hub, use `runs/chain/<run name>/` from the dataset revision named by `log_commit`. For trained policies also copy `training-state/initial.safetensors` and `training-state/status.json` into that directory, and the published `adapter_model.safetensors` into its `adapter/` subdirectory. The receipt under `manifests/chain/<label>/published.json` identifies both revisions. This check compares original and final [SafeTensors](https://github.com/safetensors/safetensors) arrays, decodes IDs against the [non-thinking template](https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/main/chat_template.jinja), and associates every distinct eligible candidate with its raw judge request and response. The regular `chain report` command still needs only the Git records.
 
@@ -118,7 +130,7 @@ The [cumulative cost calculation](../src/occam_rl/chain/resources.py) adds proce
 
 During an ongoing study the [CSV](../results/chain/device.csv) may contain only an earlier prefix of complete lines. Later reports replace it with a longer prefix or the final file. This does not change policy scores.
 
-If evaluation fails, rerun the same command with the same model, settings and manifest. Each batch is saved only after the GPU check. The next invocation reuses committed batches and regenerates an unfinished batch. The [replay check](../src/occam_rl/chain/evidence.py) validates each retained answer against its raw generation. Both attempts remain in the event stream. [Resource accounting](../src/occam_rl/chain/resources.py) gives each invocation its own UTC window and counts reissued answers with changed token IDs. [Monotonic duration](https://docs.python.org/3/library/time.html#time.monotonic) and [process measurements](https://docs.python.org/3/library/resource.html#resource.getrusage) come from the successful process. Interrupted attempts show the span of their logged UTC timestamps, which can reflect clock adjustments.
+For a future authorized evaluation retry, use the same command, model, settings and manifest. The [evaluation loop](../src/occam_rl/chain/study.py) saves each batch after a memory check. The next invocation reuses saved batch files and regenerates an unfinished batch. The [replay check](../src/occam_rl/chain/evidence.py) validates each retained answer against its raw generation. Both attempts remain in the event stream. [Resource accounting](../src/occam_rl/chain/resources.py) gives each invocation its own UTC window and counts reissued answers with changed token IDs. [Monotonic duration](https://docs.python.org/3/library/time.html#time.monotonic) and [process measurements](https://docs.python.org/3/library/resource.html#resource.getrusage) come from the successful process. Interrupted attempts show the span of their logged UTC timestamps, which can reflect clock adjustments.
 
 The arithmetic study records device observations from a separate terminal with the command below. After the last phase, stop the sampler and save the complete file at `results/chain/device.csv`. The report uses only UTC samples inside the recorded training and evaluation intervals. The hardware log is optional when replaying earlier releases. [NVIDIA's utilization definition](https://docs.nvidia.com/deploy/nvidia-smi/index.html) concerns the short interval preceding each reading. Observations every few seconds can miss peaks. Averages cover all processes on the device. Phase runtimes use a monotonic clock and can differ slightly from subtraction of synchronized UTC timestamps.
 

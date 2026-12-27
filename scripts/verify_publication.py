@@ -8,8 +8,10 @@ Run after source/card upload and Pages deployment, from a clean pushed checkout.
 import hashlib
 import json
 import subprocess
+import time
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 from huggingface_hub import HfApi
@@ -28,8 +30,15 @@ def main():
     checks = []
 
     def fetch(url):
-        with urlopen(Request(url, headers={"User-Agent": "occam-research-verification"}), timeout=60) as response:
-            return response.read()
+        # A transient CDN error is different from a content mismatch. Never retry a bad digest.
+        for delay in (1, 3, 0):
+            try:
+                with urlopen(Request(url, headers={"User-Agent": "occam-research-verification"}), timeout=60) as response:
+                    return response.read()
+            except (URLError, TimeoutError) as exc:
+                if not delay or getattr(exc, "code", 503) not in (429, 500, 502, 503, 504):
+                    raise
+                time.sleep(delay)
 
     def compare(url, expected, surface):
         actual = fetch(url)
@@ -85,20 +94,41 @@ def main():
         checks.append(dict(surface="frozen-data", url=url, sha256=actual))
 
     model = "BurnyCoder/occam-rl-occam-seed17-pilot"
-    compare(f"https://huggingface.co/{model}/resolve/main/README.md",
+    pilot_revision = api.model_info(model).sha
+    compare(f"https://huggingface.co/{model}/resolve/{pilot_revision}/README.md",
             (root / "docs/model-cards/occam-seed17-pilot.md").read_bytes(), "model-card")
     checkpoint_path = "training-state/checkpoint-4"
-    tree = {item.path: item for item in api.list_repo_tree(model, path_in_repo=checkpoint_path, recursive=True)}
+    tree = {item.path: item for item in api.list_repo_tree(model, revision=pilot_revision,
+                                                         path_in_repo=checkpoint_path, recursive=True)}
     for name, expected in audit["preserved"]["checkpoint_sha256"].items():
         item = tree[checkpoint_path + "/" + name]
-        url = f"https://huggingface.co/{model}/resolve/main/{checkpoint_path}/{name}"
+        url = f"https://huggingface.co/{model}/resolve/{pilot_revision}/{checkpoint_path}/{name}"
         actual = item.lfs.sha256 if item.lfs else hashlib.sha256(fetch(url)).hexdigest()
         if actual != expected:
             raise RuntimeError(f"Published checkpoint differs: {name}")
         checks.append(dict(surface="checkpoint", url=url, sha256=actual))
+    expected_repos = {dataset, model}
+    for path in sorted((root / "manifests/chain").glob("*/published.json")):
+        row = json.loads(path.read_text())
+        repo = row["repo"]
+        if repo == dataset:
+            continue  # Unchanged-model prompts have evaluation records only.
+        expected_repos.add(repo)
+        info = api.model_info(repo, files_metadata=True)
+        remote = f"https://huggingface.co/{repo}/resolve/{info.sha}/"
+        compare(remote + "README.md", (root / "results/chain" / row["arm"] / "card.md").read_bytes(),
+                "model-card")
+        files = {f.rfilename: f for f in info.siblings}
+        for filename, field in (("adapter_model.safetensors", "adapter_hash"),
+                                ("adapter_config.json", "adapter_config_hash")):
+            item = files[filename]
+            actual = item.lfs.sha256 if item.lfs else hashlib.sha256(fetch(remote + filename)).hexdigest()
+            if actual != row[field]:
+                raise RuntimeError(f"Adapter differs from {path}: {filename}")
+            checks.append(dict(surface="chain-adapter", url=remote + filename, sha256=actual))
     collection = api.get_collection(receipt["collection"])
     items = {item.item_id for item in collection.items}
-    if not {dataset, model} <= items:
+    if not expected_repos <= items:
         raise RuntimeError("Existing research collection is missing an artifact repository")
     result = dict(verified_at=datetime.now(timezone.utc).isoformat(), git_commit=commit,
                   hf_source_commit=receipt["hf_commit"], collection=collection.slug,

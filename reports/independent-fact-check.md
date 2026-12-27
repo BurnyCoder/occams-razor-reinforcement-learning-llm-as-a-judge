@@ -1,12 +1,14 @@
 # Independent fact-check
 
-Libor “Burny” Burian · 2026-12-08
+Libor “Burny” Burian · 2026-12-27
 
 This audit uses source code, raw records, frozen data and primary sources. Previous prose audits are not evidence. No training or model inference was performed.
 
+The [December review](reviews/2026-12-27-evidence.md) distinguishes the two studies and links the original results. Entries C01–C40 concern the original study and its infrastructure. C41–C44 cover the arithmetic study and December corrections.
+
 ## Recomputed evidence
 
-Reviewed inventory: 150 files mapped to 40 deduplicated substantive claim groups. Mapping is a coverage aid, not proof of semantic correctness.
+Reviewed inventory: 425 files mapped to 44 deduplicated substantive claim groups. Mapping is a coverage aid, not proof of semantic correctness.
 
 | Frozen split | Records | SHA-256 |
 |---|---:|---|
@@ -24,6 +26,10 @@ Original tracked experiment artifacts and preregistration match the pre-audit co
 
 | ID | Claim / correction | Status | Evidence |
 |---|---|---|---|
+| C41 | Chain Sum checks exact terminal answers and ordered equations on distinct expression panels. The original paired decision is unresolved. Single-draw comparisons describe fixed policies. Ignoring the final tag when recounting equations on that panel is post hoc. | verified for archived panels | [reports/amendment-005-chain-sum.md](../reports/amendment-005-chain-sum.md); [reports/amendment-006-step-control.md](../reports/amendment-006-step-control.md); [reports/amendment-007-sampled-accuracy.md](../reports/amendment-007-sampled-accuracy.md); [scripts/check_chain_archive.py](../scripts/check_chain_archive.py); [results/audit/chain.json](../results/audit/chain.json); [source](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html) |
+| C42 | The bonus sometimes changed relative rewards. A preference for simpler reasoning is unestablished. Reward variation can reflect correctness, equation checks or invalid judgments. A positive gradient can coexist with constant rewards. | qualified | [scripts/check_chain_training.py](../scripts/check_chain_training.py); [results/audit/training.json](../results/audit/training.json); [reports/reviews/2026-12-27-training.md](../reports/reviews/2026-12-27-training.md); [src/occam_rl/chain/study.py](../src/occam_rl/chain/study.py); [source](https://arxiv.org/abs/2503.20783) |
+| C43 | The eight-term follow-up is paused before any held-out result. Checkpoint files establish a saved state. No resumption or accuracy is inferred. | paused | [reports/amendment-008-longer-chains.md](../reports/amendment-008-longer-chains.md); [results/chain/milestones/train-long_occam-0030-paused.json](../results/chain/milestones/train-long_occam-0030-paused.json); [reports/resume.md](../reports/resume.md) |
+| C44 | The judge headline counted passes as failures. Additional physics targets require review. The pass count and prospective reference holds do not change any historical model grade. Original study entries below describe that protocol alone. | corrected | [reports/reviews/2026-12-27-evidence.md](../reports/reviews/2026-12-27-evidence.md); [scripts/check_original_archive.py](../scripts/check_original_archive.py); [results/audit/original.json](../results/audit/original.json); [configs/physics-review.psv](../configs/physics-review.psv); [reports/reviews/2026-12-27-original-study.md](../reports/reviews/2026-12-27-original-study.md) |
 | C37 | Public MBPP+ examples overlap scored cases. Native comparison depends on task and Python types. Count exposed examples and additional cases separately. Recompute typed expectations, compare their frozen JSON projection, and run every canonical program through EvalPlus. Equivalence is bounded by the selected input suites and resource limits. | corrected | [src/occam_rl/audit_data.py](../src/occam_rl/audit_data.py); [results/scientific-audit.json](../results/scientific-audit.json); [source](https://github.com/evalplus/evalplus/blob/v0.3.1/evalplus/eval/__init__.py); [source](https://github.com/evalplus/evalplus/blob/v0.3.1/evalplus/eval/_special_oracle.py); [source](https://github.com/evalplus/mbppplus_release/releases/tag/v0.2.0) |
 | C38 | Numeric-looking physics targets can omit units, encode a coefficient instead of a quantity, or conflict with the problem. Every selected public task has a source-record link, original answer, dimension, rounding policy, justification or adjudication flag. Evaluation blocks on disputed targets. | corrected | [configs/physics-review.psv](../configs/physics-review.psv); [results/scientific-audit.json](../results/scientific-audit.json); [source](https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalElectromagnetism/en.jsonl#L217); [source](https://www.bipm.org/en/publications/si-brochure) |
 | C39 | The constructed judge preferences systematically favor shorter responses and math markup. Replay complete raw responses including invalid judgments and ties; retain partial attempts separately. The observed association does not identify a causal judge bias. Future stimuli must cross preference, length and format. | qualified | [results/scientific-audit.json](../results/scientific-audit.json); [configs/judge-audit.json](../configs/judge-audit.json); [source](https://huggingface.co/datasets/BurnyCoder/occam-rl-artifacts/tree/main/operations); [source](https://arxiv.org/abs/2306.05685) |
@@ -69,8 +75,11 @@ Original tracked experiment artifacts and preregistration match the pre-audit co
 
 | Artifact | Tests | Failures | Errors | Skipped |
 |---|---:|---:|---:|---:|
+| [results/tests/chain-cpu.xml](../results/tests/chain-cpu.xml) | 90 | 0 | 0 | 0 |
 | [results/tests/contracts-revised.xml](../results/tests/contracts-revised.xml) | 19 | 0 | 0 | 0 |
 | [results/tests/core.xml](../results/tests/core.xml) | 16 | 0 | 0 | 0 |
+| [results/tests/december-cpu.xml](../results/tests/december-cpu.xml) | 192 | 0 | 0 | 0 |
+| [results/tests/december-ui.xml](../results/tests/december-ui.xml) | 8 | 0 | 0 | 0 |
 | [results/tests/eos-after.xml](../results/tests/eos-after.xml) | 3 | 0 | 0 | 0 |
 | [results/tests/eos-before.xml](../results/tests/eos-before.xml) | 1 | 0 | 1 | 0 |
 | [results/tests/independent-after.xml](../results/tests/independent-after.xml) | 66 | 0 | 0 | 0 |
@@ -96,6 +105,6 @@ Original tracked experiment artifacts and preregistration match the pre-audit co
 
 ## Limits
 
-Passing software tests does not validate judges or causal hypotheses. No held-out evaluation exists. The training judge remains unqualified. Loop susceptibility is documented by Qwen, but no causal ablation establishes why this pilot failed. Original initial trainable tensors were not persisted for an independent before/after reconstruction; zero changes is the recorded runtime comparison. Successful interrupted-training resumption remains untested. Commit timestamps and present remote availability do not prove historical push timing. Public pretraining contamination remains unknown.
+Passing software tests does not validate judges or causal hypotheses. The original three-domain study lacks held-out evaluations. The [arithmetic panels](experiments/chain/experiment.md) answer separate questions. The training judge remains unqualified. Qwen documents loop susceptibility, but no causal ablation establishes why the original pilot failed. Its initial trainable tensors were not persisted for an independent reconstruction. Zero changes is the recorded runtime comparison. Successful interrupted-training resumption remains untested. Commit timestamps and present remote availability do not prove historical push timing. Public pretraining contamination remains unknown.
 
 The claim register records exact sources and whether a statement is observation, deduction, hypothesis, implementation description, or instruction. Historical investigator notes and raw model outputs remain immutable and are not endorsed as factual explanations. See [source review](source-verification.md), [amendment](amendment-003-evidence-reporting.md), and [publication verification](publication-verification.md).

@@ -110,7 +110,8 @@ def status(plan, names, resources, milestones):
         m = max(notes, key=lambda x: (x["time"], x.get("paused_at", "")))
         if m.get("paused_at"):
             remaining = m["total"] - m["count"]
-            pause = (f"Paused on {utc(m['paused_at'])}. {names[arm]} saved {m['count']}/{m['total']} "
+            pause = (f"Last logged update at {utc(m['time'])}. Pause recorded at {utc(m['paused_at'])}. "
+                     f"{names[arm]} saved {m['count']}/{m['total']} "
                      f"updates at {m['checkpoint']}. The remaining {remaining} updates and all subsequent "
                      "phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.")
             return dict(stages=stages, last=last, next=pause, paused_at=m["paused_at"])

@@ -1,4 +1,4 @@
-"""Reproduce the independent November 26 audit from primary records without model execution."""
+"""Reconcile primary records under the current scoring rules without model execution."""
 
 import json
 import re
@@ -162,7 +162,9 @@ def write_audit(data):
     result = ROOT/"results/scientific-audit.json"
     write_json(result,data)
     n = data["counts"]
-    lines = ["# Scientific audit of the registered comparisons", "", "Libor “Burny” Burian · 2026-11-26", "",
+    # Preserve the dated review. A new ruling must never appear to predate its evidence.
+    lines = ["# Current scoring checks for the original study", "", f"Scoring version {VERSION}. "
+        "[Correction record](2026-12-27-evidence.md) · [November snapshot](2026-11-26-scientific-audit.md)", "",
         audit_summary(data), "", "## What the pilot measured", "",
         f"The trace and token records reproduce {data['pilot']['correct']}/{data['pilot']['rollouts']} verifier acceptances "
         f"on {data['pilot']['distinct_tasks']} distinct training tasks, with {data['pilot']['reward_judgments']} semantic judgments. "
@@ -227,6 +229,6 @@ def write_audit(data):
               "", "| Completed preparation · exclusion review | Events |", "|---|---:|"]
     for reason,count in sorted(Counter(r["review"] for r in data["exclusions"]).items()):
         lines.append(f"| {reason} | {count} |")
-    out = ROOT/"reports/reviews/2026-11-26-scientific-audit.md"
+    out = ROOT/"reports/reviews/current-scoring.md"
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text("\n".join(lines)+"\n",encoding="utf-8")

@@ -1,12 +1,14 @@
 # Implementation and experiment plan
 
+The [December evidence review](reviews/2026-12-27-evidence.md) checks both studies from their saved records. It adds a post hoc comparison of sampled equations, corrects the judge pass count description and flags additional unresolved references for future scoring. It preserves the original study plan and all model work remains paused.
+
 **Paused at the user's request on 2026-12-27.** The initial matrix, seed checks and single-draw comparison are complete. The [current progress](progress.md#generated-results) gives the measured totals. The [eight-term experiment](amendment-008-longer-chains.md) stopped during its first training phase. Its held-out panel remains unused. All remaining model work is postponed without a scheduled restart. See the [checkpoint record](resume.md#chain-sum) before any later continuation.
 
 **2026-12-26 update.** The user resumed model experiments for a direct benchmark comparison. The [Chain Sum amendment](amendment-005-chain-sum.md) and [run matrix](runs.md) govern that separate study. Preserve the earlier plan and evidence below as history.
 
 The timing pilot established an optimizer signal. The [additional controls](amendment-006-step-control.md) were specified during retained training before any held-out policy scores were collected. We completed the original arithmetic matrix, isolated the deterministic step bonus and checked seed sensitivity.
 
-The [sampling diagnostic](amendment-007-sampled-accuracy.md) compared the fixed policies on a fresh panel using the training sampler. The [paired analysis](experiments/chain/experiment.md#one-sampled-answer-on-fresh-four-term-questions) separates arithmetic errors and answer formatting.
+The [sampling diagnostic](amendment-007-sampled-accuracy.md) compared the fixed policies on a fresh panel using the training sampler. The [paired analysis](experiments/chain/experiment.md#one-sampled-answer-on-fresh-four-term-questions) distinguishes wrong submitted integers from missing or invalid submissions. Either may involve arithmetic errors.
 
 The [first paired result](reviews/2026-12-26-chain-results.md) motivated an independent [eight-term experiment](amendment-008-longer-chains.md) after those runs. Freeze its new data and scoring separately. Test the longer training distribution with unchanged, shorter-training and matched longer-training controls. Keep the primary result visible even if the follow-up goes in a different direction.
 

@@ -4,7 +4,7 @@
 
 ## Original three-domain study
 
-Generated from run artifacts at 2026-12-08T15:02:21.222+00:00.
+Generated from run artifacts at 2026-12-27T22:00:49.233+00:00.
 
 | Run | Split | N | Accuracy | Adequacy | C × A × S | Tokens | Status |
 |---|---|---:|---:|---:|---:|---:|---|
@@ -36,7 +36,7 @@ Accuracy is the fraction verified correct. Adequacy asks whether necessary reaso
 
 Primary analysis status: `pending`. See results/summary.json for paired intervals, multiplicity adjustments, and seed sensitivity when available.
 
-The frozen MBPP+ prompts contain assertions in 150/150 tasks. Examples share scored input values in 149 tasks, including 146 matches with the same argument types. The physics reference review flags 39/150 public targets for adjudication. Choosing the candidate with fewer characters selects the designated preference on 36/36 constructed pairs. Qualification passed in 0/3 completed sets. H1 is untested. H2 is untested. H3 is untested. [Independent scientific audit](reviews/2026-11-26-scientific-audit.md)
+The frozen MBPP+ prompts contain assertions in 150/150 tasks. Examples share scored input values in 149 tasks, including 146 matches with the same argument types. The physics reference review flags 52/150 public targets for adjudication. Choosing the candidate with fewer characters selects the designated preference on 36/36 constructed pairs. Qualification passed in 0/3 completed sets. H1 is untested. H2 is untested. H3 is untested. [Current checks and original results](reviews/2026-12-27-evidence.md)
 
 ## Prerequisite audits
 
@@ -71,7 +71,7 @@ See [readiness evidence](readiness.md) for data counts and individual audit repo
 
 Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 4/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
 
-Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Paused on 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.
+Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Last logged update at 2026-12-26 13:29 UTC. Pause recorded at 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.
 
 On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
@@ -142,11 +142,11 @@ Step bonus 43 completed 64 updates in 4.8 training minutes. Minimum sampled free
 
 16/16 initial runs complete, 0 remaining in that matrix. Completed training phases total 13. Policies evaluated on both panels total 15. A retained run requires both greedy panels. The pilot has no evaluation. Additional sampled evaluations complete 4/4. Eight-term training complete 0/3. Eight-term evaluations complete 0/9.
 
-Successful phases used 8.49 wall hours and 7.75 CPU hours (0.91 cores on average). Peak process RAM was 11.76 GiB. Across 32/32 phases with device samples, mean reported GPU utilization was 8.9% (5029/5031 readings available) and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
+Successful attempts recorded 8.49 hours on the monotonic clock and 7.75 CPU hours over the process lifetimes (about 0.91 cores). Peak process RAM was 11.76 GiB. Totals exclude interrupted attempts, including work reused on retry, and the unfinished run. Across 32/32 phases with device samples, mean reported GPU utilization was 8.9% (5029/5031 readings available) and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
 
 The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 updates for each retained adapter, projecting 84.7 training minutes per judged arm at that rate. This estimate includes warm-up inside the training loop. Judgment counts and compilation can change the timing.
 
-| Policy and phase | Wall minutes | CPU seconds | Peak process MiB | Min free GPU MiB |
+| Policy and phase | Elapsed minutes | CPU seconds | Peak process MiB | Min free GPU MiB |
 |---|---:|---:|---:|---:|
 | Pilot train | 11.9 | 701.9 | 10680 | 3848 |
 | Occam train | 61.4 | 3818.8 | 12039 | 4124 |
@@ -185,7 +185,7 @@ The timed pilot averaged 79.4 seconds per update. The frozen budget is 64 update
 | Correctness sample | 22.5 | 819.0 | 3339 | 3965 |
 | Step bonus sample | 12.1 | 394.0 | 3342 | 5588 |
 
-Wall time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
+Elapsed time includes loading the models within each phase. CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled device-wide minimum during optimization or evaluation. No rented GPU or hosted inference was used. Electricity cost was not measured.
 
 Interrupted rows show the UTC span of logged events. CPU time and peak RAM are unavailable for those attempts. Completed rows use a monotonic timer. Gaps between attempts are excluded. Only saved batches count toward accuracy.
 

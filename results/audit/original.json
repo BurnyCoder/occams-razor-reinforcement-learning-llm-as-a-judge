@@ -1,0 +1,248 @@
+{
+  "physics": {
+    "M2331_reynolds": 13325.273560856398,
+    "M2611_peak_and_end_seconds": [
+      0.020833333333333332,
+      0.041666666666666664
+    ],
+    "disputed": 52,
+    "disputed_keys": [
+      "E21",
+      "E23",
+      "E234",
+      "E240",
+      "E248",
+      "E307",
+      "E335",
+      "E383",
+      "E395",
+      "E409",
+      "E410",
+      "E451",
+      "E460",
+      "E461",
+      "E63",
+      "E93",
+      "M1565",
+      "M1577",
+      "M1578",
+      "M1638",
+      "M1662",
+      "M1745",
+      "M1815",
+      "M1844",
+      "M2045",
+      "M2100",
+      "M2127",
+      "M2172",
+      "M2221",
+      "M2222",
+      "M2227",
+      "M2242",
+      "M2253",
+      "M2256",
+      "M2272",
+      "M2273",
+      "M2294",
+      "M2298",
+      "M2301",
+      "M2313",
+      "M2324",
+      "M2331",
+      "M2357",
+      "M2366",
+      "M2381",
+      "M2558",
+      "M2611",
+      "M2632",
+      "M2653",
+      "M2673",
+      "M2705",
+      "M2819"
+    ],
+    "substitutions": {
+      "E21": {
+        "SI": 1.1121237993707868e-10,
+        "half_increment": 5e-14,
+        "label_SI": 1.11e-11,
+        "unit": "C"
+      },
+      "E63": {
+        "SI": 4.985461153818413e-10,
+        "half_increment": 5e-10,
+        "label_SI": 5e-08,
+        "unit": "J"
+      },
+      "E93": {
+        "SI": 39478.41760435744,
+        "half_increment": 50.0,
+        "label_SI": 39400.0,
+        "unit": "J"
+      },
+      "M1745": {
+        "SI": 1.9242255003237486e-06,
+        "half_increment": 5e-06,
+        "label_SI": 0.00192,
+        "unit": "m^3/s"
+      },
+      "M2324": {
+        "SI": 0.446321092111757,
+        "half_increment": 0.005,
+        "label_SI": 4.46,
+        "unit": "kg/s"
+      }
+    },
+    "targets": 150
+  },
+  "pilot": {
+    "by_domain": {
+      "code": 4,
+      "math": 8,
+      "physics": 4
+    },
+    "changed_tensors_as_logged": 0,
+    "grad_norms": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "groups": 4,
+    "reasons": {
+      "Expected a numeric final answer": 2,
+      "Expected exactly one code submission": 4,
+      "Expected exactly one final answer": 10
+    },
+    "reward_sum": 0.0,
+    "rollouts": 16,
+    "tasks": 4,
+    "truncated": 16
+  },
+  "procedural": {
+    "code_affine_map": 280,
+    "code_count_threshold": 126,
+    "code_filter_sum": 80,
+    "code_pair_products": 35,
+    "code_prefix_mod": 25,
+    "math_affine": 160,
+    "math_difference_squares": 37,
+    "math_fraction": 154,
+    "math_geometric": 23,
+    "math_remainder": 159,
+    "physics_capacitance": 31,
+    "physics_force": 156,
+    "physics_kinematics": 143,
+    "physics_momentum": 29,
+    "physics_ohm": 147,
+    "physics_series": 146,
+    "physics_work": 150
+  },
+  "qualification": {
+    "attempts": {
+      "2026-11-17T01-32-58.043+00-00-qualify.jsonl": {
+        "end": "phase_failed",
+        "outputs": 0,
+        "prompts": 0
+      },
+      "2026-11-17T01-45-19.407+00-00-qualify.jsonl": {
+        "end": "phase_failed",
+        "outputs": 0,
+        "prompts": 0
+      },
+      "2026-11-17T01-54-43.932+00-00-qualify.jsonl": {
+        "end": "phase_complete",
+        "outputs": 34,
+        "prompts": 34
+      },
+      "2026-11-17T02-34-41.735+00-00-qualify.jsonl": {
+        "end": "phase_complete",
+        "outputs": 34,
+        "prompts": 34
+      },
+      "2026-11-17T03-11-13.694+00-00-qualify.jsonl": {
+        "end": "phase_failed",
+        "outputs": 2,
+        "prompts": 3
+      },
+      "2026-11-17T04-46-15.804+00-00-qualify.jsonl": {
+        "end": "phase_complete",
+        "outputs": 34,
+        "prompts": 34
+      }
+    },
+    "completed": {
+      "2026-11-17T01-54-43.932+00-00-qualify.jsonl": {
+        "invalid": 16,
+        "omission_count": 10,
+        "pair_count": 12,
+        "passed": false,
+        "preferred_shorter": 12,
+        "rejected": 7,
+        "wins": 1
+      },
+      "2026-11-17T02-34-41.735+00-00-qualify.jsonl": {
+        "invalid": 18,
+        "omission_count": 10,
+        "pair_count": 12,
+        "passed": false,
+        "preferred_shorter": 12,
+        "rejected": 5,
+        "wins": 0
+      },
+      "2026-11-17T04-46-15.804+00-00-qualify.jsonl": {
+        "invalid": 9,
+        "omission_count": 10,
+        "pair_count": 12,
+        "passed": false,
+        "preferred_shorter": 12,
+        "rejected": 8,
+        "wins": 4
+      }
+    }
+  },
+  "splits": {
+    "counts": {
+      "calibration": {
+        "procedural-v1/code": 50,
+        "procedural-v1/math": 50,
+        "procedural-v1/physics": 50
+      },
+      "dev": {
+        "procedural-v1/code": 30,
+        "procedural-v1/math": 30,
+        "procedural-v1/physics": 30
+      },
+      "ood": {
+        "procedural-v1/code": 60,
+        "procedural-v1/math": 60,
+        "procedural-v1/physics": 60
+      },
+      "test": {
+        "UGPhysics/ugphysics/physics": 150,
+        "evalplus/mbppplus-v0.2.0/code": 150,
+        "openai/gsm8k/math": 150,
+        "procedural-v1/code": 150,
+        "procedural-v1/math": 150,
+        "procedural-v1/physics": 150
+      },
+      "train": {
+        "google-research-datasets/mbpp/code": 256,
+        "openai/gsm8k/math": 256,
+        "procedural-v1/code": 256,
+        "procedural-v1/math": 243,
+        "procedural-v1/physics": 512,
+        "reasoning-gym/simple_equations/math": 13
+      }
+    },
+    "families": {
+      "calibration": 11,
+      "dev": 11,
+      "ood": 6,
+      "test": 461,
+      "train": 524
+    },
+    "unique_ids": 2856,
+    "unique_questions": 2856,
+    "visible_assertions_tasks": 150
+  }
+}

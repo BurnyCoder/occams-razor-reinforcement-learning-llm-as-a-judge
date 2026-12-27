@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="empty and partial domains remain explicit; candidates are plain text" time="0.017198" classname="test" file="tests/ui.test.cjs"/>
+	<testcase name="live completed pilot and chart indices do not imply learning" time="0.014724" classname="test" file="tests/ui.test.cjs"/>
+	<testcase name="Chain Sum filters compare paired outcomes and retain failures and ties" time="0.016071" classname="test" file="tests/ui.test.cjs"/>
+	<testcase name="descriptive seed rows stay out of the primary table" time="0.004965" classname="test" file="tests/ui.test.cjs"/>
+	<testcase name="seed selection changes the paired filters without changing the registered table" time="0.006815" classname="test" file="tests/ui.test.cjs"/>
+	<testcase name="one-draw comparisons use the separate panel and paired batch uncertainty" time="0.005083" classname="test" file="tests/ui.test.cjs"/>
+	<testcase name="eight terms use equations for pairing even when only the other answer is tagged" time="0.004994" classname="test" file="tests/ui.test.cjs"/>
+	<testcase name="historical panels expose all measured training curves and aligned rewards" time="0.005564" classname="test" file="tests/ui.test.cjs"/>
+	<!-- tests 8 -->
+	<!-- suites 0 -->
+	<!-- pass 8 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 376.8251 -->
+</testsuites>

@@ -1,6 +1,6 @@
 # Installation and execution
 
-Current audit boundary (2026-11-19): use existing evidence only; the model commands below are a reference for future authorized experiments, not steps to run during this audit. The original pilot cannot select a retained budget because it recorded no tensor changes. See [resume.md](../reports/resume.md).
+**Paused on 2026-12-27.** The [independent checks](../reports/reviews/2026-12-27-evidence.md) use existing evidence on CPU. Keep model commands below for future authorized work. The original pilot cannot select a retained budget because it recorded no tensor changes. The separate arithmetic checkpoint remains unfinished. See [resume.md](../reports/resume.md).
 
 Use an Ubuntu WSL shell in the cloned repository. All commands below assume published source, Python 3.12, `uv`, a working NVIDIA CUDA driver and Docker. Never run model commands with a dirty or unpushed checkout. The CLI and pytest session enforce the Git publication gate.
 
@@ -112,3 +112,36 @@ The generated PDF is `output/pdf/paper.pdf`; the editable report and template ar
 ## CPU-only scientific reporting
 
 From the published WSL checkout, build the existing CPU verifier image and then run `docker build -f docker/EvalPlus.Dockerfile -t occam-evalplus:0.3.1 docker`. Use the artifact paths in the project configuration. The report needs the frozen splits, operations logs, pilot checkpoint, pinned upstream dataset caches and policy tokenizer files. EvalPlus uses its v0.2.0 data release cache. With these available, `CUDA_VISIBLE_DEVICES=-1 HF_HUB_OFFLINE=1 uv run --no-sync occam report` regenerates both audit reports, per-task evidence, tables, figures, cards, PDF and explorer. The CPU replay executes public reference programs in the isolated container and tokenizes prompts without loading model weights. [Scoring amendment](../reports/amendment-004-scoring.md)
+
+If the public dataset caches are absent, [download only the source files](https://huggingface.co/docs/huggingface_hub/guides/download#filter-files-to-download) at the [recorded revisions](../manifests/revisions.json). Use the same `HF_HOME` as the report process. The [comparison code](../src/occam_rl/audit_data.py) reads these snapshots directly.
+
+~~~sh
+export CUDA_VISIBLE_DEVICES=-1 NVIDIA_VISIBLE_DEVICES=none
+uv run --no-sync python - <<'PY'
+import json
+from dotenv import load_dotenv
+load_dotenv(".env")
+from huggingface_hub import snapshot_download
+revisions = json.load(open("manifests/revisions.json"))["revisions"]
+for repo, paths in {
+    "openai/gsm8k": ["main/train-*.parquet", "main/test-*.parquet"],
+    "google-research-datasets/mbpp": ["full/train-*.parquet"],
+    "UGPhysics/ugphysics": ["ClassicalMechanics/en.jsonl", "ClassicalElectromagnetism/en.jsonl"],
+}.items():
+    snapshot_download(repo, repo_type="dataset", revision=revisions[repo], allow_patterns=paths)
+PY
+~~~
+
+For the [December review](../reports/reviews/2026-12-27-evidence.md), use a checkout with the starting Git revision available. Run the report first on a clean published commit, then check the archived responses without model execution. Supply the original archive root as described in the [original study review](../reports/reviews/2026-12-27-original-study.md).
+
+~~~sh
+export CUDA_VISIBLE_DEVICES=-1 NVIDIA_VISIBLE_DEVICES=none HF_HUB_OFFLINE=1
+uv run --no-sync occam report
+.venv/bin/python scripts/check_original_archive.py /mnt/d/AI/occam-rl
+.venv/bin/python scripts/check_chain_archive.py
+.venv/bin/python scripts/check_chain_training.py > .local/training-check.json
+cmp .local/training-check.json results/audit/training.json
+.venv/bin/python scripts/check_audit_release.py
+~~~
+
+The last check compares the December snapshot with the starting release. It intentionally fails if someone replaces the historical measured panels. Use the corresponding release revision to reproduce it after any future training.

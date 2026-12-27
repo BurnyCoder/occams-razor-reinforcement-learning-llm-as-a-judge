@@ -180819,10 +180819,10 @@
   },
   "progress": {
     "status": "Paused · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.",
-    "compute": "Successful phases used 8.49 wall hours and 7.75 CPU hours (0.91 cores on average). Peak process RAM was 11.76 GiB. Across 32/32 phases with device samples, mean reported GPU utilization was 8.9% (5029/5031 readings available) and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.",
+    "compute": "Successful attempts recorded 8.49 hours on the monotonic clock and 7.75 CPU hours over the process lifetimes (about 0.91 cores). Peak process RAM was 11.76 GiB. Totals exclude interrupted attempts, including work reused on retry, and the unfinished run. Across 32/32 phases with device samples, mean reported GPU utilization was 8.9% (5029/5031 readings available) and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.",
     "stages": "Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 4/4 · Eight-term training 0/3 · Eight-term evaluations 0/9",
     "last": "Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question.",
-    "next": "Paused on 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.",
+    "next": "Last logged update at 2026-12-26 13:29 UTC. Pause recorded at 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.",
     "paused_at": "2026-12-27T21:17:01.278+00:00"
   },
   "training_pairs": [
@@ -180971,6 +180971,52 @@
       "first_advantage": 1
     }
   ],
+  "post_hoc_sampled_equations": {
+    "counts": {
+      "occam": 1977,
+      "prompt_ordinary": 1959,
+      "accuracy": 1603,
+      "steps": 1920
+    },
+    "paired": {
+      "prompt_ordinary": {
+        "wins": 80,
+        "losses": 62,
+        "difference": 0.0087890625,
+        "batches": 256,
+        "se": 0.005636527688551544,
+        "ci": [
+          -0.0022585317695610254,
+          0.019836656769561027
+        ],
+        "degenerate": false
+      },
+      "accuracy": {
+        "wins": 427,
+        "losses": 53,
+        "difference": 0.1826171875,
+        "batches": 256,
+        "se": 0.009779975669020186,
+        "ci": [
+          0.16344843518872043,
+          0.20178593981127957
+        ],
+        "degenerate": false
+      },
+      "steps": {
+        "wins": 84,
+        "losses": 27,
+        "difference": 0.02783203125,
+        "batches": 256,
+        "se": 0.004850825836400871,
+        "ci": [
+          0.018324412610654293,
+          0.03733964988934571
+        ],
+        "degenerate": false
+      }
+    }
+  },
   "sensitivity": {
     "17": {
       "prompt_ordinary": {

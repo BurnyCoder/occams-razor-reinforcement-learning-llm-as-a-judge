@@ -6,13 +6,15 @@
 
 Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 4/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
 
-Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Paused on 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.
+Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Last logged update at 2026-12-26 13:29 UTC. Pause recorded at 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.
 
 [Timings and hardware](reports/progress.md#generated-results) · [Run matrix](reports/runs.md) · [Latest results](#can-the-model-learn-to-show-its-arithmetic) · [Saved checkpoint](reports/resume.md#chain-sum)
 
 <!-- PHASES:END -->
 
 ## Can the model learn to show its arithmetic?
+
+**What changed in the [independent review](reports/reviews/2026-12-27-evidence.md).** The saved arithmetic scores reproduce. The sampled advantage over unchanged Qwen is smaller when we count the written equations regardless of the final answer or its tags. That [additional check](#post-hoc-check-of-sampled-equations) was chosen after seeing the results. The [training records](reports/reviews/2026-12-27-training.md) show no variation in accepted simplicity ratings within a group, so shuffling them could not test whether their ranking helped. The [original study](reports/reviews/2026-12-27-original-study.md) still lacks a qualified independent judge and a settled physics answer key.
 
 [Interactive comparisons](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain) · [Run instructions](docs/chain.md) · [Paper](reports/paper.pdf) · [Model collection](https://huggingface.co/collections/BurnyCoder/occam-rl-adequate-and-parsimonious-reasoning-6afbab26f5969584c8f781e5)
 
@@ -76,7 +78,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Formal length | 236/256 | 92.2% | 88.2% to 94.9% | 236/256 | 256/256 | 236/256 | 50.3 |
 | Shuffled | 250/256 | 97.7% | 95.0% to 98.9% | 250/256 | 256/256 | 250/256 | 50.2 |
 
-**Four-term paired comparison.** A win means only Occam got the question right. Positive gaps favor Occam. The unchanged model is the primary comparison. Holm adjusts the secondary tests. The exact test governs the primary decision. When all observed disagreements favor one side, a paired bootstrap cannot sample a disagreement in the other direction. Its interval can therefore exclude zero even when the exact test is inconclusive.
+**Four-term paired comparison.** A win means only Occam got the question right. Positive gaps favor Occam. The unchanged model is the primary comparison. [Holm](https://www.jstor.org/stable/4615733) adjusts the secondary tests. The [exact test](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html) governs the primary decision. When all observed disagreements favor one side, a paired bootstrap cannot sample a disagreement in the other direction. Its interval can therefore exclude zero even when the exact test is inconclusive.
 
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
@@ -137,6 +139,18 @@ Each policy gets one draw using the training sampler on each new question. The p
 | 17 | Unchanged | 1391/2048 | 162 | 33 | 129 | 122 | 61 | 60 | 1 | 0 |
 | 17 | Correctness | 1541/2048 | 191 | 190 | 1 | 0 | 62 | 59 | 3 | 1 |
 | 17 | Step bonus | 1922/2048 | 78 | 78 | 0 | 0 | 27 | 24 | 3 | 1 |
+
+### Post hoc check of sampled equations
+
+Occam wrote all expected equations in order and stopped normally on 1977/2048 responses. This check ignores the final answer and its tags. It counts equal signs and matches binary equations, without judging prose or requiring dollar signs. Gaps subtract the comparator from Occam. The same batch method gives descriptive intervals for these fixed policies. This additional check cannot isolate the cause of an error or change the registered strict result.
+
+| Comparator | Equations | Occam only | Comparator only | Gap (pp) | 95% batch interval (pp) |
+|---|---:|---:|---:|---:|---:|
+| Unchanged | 1959/2048 | 80 | 62 | +0.88 | -0.23 to +1.98 |
+| Correctness | 1603/2048 | 427 | 53 | +18.26 | +16.34 to +20.18 |
+| Step bonus | 1920/2048 | 84 | 27 | +2.78 | +1.83 to +3.73 |
+
+See the archived counts and paired intervals at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/chain/summary.json and the independent reconstruction at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/audit/chain.json.
 
 ![Chain Sum examples](site/figures/chain-examples.png)
 
@@ -216,22 +230,24 @@ Everything between the markers below is regenerated by `occam report` from store
 What does not work yet (negative results):
 
 - **The exploratory pilot produced no learning signal.** 0/16 sampled training traces on 4 distinct tasks passed verification; 16/16 stopped at the 2048-token completion cap; 16/16 earned zero reward; the training judge scored 0 traces, so the semantic reward was never exercised. In occam-seed17-pilot, 0/4 rollout groups had any reward spread and 0 trainable tensors changed.
-- **The training judge failed qualification** in 0/3 completed constructed audits.
+- **Training judge qualification.** 0/3 completed sets passed the constructed checks.
 - **The constructed judge audit is confounded with length.** Always picking the shorter candidate matches the designated preference in 36/36 pairs, so these pairs cannot show whether a judge tracks semantic simplicity rather than length.
-- **Public-task scoring caveats.** The frozen MBPP+ prompts contain assertions in 150/150 tasks, and their examples share scored input values in 149 tasks (146 with the same argument types). The physics reference review flags 39/150 public targets for adjudication.
-- **No registered hypothesis has been tested.** H1 is untested. H2 is untested. H3 is untested.
+- **Public-task scoring caveats.** The frozen MBPP+ prompts contain assertions in 150/150 tasks, and their examples share scored input values in 149 tasks (146 with the same argument types). The physics reference review flags 52/150 public targets for adjudication.
+- **Original three-domain hypotheses.** H1 is untested. H2 is untested. H3 is untested.
 
 What works (infrastructure checks, not method results):
 
-- **The code verifier accepts known-correct programs:** the native checker accepted 150/150 frozen canonical MBPP+ programs.
+- **Reference program replay.** the native checker accepted 150/150 frozen canonical MBPP+ programs.
 - **Recorded judge outputs replay exactly:** re-parsing the raw outputs of all 3 completed audits reproduces their stored totals.
-- **Failures stay visible:** failed audits, the zero-learning pilot and its checkpoint are published rather than discarded.
+- **Failures stay visible:** the archive includes failed checks and the pilot with no recorded change to trainable tensors.
 
 ### Better or worse, in plain language
 
 - **Held-out tasks:** No trained or prompted method has a held-out comparison in the original three-domain study. All 8 registered arms are pending in the table below. The arithmetic comparison is separate.
 - **Judge vs. length-only rule on the same constructed pairs:** judge-audit.json: judge 1/12, worse than the rule's 12/12; judge-audit-v2.json: judge 0/12, worse than the rule's 12/12; judge-audit-v3.json: judge 4/12, worse than the rule's 12/12. Every designated better response is also the shorter one, so this measures the audit's construction, not semantic judging; counterbalanced pairs are needed.
 - **Pilot:** it has no matched comparison arm, so it is not evidence for or against the Occam reward relative to accuracy-only or length rewards.
+
+[Correction record and original results](reports/reviews/2026-12-27-evidence.md) · [Physics rulings](configs/physics-review.psv) · [Raw judge records](results/judge-audits)
 
 ### Side by side: training judge vs. a length-only rule
 
@@ -435,17 +451,17 @@ The order is fixed:
 
 | Term | Plain language | Expert definition |
 |---|---|---|
-| GRPO | The model writes several answers to one question; answers that score above the group average become more likely. | Group Relative Policy Optimization: a policy-gradient method that uses the group-mean reward as a baseline instead of a learned critic ([DeepSeekMath](https://arxiv.org/abs/2402.03300)). |
-| Dr. GRPO | A corrected GRPO that avoids a built-in bias toward longer or shorter answers. | Removes per-response length normalization and division by the group reward standard deviation; uses a constant token denominator ([paper](https://arxiv.org/abs/2503.20783)). |
-| KL penalty | A leash that keeps the trained model close to the original. | Per-token KL divergence to the frozen initial policy (adapters disabled), coefficient `beta` in the config. |
-| LoRA | Trains small add-on weight matrices instead of the whole model. | Low-rank adaptation `W + BA` with rank and alpha from the config ([paper](https://arxiv.org/abs/2106.09685), [PEFT](https://huggingface.co/docs/peft/index)). |
+| GRPO | The model samples several answers to one question. The reward term favors answers that score above the group average. | Group Relative Policy Optimization uses a group baseline in place of a learned critic. The net update also depends on the other samples and the reference penalty ([DeepSeekMath](https://arxiv.org/abs/2402.03300)). |
+| Dr. GRPO | The same token weight applies across answers of different lengths. | The [normalization change](https://arxiv.org/abs/2503.20783) removes division by individual response length and group reward standard deviation. This project also retains a KL penalty. |
+| KL penalty | Discourages the trained policy from moving far from the reference. | The implementation estimates a Kullback–Leibler penalty on sampled tokens relative to the frozen initial reference. See the [estimator and sampling limits](reports/reviews/2026-12-27-training.md). |
+| LoRA | Trains small add-on matrices while keeping the base weights fixed. | Low-rank adaptation uses a scaled update `W + (alpha/r) BA` with rank `r` under [standard PEFT scaling](https://huggingface.co/docs/peft/package_reference/lora) ([paper](https://arxiv.org/abs/2106.09685)). |
 | BF16 / NF4 | Number formats: 16-bit for the trained model, 4-bit compression so the judge fits in memory. | bfloat16 training weights; 4-bit NormalFloat judge quantization via bitsandbytes ([QLoRA](https://arxiv.org/abs/2305.14314), [docs](https://huggingface.co/docs/transformers/quantization/bitsandbytes)). |
 | GGUF / Q4_0 | The file format and 4-bit compression used to run Gemma locally. | llama.cpp's model format with block-wise 4-bit weights; Google publishes quantization-aware-trained Q4_0 Gemma 4 files ([llama.cpp](https://github.com/ggml-org/llama.cpp)). |
 | LLM-as-a-judge | Another language model grades the answer. | A model scores outputs against a rubric; such judges can show position and verbosity biases ([MT-Bench, §3.3](https://arxiv.org/abs/2306.05685)). |
-| Verifier | A program that checks the final answer without a language model. | Exact rational comparison with Pint units for math and physics; networkless, resource-limited Docker execution of tests for code ([verifier](src/occam_rl/verify.py)). |
+| Verifier | A program checks the answer against a reference. | [Original verifier](src/occam_rl/verify.py) uses exact fractions where possible, numerical tolerances for rounded or converted quantities, Pint for units and isolated finite code tests. [Chain Sum](src/occam_rl/chain/data.py) uses integer arithmetic. |
 | Adequacy gate | "Did the solution include the steps that are actually needed?" | Binary judge verdict `A`; `A = 0` forbids the simplicity bonus even for a correct answer. |
 | Rollout / group | One sampled answer / the set of answers sampled for one question. | `group_size` completions per prompt per update; group-relative advantages are computed within it. |
-| Reward spread | Whether answers in a group got different scores. | Maximum minus minimum reward in a group. Zero spread gives zero group-relative advantage and so no policy-gradient signal from that group. |
+| Reward spread | Whether answers in a group got different scores. | Maximum minus minimum reward. Equal rewards give zero centered advantages. The [reference penalty](reports/reviews/2026-12-27-training.md) can still contribute a gradient. |
 | Completion cap / truncation | The maximum answer length; generation stops there. | `max_completion_tokens` in the config; a truncated trace is verified as-is and never shortened to fit the judge. |
 | Thinking mode | The model writes out its reasoning before answering. | Qwen3.5 chat-template reasoning, enabled for the pilot; thinking tokens count toward every length. |
 | Prompt-only baseline | The same original model with different instructions and no training. | Unchanged weights and identical decoding; only the system instructions differ. |
