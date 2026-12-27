@@ -34,6 +34,15 @@
                   ties+' tie'+(ties===1?'':'s')].join(', ');
     out.textContent=study.names[ref]+' versus '+study.names[key]+' · '+counts+'. Difference '+
       (d.difference>0?'+':'')+(100*d.difference).toFixed(1)+' percentage points'+interval+'. '+test;
+    const equations=study.post_hoc_sampled_equations;
+    if (split==='sampled' && equations?.paired[key]) {
+      const pair=equations.paired[key], n=study.panels[split][ref].n;
+      const range=pair.degenerate ? 'no observed spread' :
+        '95% paired batch interval '+pair.ci.map(v=>(v*100).toFixed(2)).join(' to ')+' pp';
+      out.textContent+=' Post hoc, counting complete ordered equations regardless of the final answer gives '+
+        equations.counts[ref]+'/'+n+' versus '+equations.counts[key]+'/'+n+
+        ' ('+(100*pair.difference).toFixed(2)+' pp, '+range+'). The filters still use the original scores.';
+    }
     // Resampling observed pairs cannot create discordance in the absent direction.
     if (split==='test' && d.ci && d.wins+d.losses>0 && (!d.wins || !d.losses))
       out.textContent+=' All disagreements favored one policy. The paired bootstrap cannot sample a reversal. Use the exact test for the decision.';

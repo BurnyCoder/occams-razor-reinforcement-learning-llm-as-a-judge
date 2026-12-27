@@ -260,12 +260,31 @@ def sampled_results(data):
     if not scores:
         return ""
     exhausted = ", ".join(f"{NAMES[a]} {s['exhausted']}/{s['n']}" for a, s in scores.items())
-    return "\n\n".join(["### One sampled answer on fresh four-term questions",
+    sections = ["### One sampled answer on fresh four-term questions",
         "Each policy gets one draw using the training sampler on each new question. The paired intervals "
         "use the variation across batches of questions with shared random seeds. SE is the standard error "
         "in percentage points. The greedy and sampled panels use different questions. This descriptive "
         "check cannot isolate the effect of decoding. Context exhaustion counts are " + exhausted + ".",
-        score_table(data, "sampled"), contrasts(data, "sampled"), error_breakdown(data, "sampled")])
+        score_table(data, "sampled"), contrasts(data, "sampled"), error_breakdown(data, "sampled")]
+    # Keep this diagnostic out of the registered comparisons and the abstract.
+    check = data.get("post_hoc_sampled_equations")
+    if check and check["paired"]:
+        rows = ["| Comparator | Equations | Occam only | Comparator only | Gap (pp) | 95% batch interval (pp) |",
+                "|---|---:|---:|---:|---:|---:|"]
+        counts = check["counts"]
+        n = scores["occam"]["n"]
+        for arm, pair in check["paired"].items():
+            low, high = pair["ci"]
+            bounds = "no spread" if pair["degenerate"] else f"{100*low:+.2f} to {100*high:+.2f}"
+            rows.append(f"| {NAMES[arm]} | {counts[arm]}/{n} | {pair['wins']} | {pair['losses']} | "
+                        f"{100*pair['difference']:+.2f} | {bounds} |")
+        sections.extend(["### Post hoc check of sampled equations",
+            f"Occam wrote all expected equations in order and stopped normally on {counts['occam']}/{n} responses. "
+            "This check ignores the final answer and its tags. It counts equal signs and matches binary equations, "
+            "without judging prose or requiring dollar signs. Gaps subtract the comparator from Occam. "
+            "The same batch method gives descriptive intervals for these fixed policies. This additional check "
+            "cannot isolate the cause of an error or change the registered strict result.", "\n".join(rows)])
+    return "\n\n".join(sections)
 
 
 def longer_results(data):
@@ -420,7 +439,12 @@ def render(cfg, data):
                    "running equation. Submitted counts syntactically valid answers. Last integer is a loose diagnostic "
                    "that may include incidental numbers. Positive differences favor Occam. Paired bootstrap intervals "
                    "cover question variation within one generator and seed. The exact test uses discordant pairs. "
-                   "Holm adjusts the secondary four-term tests. Six-term comparisons are descriptive.")
+                   "Holm adjusts the secondary four-term tests. Six-term comparisons are descriptive. "
+                   "When every disagreement favors the same policy, bootstrap resampling cannot produce an "
+                   "opposite disagreement. The interval can exclude zero even when the exact McNemar test "
+                   "leaves the direction unresolved. The exact test governs the primary decision. "
+                   "See https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html "
+                   "and https://arxiv.org/abs/2411.00640 for paired analysis.")
     details.append("Training counts use sampled completions for correctness and bonus payments. Other counts use groups "
                    "or updates. Among correct counts groups where two correct samples earned different rewards. "
                    "Grad > 0 counts positive gradient norms, including possible KL contributions.")
@@ -476,7 +500,9 @@ def render(cfg, data):
         card = (f"---\nbase_model: {cfg['policy']}\nlibrary_name: peft\nlicense: apache-2.0\n"
                 f"tags:\n- reinforcement-learning\n- lora\n---\n# Chain Sum · {NAMES[arm]}\n\n"
                 f"Exploratory seed {s['seed']} adapter. {note} {qualification}"
-                f"[Protocol]({long_url if arm in LONG else url}) · [All comparisons]({base}reports/experiments/chain/experiment.md)\n\n"
+                f"[Protocol]({long_url if arm in LONG else url}) · [All comparisons]({base}reports/experiments/chain/experiment.md) · "
+                f"[Records for this adapter]({base.replace('/blob/', '/tree/')}results/chain/{arm}) · "
+                f"[Independent checks and limitations]({base}reports/reviews/2026-12-27-evidence.md)\n\n"
                 f"{training_table({arm:r})}\n\n")
         if rows and arm not in LONG:
             card += f"Four-term strict accuracy was {sum(e['correct'] for e in rows)}/{len(rows)}.\n\n"
@@ -517,7 +543,8 @@ def render(cfg, data):
     if data["comparisons"]["test"]:
         compact += ("\n\n**Four-term paired comparison.** A win means only Occam got the question right. "
                     "Positive gaps favor Occam. The unchanged model is the primary comparison. "
-                    "Holm adjusts the secondary tests. The exact test governs the primary decision. "
+            "[Holm](https://www.jstor.org/stable/4615733) adjusts the secondary tests. "
+            "The [exact test](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html) governs the primary decision. "
                     "When all observed disagreements favor one side, a paired bootstrap cannot sample a "
                     "disagreement in the other direction. Its interval can therefore exclude zero even "
                     "when the exact test is inconclusive.\n\n" + contrasts(data, "test"))

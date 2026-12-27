@@ -4,6 +4,19 @@ from occam_rl.chain.overview import overview, highlights, follow_up
 from occam_rl.chain.report import continued_after_total
 
 
+def test_post_hoc_equations_keep_missing_tags_without_changing_strict_grades():
+    """Isolate a reporting error from arithmetic and preserve the original panel."""
+    from occam_rl.chain.report import sampled_equations
+    from occam_rl.chain.sampling import FIRST_SEED
+    base = [dict(task_id=str(i), draw_seed=FIRST_SEED+i, correct=0, stop="eos",
+                 question="21 - 38 + 12", trace="21 - 38 = -17\n-17 + 12 = -5") for i in range(2)]
+    other = [dict(base[0], stop="context"), dict(base[1], trace=base[1]["trace"] + " = 5")]
+    check = sampled_equations({"occam": base, "prompt_ordinary": other}, 1)
+    assert check["counts"] == {"occam": 2, "prompt_ordinary": 0}
+    assert check["paired"]["prompt_ordinary"]["wins"] == 2
+    assert all(r["correct"] == 0 for r in base)
+
+
 def test_additional_operation_requires_correct_work_then_wrong_submission():
     prefix = "$40 + 57 = 97$\n$97 - 72 = 25$\n$25 - 59 = -34$\n"
     extra = "$-34 + 40 = 6$\n"
