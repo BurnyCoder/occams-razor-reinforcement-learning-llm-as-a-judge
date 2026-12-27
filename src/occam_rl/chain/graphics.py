@@ -99,7 +99,7 @@ def main_scores(ax, data):
     box(ax, 0, 0, 1600, 68, INK)
     label(ax, 56, 20, "OCCAM RL     /     REASONING GYM     /     CHAIN SUM", 22, "#ECF5F1", True)
     label(ax, 1544, 20, "HYPERCURIOUS LAB", 22, GOLD, True, "right")
-    label(ax, 52, 94, "What did the simplicity bonus change?", 60, font="DejaVu Serif")
+    label(ax, 52, 94, "How did the policies compare?", 60, font="DejaVu Serif")
     label(ax, 56, 180, f"Qwen3.5-0.8B    /    LoRA training seed {seed}    /    Greedy decoding    /    Same held-out questions", 26, MUTED)
     for i, (key, title) in enumerate((("prompt_ordinary", "Unchanged Qwen"),
                                     ("occam", "Occam training"), ("accuracy", "Correctness only"))):
@@ -130,12 +130,12 @@ def main_scores(ax, data):
     label(ax, 808, 493, "Inside Occam training", 30, INK, True)
     groups = [group_type(g) for g in run["groups"]]
     counts = Counter(groups)
-    label(ax, 808, 542, f"Effect of the bonus on {len(groups)} groups, in update order", 21, MUTED)
+    label(ax, 808, 542, f"Centered rewards vs. correctness alone · {len(groups)} groups in update order", 20, MUTED)
     columns = (len(groups)+1)//2
     for i, kind in enumerate(groups):
         dx = 732/columns
         box(ax, 808+dx*(i%columns), 592+(i//columns)*27, dx-3, 23, COLORS[kind])
-    for i, name in enumerate(("Canceled", "Rescaled", "Broke a tie")):
+    for i, name in enumerate(("No change", "Rescaled", "Broke a tie")):
         x = 808+i*240
         box(ax, x, 664, 19, 19, COLORS[i])
         label(ax, x+28, 659, f"{name}  {counts[i]}", 21, bold=True)

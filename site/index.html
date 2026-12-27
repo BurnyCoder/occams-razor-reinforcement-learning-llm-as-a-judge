@@ -5,7 +5,8 @@
 <header><a class="brand" href="./">O / R</a><span>LOCAL REASONING RESEARCH</span><a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge">Repository ↗</a></header>
 <main>
 <section class="intro"><p class="eyebrow">OCCAM RL / EXPERIMENT LOG</p><h1>Simple enough.<br>Complete enough.</h1><p class="lede">Can we reward economical explanations without teaching a model to skip the reasoning?</p><p id="status" role="status">Loading published artifacts…</p>
-  <p><a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-evidence.md">Independent checks, corrections and original results ↗</a> ·
+  <p><a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-followup.md">Answer format and scoring checks ↗</a> ·
+  <a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-evidence.md">Independent checks, corrections and original results ↗</a> ·
   <a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-11-26-scientific-audit.md">November scoring review ↗</a></p></section>
 <section id="chain">
   <p class="eyebrow">EXPLORATORY BENCHMARK · CHAIN SUM</p>
@@ -38,7 +39,7 @@
   <p class="caption" id="chain-note"></p>
   <details id="chain-stopping" hidden>
     <summary>How long did Qwen keep generating?</summary>
-    <p>Each response can use the space left after its prompt. EOS means Qwen emitted a stop token. A response that filled the context without stopping is a failure. Repeated text alone never stops a response.</p>
+    <p>Each batch shares the output limit left after its longest prompt. EOS means Qwen emitted a stop token. A response that filled the context without stopping is a failure. Repeated text alone never stops a response.</p>
     <div class="table-wrap"><table><thead><tr><th>Policy</th><th>EOS</th><th>Context exhausted</th><th>P50 tokens</th><th>P95 tokens</th><th>Longest EOS</th><th>Token share from exhaustion</th></tr></thead><tbody id="chain-lengths"></tbody></table></div>
     <p class="caption">P50 and P95 give the smallest lengths covering at least 50% and 95% of responses. The last column gives the fraction of generated tokens spent on responses that ran out of context. Counts include the stop token and exclude prompts and padding. Use the context filter below to inspect those questions when available.</p>
   </details>
