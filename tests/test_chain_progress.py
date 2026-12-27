@@ -50,6 +50,8 @@ def test_pause_identifies_the_saved_step_and_expires_on_later_evidence():
                 paused_at="2026-12-27T21:15:00Z", checkpoint="checkpoint-30")
     paused = status(plan, ALL_NAMES, [], [note])
     assert paused["paused_at"] == note["paused_at"]
+    assert "Last logged update at 2026-12-26 13:29 UTC" in paused["next"]
+    assert "Pause recorded at 2026-12-27 21:15 UTC" in paused["next"]
     assert "30/64" in paused["next"] and "34 updates" in paused["next"]
     assert "checkpoint-30" in paused["next"] and "automatic" in paused["next"]
     assert "0/1" in paused["stages"]

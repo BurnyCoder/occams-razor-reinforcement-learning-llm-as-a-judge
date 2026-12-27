@@ -28,8 +28,10 @@ def phase_totals(rows, plan):
     seconds = sum(r["seconds"] for r in complete)
     cpu = sum(r["cpu_seconds"] for r in complete)
     ram = max(r["peak_process_mib"] for r in complete)
-    compute = (f"Successful phases used {seconds/3600:.2f} wall hours and {cpu/3600:.2f} CPU hours "
-               f"({cpu/seconds:.2f} cores on average). Peak process RAM was {ram/1024:.2f} GiB.")
+    compute = (f"Successful attempts recorded {seconds/3600:.2f} hours on the monotonic clock and "
+               f"{cpu/3600:.2f} CPU hours over the process lifetimes (about {cpu/seconds:.2f} cores). "
+               f"Peak process RAM was {ram/1024:.2f} GiB. Totals exclude interrupted attempts, "
+               "including work reused on retry, and the unfinished run.")
     # A short evaluation with few observations should contribute fewer samples than a long run.
     devices = [r["device"] for r in complete if r.get("device")]
     if devices:

@@ -364,7 +364,7 @@ def run_progress(cfg, data):
                      "judged arm at that rate. This estimate includes warm-up inside the training loop. "
                      "Judgment counts and compilation can change the timing.")
     if data["resources"]:
-        table = ["| Policy and phase | Wall minutes | CPU seconds | Peak process MiB | Min free GPU MiB |",
+        table = ["| Policy and phase | Elapsed minutes | CPU seconds | Peak process MiB | Min free GPU MiB |",
                  "|---|---:|---:|---:|---:|"]
         for r in sorted(data["resources"], key=lambda x:x["started"]):
             if r.get("failed"):
@@ -373,7 +373,7 @@ def run_progress(cfg, data):
             else:
                 table.append(f"| {attempt_name(r)} | {r['seconds']/60:.1f} | {r['cpu_seconds']:.1f} | "
                              f"{r['peak_process_mib']:.0f} | {r['minimum_free_mib']} |")
-        lines.extend(["\n".join(table), "Wall time includes loading the models within each phase. "
+        lines.extend(["\n".join(table), "Elapsed time includes loading the models within each phase. "
                       "CPU seconds and peak resident memory cover the main process. GPU headroom is a sampled "
                       "device-wide minimum during optimization or evaluation. No rented GPU or hosted inference "
                       "was used. Electricity cost was not measured."])
