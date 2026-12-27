@@ -138,6 +138,8 @@ def build_factcheck(data: dict) -> None:
     write_json(previous, checks)
     lines = ["# Independent fact-check", "", "Libor “Burny” Burian · " + data["generated_at"][:10], "",
              "This audit uses source code, raw records, frozen data and primary sources. Previous prose audits are not evidence. No training or model inference was performed.", "",
+             "The [December review](reviews/2026-12-27-evidence.md) distinguishes the two studies and links the original results. "
+             "Entries C01–C40 concern the original study and its infrastructure. C41–C44 cover the arithmetic study and December corrections.", "",
              "## Recomputed evidence", "",
              f"Reviewed inventory: {len(coverage)} files mapped to {len(register['claims'])} deduplicated substantive claim groups. Mapping is a coverage aid, not proof of semantic correctness.", "",
              "| Frozen split | Records | SHA-256 |", "|---|---:|---|"]
@@ -151,6 +153,6 @@ def build_factcheck(data: dict) -> None:
     lines += ["", "## Test records", "", "| Artifact | Tests | Failures | Errors | Skipped |", "|---|---:|---:|---:|---:|"]
     lines.extend(f"| [{r['file']}](../{r['file']}) | {r['tests']} | {r['failures']} | {r['errors']} | {r['skipped']} |" for r in checks["tests"])
     lines += ["", "## Limits", "",
-              "Passing software tests does not validate judges or causal hypotheses. No held-out evaluation exists. The training judge remains unqualified. Loop susceptibility is documented by Qwen, but no causal ablation establishes why this pilot failed. Original initial trainable tensors were not persisted for an independent before/after reconstruction; zero changes is the recorded runtime comparison. Successful interrupted-training resumption remains untested. Commit timestamps and present remote availability do not prove historical push timing. Public pretraining contamination remains unknown.", "",
+              "Passing software tests does not validate judges or causal hypotheses. The original three-domain study lacks held-out evaluations. The [arithmetic panels](experiments/chain/experiment.md) answer separate questions. The training judge remains unqualified. Qwen documents loop susceptibility, but no causal ablation establishes why the original pilot failed. Its initial trainable tensors were not persisted for an independent reconstruction. Zero changes is the recorded runtime comparison. Successful interrupted-training resumption remains untested. Commit timestamps and present remote availability do not prove historical push timing. Public pretraining contamination remains unknown.", "",
               "The claim register records exact sources and whether a statement is observation, deduction, hypothesis, implementation description, or instruction. Historical investigator notes and raw model outputs remain immutable and are not endorsed as factual explanations. See [source review](source-verification.md), [amendment](amendment-003-evidence-reporting.md), and [publication verification](publication-verification.md).", ""]
     (ROOT / "reports/independent-fact-check.md").write_text("\n".join(lines), encoding="utf-8")

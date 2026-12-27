@@ -1,0 +1,107 @@
+[
+  {
+    "repo": "BurnyCoder/occam-rl-artifacts",
+    "sha": "871c53db9a32d1ce7b91abb7845d2432c69105b8",
+    "local": "docs/hf-artifacts.md",
+    "match": true,
+    "sha256": "680ba1766bf876650b903af512e908048b7dbadc4ff0340bfd49dfd385dbee02"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-occam-seed17-pilot",
+    "sha": "0840c5eedc7a451df06e0e68f0763cfdbf313328",
+    "local": "docs/model-cards/occam-seed17-pilot.md",
+    "match": true,
+    "sha256": "643615540dacec1b478d050d7be4b6d2527c237a79cb3efaec71536305fcd362"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-accuracy-seed17",
+    "sha": "8ac28824257855741a7c726141cdd3e76d16839b",
+    "local": "results/chain/accuracy/card.md",
+    "match": true,
+    "sha256": "b267207a120a1f875da674cc74fd0da930f2322cbd4dab9cc1952a0e1f6a8b1e"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-accuracy-seed29",
+    "sha": "f680264ce402425911c3e27801727e35929e9bc4",
+    "local": "results/chain/accuracy_29/card.md",
+    "match": true,
+    "sha256": "ffc51fa544924fc73128316c55179c95c612aa39f8753ce766078d7360957213"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-accuracy-seed43",
+    "sha": "c03281c9d47ae8fb85413d97ac8a822023a78349",
+    "local": "results/chain/accuracy_43/card.md",
+    "match": true,
+    "sha256": "87c7b9a14a17c99f8431c7c6589a50261639c8d72febd1c040f223c897fdbd33"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-formal-seed17",
+    "sha": "f11679ab8919161fcfa4fc57bf8f749ae21398f1",
+    "local": "results/chain/formal/card.md",
+    "match": true,
+    "sha256": "ce2e95cd4717224cb9abb9afc683987f774049c41a72c9015cba4298d8478f4f"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-occam-seed17",
+    "sha": "aec17996a9c842b187a1a288e6dd0e90e6f2e466",
+    "local": "results/chain/occam/card.md",
+    "match": true,
+    "sha256": "5d27eef7f7b1754f999c2fc69c1879802b9bac7258a81035381c2cc72588bf84"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-occam-seed29",
+    "sha": "5ff9e44998933ba20e475c34854e33f8a81f86eb",
+    "local": "results/chain/occam_29/card.md",
+    "match": true,
+    "sha256": "5b9d554067cb679cda5606d3ffb7ec5c1bc9f5cc3013c2ee9a6fa9a213d1af7d"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-occam-seed43",
+    "sha": "b7d2c939950388a39ebeadebc4035ef6994d71fa",
+    "local": "results/chain/occam_43/card.md",
+    "match": true,
+    "sha256": "d0416d81bced3617bc50ae5b87d37dda4721abd47071a5df59bc9a079770cf78"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-pilot-seed17",
+    "sha": "f992e03047d15fa4379070cf9b4d19a8a0a9fb43",
+    "local": "results/chain/pilot/card.md",
+    "match": true,
+    "sha256": "69af702daf98859a2e7d148cf42d728dec3e3d0e953a0c3d5808d21b51c95ce7"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-shuffled-seed17",
+    "sha": "b80d308e0f02fd0ff033fa80e43f8466e7b9f4cf",
+    "local": "results/chain/shuffled/card.md",
+    "match": true,
+    "sha256": "c1c8feff026d0d762ed76c0c2b2f2eda84cd7294c27e2dd25c2ca1ef9375a189"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-steps-seed17",
+    "sha": "14a0a9da9344ac02a3c7140bfa776653b66e0107",
+    "local": "results/chain/steps/card.md",
+    "match": true,
+    "sha256": "0155b101650b48056f18a17910e7aa5740d56c09317a2d807eccd9c838e86541"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-steps-seed29",
+    "sha": "4f5fb94adb8f94a5d416c86fef0be0197905097b",
+    "local": "results/chain/steps_29/card.md",
+    "match": true,
+    "sha256": "b053d0d27bebc091c5ecce786f7020f25f8b0a43c39a980f149d34921369d5e9"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-steps-seed43",
+    "sha": "4ad20e46488fe5429de18aa0364297c612d99950",
+    "local": "results/chain/steps_43/card.md",
+    "match": true,
+    "sha256": "ec39b542de0137d264915b86d03c56d9a661ccd0a7c50c28a6a71430f2bfc4b4"
+  },
+  {
+    "repo": "BurnyCoder/occam-rl-chain-token-seed17",
+    "sha": "fbc4a68f02d51b0487a1af309805ef69b4e70418",
+    "local": "results/chain/token/card.md",
+    "match": true,
+    "sha256": "cee8670694f73f0084340c7132fd50f005096b46cbbfb359bc92e680e7100426"
+  }
+]

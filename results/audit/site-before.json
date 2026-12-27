@@ -1,0 +1,125 @@
+{
+  "git_commit": "7f6d22e262351242ac793a8cf521f604808b393b",
+  "files": [
+    {
+      "file": "site/app.js",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/app.js?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "8a64ac501e655d3dc067d5616f0edb57f2327a1a599f4ac10ad7feddfcc6ac7b"
+    },
+    {
+      "file": "site/chain.css",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/chain.css?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "7fd4a75ba66f4b63323bd59171538eba3c3e3fb6b5482a87ff5a8e06303dc3ff"
+    },
+    {
+      "file": "site/chain.js",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/chain.js?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "7820f35640d545aa99bef964d0080810c66e0a3b2d5f5e1b25e910de9ba8c015"
+    },
+    {
+      "file": "site/chain.json",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/chain.json?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "a82ca47bf9ab2c7f085d7dde37a5f52c1b25a47fdb4a26d92a9dfbb44c41d78f"
+    },
+    {
+      "file": "site/data.json",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/data.json?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "b8ba14ac4f66b9e74c1342a4c2896b845bc9e6d11746e3fc2d570d3561443e01"
+    },
+    {
+      "file": "site/figures/architecture.png",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/architecture.png?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "f4f736da8b90695c9223ed26ba2d4af9266a1e39e18e5e12dbb75885f9fab53a"
+    },
+    {
+      "file": "site/figures/chain-accuracy.png",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/chain-accuracy.png?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "f12ca2b4fca0c4aabb02b39a2292ebbd4686b13d515f1e1155926afdec1adbc4"
+    },
+    {
+      "file": "site/figures/chain-examples.png",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/chain-examples.png?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "fff0c4f3077a4ef1b1c9275775a9b0b13d0a457a244e0d1fadbcad4a6a6fc166"
+    },
+    {
+      "file": "site/figures/chain-matched.png",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/chain-matched.png?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "7bff82d28572d30af2f5e8e0f7c06c3c2a575a64d2e0401a7d81b55facb30d4f"
+    },
+    {
+      "file": "site/figures/chain-paired.png",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/chain-paired.png?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "2c02bfb4e020ccfa29fa5f67ff45b04c0fc22baaf7ce90d598bd4cc5c4927b7a"
+    },
+    {
+      "file": "site/figures/chain-poster.png",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/chain-poster.png?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "3b627ee37f4d8893c41aaae3d4589588511f3751dead9706f3f505db0876ceba"
+    },
+    {
+      "file": "site/figures/chain-summary.png",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/chain-summary.png?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "9095f3a11559908c9e8cc32ab6c1d6b36c65166cb7f02257c0612ea90decf537"
+    },
+    {
+      "file": "site/figures/chain-training.png",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/chain-training.png?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "70ae4964c42ff053d4c5518371742f11308ad123d8638331d272597c3d5b14a5"
+    },
+    {
+      "file": "site/figures/judge-comparison.png",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/judge-comparison.png?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "b3fa921fc4335a7da1197d21235cea617778c18da5818f51a27679d1f8109549"
+    },
+    {
+      "file": "site/figures/occam-seed17-pilot.png",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/occam-seed17-pilot.png?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "94be5f54e50fce6d1156a9c61b7003d9734b47d338c2c39c8f9625d57eb5d330"
+    },
+    {
+      "file": "site/figures/pilot-rollouts.gif",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/pilot-rollouts.gif?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "8de9f9b902e8a1380441f082da1ee2ca727062b4b58aefd0d2fb77f372393a0d"
+    },
+    {
+      "file": "site/figures/poster.png",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/poster.png?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "d90cec0cf825f5f982662369245b03f43f1759e7eaf98a009b362991290e12be"
+    },
+    {
+      "file": "site/figures/x-summary.png",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/figures/x-summary.png?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "8bd159d7191ca3c68161fda3645585866b5058809d61edbe370bcac5bd2cfc73"
+    },
+    {
+      "file": "site/index.html",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/index.html?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "95a12c30dd4567a580ceddab1f3722b1e11da577b71692a55df6d23b6d1eb26d"
+    },
+    {
+      "file": "site/style.css",
+      "url": "https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/style.css?audit=7f6d22e262351242ac793a8cf521f604808b393b",
+      "match": true,
+      "sha256": "87432e87e376ab906c1fbf5c894c64f15f2885d4a28aa533daf4f7db54d79736"
+    }
+  ]
+}

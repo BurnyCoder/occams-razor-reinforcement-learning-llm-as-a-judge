@@ -1,4 +1,4 @@
-"""Reproduce the independent November 26 audit from primary records without model execution."""
+"""Reconcile primary records under the current scoring rules without model execution."""
 
 import json
 import re
