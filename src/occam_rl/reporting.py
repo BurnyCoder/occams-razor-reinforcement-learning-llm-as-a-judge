@@ -167,7 +167,8 @@ Completion denotes finished scheduled updates, not successful learning. Paramete
         from .study_audit import audit_summary
         audit_text = audit_summary(read_json(result))
     if audit_text:
-        text += f"\n{audit_text} [Scientific audit](https://github.com/{cfg['github_repo']}/blob/main/reports/reviews/2026-11-26-scientific-audit.md)\n"
+        text += (f"\n{audit_text} [Current evidence and original results]"
+                 f"(https://github.com/{cfg['github_repo']}/blob/main/reports/reviews/2026-12-27-evidence.md)\n")
     return text
 
 
@@ -325,11 +326,12 @@ def report(cfg: dict, log) -> None:
     summary += "\n\n## Training diagnostics\n\n" + training + "\n"
     summary += "\n\nAccuracy is the fraction verified correct. Adequacy asks whether necessary reasoning is present. Simplicity summarizes four judge dimensions. C × A × S is zero for wrong or inadequate solutions. Training rollout accuracy is not held-out accuracy.\n"
     summary += "\nPrimary analysis status: `" + data["analysis"]["status"] + "`. See results/summary.json for paired intervals, multiplicity adjustments, and seed sensitivity when available.\n"
-    summary += "\n" + audit_text + " [Independent scientific audit](reviews/2026-11-26-scientific-audit.md)\n"
+    summary += "\n" + audit_text + " [Current checks and original results](reviews/2026-12-27-evidence.md)\n"
     summary += "\n## Prerequisite audits\n\n" + readiness_table + "\n\nSee [readiness evidence](readiness.md) for data counts and individual audit reports.\n"
     (ROOT / "reports/experiments.md").write_text(summary, encoding="utf-8")
     (ROOT / "reports/summary.md").write_text("# Scientific findings" + original + audit_text + "\n\n" + training +
-        "\n\n[Methods, scoring defects and qualification replay](reviews/2026-11-26-scientific-audit.md)\n", encoding="utf-8")
+        "\n\n[Correction record and original results](reviews/2026-12-27-evidence.md) · "
+        "[Methods, scoring defects and qualification replay](reviews/current-scoring.md)\n", encoding="utf-8")
     for run in data["runs"]:
         notes_url = "https://huggingface.co/datasets/BurnyCoder/occam-rl-artifacts/blob/main/runs/" + run["name"] + "/notes.md"
         text = f"# {run['name']}\n\n" + json.dumps(run["status"], indent=2)

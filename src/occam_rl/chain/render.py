@@ -581,6 +581,8 @@ def render(cfg, data):
               "Source and design details appear at https://arxiv.org/abs/2505.24760 and " + url +
               " with additional controls at " + base + "reports/amendment-006-step-control.md and the "
               "separate sampling protocol at " + base + "reports/amendment-007-sampled-accuracy.md. "
+              "An independent reconstruction used the saved answers [24]. The equation-only calculation "
+              "for the sampled panel was added after examining results. "
               "Following a ceiling on the primary panel, we registered an exploratory eight-term "
               "comparison of ordered equations independently of the final answer at " + long_url)
     # Keep the abstract and the originally pending semantic table separate.

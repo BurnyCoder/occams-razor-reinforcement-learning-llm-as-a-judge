@@ -14,6 +14,8 @@ Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per qu
 
 ## Can the model learn to show its arithmetic?
 
+**What changed in the [independent review](reports/reviews/2026-12-27-evidence.md).** The saved arithmetic scores reproduce. The sampled advantage over unchanged Qwen is smaller when we count the written equations without requiring the final answer tag. That [additional check](#post-hoc-check-of-sampled-equations) was chosen after seeing the results. The [training records](reports/reviews/2026-12-27-training.md) show no variation in accepted simplicity ratings within a group, so shuffling them could not test whether their ranking helped. The [original study](reports/reviews/2026-12-27-original-study.md) still lacks a qualified independent judge and a settled physics answer key.
+
 [Interactive comparisons](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain) · [Run instructions](docs/chain.md) · [Paper](reports/paper.pdf) · [Model collection](https://huggingface.co/collections/BurnyCoder/occam-rl-adequate-and-parsimonious-reasoning-6afbab26f5969584c8f781e5)
 
 The new [Chain Sum experiment](reports/amendment-005-chain-sum.md) asks a small model to add and subtract a sequence of numbers, showing each running total. We can check both the answer and every required equation with integer arithmetic. This gives us a way to test learning even while independent semantic judging remains unresolved.
@@ -435,17 +437,17 @@ The order is fixed:
 
 | Term | Plain language | Expert definition |
 |---|---|---|
-| GRPO | The model writes several answers to one question; answers that score above the group average become more likely. | Group Relative Policy Optimization: a policy-gradient method that uses the group-mean reward as a baseline instead of a learned critic ([DeepSeekMath](https://arxiv.org/abs/2402.03300)). |
-| Dr. GRPO | A corrected GRPO that avoids a built-in bias toward longer or shorter answers. | Removes per-response length normalization and division by the group reward standard deviation; uses a constant token denominator ([paper](https://arxiv.org/abs/2503.20783)). |
-| KL penalty | A leash that keeps the trained model close to the original. | Per-token KL divergence to the frozen initial policy (adapters disabled), coefficient `beta` in the config. |
-| LoRA | Trains small add-on weight matrices instead of the whole model. | Low-rank adaptation `W + BA` with rank and alpha from the config ([paper](https://arxiv.org/abs/2106.09685), [PEFT](https://huggingface.co/docs/peft/index)). |
+| GRPO | The model samples several answers to one question. The reward term favors answers that score above the group average. | Group Relative Policy Optimization uses a group baseline in place of a learned critic. The net update also depends on the other samples and the reference penalty ([DeepSeekMath](https://arxiv.org/abs/2402.03300)). |
+| Dr. GRPO | The same token weight applies across answers of different lengths. | The [normalization change](https://arxiv.org/abs/2503.20783) removes division by individual response length and group reward standard deviation. This project also retains a KL penalty. |
+| KL penalty | Discourages the trained policy from moving far from the reference. | The implementation estimates a Kullback–Leibler penalty on sampled tokens relative to the frozen initial reference. See the [estimator and sampling limits](reports/reviews/2026-12-27-training.md). |
+| LoRA | Trains small add-on matrices while keeping the base weights fixed. | Low-rank adaptation uses a scaled update `W + (alpha/r) BA` with rank `r` under [standard PEFT scaling](https://huggingface.co/docs/peft/package_reference/lora) ([paper](https://arxiv.org/abs/2106.09685)). |
 | BF16 / NF4 | Number formats: 16-bit for the trained model, 4-bit compression so the judge fits in memory. | bfloat16 training weights; 4-bit NormalFloat judge quantization via bitsandbytes ([QLoRA](https://arxiv.org/abs/2305.14314), [docs](https://huggingface.co/docs/transformers/quantization/bitsandbytes)). |
 | GGUF / Q4_0 | The file format and 4-bit compression used to run Gemma locally. | llama.cpp's model format with block-wise 4-bit weights; Google publishes quantization-aware-trained Q4_0 Gemma 4 files ([llama.cpp](https://github.com/ggml-org/llama.cpp)). |
 | LLM-as-a-judge | Another language model grades the answer. | A model scores outputs against a rubric; such judges can show position and verbosity biases ([MT-Bench, §3.3](https://arxiv.org/abs/2306.05685)). |
-| Verifier | A program that checks the final answer without a language model. | Exact rational comparison with Pint units for math and physics; networkless, resource-limited Docker execution of tests for code ([verifier](src/occam_rl/verify.py)). |
+| Verifier | A program checks the answer against a reference. | [Original verifier](src/occam_rl/verify.py) uses exact fractions where possible, numerical tolerances for rounded or converted quantities, Pint for units and isolated finite code tests. [Chain Sum](src/occam_rl/chain/data.py) uses integer arithmetic. |
 | Adequacy gate | "Did the solution include the steps that are actually needed?" | Binary judge verdict `A`; `A = 0` forbids the simplicity bonus even for a correct answer. |
 | Rollout / group | One sampled answer / the set of answers sampled for one question. | `group_size` completions per prompt per update; group-relative advantages are computed within it. |
-| Reward spread | Whether answers in a group got different scores. | Maximum minus minimum reward in a group. Zero spread gives zero group-relative advantage and so no policy-gradient signal from that group. |
+| Reward spread | Whether answers in a group got different scores. | Maximum minus minimum reward. Equal rewards give zero centered advantages. The [reference penalty](reports/reviews/2026-12-27-training.md) can still contribute a gradient. |
 | Completion cap / truncation | The maximum answer length; generation stops there. | `max_completion_tokens` in the config; a truncated trace is verified as-is and never shortened to fit the judge. |
 | Thinking mode | The model writes out its reasoning before answering. | Qwen3.5 chat-template reasoning, enabled for the pilot; thinking tokens count toward every length. |
 | Prompt-only baseline | The same original model with different instructions and no training. | Unchanged weights and identical decoding; only the system instructions differ. |

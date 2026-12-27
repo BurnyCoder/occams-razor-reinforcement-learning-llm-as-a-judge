@@ -24,13 +24,13 @@ The reward is R=C(1+0.2 A S): binary verified correctness C, a binary adequacy j
 
 The token and formal-length arms use the same adequacy gate and S=k/(k+L). Length normalizers are fixed by calibration after the first Occam run and before length-arm training. Correctness-only uses C. The shuffled control permutes eligible simplicity scores within each question group. Prompt-only controls leave model weights unchanged and use ordinary, concise-but-complete, or full Occam instructions. Decoding, task IDs, and output budgets are held constant.
 
-The local TRL configuration centers rewards within each sampled group, omits division by the group reward standard deviation, and divides the masked token-loss sum by a constant generation-budget denominator. A nonzero reference-policy KL penalty remains in the local objective. Dr. GRPO's reported training omitted that penalty [4,9]. These differences concern the estimator and objective. The stored pilot supplies no empirical comparison of them.
+The local TRL configuration centers rewards within each sampled group, omits division by the group reward standard deviation, and divides the masked token-loss sum by a constant token budget. We retain a sampled penalty for divergence from the frozen initial reference. Dr. GRPO's reported training omitted that penalty [4,9]. A positive gradient can occur even if all rewards in a group are equal. The recorded sampler filters tokens by rank and cumulative probability. We do not infer an unbiased gradient for that filtered distribution or a guaranteed probability increase for any one response [22].
 
-The implementation reuses TRL, Unsloth, PEFT, Transformers, and local llama.cpp [9,10]. Models run sequentially on the local GPU. BF16 LoRA policy training and four-bit frozen judging reduce resource requirements; measured headroom, full traces, failures, environment versions, and resumable states are recorded. The exact configuration and model revisions reside in published manifests, not an unstated default.
+The implementation uses TRL, Unsloth, PEFT and Transformers for local training [9,10,22]. The planned independent evaluation uses llama.cpp. Policy and judge take turns on the local GPU. The policy uses BF16 with low-rank adapters and the frozen training judge uses four-bit weights. The archive records sampled headroom, traces, failures, environment versions and checkpoint state. The published manifests and run records give the configurations and model revisions [22,23].
 
 ## Data and experimental design
 
-The public MBPP+ prompts include a worked assertion. Prospective scoring uses the pinned EvalPlus native comparator, including task-specific equivalences. The public physics subset has a task-level adjudication of units, rounding and ambiguous targets. Unresolved references block evaluation of the affected frozen population. These changes preceded any retained evaluation [20,21].
+The public MBPP+ prompts include a worked assertion. Prospective scoring uses the pinned EvalPlus native comparator, including task-specific equivalences. The physics review checks units, rounding and ambiguity. Additional source inconsistencies and unstated assumptions require adjudication before evaluating the affected population. The original items and labels remain frozen. No retained policy in this three-domain study has been evaluated [20,21,23].
 
 Procedural tasks combine exact references, analytic physics laws and finite Python function tests withheld from policy prompts. Public sources are GSM8K, MBPP, eligible numerical UGPhysics, and MBPP+ [11-14]. Source licenses remain in force; UGPhysics is evaluation-only and noncommercial/share-alike. Split IDs and normalized question hashes are in manifests/data.json; revisions are in manifests/revisions.json; exclusion reasons are in preparation logs. These artifacts remain frozen. Family-OOD tasks are distinguished from new parameters of a seen family. Public pretraining contamination remains unknown. Expected MBPP assertions execute with candidate code inside the container; passing finite tests is not a proof of program correctness or resistance to harness manipulation [16].
 
@@ -40,7 +40,7 @@ Judge qualification uses constructed dominance and omission examples, including 
 
 ### Prerequisite checks
 
-{{SCIENTIFIC_AUDIT}} The systematically shorter labeled preferences and unbalanced math formatting confound an interpretation of the qualification exercise as measuring semantic simplicity [20].
+{{SCIENTIFIC_AUDIT}} The systematically shorter labeled preferences and unbalanced math formatting confound an interpretation of the qualification exercise as measuring semantic simplicity [23]. For the correction record and links to the original publication, see https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-evidence.md
 
 {{READINESS}}
 
@@ -119,6 +119,12 @@ The original preregistration specifies the primary metric, falsification criteri
 [20] Independent scoring review, qualification recount and prospective amendment. https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-11-26-scientific-audit.md
 
 [21] EvalPlus v0.3.1, native checking and task-specific oracles. https://github.com/evalplus/evalplus/tree/v0.3.1/evalplus/eval
+
+[22] Training records, reference penalty and independent checks of the objective. https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-training.md
+
+[23] Reconstructed pilot, judge qualifications and prospective physics rulings. https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-original-study.md
+
+[24] Frozen expressions, response records and paired estimates. https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/audit/chain.json
 
 ## AI statement
 

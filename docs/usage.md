@@ -1,6 +1,6 @@
 # Installation and execution
 
-Current audit boundary (2026-11-19): use existing evidence only; the model commands below are a reference for future authorized experiments, not steps to run during this audit. The original pilot cannot select a retained budget because it recorded no tensor changes. See [resume.md](../reports/resume.md).
+**Paused on 2026-12-27.** The [independent checks](../reports/reviews/2026-12-27-evidence.md) use existing evidence on CPU. Keep model commands below for future authorized work. The original pilot cannot select a retained budget because it recorded no tensor changes. The separate arithmetic checkpoint remains unfinished. See [resume.md](../reports/resume.md).
 
 Use an Ubuntu WSL shell in the cloned repository. All commands below assume published source, Python 3.12, `uv`, a working NVIDIA CUDA driver and Docker. Never run model commands with a dirty or unpushed checkout. The CLI and pytest session enforce the Git publication gate.
 
