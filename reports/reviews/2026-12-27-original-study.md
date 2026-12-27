@@ -7,6 +7,27 @@
 Run `uv run --no-project --python 3.12 scripts/check_original_archive.py <archive>` from the checkout. Supply [the archived task bodies](https://huggingface.co/datasets/BurnyCoder/occam-rl-artifacts/tree/871c53db9a32d1ce7b91abb7845d2432c69105b8/frozen-data) in `frozen-data/` and [qualification logs](https://huggingface.co/datasets/BurnyCoder/occam-rl-artifacts/tree/871c53db9a32d1ce7b91abb7845d2432c69105b8/operations) in `operations/` under that directory. The [standard library script](../../scripts/check_original_archive.py) also accepts the local project archive with `data/` and `runs/operations/`. It generates the figures below and [machine-readable checks](../../results/audit/original.json) directly from source records, without loading a model or executing a submission.
 
 <!-- calculations -->
+Reconciled 2,856 task IDs and 2,856 distinct normalized questions. Reconstructed the expected values for 1,881 local procedural tasks. Visible assertions occur in 150 MBPP+ prompts.
+
+All 16 pilot completions across 4 questions reached the limit. The 4 groups earned a total reward of 0.
+
+| Constructed judge set | Preferred wins | Omissions rejected | Invalid outputs | Preferred text shorter |
+|---|---:|---:|---:|---:|
+| 1 | 1/12 | 7/10 | 16/34 | 12/12 |
+| 2 | 0/12 | 5/10 | 18/34 | 12/12 |
+| 3 | 4/12 | 8/10 | 9/34 | 12/12 |
+
+**52/150 public physics labels require adjudication.** The table gives conditional calculations for review, without replacing the frozen labels.
+
+| Task | Independent substitution | Unit |
+|---|---:|---|
+| E21 | 1.11212e-10 | C |
+| E63 | 4.98546e-10 | J |
+| E93 | 39478.4 | J |
+| M1745 | 1.92423e-06 | m^3/s |
+| M2324 | 0.446321 | kg/s |
+
+M2331 gives a Reynolds number of 13,325. M2611 has peak and tail crossings at 0.0208333 s and 0.0416667 s.
 <!-- end calculations -->
 
 The [frozen manifest](../../manifests/data.json) matches the files, split assignment, task metadata and normalized hashes. Training and out-of-distribution family labels are disjoint. The selected MBPP training and MBPP+ test IDs are disjoint after case folding. These checks cannot detect all paraphrases, shared templates or prior model exposure. The [generator](../../src/occam_rl/data.py) samples a balanced pool by domain. A short training prefix need not be balanced, as the [pilot domain counts](../../results/audit/original.json) show.
