@@ -427,8 +427,8 @@ def _tiles(fig, audited: dict, x: float, y: float, width: float, height: float, 
 
 def _method_lines(cfg: dict) -> list[str]:
     """Three-step method summary and the reward formula with the configured bonus."""
-    return ["1. Verify the final answer exactly: value and unit, or executable unit tests (C).",
-            "2. Only if correct, a frozen local judge checks that the necessary reasoning is present (A).",
+    return ["1. Apply numeric and unit rules or run the specified code tests (C).",
+            "2. After acceptance, a frozen local judge checks whether necessary reasoning is present (A).",
             "3. It also rates assumptions, concepts, steps and clarity (S, scaled to 0-1).",
             f"Reward = C × (1 + {cfg['bonus']:g} × A × S): wrong earns 0, correct but incomplete earns 1."]
 
@@ -437,14 +437,14 @@ def social_card(cfg: dict, audited: dict, data: dict, judge_png: Path, path: Pat
     """1600×900 summary image for an X/Twitter post."""
     import matplotlib.pyplot as plt
     fig = plt.figure(figsize=(16, 9), dpi=100)
-    fig.text(.04, .93, "OCCAM RL · local LLM-as-a-judge reinforcement learning", fontsize=15, color=MUTED, weight="bold")
+    fig.text(.04, .93, "OCCAM RL · original math, physics and Python study · local LLM judge", fontsize=15, color=MUTED, weight="bold")
     fig.text(.04, .85, "Can a judge reward simple reasoning without rewarding skipped reasoning?", fontsize=24, weight="bold", color=INK)
     for i, line in enumerate(_method_lines(cfg)):
         fig.text(.04, .76 - i * .05, line, fontsize=14, color=INK, weight="bold" if i == 3 else "normal")
     _tiles(fig, audited, .03, .2, .5, .3, columns=2)
     _image_fit(fig, .56, .55, .42, judge_png)
     status = " ".join(f"{h} {r['status']}." for h, r in audited["hypotheses"].items())
-    fig.text(.04, .12, f"Status: exploratory pilot only; no held-out comparison yet. Hypotheses: {status}", fontsize=13, color=INK)
+    fig.text(.04, .12, f"The original study has only an exploratory pilot. No held-out policy comparisons. {status}", fontsize=13, color=INK)
     fig.text(.04, .06, f"github.com/{cfg['github_repo']}", fontsize=13, color="#1b64be")
     fig.savefig(path)
     plt.close(fig)
@@ -466,7 +466,7 @@ def poster(cfg: dict, audited: dict, data: dict, examples: list[dict], images: d
     from matplotlib.patches import Rectangle
     fig = plt.figure(figsize=(24, 13.5), dpi=100)
     fig.add_artist(Rectangle((0, .9), 1, .1, transform=fig.transFigure, color="#0e3d7e"))
-    fig.text(.015, .955, "Occam RL: Adequacy-Gated Simplicity Rewards with a Local LLM Judge", fontsize=34, weight="bold",
+    fig.text(.015, .955, "Occam RL · Simplicity rewards in the original math, physics and Python study", fontsize=34, weight="bold",
              color="white", va="center")
     fig.text(.015, .915, f"Libor “Burny” Burian · Hypercurious Lab · generated {data.get('generated_at', '')[:10]} from stored "
              f"records · github.com/{cfg['github_repo']}", fontsize=15, color="white", va="center")
@@ -497,7 +497,7 @@ def poster(cfg: dict, audited: dict, data: dict, examples: list[dict], images: d
         f"Policy {cfg['policy']} (BF16, LoRA), group-relative policy optimization with a KL penalty; "
         f"training judge {cfg['judge']} (NF4); planned independent evaluator {cfg['gemma_primary']}."])
     y = section(columns[0], y, "3 · Registered arms", [
-        "Trained: Occam (main), accuracy-only, token length, formal length, shuffled simplicity.",
+        "Planned training arms: Occam (main), accuracy-only, token length, formal length, shuffled simplicity.",
         "Prompt-only (unchanged weights): ordinary, concise, full rubric.",
         f"Held-out status: {len(evaluated & set(arms))} of {len(arms)} arms evaluated."])
     section(columns[0], y, "4 · Limitations", [
@@ -561,13 +561,13 @@ def architecture(cfg: dict, data: dict, path: Path) -> Path:
             ax.text((start[0] + end[0]) / 2, (start[1] + end[1]) / 2 + .14, label, ha="center", fontsize=8.5, color=MUTED)
 
     train, top, bottom = "#eaf2fd", 4.3, .9
-    ax.text(.1, 6.55, "Training loop (Occam arm shown; the other trained arms change only the reward)", fontsize=12,
+    ax.text(.1, 6.55, "Original three-domain study · proposed training loop for the Occam arm", fontsize=12,
             weight="bold", color=INK)
     xs = [.05, 3.0, 5.95, 8.9, 11.85]
     short = lambda name: name.split("/")[-1]
     box(xs[0], top, "Frozen training tasks\nmath · physics · code\nhashed in manifests/data.json", train)
     box(xs[1], top, f"Policy {short(cfg['policy'])}\nBF16 + LoRA adapter\nsamples a group of {cfg['group_size']}", train)
-    box(xs[2], top, "Deterministic verifier\nexact value · units ·\nDocker unit tests → C", train)
+    box(xs[2], top, "Verifier → C\nnumeric and unit rules\nor Docker tests", train)
     box(xs[3], top, f"Training judge\n{short(cfg['judge'])} (NF4, frozen)\nonly if C = 1:\nadequacy A, simplicity S"
         + ("" if judged else "\n(never reached so far)"), train, judged)
     box(xs[4], top, f"Reward\nC × (1 + {cfg['bonus']:g} × A × S)", train)
@@ -578,7 +578,7 @@ def architecture(cfg: dict, data: dict, path: Path) -> Path:
     arrow((xs[4] + w / 2, top - .03), (xs[2] + w + .03, update + h / 2))
     arrow((xs[2] - .03, update + h / 2), (xs[1] + w / 2, top - .03))
     ax.text(4.6, update + .75, "update the\nLoRA adapter", ha="right", fontsize=8.5, color=MUTED)
-    lane = "Held-out evaluation" + ("" if evaluated else " (implemented; no recorded run yet)")
+    lane = "Three-domain evaluation" + ("" if evaluated else " (no recorded run yet)")
     ax.text(.1, 2.35, lane, fontsize=12, weight="bold", color=INK)
     evaluation = "#fdf1ea"
     labels = ["Frozen test and\nout-of-distribution splits", "Trained adapters and\nprompt-only baselines",
