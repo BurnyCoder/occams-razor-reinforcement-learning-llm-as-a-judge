@@ -2,7 +2,7 @@
 
 import pytest
 
-from occam_rl.chain.progress import milestone, schedule, status
+from occam_rl.chain.progress import milestone, pause_evidence, schedule, status
 from occam_rl.chain.report import ALL_NAMES, NAMES
 
 
@@ -57,3 +57,20 @@ def test_pause_identifies_the_saved_step_and_expires_on_later_evidence():
     assert "paused_at" not in status(plan, ALL_NAMES, [], [resumed, note])
     done = dict(phase="train", arm="long_occam", finished="2026-12-28T14:00:00Z")
     assert "paused_at" not in status(plan, ALL_NAMES, [done], [note])
+
+
+def test_pause_requires_matching_trainer_state_and_nonempty_files(tmp_path):
+    note = dict(phase="train", count=2, total=3)
+    checkpoint = tmp_path / "checkpoint-2"
+    checkpoint.mkdir()
+    state = checkpoint / "trainer_state.json"
+    state.write_text('{"global_step": 1, "max_steps": 3}')
+    with pytest.raises(ValueError, match="Trainer state"):
+        pause_evidence(tmp_path, note)
+    state.write_text('{"global_step": 2, "max_steps": 3}')
+    with pytest.raises(ValueError, match="Missing"):
+        pause_evidence(tmp_path, note)
+    with pytest.raises(ValueError, match="incomplete training"):
+        pause_evidence(tmp_path, dict(note, count=3))
+    with pytest.raises(ValueError, match="incomplete training"):
+        pause_evidence(tmp_path, dict(note, phase="long"))

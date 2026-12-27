@@ -400,7 +400,9 @@ def render(cfg, data):
            "decoding. Training minutes include optimization and judging inside the training loop. "
            "Dashes mean the phase is outside the schedule. Trained rows use seed 17.")
     summary = overview(data) + "\n\n" + key
-    details = [short, extensions, data["progress"]["status"], summary,
+    state = data["progress"]
+    phase_status = state["status"] + (" " + state["next"] if state.get("paused_at") else "")
+    details = [short, extensions, phase_status, summary,
                "### Four terms · held-out questions", score_table(data, "test"),
                contrasts(data, "test"), error_breakdown(data, "test"),
                "### Six terms · length transfer", score_table(data, "transfer"),
@@ -497,12 +499,12 @@ def render(cfg, data):
         "[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n\n"
         + "\n\n".join(part for part in (extensions, audit, paths_table, extra, training_examples(training)) if part)
         + "\n", encoding="utf-8")
-    state = data["progress"]
     update = " ".join(part for part in (state["last"], state["next"]) if part)
     front = f"**Chain Sum progress** · {state['status']}\n\n{state['stages']}\n\n{update}"
     replace_block(ROOT / "README.md", "<!-- PHASES:START -->", "<!-- PHASES:END -->",
                   front + "\n\n[Timings and hardware](reports/progress.md#generated-results) · "
-                  "[Run matrix](reports/runs.md) · [Latest results](#can-the-model-learn-to-show-its-arithmetic)")
+                  "[Run matrix](reports/runs.md) · [Latest results](#can-the-model-learn-to-show-its-arithmetic)"
+                  + (" · [Saved checkpoint](reports/resume.md#chain-sum)" if state.get("paused_at") else ""))
     compact = "\n\n".join(part for part in (short, extensions) if part)
     if "steps_43" in data["panels"]["test"]:
         compact += ("\n\n![Occam scores and differences from the unchanged, correctness-only and step-only "
@@ -568,7 +570,7 @@ def render(cfg, data):
     lines = content.splitlines()
     # Keep rebuilds stable for a given evidence snapshot. ReportLab honors the
     # reproducible build convention at https://reproducible-builds.org/specs/source-date-epoch/
-    stamp = max((r["finished"] for r in data["resources"]), default=now())
+    stamp = state.get("paused_at") or max((r["finished"] for r in data["resources"]), default=now())
     lines[4] = stamp[:10] + ". Living research report with preserved preregistration and dated amendments."
     content = "\n".join(lines) + "\n"
     paper.write_text(content, encoding="utf-8")
