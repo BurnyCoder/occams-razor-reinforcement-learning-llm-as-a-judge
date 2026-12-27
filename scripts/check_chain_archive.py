@@ -42,11 +42,13 @@ def check(actual, expected, where):
     """Reject missing fields, wrong comparisons or disagreement beyond roundoff."""
     for key, value in expected.items():
         found = actual[key]
+        if found == value:
+            continue
         if isinstance(value, dict):
             check(found, value, f"{where}/{key}")
-        elif isinstance(value, (list, float)):
+        elif isinstance(value, float) or (isinstance(value, list) and all(isinstance(v, float) for v in value)):
             np.testing.assert_allclose(found, value, rtol=0, atol=1e-12, err_msg=f"{where}/{key}")
-        elif found != value:
+        else:
             raise ValueError(f"{where}/{key}: found {found!r}, expected {value!r}")
 
 
@@ -57,8 +59,16 @@ def tasks():
     as shipped in https://pypi.org/project/reasoning-gym/0.1.25/ .
     """
     manifests = {}
+    hashes = {"original_sha256": hashlib.sha256((DATA / "data.json").read_bytes()).hexdigest(),
+              "sampling_sha256": hashlib.sha256((DATA / "sampling.json").read_bytes()).hexdigest()}
     for stem in ("data", "sampling", "longer"):
-        manifests.update(read(DATA / f"{stem}.json")["files"])
+        manifest = read(DATA / f"{stem}.json")
+        check(manifest, dict(version="0.1.25"), stem)
+        if stem == "sampling":
+            check(manifest, {"original_sha256": hashes["original_sha256"]}, stem)
+        if stem == "longer":
+            check(manifest, hashes, stem)
+        manifests.update(manifest["files"])
     seen, pools = set(), {}
     for split, (base, count, terms) in SPECS.items():
         path = DATA / f"{split}.jsonl"
@@ -170,6 +180,9 @@ def compare(rows, left, right, split, infer=True):
 def training(pools):
     """Match within-seed task sequences and logged starting hashes, without loading weights."""
     starts, runs = {}, {}
+    pilot = read(RUNS / "pilot/status.json")
+    selected = max(n for n in (64, 128) if n * pilot["seconds"] / pilot["steps"] <= 7200)
+    check(read(DATA / "budget.json"), dict(updates=selected, pilot=pilot), "budget")
     for path in sorted(RUNS.glob("*/events.jsonl")):
         arm = path.parent.name
         seed = int(arm.split("_")[1]) if "_" in arm else 17
@@ -177,7 +190,7 @@ def training(pools):
         receipt = read(DATA / arm / "published.json")
         check(receipt, dict(arm=arm, seed=seed, complete=True, pilot=arm == "pilot",
                             adapter_hash=status["adapter_hash"]), arm)
-        count = 8 if arm == "pilot" else 64
+        count = 8 if arm == "pilot" else selected
         check(status, dict(complete=True, seed=seed, steps=count), arm)
         tasks_by_id = {t["id"]: t for t in pools["pilot" if arm == "pilot" else "train"]}
         rows = [r for r in read(path) if r["event"] == "rollout"]
@@ -208,11 +221,11 @@ def panel(arm, split, items):
     messages, equations = [], []
     for i, (row, task) in enumerate(zip(rows, items, strict=True)):
         where = f"{arm}/{task['id']}"
-        prompt = prompts[items[i-i % 8]["question"]]
+        prompt = prompts[items[i - i % 8]["question"]]
         message = prompt["messages"][i % 8]
         messages.append(message)
         check(message[-1], dict(role="user", content=task["question"]), where)
-        check(prompt, dict(sample=sampled, thinking=False), where)
+        check(prompt, dict(sample=sampled, thinking=False, width=max(map(len, prompt["prompt_ids"]))), where)
         check(row, dict(arm=arm, split=split, tokens=len(row["completion_ids"]),
                         prompt_ids=prompt["prompt_ids"][i % 8]), where)
         ids, eos = row["completion_ids"], set(prompt["eos_token_ids"])
@@ -228,7 +241,9 @@ def panel(arm, split, items):
         equations.append(verify(row, task))
     receipt = read(DATA / arm / "published.json")
     meta = read(path / f"{split}.json")
+    revisions = read(DATA.parent / "revisions.json")["revisions"]
     check(meta, dict(arm=arm, split=split, rows_hash=digest(rows), n=len(items),
+                     revision=revisions["Qwen/Qwen3.5-0.8B"],
                      data=hashlib.sha256((DATA / f"{split}.jsonl").read_bytes()).hexdigest(),
                      model=receipt.get("adapter_hash", "Qwen/Qwen3.5-0.8B"), seed=receipt["seed"],
                      config_hash=receipt["config_hash"], prompt_hash=digest(messages)), f"{arm}/{split}")
@@ -245,6 +260,9 @@ def audit():
     pools = tasks()
     runs = training(pools)
     panels, comparisons, extra, sensitivity, equations = {}, {}, {}, {}, {}
+    # Check every display copy. Extra diagnostic labels may be attached by the UI.
+    publications = {path.name: read(path) for path in (RUNS / "summary.json", ROOT / "site/chain.json")}
+    fields = ("task_id", "question", "target", "trace", "correct", "proof", "submitted", "stop", "tokens")
     calibration, _, _ = panel("prompt_ordinary", "calibration", pools["calibration"])
     scales = {arm: statistics.median(r[field] for r in calibration if r[field] > 0)
               for arm, field in (("token", "tokens"), ("formal", "formal_length"))}
@@ -258,6 +276,9 @@ def audit():
         rows, panels[split], equations[split] = {}, {}, {}
         for arm in sampled if split == "sampled" else greedy:
             rows[arm], panels[split][arm], equations[split][arm] = panel(arm, split, pools[split])
+            for name, published in publications.items():
+                for example, row in zip(published["examples"][split][arm], rows[arm], strict=True):
+                    check(example, {k: row[k] for k in fields}, f"{name}/{arm}/{row['task_id']}")
         controls = sampled[1:] if split == "sampled" else ("prompt_ordinary", *SECONDARY)
         paired = comparisons[split] = {arm: compare(rows, "occam", arm, split) for arm in controls}
         if split == "test":
@@ -280,9 +301,8 @@ def audit():
     if list(RUNS.glob("*/long_test.jsonl")):
         raise ValueError("Later eight-term outcomes require extending this dated audit")
     report = dict(panels=panels, comparisons=comparisons, extra_pairs=extra, sensitivity=sensitivity)
-    for path in (RUNS / "summary.json", ROOT / "site/chain.json"):
-        published = read(path)
-        check(published, report, path.name)
+    for name, published in publications.items():
+        check(published, report, name)
         check(published["training"], {a: {k: r[k] for k in ("n", "correct", "proof")}
                                      for a, r in runs.items()}, "training")
         if published["panels"]["long_test"] or published["comparisons"]["long_test"]:
@@ -291,7 +311,8 @@ def audit():
                 evaluation_rows=sum(v["n"] for p in panels.values() for v in p.values()),
                 calibration_rows=len(calibration), calibration_scales=scales,
                 training_rows=sum(r["n"] for r in runs.values()), **report,
-                diagnostic_equations_regardless_of_final_answer=equations)
+                diagnostic_equations_regardless_of_final_answer=equations,
+                diagnostic_scope="Post hoc checks on archived completions only. No eight-term endpoint.")
 
 
 if __name__ == "__main__":
