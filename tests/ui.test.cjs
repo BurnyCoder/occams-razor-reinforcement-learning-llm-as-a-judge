@@ -81,6 +81,8 @@ test('Chain Sum filters compare paired outcomes and retain failures and ties',as
   vm.runInContext(readFileSync('site/chain.js','utf8'),pageState.context);
   await new Promise(resolve=>setImmediate(resolve));
   assert.match(get('contrast').text,/1 win.*1 loss.*1 tie/);
+  assert.match(get('contrast').text,/exact McNemar/i);
+  assert.match(get('note').text,/bootstrap/i);
   assert.match(get('contrast').text,/wrong integer on 1.*no valid submission on 0/);
   assert.equal(get('question').children.length,3);
   assert.equal(get('pair').children[0].children.at(-1).textContent,examples.occam[0].trace);

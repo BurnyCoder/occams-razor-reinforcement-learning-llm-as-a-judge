@@ -251,8 +251,8 @@ def findings(audited: dict, data: dict) -> dict[str, list[tuple[str, str]]]:
          f"{p['at_cap']}/{p['rollouts']} stopped at the {p['completion_cap']}-token completion cap; {p['zero_rewards']}/{p['rollouts']} "
          f"earned zero reward; the training judge scored {p['reward_judgments']} traces, so the semantic reward was never "
          f"exercised. {learning}".strip()),
-        ("The training judge failed qualification",
-         f"in {n['qualified']}/{n['completed']} completed constructed audits."),
+        ("Training judge qualification.",
+         f"{n['qualified']}/{n['completed']} completed sets passed the constructed checks."),
         ("The constructed judge audit is confounded with length.",
          f"Always picking the shorter candidate matches the designated preference in {n['shorter']}/{n['pairs']} pairs, so these "
          "pairs cannot show whether a judge tracks semantic simplicity rather than length."),
@@ -260,14 +260,14 @@ def findings(audited: dict, data: dict) -> dict[str, list[tuple[str, str]]]:
          f"The frozen MBPP+ prompts contain assertions in {n['with_assert']}/{n['mbpp_tasks']} tasks, and their examples share "
          f"scored input values in {n['with_overlap']} tasks ({n['exact_overlap']} with the same argument types). The physics "
          f"reference review flags {n['blocked']}/{n['physics']} public targets for adjudication."),
-        ("No registered hypothesis has been tested.", hypotheses)]
+        ("Original three-domain hypotheses.", hypotheses)]
     positive = [
-        ("The code verifier accepts known-correct programs:",
+        ("Reference program replay.",
          f"the native checker accepted {n['canonical_pass']}/{n['mbpp_tasks']} frozen canonical MBPP+ programs."),
         ("Recorded judge outputs replay exactly:",
          f"re-parsing the raw outputs of all {n['completed']} completed audits reproduces their stored totals."),
         ("Failures stay visible:",
-         "failed audits, the zero-learning pilot and its checkpoint are published rather than discarded.")]
+         "the archive includes failed checks and the pilot with no recorded change to trainable tensors.")]
     evaluations = [e for e in data.get("evaluations", []) if e.get("complete") and not e.get("exploratory")]
     arms = len(TRAINED_ARMS) + len(PROMPT_ARMS)
     held_out = (f"No trained or prompted method has a held-out comparison in the original three-domain study. "
@@ -640,6 +640,8 @@ def build(cfg: dict, data: dict, audited: dict, training_md: str, scores_md: str
     figures(cfg, audited, rollouts, examples, target, target / "architecture.png", target / f"{run}.png", data, pair)
     return "\n\n".join([
         highlights(audited, data),
+        "[Correction record and original results](reports/reviews/2026-12-27-evidence.md) · "
+        "[Physics rulings](configs/physics-review.psv) · [Raw judge records](results/judge-audits)",
         "### Side by side: training judge vs. a length-only rule",
         judge_comparison_table(judge_comparison_rows(audited)),
         "![Training judge vs. shorter-candidate rule on constructed audits, with 95% Wilson intervals](site/figures/judge-comparison.png)",

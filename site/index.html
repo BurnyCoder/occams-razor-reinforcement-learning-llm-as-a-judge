@@ -4,7 +4,9 @@
 <body>
 <header><a class="brand" href="./">O / R</a><span>LOCAL REASONING RESEARCH</span><a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge">Repository ↗</a></header>
 <main>
-<section class="intro"><p class="eyebrow">OCCAM RL / EXPERIMENT LOG</p><h1>Simple enough.<br>Complete enough.</h1><p class="lede">Can we reward economical explanations without teaching a model to skip the reasoning?</p><p id="status" role="status">Loading published artifacts…</p><p><a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-11-26-scientific-audit.md">Scientific audit and scoring corrections ↗</a></p></section>
+<section class="intro"><p class="eyebrow">OCCAM RL / EXPERIMENT LOG</p><h1>Simple enough.<br>Complete enough.</h1><p class="lede">Can we reward economical explanations without teaching a model to skip the reasoning?</p><p id="status" role="status">Loading published artifacts…</p>
+  <p><a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-evidence.md">Independent checks, corrections and original results ↗</a> ·
+  <a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-11-26-scientific-audit.md">November scoring review ↗</a></p></section>
 <section id="chain">
   <p class="eyebrow">EXPLORATORY BENCHMARK · CHAIN SUM</p>
   <div id="chain-live" hidden>
@@ -20,7 +22,8 @@
   <div class="section-title"><h2>Can training improve arithmetic?</h2>
     <label>Questions <select id="chain-split"><option value="test">Four terms</option><option value="transfer">Six terms</option></select></label>
   </div>
-  <p>Within each panel, every policy solves the same problems. Strict accuracy requires the correct final integer in answer tags. Joint accuracy also requires every running equation in order. The unqualified training judge has no vote in these scores.</p>
+  <p>Within each panel, each policy receives the same problems. Strict accuracy requires a normal stop and one correct terminal integer in answer tags. Joint accuracy also requires the expected equations in order. The checker counts equal signs and parses binary equations. It does not grade prose or require dollar signs. The training judge failed qualification and has no vote in these scores.</p>
+  <p class="caption"><a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/src/occam_rl/chain/data.py">Scoring rules ↗</a> · <a href="https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/tree/main/results/chain">Saved answers ↗</a></p>
   <p id="chain-summary" role="status">Awaiting published benchmark records.</p>
   <details><summary id="chain-progress">Published model phases</summary>
     <p id="chain-schedule"></p>

@@ -104,7 +104,11 @@ def test_readme_block_replacement_preserves_outside_text(tmp_path):
 def test_highlights_format_numbers_from_records():
     """Headline numbers are formatted from audit counts and pilot evidence, not typed by hand."""
     text = readme_assets.highlights(audited_fixture(), {"evaluations": []})
-    assert "0/2" in text and "24/24" in text and "2/2" in text
+    assert "0/2 completed sets passed" in text and "24/24" in text and "2/2" in text
+    # A pass count must never be presented as the number of failed audits.
+    amended = audited_fixture()
+    amended["counts"].update(qualified=1, completed=3)
+    assert "1/3 completed sets passed" in readme_assets.highlights(amended, {})
     assert "No trained or prompted method has a held-out comparison" in text
 
 
