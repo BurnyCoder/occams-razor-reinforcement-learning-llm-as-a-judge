@@ -18,6 +18,8 @@ Four-term strict accuracy was 234/256.
 
 With one sampled answer per fresh expression, strict accuracy was 1850/2048.
 
+[Post hoc format sensitivity and original scores](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-followup.md). Strict accuracy requires a tagged answer. The format check leaves all published grades intact.
+
 ## First held-out example
 
 Input: 51 - 11 + 37 + 14
