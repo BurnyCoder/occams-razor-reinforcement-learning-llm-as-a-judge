@@ -6,6 +6,7 @@ imports no model, reward, grading, reporting or earlier review code.
 """
 import csv
 import hashlib
+import itertools
 import json
 import math
 import re
@@ -58,14 +59,60 @@ def splits(folder):
             normalized = " ".join(re.sub("solve_[0-9]+", "solve", task["question"]).split()).lower()
             qhash = digest(normalized)
             check(qhash not in hashes and key not in tasks and task["split"] == path.stem, key)
-            check(all(task.get(field, qhash) == value for field, value in declared[key].items()), key)
+            actual = task | {"question_sha256": qhash}
+            check(all(actual[field] == value for field, value in declared[key].items()), key)
             tasks[key] = task
             hashes.add(qhash)
     check(len(tasks) == len(manifest["tasks"]), "frozen task population")
     families = {s: {t["family"] for t in tasks.values() if t["split"] == s} for s in counts}
     check(families["ood"].isdisjoint(families["train"]), "held-out family labels")
+    train_code = {t["id"].lower() for t in tasks.values() if t["source"].endswith("/mbpp")}
+    public_code = [t for t in tasks.values() if t["source"].startswith("evalplus/")]
+    check(train_code.isdisjoint(t["id"].lower() for t in public_code), "selected MBPP and MBPP+ IDs")
     return tasks, dict(counts=counts, unique_ids=len(tasks), unique_questions=len(hashes),
+                       visible_assertions_tasks=sum("assert " in t["question"] for t in public_code),
                        families={s: len(v) for s, v in families.items()})
+
+
+def procedural(tasks):
+    """Reconstruct references from frozen question text. Never execute submitted code."""
+    counts = Counter()
+    for task in tasks.values():
+        if task["source"] != "procedural-v1":
+            continue
+        family, question = task["family"], task["question"]
+        counts[family] += 1
+        nums = list(map(int, re.findall(r"-?\d+", question.replace("m/s^2", "m/s²"))))
+        if family.startswith("code_"):
+            # The first number is in the required function name. Check all hidden input lists.
+            k = nums[1]
+            for (xs,), expected in zip(task["inputs"], task["expected"], strict=True):
+                result = {
+                    "code_filter_sum": lambda: sum(x for x in xs if divmod(x, k)[1] == 0),
+                    "code_count_threshold": lambda: len([x for x in xs if x > k]),
+                    "code_affine_map": lambda: [nums[2] + k*x for x in xs],
+                    "code_prefix_mod": lambda: [x % k for x in itertools.accumulate(xs)],
+                    "code_pair_products": lambda: sum(a*b for a, b in itertools.combinations(xs, 2) if a+b > k),
+                }[family]()
+                check(expected == result, task["id"])
+            continue
+        a, b, *tail = nums
+        result = {
+            "math_affine": lambda: Fraction(tail[0] - b, a),
+            "math_fraction": lambda: Fraction(a, b) + Fraction(*tail),
+            "math_remainder": lambda: divmod(a, b)[1],
+            "math_difference_squares": lambda: (a+b)*(a-b),
+            "math_geometric": lambda: a * b**(tail[0]-1),
+            "physics_momentum": lambda: Fraction(a*b, a+tail[0]),
+            "physics_capacitance": lambda: Fraction(b, a),
+            "physics_force": lambda: Fraction(b, a),
+            "physics_ohm": lambda: Fraction(b, a),
+            "physics_work": lambda: a*b,
+            "physics_kinematics": lambda: a + b*tail[0],
+            "physics_series": lambda: Fraction(tail[0], a+b),
+        }[family]()
+        check(result == Fraction(task["answer"]), task["id"])
+    return counts
 
 
 def parse(trace):
@@ -190,11 +237,46 @@ def physics(tasks):
                 M2611_peak_and_end_seconds=[.5/24, 1/24])
 
 
+def write_table(result):
+    """Keep displayed calculations tied to the same records as the JSON output."""
+    path = ROOT / "reports/reviews/2026-12-27-original-study.md"
+    before, body = path.read_text(encoding="utf-8").split("<!-- calculations -->")
+    _, after = body.split("<!-- end calculations -->")
+    p, q, s = result["physics"], result["pilot"], result["splits"]
+    table = [
+        f"Reconciled {s['unique_ids']:,} task IDs and {s['unique_questions']:,} distinct normalized questions. "
+        f"Reconstructed the expected values for {sum(result['procedural'].values()):,} local procedural tasks. "
+        f"Visible assertions occur in {s['visible_assertions_tasks']} MBPP+ prompts.",
+        "",
+        f"All {q['rollouts']} pilot completions across {q['tasks']} questions reached the limit. "
+        f"The {q['groups']} groups earned a total reward of {q['reward_sum']:g}.",
+        "",
+        "| Constructed judge set | Preferred wins | Omissions rejected | Invalid outputs | Preferred text shorter |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for i, row in enumerate(result["qualification"]["completed"].values(), 1):
+        table.append(f"| {i} | {row['wins']}/{row['pair_count']} | {row['rejected']}/{row['omission_count']} | "
+                     f"{row['invalid']}/{2*row['pair_count'] + row['omission_count']} | "
+                     f"{row['preferred_shorter']}/{row['pair_count']} |")
+    table += ["", f"**{p['disputed']}/{p['targets']} public physics labels require adjudication.** "
+              "The table gives conditional calculations for review, without replacing the frozen labels.",
+              "", "| Task | Independent substitution | Unit |", "|---|---:|---|"]
+    for key, row in p["substitutions"].items():
+        table.append(f"| {key} | {row['SI']:.6g} | {row['unit']} |")
+    table += ["", f"M2331 gives a Reynolds number of {p['M2331_reynolds']:,.0f}. "
+              f"M2611 has peak and tail crossings at {p['M2611_peak_and_end_seconds'][0]:.7f} s and "
+              f"{p['M2611_peak_and_end_seconds'][1]:.7f} s."]
+    path.write_text(before + "<!-- calculations -->\n" + "\n".join(table) +
+                    "\n<!-- end calculations -->" + after, encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
     archive = Path(sys.argv[1])
     tasks, summary = splits(archive / ("frozen-data" if (archive / "frozen-data").exists() else "data"))
     operations = archive / ("operations" if (archive / "operations").exists() else "runs/operations")
-    result = dict(splits=summary, qualification=qualification(operations), pilot=pilot(tasks), physics=physics(tasks))
+    result = dict(splits=summary, procedural=procedural(tasks), qualification=qualification(operations),
+                  pilot=pilot(tasks), physics=physics(tasks))
     out = ROOT / "results/audit/original.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    write_table(result)
