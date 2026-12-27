@@ -2,13 +2,13 @@
 
 <!-- PHASES:START -->
 
-**Chain Sum progress** · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.
+**Chain Sum progress** · Paused · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.
 
 Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 4/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
 
-Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Next outstanding phase — Occam (8 terms), training. At 2026-12-26 13:27 UTC, 29/64 updates logged. Partial results are excluded from comparisons.
+Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Paused on 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.
 
-[Timings and hardware](reports/progress.md#generated-results) · [Run matrix](reports/runs.md) · [Latest results](#can-the-model-learn-to-show-its-arithmetic)
+[Timings and hardware](reports/progress.md#generated-results) · [Run matrix](reports/runs.md) · [Latest results](#can-the-model-learn-to-show-its-arithmetic) · [Saved checkpoint](reports/resume.md#chain-sum)
 
 <!-- PHASES:END -->
 
@@ -402,6 +402,8 @@ All generated thinking and final text count. Required assumptions, units, bounda
 
 ## Run matrix
 
+The table below covers the original mathematics, physics and code study. The [arithmetic run matrix](reports/runs.md#generated-results) and [checkpoint record](reports/resume.md#chain-sum) track the separate Chain Sum comparison.
+
 The [plan](reports/plan.md) records the complete sequence, acceptance criteria and time budget. All trained arms share these settings ([preregistration](reports/preregistration.md), [configs/experiment.json](configs/experiment.json)):
 - base revision and data order for a given seed;
 - decoding, maximum completion length and update count;
@@ -420,7 +422,7 @@ The [plan](reports/plan.md) records the complete sequence, acceptance criteria a
 | Concise prompt | Original model | Request concise but complete solutions | Prompt-only baseline (H3) | Sampling seed per evaluation | Same | Pending prompt-only baseline |
 | Occam prompt | Original model | Full semantic rubric and necessary-reasoning requirement | Prompt-only baseline (H3) | Sampling seed per evaluation | Same | Pending prompt-only baseline |
 
-No measured comparison exists yet. The generated tables under [Key results](#key-results) will replace pending entries after evaluation.
+The original three-domain study still lacks independently judged held-out comparisons. The [arithmetic results](#can-the-model-learn-to-show-its-arithmetic) use exact integer checks.
 
 The order is fixed:
 1. The first **retained** Occam run must use seed 17 and be saved and published before standalone baseline inference or training. The completed exploratory pilot does not satisfy that requirement, and because no parameters changed it cannot be used to select a retained training budget.

@@ -297,6 +297,9 @@ def snapshot(cfg):
         plan.setdefault(phase, []).append(arm)
     notes = [read_json(p) for p in MILESTONES.glob("*.json")]
     data["progress"] = phase_totals(data["resources"], plan) | status(phases, ALL_NAMES, data["resources"], notes)
+    # The collapsed explorer header must distinguish a pause from an active run.
+    if data["progress"].get("paused_at"):
+        data["progress"]["status"] = "Paused · " + data["progress"]["status"]
     matched_training(data["training"])
     data["training_pairs"] = training_pairs(data["training"], cfg["group_size"])
     if (RESULTS / "prompt_ordinary" / "test.json").exists() or any(

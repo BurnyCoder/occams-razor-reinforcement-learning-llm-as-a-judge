@@ -1,6 +1,8 @@
 # Execution matrix · Chain Sum
 
-[Protocol and stopping rule](amendment-005-chain-sum.md) · [Earlier experiments](experiments.md) · [Live progress](progress.md)
+[Protocol and stopping rule](amendment-005-chain-sum.md) · [Earlier experiments](experiments.md) · [Published progress](progress.md)
+
+**Paused on 2026-12-27.** All greedy and single-draw arithmetic comparisons are complete. The [eight-term schedule](#new-study-after-observing-the-primary-ceiling) is postponed from the first training run onward. The [checkpoint](resume.md#chain-sum) has no held-out score. No restart is scheduled.
 
 All rows use the same local Qwen3.5-0.8B base, explicit equations and non-thinking decoding. The initial matrix uses stochastic training and paired greedy evaluations on the same four-term and six-term panels. The [separate sampling diagnostic](#additional-evaluation-only) also uses stochastic evaluation. Planned counts below are design inputs. Measured counts, runtime and resources come from the generated study report.
 
@@ -53,11 +55,11 @@ This adds three training and nine evaluation phases. Longer answers take more ti
 
 ### Chain Sum
 
-**Chain Sum progress** · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.
+**Chain Sum progress** · Paused · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.
 
 Initial training 13/13 · Greedy evaluations 15/15 · Sampled evaluations 4/4 · Eight-term training 0/3 · Eight-term evaluations 0/9
 
-Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Next outstanding phase — Occam (8 terms), training. At 2026-12-26 13:27 UTC, 29/64 updates logged. Partial results are excluded from comparisons.
+Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per question. Paused on 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.
 
 On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 

@@ -1,0 +1,20 @@
+{
+  "phase": "train",
+  "arm": "long_occam",
+  "count": 30,
+  "total": 64,
+  "time": "2026-12-26T13:29:22.365+00:00",
+  "checkpoint": "checkpoint-30",
+  "paused_at": "2026-12-27T21:17:01.278+00:00",
+  "sha256": {
+    "run.json": "9b922a83c8efd2fbbc65ab255d858bb66145a35ec8b4e70867230d3fce5c3bb7",
+    "initial.safetensors": "f95fe10573d8a58bde84153c86c46bf06addf6e306359479c4c9d7e236fef4c4",
+    "events.jsonl": "3b6664bfa8ec997e781fc016e7f01e1f3308a48ae45f05ddd77454c2fb10b1bb",
+    "checkpoint-30/trainer_state.json": "38a650923b077ad6061773141a7301e42436fb0afbc46847758a9d8a366d365c",
+    "checkpoint-30/adapter_model.safetensors": "4b19690ab4951ac1f34dc103c9e3587253fe4b3cc5f98b62eb29e6f7f142c06d",
+    "checkpoint-30/adapter_config.json": "fd1335c2561a4cb813fa90f19ff8c33cd722b8f9e61e174c695fca6e69c1805b",
+    "checkpoint-30/optimizer.pt": "437c140539ccca8ca6114894c70bcecdc1f505f4ff314435abdc4e3bcc73607b",
+    "checkpoint-30/scheduler.pt": "916929851516df8a59c71fb8fca988ea70265b0c33f47240700ad7376a4b2b8f",
+    "checkpoint-30/rng_state.pth": "4f4fe9e73f6d6318ac2c0670ef5caa57d83a00b4bf992e182fe92ac5d07336b7"
+  }
+}

@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from ..io import ROOT, read_json, read_jsonl, write_json
+from ..io import ROOT, file_hash, now, read_json, read_jsonl, write_json
 from ..schema import PROMPT_ARMS
 from .data import MANIFEST
 from .longer import LONG, ORDER, SPECS
@@ -41,7 +41,27 @@ def milestone(phase, arm, rows, total):
     return dict(phase=phase, arm=arm, count=len(rows), total=total, time=rows[-1]["time"])
 
 
-def record(phase, arm):
+def pause_evidence(path, note):
+    """Reference an existing checkpoint without loading a model or editing the run."""
+    # Trainer needs the weights and optimization state at the same global step.
+    # https://huggingface.co/docs/transformers/main_classes/trainer#transformers.Trainer.train
+    step = note["count"]
+    if note["phase"] != "train" or step >= note["total"]:
+        raise ValueError("A pause requires an incomplete training run")
+    checkpoint = path / f"checkpoint-{step}"
+    state = read_json(checkpoint / "trainer_state.json")
+    if (state["global_step"], state["max_steps"]) != (step, note["total"]):
+        raise ValueError("Trainer state differs from the logged step or budget")
+    files = [path / "run.json", path / "initial.safetensors", path / "events.jsonl"]
+    files.extend(checkpoint / name for name in ("trainer_state.json", "adapter_model.safetensors",
+                 "adapter_config.json", "optimizer.pt", "scheduler.pt", "rng_state.pth"))
+    if any(not f.is_file() or not f.stat().st_size for f in files):
+        raise ValueError("Missing or empty checkpoint evidence")
+    return dict(checkpoint=checkpoint.name, paused_at=now(),
+                sha256={f.relative_to(path).as_posix(): file_hash(f) for f in files})
+
+
+def record(phase, arm, *, paused=False):
     """Capture a count from completed updates or atomically saved evaluation batches."""
     path = directory(arm)
     if phase == "train":
@@ -54,7 +74,10 @@ def record(phase, arm):
         files = sorted((path / f"eval-{split}").glob("batch-*.json"))
         rows = [r for file in files for r in read_json(file)]
     note = milestone(phase, arm, rows, total)
-    write_json(MILESTONES / f"{phase}-{arm}-{len(rows):04d}.json", note)
+    if paused:
+        note.update(pause_evidence(path, note))
+    suffix = "-paused" if paused else ""
+    write_json(MILESTONES / f"{phase}-{arm}-{len(rows):04d}{suffix}.json", note)
 
 
 def utc(stamp):
@@ -84,7 +107,13 @@ def status(plan, names, resources, milestones):
     upcoming = f"Next outstanding phase — {names[arm]}, {DESCRIPTIONS[phase]}."
     notes = [m for m in milestones if (m["phase"], m["arm"]) == pending]
     if notes:
-        m = max(notes, key=lambda x: x["time"])
+        m = max(notes, key=lambda x: (x["time"], x.get("paused_at", "")))
+        if m.get("paused_at"):
+            remaining = m["total"] - m["count"]
+            pause = (f"Paused on {utc(m['paused_at'])}. {names[arm]} saved {m['count']}/{m['total']} "
+                     f"updates at {m['checkpoint']}. The remaining {remaining} updates and all subsequent "
+                     "phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.")
+            return dict(stages=stages, last=last, next=pause, paused_at=m["paused_at"])
         unit = "updates logged" if phase == "train" else "answers saved"
         upcoming += (f" At {utc(m['time'])}, {m['count']}/{m['total']} {unit}. "
                      "Partial results are excluded from comparisons.")

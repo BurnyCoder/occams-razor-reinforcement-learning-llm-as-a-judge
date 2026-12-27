@@ -26,6 +26,7 @@ def main():
     progress = commands.add_parser("progress")
     progress.add_argument("stage", choices=("train", "sample", "long"))
     progress.add_argument("arm", choices=ORDER)
+    progress.add_argument("--paused", action="store_true", help="Record a verified checkpoint after training stops")
     for action in ("train", "evaluate", "collect", "verify", "publish"):
         command = commands.add_parser(action)
         choices = [*TRAINED_ARMS, *EXTRA]
@@ -74,7 +75,7 @@ def main():
             from .report import report
             if args.phase == "progress":
                 from .progress import record
-                record(args.stage, args.arm)
+                record(args.stage, args.arm, paused=args.paused)
             report(cfg)
         elif args.phase == "verify":
             from .evidence import replay
