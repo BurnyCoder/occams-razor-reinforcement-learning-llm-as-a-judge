@@ -4,11 +4,11 @@ Libor “Burny” Burian · 2026-12-27
 
 This audit uses source code, raw records, frozen data and primary sources. Previous prose audits are not evidence. No training or model inference was performed.
 
-The [December review](reviews/2026-12-27-evidence.md) distinguishes the two studies and links the original results. Entries C01–C40 concern the original study and its infrastructure. C41–C44 cover the arithmetic study and December corrections.
+The [December review](reviews/2026-12-27-evidence.md) distinguishes the two studies and links the original results. Entries C01–C40 concern the original study and its infrastructure. C41 onward cover the arithmetic study and December corrections.
 
 ## Recomputed evidence
 
-Reviewed inventory: 425 files mapped to 44 deduplicated substantive claim groups. Mapping is a coverage aid, not proof of semantic correctness.
+Reviewed inventory: 426 files mapped to 45 deduplicated substantive claim groups. Mapping is a coverage aid, not proof of semantic correctness.
 
 | Frozen split | Records | SHA-256 |
 |---|---:|---|
@@ -26,6 +26,7 @@ Original tracked experiment artifacts and preregistration match the pre-audit co
 
 | ID | Claim / correction | Status | Evidence |
 |---|---|---|---|
+| C45 | Strict answer accuracy is sensitive to the required terminal format. An additional exact displayed format changes the sampled difference. It was chosen after inspection. It cannot change the primary decision or identify a causal effect of formatting. | post hoc | [reports/amendment-007-sampled-accuracy.md](../reports/amendment-007-sampled-accuracy.md); [results/chain/prompt_ordinary/sampled.jsonl](../results/chain/prompt_ordinary/sampled.jsonl); [results/chain/summary.json](../results/chain/summary.json); [scripts/check_chain_archive.py](../scripts/check_chain_archive.py); [reports/reviews/2026-12-27-followup.md](../reports/reviews/2026-12-27-followup.md) |
 | C41 | Chain Sum checks exact terminal answers and ordered equations on distinct expression panels. The original paired decision is unresolved. Single-draw comparisons describe fixed policies. Ignoring the final tag when recounting equations on that panel is post hoc. | verified for archived panels | [reports/amendment-005-chain-sum.md](../reports/amendment-005-chain-sum.md); [reports/amendment-006-step-control.md](../reports/amendment-006-step-control.md); [reports/amendment-007-sampled-accuracy.md](../reports/amendment-007-sampled-accuracy.md); [scripts/check_chain_archive.py](../scripts/check_chain_archive.py); [results/audit/chain.json](../results/audit/chain.json); [source](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html) |
 | C42 | The bonus sometimes changed relative rewards. A preference for simpler reasoning is unestablished. Reward variation can reflect correctness, equation checks or invalid judgments. A positive gradient can coexist with constant rewards. | qualified | [scripts/check_chain_training.py](../scripts/check_chain_training.py); [results/audit/training.json](../results/audit/training.json); [reports/reviews/2026-12-27-training.md](../reports/reviews/2026-12-27-training.md); [src/occam_rl/chain/study.py](../src/occam_rl/chain/study.py); [source](https://arxiv.org/abs/2503.20783) |
 | C43 | The eight-term follow-up is paused before any held-out result. Checkpoint files establish a saved state. No resumption or accuracy is inferred. | paused | [reports/amendment-008-longer-chains.md](../reports/amendment-008-longer-chains.md); [results/chain/milestones/train-long_occam-0030-paused.json](../results/chain/milestones/train-long_occam-0030-paused.json); [reports/resume.md](../reports/resume.md) |

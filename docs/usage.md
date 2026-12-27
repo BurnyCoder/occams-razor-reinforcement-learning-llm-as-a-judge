@@ -103,7 +103,7 @@ uv run --frozen occam dashboard --port 8765
 uv run --frozen occam report
 ```
 
-The live view polls saved events and labels training accuracy as training accuracy. Static GitHub Pages uses generated `site/data.json`, with no remote model computation. The report command creates every measured table, plot, example list, aggregate report, per-run report, Markdown paper and PDF. Investigator notes belong in each run's `notes.md`; include what failed, why a fix was chosen, and whether an analysis was planned or post hoc. Inspect the rendered PDF before publication. No fabricated benchmark scores, sample outputs, uncertainty bars or training curves are included.
+The live view polls saved events and labels training accuracy separately. Static GitHub Pages reads [three-domain data](../site/data.json) and [Chain Sum data](../site/chain.json) without remote model computation. The [report command](../src/occam_rl/reporting.py) generates the main tables, plots, examples, experiment summaries, Markdown paper and PDF. Independent checks have [separate commands](#cpu-only-scientific-reporting). Use each run's `notes.md` for investigator observations, including failures, decisions and whether an analysis was planned or post hoc. Inspect the rendered PDF before publication.
 
 The generated PDF is `output/pdf/paper.pdf`; the editable report and template are in `paper/`.
 
@@ -137,6 +137,7 @@ For the [December review](../reports/reviews/2026-12-27-evidence.md), use a chec
 ~~~sh
 export CUDA_VISIBLE_DEVICES=-1 NVIDIA_VISIBLE_DEVICES=none HF_HUB_OFFLINE=1
 uv run --no-sync occam report
+mkdir -p .local
 .venv/bin/python scripts/check_original_archive.py /mnt/d/AI/occam-rl
 .venv/bin/python scripts/check_chain_archive.py
 .venv/bin/python scripts/check_chain_training.py > .local/training-check.json

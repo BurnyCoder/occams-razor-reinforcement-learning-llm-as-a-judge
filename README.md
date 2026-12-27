@@ -14,6 +14,8 @@ Last completed at 2026-12-26 12:46 UTC — Step bonus, one sampled answer per qu
 
 ## Can the model learn to show its arithmetic?
 
+**Answer format matters.** Some responses show the exact calculation and the right total but omit the required answer tags. The [format check](#post-hoc-check-of-answer-formatting) counts one additional layout observed in those responses. The observed sampled gap against unchanged Qwen changes sign and its interval includes zero. This analysis was chosen after inspection. [Example, rule and original results](reports/reviews/2026-12-27-followup.md)
+
 **What changed in the [independent review](reports/reviews/2026-12-27-evidence.md).** The saved arithmetic scores reproduce. The sampled advantage over unchanged Qwen is smaller when we count the written equations regardless of the final answer or its tags. That [additional check](#post-hoc-check-of-sampled-equations) was chosen after seeing the results. The [training records](reports/reviews/2026-12-27-training.md) show no variation in accepted simplicity ratings within a group, so shuffling them could not test whether their ranking helped. The [original study](reports/reviews/2026-12-27-original-study.md) still lacks a qualified independent judge and a settled physics answer key.
 
 [Interactive comparisons](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/#chain) · [Run instructions](docs/chain.md) · [Paper](reports/paper.pdf) · [Model collection](https://huggingface.co/collections/BurnyCoder/occam-rl-adequate-and-parsimonious-reasoning-6afbab26f5969584c8f781e5)
@@ -36,11 +38,13 @@ After the unchanged model reached the ceiling on the main test, we registered an
 
 <!-- CHAIN:START -->
 
-On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
+On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. In 54 groups the bonus left centered rewards unchanged. All samples received the same positive bonus in 37 groups and none received a bonus in 17. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
-On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with an extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
+On four terms, Occam seed 29 solved 201/256. In 55 of its 55 failures, it wrote every requested equation correctly, continued with at least one extra operation and submitted a wrong integer. This post hoc observation leaves all scores unchanged.
 
 With one sampled response per fresh four-term question, Occam's differences in percentage points were +4.93 versus unchanged, +6.30 versus correctness only, +2.49 versus step bonus. The paired 95% batch interval against unchanged Qwen was +3.50 to +6.36 percentage points. On 129 of 162 Occam wins, the unchanged model had no valid submission. The direction reverses under the last-integer check. The final integer matched on 1980/2048 for Occam and 2001/2048 for unchanged Qwen. This loose check can pick up incidental numbers. Omitting the answer tags changes the strict score even when the arithmetic is the same.
+
+Post hoc, accepting the exact equations followed by a separate dollar-delimited correct total also credits 109 unchanged-model responses and 0 Occam responses. The resulting gap is -0.39 percentage points. The strict result above is unchanged.
 
 Against correctness-only training, the control submitted a wrong number in 190 of 191 Occam wins and Occam submitted a wrong number in 59 of 62 Occam losses. Against the deterministic step bonus, the control submitted a wrong number in 78 of 78 Occam wins and Occam submitted a wrong number in 24 of 27 Occam losses. The remaining disagreements involved a missing or invalid submission. These comparisons use one training seed.
 
@@ -150,7 +154,17 @@ Occam wrote all expected equations in order and stopped normally on 1977/2048 re
 | Correctness | 1603/2048 | 427 | 53 | +18.26 | +16.34 to +20.18 |
 | Step bonus | 1920/2048 | 84 | 27 | +2.78 | +1.83 to +3.73 |
 
-See the archived counts and paired intervals at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/chain/summary.json and the independent reconstruction at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/audit/chain.json.
+### Post hoc check of answer formatting
+
+After inspecting failures, we kept every strict success and also counted one observed format. A normally stopped response must otherwise consist only of the exact reference equations and the correct integer on a separate final line, each line enclosed in dollar signs. We ignore blank lines and surrounding whitespace. This is narrower than taking the last integer. Occam scored 1979/2048 under this rule. The table shows each comparator's total and the paired difference from Occam (Occam minus comparator). These descriptive batch intervals do not account for choosing this check after inspecting responses. The registered scores stand.
+
+| Comparator | Either form | Occam only | Comparator only | Gap (pp) | 95% batch interval (pp) |
+|---|---:|---:|---:|---:|---:|
+| Unchanged | 1987/2048 | 54 | 62 | -0.39 | -1.44 to +0.66 |
+| Correctness | 1850/2048 | 191 | 62 | +6.30 | +4.81 to +7.79 |
+| Step bonus | 1928/2048 | 78 | 27 | +2.49 | +1.55 to +3.43 |
+
+See the archived counts and paired intervals at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/chain/summary.json and the independent reconstruction at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/audit/chain.json. The formatting example and original publication are at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-followup.md.
 
 ![Chain Sum examples](site/figures/chain-examples.png)
 
@@ -410,11 +424,11 @@ flowchart LR
 
 | Term | Plain meaning | Exact definition |
 |---|---|---|
-| `C` | Is the final answer right? | Binary verified correctness: exact value and unit, or executable tests ([verifier](src/occam_rl/verify.py)) |
+| `C` | Did the answer pass the task's checks? | Binary acceptance under [numeric, unit and code-test rules](src/occam_rl/verify.py). Unit conversion and tolerance comparisons use floating point. |
 | `A` | Are the necessary steps there? | Binary judged sufficiency of the complete reasoning, including conditions, units and important cases |
 | `S` | How economical is the solution? | Mean of four 0–4 rubric ratings divided by four, so `S ∈ [0, 1]`: assumption economy, conceptual economy, reasoning economy and clarity ([rubric](docs/rubric.md), [schema](src/occam_rl/schema.py)) |
 
-All generated thinking and final text count. Required assumptions, units, boundary cases and useful checking are not penalized merely for taking space. A wrong answer earns 0, a correct but inadequate answer earns 1, and an adequate answer earns 1 plus the bonus. A shorter answer is not automatically a better answer.
+The [judge rubric](docs/rubric.md) applies to generated thinking and final text. It asks the judge to preserve required assumptions, units, boundary cases and useful checks. A rejected answer earns 0. An accepted answer earns 1, with a bonus only if the judge also finds the reasoning adequate. The verifier and judge can both make mistakes.
 
 ## Run matrix
 
@@ -433,7 +447,7 @@ The [plan](reports/plan.md) records the complete sequence, acceptance criteria a
 | Accuracy | Qwen3.5-0.8B + LoRA | Verified correctness only (`C`) | Baseline for H2; ablates the whole bonus | 17, 29, 43 | Same | Pending |
 | Token length | Qwen3.5-0.8B + LoRA | Same adequacy gate; decreasing token-length reward `S = k/(k+L)` | Length baseline for H1; replaces semantic `S` | 17, 29, 43 | Same | Pending |
 | Formal length | Qwen3.5-0.8B + LoRA | Same adequacy gate; decreasing math-symbol / code-length reward | Length baseline for H1; replaces semantic `S` | 17, 29, 43 | Same | Pending |
-| Shuffled simplicity | Qwen3.5-0.8B + LoRA | Permute eligible simplicity scores within a prompt group | Random control; breaks the response–score link | 17, 29, 43 | Same | Pending control; last trained |
+| Shuffled simplicity | Qwen3.5-0.8B + LoRA | Permute eligible simplicity scores within a prompt group | Random control that can leave scores unchanged | 17, 29, 43 | Same | Pending control, scheduled last |
 | Ordinary prompt | Original model | Ordinary problem-solving instructions | Prompt-only baseline (H3) | Sampling seed per evaluation | Same | Pending prompt-only baseline |
 | Concise prompt | Original model | Request concise but complete solutions | Prompt-only baseline (H3) | Sampling seed per evaluation | Same | Pending prompt-only baseline |
 | Occam prompt | Original model | Full semantic rubric and necessary-reasoning requirement | Prompt-only baseline (H3) | Sampling seed per evaluation | Same | Pending prompt-only baseline |
@@ -463,9 +477,9 @@ The order is fixed:
 | Rollout / group | One sampled answer / the set of answers sampled for one question. | `group_size` completions per prompt per update; group-relative advantages are computed within it. |
 | Reward spread | Whether answers in a group got different scores. | Maximum minus minimum reward. Equal rewards give zero centered advantages. The [reference penalty](reports/reviews/2026-12-27-training.md) can still contribute a gradient. |
 | Completion cap / truncation | The maximum answer length; generation stops there. | `max_completion_tokens` in the config; a truncated trace is verified as-is and never shortened to fit the judge. |
-| Thinking mode | The model writes out its reasoning before answering. | Qwen3.5 chat-template reasoning, enabled for the pilot; thinking tokens count toward every length. |
+| Thinking mode | The model can generate text before its final answer. | Enabled for the original pilot. Generated thinking contributes to token length. Only recognized math and code regions contribute to [formal length](src/occam_rl/rewards.py). |
 | Prompt-only baseline | The same original model with different instructions and no training. | Unchanged weights and identical decoding; only the system instructions differ. |
-| Shuffled control | Simplicity scores randomly swapped between answers. | Permutes `S` among correct, adequate responses within a question group, keeping the score distribution but breaking its link to the response. |
+| Shuffled control | Randomly reassign eligible simplicity scores. | The [permutation](src/occam_rl/training.py) preserves the group distribution. Ties, singletons and identity permutations can leave scores unchanged. See the [archived evidence](reports/reviews/2026-12-27-followup.md). |
 | Ablation | Remove or replace one part to see whether it matters. | Accuracy-only removes the bonus; the length arms replace semantic `S` with length under the same gate. |
 | Noninferiority | "Not meaningfully worse." | H2 passes only if the lower paired 95% bound of the accuracy difference exceeds −0.02 overall and in each domain. |
 | Wilson interval | An error bar for a proportion that stays sensible with small counts. | Wilson score interval ([1927](https://doi.org/10.1080/01621459.1927.10502953)); approximate coverage. |
@@ -508,7 +522,7 @@ Held-out evaluation repeats steps 1–3 with the independent Gemma judge and no 
 ## Features
 
 - **Reward.** An adequacy-gated semantic simplicity reward, with matched token-length, formal-length, correctness-only, shuffled and prompt-only arms.
-- **Verifiers.** Deterministic checks: exact rational answers with units, networkless resource-limited Docker execution of code (host-side output limits, forced removal of timed-out containers), and a pinned EvalPlus comparator for MBPP+.
+- **Verifiers.** The [numeric verifier](src/occam_rl/verify.py) compares unitless fractions exactly when both tolerances are zero. Other checks use [task-specific tolerances and unit conversion](docs/data.md). Code runs in networkless, resource-limited Docker containers with host-side output limits, forced removal on timeout and a pinned EvalPlus comparator for MBPP+.
 - **Data.** Frozen, hashed splits, including a family-OOD split, normalized-question deduplication and retained exclusion logs.
 - **Judge.** Strict JSON judge output enforced during decoding and validated with Pydantic. Invalid output fails closed and is never repaired.
 - **Judge audit.** A qualification audit with Wilson intervals; failed audits stay published.
@@ -516,7 +530,7 @@ Held-out evaluation repeats steps 1–3 with the independent Gemma judge and no 
 - **Resumability.** Checkpoints at optimizer boundaries, periodically and on a clean signal. Actual interrupted-training resumption has not been demonstrated.
 - **Publication gate.** A write → commit → push → verify → execute gate built into the CLI and the test session.
 - **Logs.** Complete timestamped logs of every prompt, streamed token, output, verdict, judgment, reward and metric.
-- **Regeneration.** One command, `occam report`, regenerates every measured table and plot (architecture diagram plus unsmoothed accuracy, reward, length and loss curves when run artifacts exist), the README results block, concrete examples, the pilot animation, the social card, the poster, the paper PDF, explorer data and model cards.
+- **Regeneration.** `occam report` rebuilds the main tables, architecture diagram, unsmoothed training curves, README results, examples, pilot animation, summary graphics, paper, explorer data and cards. The [independent calculations](docs/usage.md#cpu-only-scientific-reporting) have separate commands.
 - **Monitoring.** A live local dashboard and a static [GitHub Pages explorer](https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/).
 - **Audit replay.** A CPU-only replay of the stored records: the [scientific audit](reports/reviews/2026-11-26-scientific-audit.md) and the [claim register](reports/claim-register.json).
 
@@ -592,7 +606,7 @@ uv run --frozen occam resolve
 uv run --frozen occam dashboard --port 8765
 ```
 
-**Regenerating everything on CPU.** The audit and reporting use stored records only. With the frozen splits, operation logs, pilot checkpoint and pinned caches available (from the [artifact dataset](https://huggingface.co/datasets/BurnyCoder/occam-rl-artifacts)), one command regenerates every table, figure, example, report, the paper and the explorer data:
+**Rebuilding the main publication on CPU.** Restore the frozen splits and operation logs from the [artifact dataset](https://huggingface.co/datasets/BurnyCoder/occam-rl-artifacts), the checkpoint from the [pilot repository](https://huggingface.co/BurnyCoder/occam-rl-occam-seed17-pilot/tree/main/training-state) and the [pinned upstream caches and CPU verifier images](docs/usage.md#cpu-only-scientific-reporting). Then run the following command from a clean published checkout.
 
 ```bash
 CUDA_VISIBLE_DEVICES=-1 HF_HUB_OFFLINE=1 uv run --no-sync occam report
@@ -609,7 +623,7 @@ CUDA_VISIBLE_DEVICES=-1 HF_HUB_OFFLINE=1 uv run --no-sync occam report
 
 - **Frozen inputs.** Data split IDs and hashes are in [manifests/data.json](manifests/data.json); model, dataset and llama.cpp revisions in [manifests/revisions.json](manifests/revisions.json); the runtime in [manifests/runtime.json](manifests/runtime.json).
 - **Raw evidence.** The pilot events, judge audits and operation logs are in [results/](results/) and the [artifact dataset](https://huggingface.co/datasets/BurnyCoder/occam-rl-artifacts). The pilot adapter and checkpoint are on the [Hub](https://huggingface.co/BurnyCoder/occam-rl-occam-seed17-pilot).
-- **Generated outputs.** Every measured number in this README, the paper, the explorer and the model cards comes from `occam report`. The [claim register](reports/claim-register.json) maps each tracked file to its evidence or limitations.
+- **Generated outputs.** The [reporting code](src/occam_rl/reporting.py) and [arithmetic renderer](src/occam_rl/chain/render.py) produce the main results. The [claim register](reports/claim-register.json) groups claims by evidence and limitations. The [file inventory](results/scientific-audit.json) records coverage.
 
 ## Roadmap
 

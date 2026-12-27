@@ -139,7 +139,7 @@ def build_factcheck(data: dict) -> None:
     lines = ["# Independent fact-check", "", "Libor “Burny” Burian · " + data["generated_at"][:10], "",
              "This audit uses source code, raw records, frozen data and primary sources. Previous prose audits are not evidence. No training or model inference was performed.", "",
              "The [December review](reviews/2026-12-27-evidence.md) distinguishes the two studies and links the original results. "
-             "Entries C01–C40 concern the original study and its infrastructure. C41–C44 cover the arithmetic study and December corrections.", "",
+             "Entries C01–C40 concern the original study and its infrastructure. C41 onward cover the arithmetic study and December corrections.", "",
              "## Recomputed evidence", "",
              f"Reviewed inventory: {len(coverage)} files mapped to {len(register['claims'])} deduplicated substantive claim groups. Mapping is a coverage aid, not proof of semantic correctness.", "",
              "| Frozen split | Records | SHA-256 |", "|---|---:|---|"]

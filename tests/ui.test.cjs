@@ -177,6 +177,7 @@ test('one-draw comparisons use the separate panel and paired batch uncertainty',
   const data={primary:['pilot','occam'], draw_arms:['occam','steps'], training:{},
     names:{pilot:'Pilot',occam:'Occam',steps:'Step bonus'},panels:{sampled:{occam:score,steps:score}},
     comparisons:{sampled:{steps:{wins:0,losses:0,difference:0,ci:[0,0],se:0,batches:2,degenerate:true}}},
+    post_hoc_displayed_total:{counts:{occam:1,steps:1},paired:{steps:{difference:0,ci:[0,0],degenerate:true}}},
     examples:{sampled:{occam:[row],steps:[row]}}};
   const state=await page({runs:[],evaluations:[],examples:[]});
   const get=id=>state.get('chain-'+id);
@@ -186,6 +187,7 @@ test('one-draw comparisons use the separate panel and paired batch uncertainty',
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(get('rows').children.length,2);
   assert.match(get('contrast').text,/batch standard error/);
+  assert.match(get('contrast').text,/dollar-delimited.*1\/1 versus 1\/1.*no observed spread/);
   assert.doesNotMatch(get('contrast').text,/Exact p/);
   assert.match(get('interval').text,/batch/);
   assert.equal(get('extension').hidden,true);

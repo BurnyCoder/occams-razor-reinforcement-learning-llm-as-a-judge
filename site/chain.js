@@ -34,15 +34,18 @@
                   ties+' tie'+(ties===1?'':'s')].join(', ');
     out.textContent=study.names[ref]+' versus '+study.names[key]+' · '+counts+'. Difference '+
       (d.difference>0?'+':'')+(100*d.difference).toFixed(1)+' percentage points'+interval+'. '+test;
-    const equations=study.post_hoc_sampled_equations;
-    if (split==='sampled' && equations?.paired[key]) {
-      const pair=equations.paired[key], n=study.panels[split][ref].n;
+    for (const [result, description] of [
+      [study.post_hoc_sampled_equations, 'counting complete ordered equations regardless of the final answer'],
+      [study.post_hoc_displayed_total, 'keeping strict successes and also accepting exact equation lines followed by a separate correct total, all dollar-delimited,']
+    ]) {
+      if (split!=='sampled' || !result?.paired[key]) continue;
+      const pair=result.paired[key], n=study.panels[split][ref].n;
       const range=pair.degenerate ? 'no observed spread' :
         '95% paired batch interval '+pair.ci.map(v=>(v*100).toFixed(2)).join(' to ')+' pp';
-      out.textContent+=' Post hoc, counting complete ordered equations regardless of the final answer gives '+
-        equations.counts[ref]+'/'+n+' versus '+equations.counts[key]+'/'+n+
-        ' ('+(100*pair.difference).toFixed(2)+' pp, '+range+'). The filters still use the original scores.';
+      out.textContent+=' Post hoc, '+description+' gives '+result.counts[ref]+'/'+n+
+        ' versus '+result.counts[key]+'/'+n+' ('+(100*pair.difference).toFixed(2)+' pp, '+range+').';
     }
+    if (split==='sampled') out.textContent+=' The filters still use the original scores.';
     // Resampling observed pairs cannot create discordance in the absent direction.
     if (split==='test' && d.ci && d.wins+d.losses>0 && (!d.wins || !d.losses))
       out.textContent+=' All disagreements favored one policy. The paired bootstrap cannot sample a reversal. Use the exact test for the decision.';
@@ -235,9 +238,9 @@
     }
     const note=get('continued');
     note.hidden=!flags.length;
-    note.textContent=flags.length?'Post hoc check across all policies. Correct equations followed by another operation and a wrong integer appeared in '+
+    note.textContent=flags.length?'Post hoc check across all policies. Correct equations followed by at least one extra operation and a wrong tagged integer appeared in '+
       flags.map(([key,r])=>study.names[key]+' ('+r.continued+' of '+(r.n-r.correct)+' errors)').join(', ')+
-      '. Choose the extra operation filter to see these responses first.':'';
+      '. The filter matches the first extra line without verifying its arithmetic or any later lines.':'';
     for(const [key,text] of Object.entries(options)) node('option',text,filter).value=key;
     filter.value='all';
     filterQuestions();

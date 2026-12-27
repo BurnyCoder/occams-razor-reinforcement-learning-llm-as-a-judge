@@ -14827,6 +14827,7 @@
       "dependency, license or repository mechanics"
     ],
     "README.md": [
+      "C45",
       "C44",
       "C39",
       "C01",
@@ -15033,6 +15034,7 @@
       "C24"
     ],
     "paper/paper.md": [
+      "C45",
       "C44",
       "C01",
       "C02",
@@ -15052,6 +15054,7 @@
       "C28"
     ],
     "paper/template.md": [
+      "C45",
       "C44",
       "C01",
       "C02",
@@ -15266,6 +15269,13 @@
       "C39",
       "C40"
     ],
+    "reports/reviews/2026-12-27-followup.md": [
+      "C45",
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
     "reports/reviews/2026-12-27-original-study.md": [
       "C44",
       "C38",
@@ -15306,6 +15316,7 @@
       "C40"
     ],
     "results/audit/chain.json": [
+      "C45",
       "C41",
       "C44"
     ],
@@ -15323,6 +15334,7 @@
       "C44"
     ],
     "results/chain/accuracy/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15364,6 +15376,7 @@
       "C41"
     ],
     "results/chain/accuracy_29/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15396,6 +15409,7 @@
       "C41"
     ],
     "results/chain/accuracy_43/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15431,6 +15445,7 @@
       "C41"
     ],
     "results/chain/formal/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15479,6 +15494,7 @@
       "C43"
     ],
     "results/chain/occam/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15520,6 +15536,7 @@
       "C41"
     ],
     "results/chain/occam_29/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15552,6 +15569,7 @@
       "C41"
     ],
     "results/chain/occam_43/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15584,6 +15602,7 @@
       "C41"
     ],
     "results/chain/pilot/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15670,6 +15689,7 @@
       "C41"
     ],
     "results/chain/shuffled/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15702,6 +15722,7 @@
       "C41"
     ],
     "results/chain/steps/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15743,6 +15764,7 @@
       "C41"
     ],
     "results/chain/steps_29/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15775,6 +15797,7 @@
       "C41"
     ],
     "results/chain/steps_43/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15810,6 +15833,7 @@
       "C41"
     ],
     "results/chain/token/card.md": [
+      "C45",
       "C41",
       "C42"
     ],
@@ -15992,16 +16016,19 @@
       "C23"
     ],
     "site/chain.css": [
+      "C45",
       "C41",
       "C42",
       "C43"
     ],
     "site/chain.js": [
+      "C45",
       "C41",
       "C42",
       "C43"
     ],
     "site/chain.json": [
+      "C45",
       "C41",
       "C42",
       "C43"
@@ -16016,36 +16043,43 @@
       "C23"
     ],
     "site/figures/chain-accuracy.png": [
+      "C45",
       "C39",
       "C02",
       "C23"
     ],
     "site/figures/chain-examples.png": [
+      "C45",
       "C39",
       "C02",
       "C23"
     ],
     "site/figures/chain-matched.png": [
+      "C45",
       "C39",
       "C02",
       "C23"
     ],
     "site/figures/chain-paired.png": [
+      "C45",
       "C39",
       "C02",
       "C23"
     ],
     "site/figures/chain-poster.png": [
+      "C45",
       "C39",
       "C02",
       "C23"
     ],
     "site/figures/chain-summary.png": [
+      "C45",
       "C39",
       "C02",
       "C23"
     ],
     "site/figures/chain-training.png": [
+      "C45",
       "C39",
       "C02",
       "C23"
@@ -16088,86 +16122,107 @@
       "C37"
     ],
     "src/occam_rl/chain/__init__.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/__main__.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/analysis.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/data.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/design.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/errors.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/evidence.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/graphics.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/live.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/longer.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/overview.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/plots.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/progress.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/publish.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/render.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/report.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/resources.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/runtime.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/sampling.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/study.py": [
+      "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/validation.py": [
+      "C45",
       "C41",
       "C42"
     ],

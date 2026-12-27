@@ -253,7 +253,7 @@ def build_pdf(markdown: str, paths: list[Path]) -> None:
                       "Groups": [92, 56, 48, 56, 64, 62, 70, 65],
                       "Occam seed": [45, 80, 59, 36, 42, 44, 38, 41, 42, 44, 38],
                       "Seed": [42, 87, 60, 60, 60, 60, 57, 57],
-                      "Comparator": ([90, 72, 69, 92, 64, 116] if columns == 6 and table_rows[0][1].strip() == "Equations" else
+                      "Comparator": ([90, 72, 69, 92, 64, 116] if columns == 6 and table_rows[0][1].strip() in {"Equations", "Either form"} else
                                      [111, 50, 55, 75, 130, 62] if columns == 6 else
                                      [82, 44, 44, 76, 100, 58, 58])}.get(heading)
             if len(table_rows[0]) == 8 and table_rows[0][1].strip() == "Failed":

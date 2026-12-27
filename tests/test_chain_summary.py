@@ -4,6 +4,23 @@ from occam_rl.chain.overview import overview, highlights, follow_up
 from occam_rl.chain.report import continued_after_total
 
 
+def test_displayed_total_requires_exact_equations_and_never_replaces_strict_success():
+    from occam_rl.chain.report import displayed_total_check
+    from occam_rl.chain.sampling import FIRST_SEED
+    text = "$21 - 38 = -17$\n$-17 + 12 = -5$\n\n$-5$<|im_end|>"
+    rows = [dict(task_id=str(i), draw_seed=FIRST_SEED+i, stop="eos", correct=0,
+                 question="21 - 38 + 12", trace=t) for i, t in enumerate((
+                     text, text.replace("-17$", "-16$"), text.replace("$-5$", "$5$"),
+                     "prefix\n"+text, text, "<answer>-5</answer>"))]
+    rows[4]["stop"] = "context"
+    rows[5]["correct"] = 1
+    result = displayed_total_check({"occam": rows, "steps": [dict(r, trace="") for r in rows]}, 1)
+    assert result["added_ids"] == {"occam": ["0"], "steps": []}
+    assert result["counts"] == {"occam": 2, "steps": 1}
+    assert result["paired"]["steps"]["wins"] == 1
+    assert rows[0]["correct"] == 0
+
+
 def test_post_hoc_equations_keep_missing_tags_without_changing_strict_grades():
     """Isolate a reporting error from arithmetic and preserve the original panel."""
     from occam_rl.chain.report import sampled_equations

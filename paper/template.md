@@ -22,7 +22,7 @@ ConciseRL already combines semantic conciseness judging, correctness gating and 
 
 The reward is R=C(1+0.2 A S): binary verified correctness C, a binary adequacy judgment A, and semantic simplicity S in [0,1]. S sums assumption economy, conceptual economy, reasoning economy, and clarity scores and divides by sixteen; each score ranges from zero to four. The configured judge receives all generated thinking and final text. A correct final answer judged to have essential omissions receives no simplicity bonus. Necessary conditions, units, boundary cases, and useful checks must remain.
 
-The token and formal-length arms use the same adequacy gate and S=k/(k+L). Length normalizers are fixed by calibration after the first Occam run and before length-arm training. Correctness-only uses C. The shuffled control permutes eligible simplicity scores within each question group. Prompt-only controls leave model weights unchanged and use ordinary, concise-but-complete, or full Occam instructions. Decoding, task IDs, and output budgets are held constant.
+The planned token and formal-length controls use the same adequacy gate and S=k/(k+L). The first counts generated tokens. The second counts lexical units in marked math and non-whitespace characters in recognized code regions, with limitations for malformed or overlapping markup [25]. The protocol calls for calibration after the first retained Occam run and before length-arm training. Correctness-only uses C. The shuffle preserves the eligible score distribution within a question. Equal scores, a single eligible response or an identity permutation leave assignments unchanged. Prompt-only controls use the original weights and ordinary, concise-but-complete or full Occam instructions. The design holds decoding, task IDs and output budgets fixed.
 
 The local TRL configuration centers rewards within each sampled group, omits division by the group reward standard deviation, and divides the masked token-loss sum by a constant token budget. We retain a sampled penalty for divergence from the frozen initial reference. Dr. GRPO's reported training omitted that penalty [4,9]. A positive gradient can occur even if all rewards in a group are equal. The recorded sampler filters tokens by rank and cumulative probability. We do not infer an unbiased gradient for that filtered distribution or a guaranteed probability increase for any one response [22].
 
@@ -125,6 +125,8 @@ The original preregistration specifies the primary metric, falsification criteri
 [23] Reconstructed pilot, judge qualifications and prospective physics rulings. https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-original-study.md
 
 [24] Frozen expressions, response records and paired estimates. https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/audit/chain.json
+
+[25] Verifier tolerances, marked-region counts, permutation controls and answer formatting. https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-followup.md
 
 ## AI statement
 

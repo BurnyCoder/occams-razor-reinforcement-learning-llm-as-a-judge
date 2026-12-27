@@ -113,7 +113,7 @@ def follow_up(data):
     if second and second.get("continued"):
         text.append(f"On four terms, Occam seed 29 solved {second['correct']}/{second['n']}. "
                     f"In {second['continued']} of its {second['n']-second['correct']} failures, "
-                    "it wrote every requested equation correctly, continued with an extra operation "
+                    "it wrote every requested equation correctly, continued with at least one extra operation "
                     "and submitted a wrong integer. This post hoc observation leaves all scores unchanged.")
     for split, title in (("sampled", "With one sampled response per fresh four-term question"),
                          ("long_test", "On complete ordered equations for the eight-term follow-up")):
@@ -126,6 +126,14 @@ def follow_up(data):
         text.append(f"{title}, Occam's differences in percentage points were " + ", ".join(gaps) + ".")
         if split == "sampled" and "discordant" in effects["prompt_ordinary"]:
             text[-1] += " " + sampled_interpretation(data["panels"][split], effects["prompt_ordinary"])
+            check = data.get("post_hoc_displayed_total")
+            if check and "prompt_ordinary" in check["paired"]:
+                pair = check["paired"]["prompt_ordinary"]
+                extra = check["added_ids"]
+                text.append("Post hoc, accepting the exact equations followed by a separate dollar-delimited "
+                            f"correct total also credits {len(extra['prompt_ordinary'])} unchanged-model responses "
+                            f"and {len(extra['occam'])} Occam responses. The resulting gap is "
+                            f"{100*pair['difference']:+.2f} percentage points. The strict result above is unchanged.")
         if split == "sampled" and (errors := sampled_errors(effects)):
             text.append(errors)
         if split == "long_test":
@@ -153,7 +161,9 @@ def additional_operations(data):
     return ("### Wrong answers after an extra operation\n\n"
             "Post hoc after inspecting Occam seed 29. Each count gives matches out of strict final-answer "
             "errors. The response starts with the exact reference equations in dollar signs, then immediately "
-            "writes another marked binary equation starting at the right total and submits a wrong integer. "
+            "writes at least one more marked binary equation starting at the right total and submits a wrong integer. "
+            "The check matches the form of the first extra line. It does not check the extra arithmetic, "
+            "count later operations or require the last result to equal the submitted integer. "
             "Alternative renderings may escape this check. Dashes mean no observation. A correct prefix "
             "does not establish the effect of an earlier stop. Compare https://arxiv.org/abs/2606.02835.\n\n"
             + "\n".join(table))

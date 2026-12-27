@@ -129,6 +129,14 @@ def headline(data):
                     f"rescaled the correctness signal in {effect['rescaled']} and distinguished correct answers "
                     f"in {effect['separated']}. Scores differed between eligible answers in "
                     f"{run['among_eligible']}/{status['steps']} groups.")
+        if run.get("groups"):
+            # Compare the logged group mean reward with the mean binary score.
+            # A zero spread covers both no bonus and a uniform positive bonus.
+            unchanged = [g for g in run["groups"] if g["bonus_spread"] == 0]
+            paid = sum(g["reward"] > g["accuracy"] for g in unchanged)
+            text.append(f"In {len(unchanged)} groups the bonus left centered rewards unchanged. "
+                        f"All samples received the same positive bonus in {paid} groups and none received "
+                        f"a bonus in {len(unchanged)-paid}.")
     text.append("The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.")
     return " ".join(text)
 
@@ -267,9 +275,11 @@ def sampled_results(data):
         "check cannot isolate the effect of decoding. Context exhaustion counts are " + exhausted + ".",
         score_table(data, "sampled"), contrasts(data, "sampled"), error_breakdown(data, "sampled")]
     # Keep this diagnostic out of the registered comparisons and the abstract.
-    check = data.get("post_hoc_sampled_equations")
-    if check and check["paired"]:
-        rows = ["| Comparator | Equations | Occam only | Comparator only | Gap (pp) | 95% batch interval (pp) |",
+    for key, column in (("post_hoc_sampled_equations", "Equations"), ("post_hoc_displayed_total", "Either form")):
+        check = data.get(key)
+        if not check or not check["paired"]:
+            continue
+        rows = [f"| Comparator | {column} | Occam only | Comparator only | Gap (pp) | 95% batch interval (pp) |",
                 "|---|---:|---:|---:|---:|---:|"]
         counts = check["counts"]
         n = scores["occam"]["n"]
@@ -278,6 +288,17 @@ def sampled_results(data):
             bounds = "no spread" if pair["degenerate"] else f"{100*low:+.2f} to {100*high:+.2f}"
             rows.append(f"| {NAMES[arm]} | {counts[arm]}/{n} | {pair['wins']} | {pair['losses']} | "
                         f"{100*pair['difference']:+.2f} | {bounds} |")
+        if key == "post_hoc_displayed_total":
+            sections.extend(["### Post hoc check of answer formatting",
+                "After inspecting failures, we kept every strict success and also counted one observed format. "
+                "A normally stopped response must otherwise consist only of the exact reference equations "
+                "and the correct integer on a separate final line, each line enclosed in dollar signs. "
+                "We ignore blank lines and surrounding whitespace. This is narrower than taking the last integer. "
+                f"Occam scored {counts['occam']}/{n} under this rule. The table shows each comparator's total "
+                "and the paired difference from Occam (Occam minus comparator). These descriptive batch intervals "
+                "do not account for choosing this check after inspecting responses. The registered scores stand.",
+                "\n".join(rows)])
+            continue
         sections.extend(["### Post hoc check of sampled equations",
             f"Occam wrote all expected equations in order and stopped normally on {counts['occam']}/{n} responses. "
             "This check ignores the final answer and its tags. It counts equal signs and matches binary equations, "
@@ -462,7 +483,8 @@ def render(cfg, data):
     if sample_check:
         sample_check += ("\n\nSee the archived counts and paired intervals at " + base +
                          "results/chain/summary.json and the independent reconstruction at " +
-                         base + "results/audit/chain.json.")
+                         base + "results/audit/chain.json. The formatting example and original publication are at " +
+                         base + "reports/reviews/2026-12-27-followup.md.")
     longer = longer_results(data)
     paths_table = trajectory_table(data)
     audit = reward_audit(data)
@@ -513,6 +535,8 @@ def render(cfg, data):
         sampled = data["panels"]["sampled"].get(arm)
         if sampled:
             card += f"With one sampled answer per fresh expression, strict accuracy was {sampled['correct']}/{sampled['n']}.\n\n"
+            card += (f"[Post hoc format sensitivity and original scores]({base}reports/reviews/2026-12-27-followup.md). "
+                     "Strict accuracy requires a tagged answer. The format check leaves all published grades intact.\n\n")
         eight = data["panels"]["long_test"].get(arm)
         if eight:
             card += (f"On the [eight-term follow-up]({long_url}), {eight['equations']}/{eight['n']} "
