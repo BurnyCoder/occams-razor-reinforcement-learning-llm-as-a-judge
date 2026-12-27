@@ -255,6 +255,27 @@ def panel(arm, split, items):
     return rows, summary, sum(equations)
 
 
+def displayed_total(rows, tasks):
+    """Reconstruct the post hoc alternative independently from the verified reference lines."""
+    added_ids, accepted = {}, {}
+    for arm, items in rows.items():
+        added_ids[arm], accepted[arm] = [], []
+        for row, task in zip(items, tasks, strict=True):
+            text = row["trace"].strip().removesuffix("<|im_end|>").removesuffix("<|endoftext|>")
+            expected = ["$" + x + "$" for x in [*task["reference"].splitlines(), task["answer"]]]
+            alternate = row["stop"] == "eos" and list(filter(None, map(str.strip, text.splitlines()))) == expected
+            if alternate and not row["correct"]:
+                added_ids[arm].append(task["id"])
+            accepted[arm].append(int(alternate or row["correct"]))
+    paired = {}
+    for arm, values in accepted.items():
+        if arm != "occam":
+            diff = np.subtract(accepted["occam"], values)
+            paired[arm] = dict(wins=int(sum(diff > 0)), losses=int(sum(diff < 0)),
+                               difference=float(diff.mean()), **batch(diff))
+    return dict(counts={a: sum(values) for a, values in accepted.items()}, paired=paired, added_ids=added_ids)
+
+
 def audit():
     """Compare separately reconstructed answers, steps and estimates with both publications."""
     pools = tasks()
@@ -279,6 +300,8 @@ def audit():
             for name, published in publications.items():
                 for example, row in zip(published["examples"][split][arm], rows[arm], strict=True):
                     check(example, {k: row[k] for k in fields}, f"{name}/{arm}/{row['task_id']}")
+        if split == "sampled":
+            displayed = displayed_total(rows, pools[split])
         controls = sampled[1:] if split == "sampled" else ("prompt_ordinary", *SECONDARY)
         paired = comparisons[split] = {arm: compare(rows, "occam", arm, split) for arm in controls}
         if split == "test":
@@ -300,7 +323,8 @@ def audit():
                         extra[split].setdefault(left, {})[right] = outcome
     if list(RUNS.glob("*/long_test.jsonl")):
         raise ValueError("Later eight-term outcomes require extending this dated audit")
-    report = dict(panels=panels, comparisons=comparisons, extra_pairs=extra, sensitivity=sensitivity)
+    report = dict(panels=panels, comparisons=comparisons, extra_pairs=extra, sensitivity=sensitivity,
+                  post_hoc_displayed_total=displayed)
     for name, published in publications.items():
         check(published, report, name)
         check(published["training"], {a: {k: r[k] for k in ("n", "correct", "proof")}

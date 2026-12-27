@@ -276,6 +276,32 @@ def continued_after_total(row):
     return bool(re.fullmatch(extra, lines[n]))
 
 
+def displayed_total_check(records, size):
+    """Post hoc scoring sensitivity only. Never change the frozen grades or reward hook.
+
+    Accept one additional literal form observed in the sampled traces. Reconstruct
+    every equation and the last line from the question, ignoring only outer line
+    whitespace, empty lines and a terminal stop marker.
+    """
+    added, by_arm = {}, {}
+    for arm, rows in records.items():
+        added[arm], by_arm[arm] = [], []
+        for row in rows:
+            correct = row["correct"]
+            if not correct and row["stop"] == "eos":
+                steps = equations(row["question"])
+                expected = [f"${a} {op} {b} = {c}$" for a, op, b, c in steps]
+                expected.append(f"${steps[-1][-1]}$")
+                text = re.sub(r"(?:<\|im_end\|>|<\|endoftext\|>)$", "", row["trace"].strip())
+                if [s.strip() for s in text.splitlines() if s.strip()] == expected:
+                    added[arm].append(row["task_id"])
+                    correct = 1
+            by_arm[arm].append(dict(task_id=row["task_id"], draw_seed=row["draw_seed"], correct=correct))
+    return dict(added_ids=added, counts={a: sum(r["correct"] for r in rows) for a, rows in by_arm.items()},
+                paired={a: paired_draws(by_arm["occam"], rows, size)
+                        for a, rows in by_arm.items() if a != "occam"})
+
+
 def sampled_equations(records, size):
     """Post hoc diagnostic only. Retain the same pairs and batch seeds as amendment 007."""
     by_arm = {arm: [dict(task_id=r["task_id"], draw_seed=r["draw_seed"],
@@ -351,6 +377,7 @@ def snapshot(cfg):
         data["panels"][split], data["comparisons"][split] = summaries, comparisons
         if sampled and "occam" in records:
             data["post_hoc_sampled_equations"] = sampled_equations(records, cfg["eval_batch"])
+            data["post_hoc_displayed_total"] = displayed_total_check(records, cfg["eval_batch"])
         fields = ("task_id", "question", "target", "trace", "correct", "proof", "submitted", "stop", "tokens")
         if longer:
             fields += ("equations",)
