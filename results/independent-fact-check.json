@@ -746,6 +746,12 @@
       "C39",
       "C40"
     ],
+    "reports/reviews/current-scoring.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
     "reports/runs.md": [
       "C41"
     ],
@@ -1832,5 +1838,5 @@
     ]
   },
   "claims": 44,
-  "generated_at": "2026-12-27T21:51:26.794+00:00"
+  "generated_at": "2026-12-27T22:00:49.233+00:00"
 }

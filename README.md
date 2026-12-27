@@ -150,6 +150,8 @@ Occam wrote all expected equations in order and stopped normally on 1977/2048 re
 | Correctness | 1603/2048 | 427 | 53 | +18.26 | +16.34 to +20.18 |
 | Step bonus | 1920/2048 | 84 | 27 | +2.78 | +1.83 to +3.73 |
 
+See the archived counts and paired intervals at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/chain/summary.json and the independent reconstruction at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/audit/chain.json.
+
 ![Chain Sum examples](site/figures/chain-examples.png)
 
 ![Chain Sum paired](site/figures/chain-paired.png)

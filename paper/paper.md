@@ -362,6 +362,8 @@ Occam wrote all expected equations in order and stopped normally on 1977/2048 re
 | Correctness | 1603/2048 | 427 | 53 | +18.26 | +16.34 to +20.18 |
 | Step bonus | 1920/2048 | 84 | 27 | +2.78 | +1.83 to +3.73 |
 
+See the archived counts and paired intervals at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/chain/summary.json and the independent reconstruction at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/audit/chain.json.
+
 ### Wrong answers after an extra operation
 
 Post hoc after inspecting Occam seed 29. Each count gives matches out of strict final-answer errors. The response starts with the exact reference equations in dollar signs, then immediately writes another marked binary equation starting at the right total and submits a wrong integer. Alternative renderings may escape this check. Dashes mean no observation. A correct prefix does not establish the effect of an earlier stop. Compare https://arxiv.org/abs/2606.02835.

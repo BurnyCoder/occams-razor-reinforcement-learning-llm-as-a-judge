@@ -4,7 +4,7 @@
 
 ## Original three-domain study
 
-Generated from run artifacts at 2026-12-27T21:51:26.794+00:00.
+Generated from run artifacts at 2026-12-27T22:00:49.233+00:00.
 
 | Run | Split | N | Accuracy | Adequacy | C × A × S | Tokens | Status |
 |---|---|---:|---:|---:|---:|---:|---|
