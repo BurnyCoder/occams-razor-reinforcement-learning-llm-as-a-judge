@@ -459,6 +459,10 @@ def render(cfg, data):
             "the trajectory from retraining."])
     sensitivity = seed_comparison(data)
     sample_check = sampled_results(data)
+    if sample_check:
+        sample_check += ("\n\nSee the archived counts and paired intervals at " + base +
+                         "results/chain/summary.json and the independent reconstruction at " +
+                         base + "results/audit/chain.json.")
     longer = longer_results(data)
     paths_table = trajectory_table(data)
     audit = reward_audit(data)

@@ -8753,8 +8753,8 @@
       "original_atol": 1e-08,
       "answer": "17800",
       "unit_reviewed": "J",
-      "reason": "Energy integrated over the segment between nodes.",
-      "blocked": false,
+      "reason": "!A traveling wave alone has no stationary nodes. The solution assumes a second wave.",
+      "blocked": true,
       "rounding_increment": "100",
       "cluster": ".",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalMechanics/en.jsonl#L512"
@@ -8949,8 +8949,8 @@
       "original_atol": 1e-08,
       "answer": "223/50",
       "unit_reviewed": "kg/s",
-      "reason": "Pressure-driven mass flow under the reference flow assumptions.",
-      "blocked": false,
+      "reason": "!The upward-flow calculation misplaces a decimal in the net pressure gradient. Gauge heights are ambiguous.",
+      "blocked": true,
       "rounding_increment": "0.01",
       "cluster": ".",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalMechanics/en.jsonl#L560"
@@ -9061,8 +9061,8 @@
       "original_atol": 1e-08,
       "answer": "6/3125",
       "unit_reviewed": "m^3/s",
-      "reason": "Volumetric flow Q in the solution.",
-      "blocked": false,
+      "reason": "!Poiseuille flow with a millimeter radius disagrees with the stored SI result by three orders of magnitude.",
+      "blocked": true,
       "rounding_increment": "1e-5",
       "cluster": "tank-pipe",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalMechanics/en.jsonl#L220"
@@ -9159,10 +9159,10 @@
       "original_atol": 1e-08,
       "answer": "1/20000000",
       "unit_reviewed": "J",
-      "reason": "Difference of charged-sphere self energies.",
-      "blocked": false,
+      "reason": "!Energy difference uses a potential inconsistent with the charge stated in this question.",
+      "blocked": true,
       "rounding_increment": "1e-9",
-      "cluster": ".",
+      "cluster": "soap-bubble",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalElectromagnetism/en.jsonl#L64"
     },
     {
@@ -9369,8 +9369,8 @@
       "original_atol": 1e-08,
       "answer": "515/2",
       "unit_reviewed": "Hz",
-      "reason": "Beat change determines which fork started above standard.",
-      "blocked": false,
+      "reason": "!The sign of detuning follows from adding wax but the initial beat frequency is missing.",
+      "blocked": true,
       "rounding_increment": "0.1",
       "cluster": "fork-beats",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalMechanics/en.jsonl#L482"
@@ -9397,8 +9397,8 @@
       "original_atol": 1e-08,
       "answer": "2513/100000000000",
       "unit_reviewed": "C",
-      "reason": "Integrated current following change of flux linkage.",
-      "blocked": false,
+      "reason": "!The mutual inductance needed for the charge calculation is absent.",
+      "blocked": true,
       "rounding_increment": "1e-11",
       "cluster": ".",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalElectromagnetism/en.jsonl#L223"
@@ -9425,8 +9425,8 @@
       "original_atol": 1e-08,
       "answer": "11/10000",
       "unit_reviewed": "1",
-      "reason": "Dimensionless flattening parameter.",
-      "blocked": false,
+      "reason": "!The prompt does not define the normalization of lambda used by the reference.",
+      "blocked": true,
       "rounding_increment": "0.0001",
       "cluster": ".",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalMechanics/en.jsonl#L334"
@@ -9607,8 +9607,8 @@
       "original_atol": 1e-08,
       "answer": "5",
       "unit_reviewed": "s",
-      "reason": "RL decay time.",
-      "blocked": false,
+      "reason": "!The decay needs resistance. The problem states impedance without frequency or a purely resistive assumption.",
+      "blocked": true,
       "rounding_increment": "0",
       "cluster": ".",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalElectromagnetism/en.jsonl#L181"
@@ -9649,8 +9649,8 @@
       "original_atol": 1e-08,
       "answer": "39400",
       "unit_reviewed": "J",
-      "reason": "Magnetic energy for current specified.",
-      "blocked": false,
+      "reason": "!Rounding the inductance before computing energy shifts the label outside the declared half-increment tolerance.",
+      "blocked": true,
       "rounding_increment": "100",
       "cluster": "solenoid-step",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalElectromagnetism/en.jsonl#L92"
@@ -9705,10 +9705,10 @@
       "original_atol": 1e-08,
       "answer": "111/10000000000000",
       "unit_reviewed": "C",
-      "reason": "Charge of conducting bubble from radius and potential.",
-      "blocked": false,
+      "reason": "!The substitution in the stated sphere-capacitance formula gives ten times the recorded charge to reported precision.",
+      "blocked": true,
       "rounding_increment": "1e-13",
-      "cluster": ".",
+      "cluster": "soap-bubble",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalElectromagnetism/en.jsonl#L22"
     },
     {
@@ -10027,8 +10027,8 @@
       "original_atol": 1e-08,
       "answer": "-96/5",
       "unit_reviewed": "m/s",
-      "reason": "Negative velocity during the specified second half of the pulse passage.",
-      "blocked": false,
+      "reason": "!Rounded endpoints include times before the triangular peak and after the trailing edge. Velocity is not constant throughout.",
+      "blocked": true,
       "rounding_increment": "0.1",
       "cluster": "triangle-pulse",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalMechanics/en.jsonl#L692"
@@ -10531,8 +10531,8 @@
       "original_atol": 1e-08,
       "answer": "19/5",
       "unit_reviewed": "kg",
-      "reason": "Conductor mass from the winding and current-density constraints.",
-      "blocked": false,
+      "reason": "!The winding dimensions and gap used to obtain a copper mass are absent.",
+      "blocked": true,
       "rounding_increment": "0.1",
       "cluster": ".",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalElectromagnetism/en.jsonl#L293"
@@ -10811,8 +10811,8 @@
       "original_atol": 1e-08,
       "answer": "347/1000",
       "unit_reviewed": "m",
-      "reason": "Pipe radius from mass flow and available power.",
-      "blocked": false,
+      "reason": "!The Reynolds number at the supplied radius is outside the usual laminar regime assumed for Poiseuille flow.",
+      "blocked": true,
       "rounding_increment": "0.001",
       "cluster": ".",
       "upstream": "https://huggingface.co/datasets/UGPhysics/ugphysics/blob/523e71bc4e33356bb19de4af38c128796e8a8770/ClassicalMechanics/en.jsonl#L567"
@@ -14586,8 +14586,8 @@
       "float_reference_cases": 0
     }
   ],
-  "scorer": "2026-11-26.1",
-  "scorer_hash": "57c7a7af6ea579279b52cd897cf9ef3b86dbc70da4de8a4e2d2a51d1b80bfc5e",
+  "scorer": "2026-12-27.1",
+  "scorer_hash": "1bb743b54657ceef8caac3c06e7cd8bd869987568396ccbc479d25290784f095",
   "qualifications": [
     {
       "log": "2026-11-17T01-32-58.043+00-00-qualify.jsonl",
@@ -14793,6 +14793,14 @@
         "duplicate or prompt budget": 37
       },
       "shortfalls": []
+    },
+    {
+      "log": "2026-12-26T00-33-49.921+00-00-chain-prepare.jsonl",
+      "sha256": "bc6194ab3c60648ae73e932761e4b74714d846166cd9598fb53e9f0a6734ea24",
+      "end": "phase_complete",
+      "exclusions": 0,
+      "reasons": {},
+      "shortfalls": []
     }
   ],
   "inventory": {
@@ -14812,12 +14820,14 @@
       "dependency, license or repository mechanics"
     ],
     "AGENTS.md": [
+      "C43",
       "C29"
     ],
     "LICENSE": [
       "dependency, license or repository mechanics"
     ],
     "README.md": [
+      "C44",
       "C39",
       "C01",
       "C02",
@@ -14832,6 +14842,9 @@
       "C27",
       "C28",
       "C31"
+    ],
+    "configs/chain.json": [
+      "C41"
     ],
     "configs/experiment.json": [
       "C13"
@@ -14849,6 +14862,7 @@
       "C17"
     ],
     "configs/physics-review.psv": [
+      "C44",
       "C38"
     ],
     "docker/Dockerfile": [
@@ -14859,6 +14873,9 @@
     ],
     "docker/evalplus_runner.py": [
       "C37"
+    ],
+    "docs/chain.md": [
+      "C41"
     ],
     "docs/data.md": [
       "C38",
@@ -14873,6 +14890,7 @@
       "C02"
     ],
     "docs/hf-artifacts.md": [
+      "C44",
       "C15",
       "C16",
       "C31"
@@ -14898,6 +14916,96 @@
       "C29",
       "C30",
       "C33"
+    ],
+    "manifests/chain/accuracy/published.json": [
+      "C41"
+    ],
+    "manifests/chain/accuracy_29/published.json": [
+      "C41"
+    ],
+    "manifests/chain/accuracy_43/published.json": [
+      "C41"
+    ],
+    "manifests/chain/budget.json": [
+      "C41"
+    ],
+    "manifests/chain/calibration.jsonl": [
+      "C41"
+    ],
+    "manifests/chain/data.json": [
+      "C41"
+    ],
+    "manifests/chain/formal/published.json": [
+      "C41"
+    ],
+    "manifests/chain/long_test.jsonl": [
+      "C41"
+    ],
+    "manifests/chain/long_train.jsonl": [
+      "C41"
+    ],
+    "manifests/chain/longer.json": [
+      "C41"
+    ],
+    "manifests/chain/normalizers.json": [
+      "C41"
+    ],
+    "manifests/chain/occam/published.json": [
+      "C41"
+    ],
+    "manifests/chain/occam_29/published.json": [
+      "C41"
+    ],
+    "manifests/chain/occam_43/published.json": [
+      "C41"
+    ],
+    "manifests/chain/pilot.jsonl": [
+      "C41"
+    ],
+    "manifests/chain/pilot/published.json": [
+      "C41"
+    ],
+    "manifests/chain/preflight.json": [
+      "C41"
+    ],
+    "manifests/chain/prompt_concise/published.json": [
+      "C41"
+    ],
+    "manifests/chain/prompt_occam/published.json": [
+      "C41"
+    ],
+    "manifests/chain/prompt_ordinary/published.json": [
+      "C41"
+    ],
+    "manifests/chain/sampled.jsonl": [
+      "C41"
+    ],
+    "manifests/chain/sampling.json": [
+      "C41"
+    ],
+    "manifests/chain/shuffled/published.json": [
+      "C41"
+    ],
+    "manifests/chain/steps/published.json": [
+      "C41"
+    ],
+    "manifests/chain/steps_29/published.json": [
+      "C41"
+    ],
+    "manifests/chain/steps_43/published.json": [
+      "C41"
+    ],
+    "manifests/chain/test.jsonl": [
+      "C41"
+    ],
+    "manifests/chain/token/published.json": [
+      "C41"
+    ],
+    "manifests/chain/train.jsonl": [
+      "C41"
+    ],
+    "manifests/chain/transfer.jsonl": [
+      "C41"
     ],
     "manifests/data.json": [
       "C14"
@@ -14925,6 +15033,7 @@
       "C24"
     ],
     "paper/paper.md": [
+      "C44",
       "C01",
       "C02",
       "C03",
@@ -14943,6 +15052,7 @@
       "C28"
     ],
     "paper/template.md": [
+      "C44",
       "C01",
       "C02",
       "C03",
@@ -14980,7 +15090,24 @@
       "C40",
       "C29"
     ],
+    "reports/amendment-005-chain-sum.md": [
+      "C41",
+      "C29"
+    ],
+    "reports/amendment-006-step-control.md": [
+      "C41",
+      "C29"
+    ],
+    "reports/amendment-007-sampled-accuracy.md": [
+      "C41",
+      "C29"
+    ],
+    "reports/amendment-008-longer-chains.md": [
+      "C41",
+      "C29"
+    ],
     "reports/claim-register.json": [
+      "C44",
       "C36"
     ],
     "reports/data-contract-review.md": [
@@ -15011,6 +15138,20 @@
     "reports/experiments.md": [
       "C02"
     ],
+    "reports/experiments/chain/experiment.md": [
+      "C41",
+      "C42"
+    ],
+    "reports/experiments/chain/learnings.md": [
+      "C41",
+      "C42"
+    ],
+    "reports/experiments/experiments.md": [
+      "C39"
+    ],
+    "reports/experiments/learnings.md": [
+      "C39"
+    ],
     "reports/implementation-review.md": [
       "C32"
     ],
@@ -15029,6 +15170,7 @@
       "C40"
     ],
     "reports/plan.md": [
+      "C43",
       "C01",
       "C29"
     ],
@@ -15039,6 +15181,7 @@
       "C29"
     ],
     "reports/progress.md": [
+      "C43",
       "C39"
     ],
     "reports/publication-verification.md": [
@@ -15051,15 +15194,92 @@
       "C12"
     ],
     "reports/resume.md": [
+      "C43",
       "C02",
       "C03",
       "C04",
       "C29"
     ],
     "reports/reviews/2026-11-26-scientific-audit.md": [
+      "C44",
       "C38",
       "C39",
       "C40"
+    ],
+    "reports/reviews/2026-12-26-chain-controls.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/2026-12-26-chain-design.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/2026-12-26-chain-pilot.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/2026-12-26-chain-results.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/2026-12-26-chain-runtime.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/2026-12-26-chain-sampling.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/2026-12-26-chain-signal.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/2026-12-26-longer-chains.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/2026-12-27-chain-pause.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/2026-12-27-evidence.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/2026-12-27-original-study.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/2026-12-27-training.md": [
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/runs.md": [
+      "C41"
     ],
     "reports/runtime-integration.md": [
       "C12",
@@ -15068,6 +15288,9 @@
     "reports/source-verification.md": [
       "C36"
     ],
+    "reports/standardized-methods-review.md": [
+      "C41"
+    ],
     "reports/state-of-the-art-review.md": [
       "C25",
       "C27"
@@ -15075,6 +15298,542 @@
     "reports/summary.md": [
       "C39",
       "C40"
+    ],
+    "results/audit/chain.json": [
+      "C41",
+      "C44"
+    ],
+    "results/audit/hub-before.json": [
+      "C44"
+    ],
+    "results/audit/original.json": [
+      "C44"
+    ],
+    "results/audit/site-before.json": [
+      "C44"
+    ],
+    "results/audit/training.json": [
+      "C42",
+      "C44"
+    ],
+    "results/chain/accuracy/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/accuracy/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/accuracy/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/accuracy/replay.json": [
+      "C41"
+    ],
+    "results/chain/accuracy/run.json": [
+      "C41"
+    ],
+    "results/chain/accuracy/sampled.json": [
+      "C41"
+    ],
+    "results/chain/accuracy/sampled.jsonl": [
+      "C41"
+    ],
+    "results/chain/accuracy/sampling.jsonl": [
+      "C41"
+    ],
+    "results/chain/accuracy/status.json": [
+      "C41"
+    ],
+    "results/chain/accuracy/test.json": [
+      "C41"
+    ],
+    "results/chain/accuracy/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/accuracy/transfer.json": [
+      "C41"
+    ],
+    "results/chain/accuracy/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/accuracy_29/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/accuracy_29/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/accuracy_29/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/accuracy_29/replay.json": [
+      "C41"
+    ],
+    "results/chain/accuracy_29/run.json": [
+      "C41"
+    ],
+    "results/chain/accuracy_29/status.json": [
+      "C41"
+    ],
+    "results/chain/accuracy_29/test.json": [
+      "C41"
+    ],
+    "results/chain/accuracy_29/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/accuracy_29/transfer.json": [
+      "C41"
+    ],
+    "results/chain/accuracy_29/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/accuracy_43/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/accuracy_43/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/accuracy_43/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/accuracy_43/replay.json": [
+      "C41"
+    ],
+    "results/chain/accuracy_43/run.json": [
+      "C41"
+    ],
+    "results/chain/accuracy_43/status.json": [
+      "C41"
+    ],
+    "results/chain/accuracy_43/test.json": [
+      "C41"
+    ],
+    "results/chain/accuracy_43/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/accuracy_43/transfer.json": [
+      "C41"
+    ],
+    "results/chain/accuracy_43/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/device.csv": [
+      "C41"
+    ],
+    "results/chain/formal/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/formal/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/formal/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/formal/replay.json": [
+      "C41"
+    ],
+    "results/chain/formal/run.json": [
+      "C41"
+    ],
+    "results/chain/formal/status.json": [
+      "C41"
+    ],
+    "results/chain/formal/test.json": [
+      "C41"
+    ],
+    "results/chain/formal/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/formal/transfer.json": [
+      "C41"
+    ],
+    "results/chain/formal/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/milestones/sample-prompt_ordinary-0752.json": [
+      "C41",
+      "C43"
+    ],
+    "results/chain/milestones/train-long_occam-0012.json": [
+      "C41",
+      "C43"
+    ],
+    "results/chain/milestones/train-long_occam-0029.json": [
+      "C41",
+      "C43"
+    ],
+    "results/chain/milestones/train-long_occam-0030-paused.json": [
+      "C41",
+      "C43"
+    ],
+    "results/chain/occam/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/occam/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/occam/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/occam/replay.json": [
+      "C41"
+    ],
+    "results/chain/occam/run.json": [
+      "C41"
+    ],
+    "results/chain/occam/sampled.json": [
+      "C41"
+    ],
+    "results/chain/occam/sampled.jsonl": [
+      "C41"
+    ],
+    "results/chain/occam/sampling.jsonl": [
+      "C41"
+    ],
+    "results/chain/occam/status.json": [
+      "C41"
+    ],
+    "results/chain/occam/test.json": [
+      "C41"
+    ],
+    "results/chain/occam/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/occam/transfer.json": [
+      "C41"
+    ],
+    "results/chain/occam/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/occam_29/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/occam_29/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/occam_29/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/occam_29/replay.json": [
+      "C41"
+    ],
+    "results/chain/occam_29/run.json": [
+      "C41"
+    ],
+    "results/chain/occam_29/status.json": [
+      "C41"
+    ],
+    "results/chain/occam_29/test.json": [
+      "C41"
+    ],
+    "results/chain/occam_29/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/occam_29/transfer.json": [
+      "C41"
+    ],
+    "results/chain/occam_29/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/occam_43/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/occam_43/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/occam_43/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/occam_43/replay.json": [
+      "C41"
+    ],
+    "results/chain/occam_43/run.json": [
+      "C41"
+    ],
+    "results/chain/occam_43/status.json": [
+      "C41"
+    ],
+    "results/chain/occam_43/test.json": [
+      "C41"
+    ],
+    "results/chain/occam_43/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/occam_43/transfer.json": [
+      "C41"
+    ],
+    "results/chain/occam_43/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/pilot/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/pilot/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/pilot/replay.json": [
+      "C41"
+    ],
+    "results/chain/pilot/run.json": [
+      "C41"
+    ],
+    "results/chain/pilot/status.json": [
+      "C41"
+    ],
+    "results/chain/prompt_concise/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/prompt_concise/replay.json": [
+      "C41"
+    ],
+    "results/chain/prompt_concise/test.json": [
+      "C41"
+    ],
+    "results/chain/prompt_concise/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/prompt_concise/transfer.json": [
+      "C41"
+    ],
+    "results/chain/prompt_concise/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/prompt_occam/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/prompt_occam/replay.json": [
+      "C41"
+    ],
+    "results/chain/prompt_occam/test.json": [
+      "C41"
+    ],
+    "results/chain/prompt_occam/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/prompt_occam/transfer.json": [
+      "C41"
+    ],
+    "results/chain/prompt_occam/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/prompt_ordinary/calibration.json": [
+      "C41"
+    ],
+    "results/chain/prompt_ordinary/calibration.jsonl": [
+      "C41"
+    ],
+    "results/chain/prompt_ordinary/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/prompt_ordinary/replay.json": [
+      "C41"
+    ],
+    "results/chain/prompt_ordinary/sampled.json": [
+      "C41"
+    ],
+    "results/chain/prompt_ordinary/sampled.jsonl": [
+      "C41"
+    ],
+    "results/chain/prompt_ordinary/sampling.jsonl": [
+      "C41"
+    ],
+    "results/chain/prompt_ordinary/test.json": [
+      "C41"
+    ],
+    "results/chain/prompt_ordinary/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/prompt_ordinary/transfer.json": [
+      "C41"
+    ],
+    "results/chain/prompt_ordinary/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/shuffled/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/shuffled/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/shuffled/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/shuffled/replay.json": [
+      "C41"
+    ],
+    "results/chain/shuffled/run.json": [
+      "C41"
+    ],
+    "results/chain/shuffled/status.json": [
+      "C41"
+    ],
+    "results/chain/shuffled/test.json": [
+      "C41"
+    ],
+    "results/chain/shuffled/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/shuffled/transfer.json": [
+      "C41"
+    ],
+    "results/chain/shuffled/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/steps/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/steps/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/steps/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/steps/replay.json": [
+      "C41"
+    ],
+    "results/chain/steps/run.json": [
+      "C41"
+    ],
+    "results/chain/steps/sampled.json": [
+      "C41"
+    ],
+    "results/chain/steps/sampled.jsonl": [
+      "C41"
+    ],
+    "results/chain/steps/sampling.jsonl": [
+      "C41"
+    ],
+    "results/chain/steps/status.json": [
+      "C41"
+    ],
+    "results/chain/steps/test.json": [
+      "C41"
+    ],
+    "results/chain/steps/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/steps/transfer.json": [
+      "C41"
+    ],
+    "results/chain/steps/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/steps_29/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/steps_29/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/steps_29/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/steps_29/replay.json": [
+      "C41"
+    ],
+    "results/chain/steps_29/run.json": [
+      "C41"
+    ],
+    "results/chain/steps_29/status.json": [
+      "C41"
+    ],
+    "results/chain/steps_29/test.json": [
+      "C41"
+    ],
+    "results/chain/steps_29/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/steps_29/transfer.json": [
+      "C41"
+    ],
+    "results/chain/steps_29/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/steps_43/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/steps_43/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/steps_43/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/steps_43/replay.json": [
+      "C41"
+    ],
+    "results/chain/steps_43/run.json": [
+      "C41"
+    ],
+    "results/chain/steps_43/status.json": [
+      "C41"
+    ],
+    "results/chain/steps_43/test.json": [
+      "C41"
+    ],
+    "results/chain/steps_43/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/steps_43/transfer.json": [
+      "C41"
+    ],
+    "results/chain/steps_43/transfer.jsonl": [
+      "C41"
+    ],
+    "results/chain/summary.json": [
+      "C41"
+    ],
+    "results/chain/token/card.md": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/token/evaluation.jsonl": [
+      "C41"
+    ],
+    "results/chain/token/events.jsonl": [
+      "C41",
+      "C42"
+    ],
+    "results/chain/token/replay.json": [
+      "C41"
+    ],
+    "results/chain/token/run.json": [
+      "C41"
+    ],
+    "results/chain/token/status.json": [
+      "C41"
+    ],
+    "results/chain/token/test.json": [
+      "C41"
+    ],
+    "results/chain/token/test.jsonl": [
+      "C41"
+    ],
+    "results/chain/token/transfer.json": [
+      "C41"
+    ],
+    "results/chain/token/transfer.jsonl": [
+      "C41"
     ],
     "results/independent-fact-check.json": [
       "C14",
@@ -15112,10 +15871,19 @@
       "C02",
       "C24"
     ],
+    "results/tests/chain-cpu.xml": [
+      "C34"
+    ],
     "results/tests/contracts-revised.xml": [
       "C34"
     ],
     "results/tests/core.xml": [
+      "C34"
+    ],
+    "results/tests/december-cpu.xml": [
+      "C34"
+    ],
+    "results/tests/december-ui.xml": [
       "C34"
     ],
     "results/tests/eos-after.xml": [
@@ -15190,6 +15958,18 @@
     "scripts/build_llama.sh": [
       "C33"
     ],
+    "scripts/check_audit_release.py": [
+      "C33"
+    ],
+    "scripts/check_chain_archive.py": [
+      "C33"
+    ],
+    "scripts/check_chain_training.py": [
+      "C33"
+    ],
+    "scripts/check_original_archive.py": [
+      "C33"
+    ],
     "scripts/install_llama.py": [
       "C33"
     ],
@@ -15205,11 +15985,61 @@
       "C12",
       "C23"
     ],
+    "site/chain.css": [
+      "C41",
+      "C42",
+      "C43"
+    ],
+    "site/chain.js": [
+      "C41",
+      "C42",
+      "C43"
+    ],
+    "site/chain.json": [
+      "C41",
+      "C42",
+      "C43"
+    ],
     "site/data.json": [
       "C02",
       "C24"
     ],
     "site/figures/architecture.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
+    "site/figures/chain-accuracy.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
+    "site/figures/chain-examples.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
+    "site/figures/chain-matched.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
+    "site/figures/chain-paired.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
+    "site/figures/chain-poster.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
+    "site/figures/chain-summary.png": [
+      "C39",
+      "C02",
+      "C23"
+    ],
+    "site/figures/chain-training.png": [
       "C39",
       "C02",
       "C23"
@@ -15250,6 +16080,90 @@
     ],
     "src/occam_rl/audit_data.py": [
       "C37"
+    ],
+    "src/occam_rl/chain/__init__.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/__main__.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/analysis.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/data.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/design.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/errors.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/evidence.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/graphics.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/live.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/longer.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/overview.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/plots.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/progress.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/publish.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/render.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/report.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/resources.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/runtime.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/sampling.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/study.py": [
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/validation.py": [
+      "C41",
+      "C42"
     ],
     "src/occam_rl/cli.py": [
       "C30",
@@ -15312,6 +16226,7 @@
       "C24"
     ],
     "src/occam_rl/readme_assets.py": [
+      "C44",
       "C39",
       "C02",
       "C23"
@@ -15360,6 +16275,45 @@
       "C30",
       "C34"
     ],
+    "tests/test_chain.py": [
+      "C34"
+    ],
+    "tests/test_chain_archive.py": [
+      "C34"
+    ],
+    "tests/test_chain_compute.py": [
+      "C34"
+    ],
+    "tests/test_chain_controls.py": [
+      "C34"
+    ],
+    "tests/test_chain_errors.py": [
+      "C34"
+    ],
+    "tests/test_chain_evidence.py": [
+      "C34"
+    ],
+    "tests/test_chain_longer.py": [
+      "C34"
+    ],
+    "tests/test_chain_plots.py": [
+      "C34"
+    ],
+    "tests/test_chain_progress.py": [
+      "C34"
+    ],
+    "tests/test_chain_raw.py": [
+      "C34"
+    ],
+    "tests/test_chain_records.py": [
+      "C34"
+    ],
+    "tests/test_chain_sampling.py": [
+      "C34"
+    ],
+    "tests/test_chain_summary.py": [
+      "C34"
+    ],
     "tests/test_contracts.py": [
       "C34"
     ],
@@ -15373,6 +16327,9 @@
       "C34"
     ],
     "tests/test_generation_config.py": [
+      "C34"
+    ],
+    "tests/test_gpu.py": [
       "C34"
     ],
     "tests/test_io_resume.py": [
@@ -15455,8 +16412,8 @@
   },
   "decision_evidence": {
     "frozen_test_sha256": "7a3ba95cbb14803c4449bcbbb47633edeca822e0b501e505fa45468c12b255e9",
-    "version": "2026-11-26.1",
-    "scorer_sha256": "57c7a7af6ea579279b52cd897cf9ef3b86dbc70da4de8a4e2d2a51d1b80bfc5e",
+    "version": "2026-12-27.1",
+    "scorer_sha256": "1bb743b54657ceef8caac3c06e7cd8bd869987568396ccbc479d25290784f095",
     "eligible_comparisons": {},
     "pilot_status": {
       "name": "occam-seed17-pilot",
@@ -15487,7 +16444,7 @@
     "additional": 15941,
     "canonical_pass": 150,
     "physics": 150,
-    "blocked": 39,
+    "blocked": 52,
     "missing_original_unit": 70,
     "shorter": 36,
     "pairs": 36,

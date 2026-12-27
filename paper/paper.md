@@ -26,13 +26,13 @@ The reward is R=C(1+0.2 A S): binary verified correctness C, a binary adequacy j
 
 The token and formal-length arms use the same adequacy gate and S=k/(k+L). Length normalizers are fixed by calibration after the first Occam run and before length-arm training. Correctness-only uses C. The shuffled control permutes eligible simplicity scores within each question group. Prompt-only controls leave model weights unchanged and use ordinary, concise-but-complete, or full Occam instructions. Decoding, task IDs, and output budgets are held constant.
 
-The local TRL configuration centers rewards within each sampled group, omits division by the group reward standard deviation, and divides the masked token-loss sum by a constant generation-budget denominator. A nonzero reference-policy KL penalty remains in the local objective. Dr. GRPO's reported training omitted that penalty [4,9]. These differences concern the estimator and objective. The stored pilot supplies no empirical comparison of them.
+The local TRL configuration centers rewards within each sampled group, omits division by the group reward standard deviation, and divides the masked token-loss sum by a constant token budget. We retain a sampled penalty for divergence from the frozen initial reference. Dr. GRPO's reported training omitted that penalty [4,9]. A positive gradient can occur even if all rewards in a group are equal. The recorded sampler filters tokens by rank and cumulative probability. We do not infer an unbiased gradient for that filtered distribution or a guaranteed probability increase for any one response [22].
 
-The implementation reuses TRL, Unsloth, PEFT, Transformers, and local llama.cpp [9,10]. Models run sequentially on the local GPU. BF16 LoRA policy training and four-bit frozen judging reduce resource requirements; measured headroom, full traces, failures, environment versions, and resumable states are recorded. The exact configuration and model revisions reside in published manifests, not an unstated default.
+The implementation uses TRL, Unsloth, PEFT and Transformers for local training [9,10,22]. The planned independent evaluation uses llama.cpp. Policy and judge take turns on the local GPU. The policy uses BF16 with low-rank adapters and the frozen training judge uses four-bit weights. The archive records sampled headroom, traces, failures, environment versions and checkpoint state. The published manifests and run records give the configurations and model revisions [22,23].
 
 ## Data and experimental design
 
-The public MBPP+ prompts include a worked assertion. Prospective scoring uses the pinned EvalPlus native comparator, including task-specific equivalences. The public physics subset has a task-level adjudication of units, rounding and ambiguous targets. Unresolved references block evaluation of the affected frozen population. These changes preceded any retained evaluation [20,21].
+The public MBPP+ prompts include a worked assertion. Prospective scoring uses the pinned EvalPlus native comparator, including task-specific equivalences. The physics review checks units, rounding and ambiguity. Additional source inconsistencies and unstated assumptions require adjudication before evaluating the affected population. The original items and labels remain frozen. No retained policy in this three-domain study has been evaluated [20,21,23].
 
 Procedural tasks combine exact references, analytic physics laws and finite Python function tests withheld from policy prompts. Public sources are GSM8K, MBPP, eligible numerical UGPhysics, and MBPP+ [11-14]. Source licenses remain in force; UGPhysics is evaluation-only and noncommercial/share-alike. Split IDs and normalized question hashes are in manifests/data.json; revisions are in manifests/revisions.json; exclusion reasons are in preparation logs. These artifacts remain frozen. Family-OOD tasks are distinguished from new parameters of a seen family. Public pretraining contamination remains unknown. Expected MBPP assertions execute with candidate code inside the container; passing finite tests is not a proof of program correctness or resistance to harness manipulation [16].
 
@@ -42,7 +42,7 @@ Judge qualification uses constructed dominance and omission examples, including 
 
 ### Prerequisite checks
 
-The frozen MBPP+ prompts contain assertions in 150/150 tasks. Examples share scored input values in 149 tasks, including 146 matches with the same argument types. The physics reference review flags 39/150 public targets for adjudication. Choosing the candidate with fewer characters selects the designated preference on 36/36 constructed pairs. Qualification passed in 0/3 completed sets. H1 is untested. H2 is untested. H3 is untested. The systematically shorter labeled preferences and unbalanced math formatting confound an interpretation of the qualification exercise as measuring semantic simplicity [20].
+The frozen MBPP+ prompts contain assertions in 150/150 tasks. Examples share scored input values in 149 tasks, including 146 matches with the same argument types. The physics reference review flags 52/150 public targets for adjudication. Choosing the candidate with fewer characters selects the designated preference on 36/36 constructed pairs. Qualification passed in 0/3 completed sets. H1 is untested. H2 is untested. H3 is untested. The systematically shorter labeled preferences and unbalanced math formatting confound an interpretation of the qualification exercise as measuring semantic simplicity [23]. For the correction record and links to the original publication, see https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-evidence.md
 
 | Judge | Dominance | Omission rejection | Invalid judgments | Qualified |
 |---|---:|---:|---:|---|
@@ -99,7 +99,7 @@ No claim should be inferred from an unfilled cell. Complete comparisons, when av
 
 ## Chain Sum follow-up
 
-This exploratory experiment uses Reasoning Gym expressions with two-digit operands, explicit equations and exact answer checks. Qwen3.5-0.8B uses non-thinking mode. Each panel compares policies on the same held-out items. The main test chooses the most likely token at each step. A separate panel samples one answer per question. The Occam bonus requires correct steps and a positive adequacy verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. Source and design details appear at https://arxiv.org/abs/2505.24760 and https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md with additional controls at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-006-step-control.md and the separate sampling protocol at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-007-sampled-accuracy.md. Following a ceiling on the primary panel, we registered an exploratory eight-term comparison of ordered equations independently of the final answer at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-008-longer-chains.md
+This exploratory experiment uses Reasoning Gym expressions with two-digit operands, explicit equations and exact answer checks. Qwen3.5-0.8B uses non-thinking mode. Each panel compares policies on the same held-out items. The main test chooses the most likely token at each step. A separate panel samples one answer per question. The Occam bonus requires correct steps and a positive adequacy verdict. The frozen training judge remains unqualified. These scores are separate from H1–H3. Source and design details appear at https://arxiv.org/abs/2505.24760 and https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md with additional controls at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-006-step-control.md and the separate sampling protocol at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-007-sampled-accuracy.md. An independent reconstruction used the saved answers [24]. The equation-only calculation for the sampled panel was added after examining results. Following a ceiling on the primary panel, we registered an exploratory eight-term comparison of ordered equations independently of the final answer at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-008-longer-chains.md
 
 On the main four-term test, the unchanged model solved every question. Occam solved 252 of 256. Improvement is unresolved at seed 17 (0 wins, 4 losses, two-sided exact McNemar p = 0.125). Correctness-only training scored 7.03 percentage points lower than Occam on those questions (Holm-adjusted p = 0.0032). Occam beat correctness-only training in 1 of 3 matched seeds on this panel. The retained Occam run passed the optimization check. Of 64 groups, the extra reward rescaled the correctness signal in 9 and distinguished correct answers in 1. Scores differed between eligible answers in 0/64 groups. The training judge failed qualification. These arithmetic checks cannot establish semantic superiority.
 
@@ -109,7 +109,7 @@ With one sampled response per fresh four-term question, Occam's differences in p
 
 Against correctness-only training, the control submitted a wrong number in 190 of 191 Occam wins and Occam submitted a wrong number in 59 of 62 Occam losses. Against the deterministic step bonus, the control submitted a wrong number in 78 of 78 Occam wins and Occam submitted a wrong number in 24 of 27 Occam losses. The remaining disagreements involved a missing or invalid submission. These comparisons use one training seed.
 
-Paused · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary. Paused on 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.
+Paused · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary. Last logged update at 2026-12-26 13:29 UTC. Pause recorded at 2026-12-27 21:17 UTC. Occam (8 terms) saved 30/64 updates at checkpoint-30. The remaining 34 updates and all subsequent phases are postponed. No automatic restart is scheduled. Partial work is excluded from scores.
 
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|
@@ -228,7 +228,7 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 
 Paired answers are a descriptive breakdown. Same text includes all paired outputs, even identical errors. Wins are questions only Occam got right. Losses are questions only the comparator got right. Wrong means the losing answer submitted an incorrect tagged integer. Missing means it lacked a valid submission. Missing answers may also contain arithmetic errors. Loose counts losing answers with the correct last integer. It overlaps the other error columns and never changes the verdict. The additional seed and step comparisons have no significance tests.
 
-Strict requires one correct terminal integer in answer tags. With steps additionally requires every running equation. Submitted counts syntactically valid answers. Last integer is a loose diagnostic that may include incidental numbers. Positive differences favor Occam. Paired bootstrap intervals cover question variation within one generator and seed. The exact test uses discordant pairs. Holm adjusts the secondary four-term tests. Six-term comparisons are descriptive.
+Strict requires one correct terminal integer in answer tags. With steps additionally requires every running equation. Submitted counts syntactically valid answers. Last integer is a loose diagnostic that may include incidental numbers. Positive differences favor Occam. Paired bootstrap intervals cover question variation within one generator and seed. The exact test uses discordant pairs. Holm adjusts the secondary four-term tests. Six-term comparisons are descriptive. When every disagreement favors the same policy, bootstrap resampling cannot produce an opposite disagreement. The interval can exclude zero even when the exact McNemar test leaves the direction unresolved. The exact test governs the primary decision. See https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html and https://arxiv.org/abs/2411.00640 for paired analysis.
 
 Training counts use sampled completions for correctness and bonus payments. Other counts use groups or updates. Among correct counts groups where two correct samples earned different rewards. Grad > 0 counts positive gradient norms, including possible KL contributions.
 
@@ -352,6 +352,16 @@ Each policy gets one draw using the training sampler on each new question. The p
 | 17 | Correctness | 1541/2048 | 191 | 190 | 1 | 0 | 62 | 59 | 3 | 1 |
 | 17 | Step bonus | 1922/2048 | 78 | 78 | 0 | 0 | 27 | 24 | 3 | 1 |
 
+### Post hoc check of sampled equations
+
+Occam wrote all expected equations in order and stopped normally on 1977/2048 responses. This check ignores the final answer and its tags. It counts equal signs and matches binary equations, without judging prose or requiring dollar signs. Gaps subtract the comparator from Occam. The same batch method gives descriptive intervals for these fixed policies. This additional check cannot isolate the cause of an error or change the registered strict result.
+
+| Comparator | Equations | Occam only | Comparator only | Gap (pp) | 95% batch interval (pp) |
+|---|---:|---:|---:|---:|---:|
+| Unchanged | 1959/2048 | 80 | 62 | +0.88 | -0.23 to +1.98 |
+| Correctness | 1603/2048 | 427 | 53 | +18.26 | +16.34 to +20.18 |
+| Step bonus | 1920/2048 | 84 | 27 | +2.78 | +1.83 to +3.73 |
+
 ### Wrong answers after an extra operation
 
 Post hoc after inspecting Occam seed 29. Each count gives matches out of strict final-answer errors. The response starts with the exact reference equations in dollar signs, then immediately writes another marked binary equation starting at the right total and submits a wrong integer. Alternative renderings may escape this check. Dashes mean no observation. A correct prefix does not establish the effect of an earlier stop. Compare https://arxiv.org/abs/2606.02835.
@@ -421,7 +431,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Correctness | 198 | 1 | 0 | 110 | 13 | 7 | 67 |
 | Step bonus | 120 | 0 | 0 | 103 | 0 | 1 | 16 |
 
-Successful phases used 8.49 wall hours and 7.75 CPU hours (0.91 cores on average). Peak process RAM was 11.76 GiB. Across 32/32 phases with device samples, mean reported GPU utilization was 8.9% (5029/5031 readings available) and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
+Successful attempts recorded 8.49 hours on the monotonic clock and 7.75 CPU hours over the process lifetimes (about 0.91 cores). Peak process RAM was 11.76 GiB. Totals exclude interrupted attempts, including work reused on retry, and the unfinished run. Across 32/32 phases with device samples, mean reported GPU utilization was 8.9% (5029/5031 readings available) and peak observed VRAM was 4.02 GiB. WSL telemetry has limited support. Readings include other applications and may miss peaks.
 
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
@@ -508,6 +518,12 @@ The original preregistration specifies the primary metric, falsification criteri
 [20] Independent scoring review, qualification recount and prospective amendment. https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-11-26-scientific-audit.md
 
 [21] EvalPlus v0.3.1, native checking and task-specific oracles. https://github.com/evalplus/evalplus/tree/v0.3.1/evalplus/eval
+
+[22] Training records, reference penalty and independent checks of the objective. https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-training.md
+
+[23] Reconstructed pilot, judge qualifications and prospective physics rulings. https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-original-study.md
+
+[24] Frozen expressions, response records and paired estimates. https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/audit/chain.json
 
 ## AI statement
 
