@@ -50,6 +50,10 @@ def rewards(rows, method, seed, step, cfg, scales, counts):
     sources = dict(zip(eligible, order, strict=True))
     changed = [i for i in eligible if eligible[i] != eligible[sources[i]]]
     counts["shuffle_changed_groups"] += bool(changed)
+    # The judge is called once per unique trace within a group. Multiple accepted
+    # copies of the same text offer no opportunity to rank different solutions.
+    counts["multiple_accepted_samples"] += len(eligible) > 1
+    counts["multiple_accepted_traces"] += len({rows[i]["trace"] for i in eligible}) > 1
     counts["different_eligible_ratings"] += len(set(eligible.values())) > 1
     values = []
     for i, row in enumerate(rows):
@@ -121,7 +125,8 @@ def check_run(path):
         if judge:
             assert event["judgment"] == judge and score(judge) == event["simplicity"]
     counts = dict(groups=len(groups), judge_calls=len(decisions), invalid_calls=list(unique.values()).count(None),
-                  invalid_judged_samples=0, different_eligible_ratings=0, shuffle_changed_groups=0,
+                  invalid_judged_samples=0, multiple_accepted_samples=0, multiple_accepted_traces=0,
+                  different_eligible_ratings=0, shuffle_changed_groups=0,
                   variable_reward_positive_gradient=0, constant_reward_positive_gradient=0,
                   constant_reward_positive_kl=0, gradient_norm_over_one=0)
     for step, (group, update, metric) in enumerate(zip(groups, updates, metrics, strict=True)):

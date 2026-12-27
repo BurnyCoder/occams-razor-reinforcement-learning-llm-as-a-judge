@@ -108,9 +108,12 @@ def measure():
         f"{independent['evaluation_rows']:,} held-out response records. Repeated questions across policies "
         "contribute multiple records.",
         f"**Training.** {total('invalid_calls')}/{total('judge_calls')} judge calls failed, affecting "
-        f"{total('invalid_judged_samples')} samples. In {total('different_eligible_ratings')}/{total('groups')} "
-        f"training groups there were unequal eligible ratings. {total('constant_reward_positive_gradient')} "
-        "groups had constant reward and a positive recorded gradient norm.",
+        f"{total('invalid_judged_samples')} samples. Across all completed arms, including the arithmetic pilot, "
+        f"{total('multiple_accepted_samples')} groups contained multiple samples judged adequate. Only "
+        f"{total('multiple_accepted_traces')} contained distinct accepted texts. Their mean rubric scores "
+        f"differed within {total('different_eligible_ratings')} of those groups. "
+        f"{total('constant_reward_positive_gradient')}/{total('groups')} groups had constant reward "
+        "and a positive recorded gradient norm.",
         f"**Greedy decoding.** Against the unchanged ordinary prompt, Occam recorded {primary['wins']} wins "
         f"and {primary['losses']} losses on the primary panel (two-sided exact p = {primary['p']:.3g}). "
         f"Against correctness-only training the secondary comparison favored Occam (Holm p = {secondary['adjusted']:.4g}).",
