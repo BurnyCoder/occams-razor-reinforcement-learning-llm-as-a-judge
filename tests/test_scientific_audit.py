@@ -99,10 +99,16 @@ def test_secondary_contrasts_and_accuracy_survive_missing_length_arms(tmp_path, 
     assert restricted["hypotheses"]["H3"]["status"]=="exploratory"
 
 
-def test_unresolved_reference_cannot_be_scored_as_incorrect():
-    task=frozen_task("ugphysics/ClassicalMechanics/1815")
+@pytest.mark.parametrize("key", [
+    "M1815", "M1745", "M2045", "M2242", "M2273", "M2324", "M2331", "M2611",
+    "E21", "E63", "E93", "E234", "E307", "E409",
+])
+def test_unresolved_reference_cannot_be_scored_as_incorrect(key):
+    """Block even the stored label if its derivation or interpretation is disputed."""
+    subject = "ClassicalMechanics" if key.startswith("M") else "ClassicalElectromagnetism"
+    task = frozen_task(f"ugphysics/{subject}/{key[1:]}")
     with pytest.raises(RuntimeError, match="Unresolved scientific reference"):
-        verify(task,"<answer>6 a</answer>")
+        verify(task, f"<answer>{task.answer} {task.unit}</answer>")
 
 
 @pytest.mark.sandbox

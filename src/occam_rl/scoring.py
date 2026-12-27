@@ -7,7 +7,8 @@ from pathlib import Path
 
 from .io import ROOT, digest, file_hash
 
-VERSION = "2026-11-26.1"
+# Prospective reference holds only. See reports/reviews/2026-12-27-original-study.md.
+VERSION = "2026-12-27.1"
 MBPP = "evalplus/mbppplus-v0.2.0"
 UG = "UGPhysics/ugphysics"
 EVAL_IMAGE = "occam-evalplus:0.3.1"
