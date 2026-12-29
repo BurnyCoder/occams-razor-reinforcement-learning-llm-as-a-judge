@@ -1,5 +1,7 @@
 # Benchmark progress
 
+**2026-12-29.** The [independent review](reviews/2026-12-29-review.md) reproduces the archived arithmetic scores and identifies formatting sensitivity in the reward. The [CPU reconstruction](../docs/usage.md#cpu-only-scientific-reporting) involved no training, model inference or GPU use. It did not advance the run matrix. Resolve the scoring and initialization issues before new model work.
+
 The [CPU review and correction record](reviews/2026-12-27-evidence.md) covers the stored training and evaluation records. No phase advanced during the review. The [equation comparison](experiments/chain/experiment.md#post-hoc-check-of-sampled-equations) is a new analysis of existing answers.
 
 The [arithmetic design](amendment-005-chain-sum.md) separates training signal, answer verification and explicit reasoning. The [run matrix](runs.md) lists the controls. The [checkpoint record](resume.md#chain-sum) explains where work stopped. Resource totals cover completed phases only. There is no completion estimate during the pause.

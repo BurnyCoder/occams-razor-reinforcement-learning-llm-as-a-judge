@@ -217,7 +217,7 @@ Can a local language-model judge reward **simpler, fully justified solutions** b
 
 **In plain language.** Rewarding short answers risks encouraging a model to skip important steps. Here a program first checks the final answer. A frozen local judge then looks for the necessary reasoning and rewards economical, clear explanations. A right answer with missing steps earns credit for being right alone. In the original thinking-mode pilot, the model ran out of space before it produced a gradeable answer. Its trainable parameters did not change. The judge also failed its qualification test, and that test was confounded with answer length. The original task mixture still lacks a matched comparison.
 
-**For experts.** The policy is [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B), trained as BF16 LoRA with a group-relative objective. It adopts [Dr. GRPO](https://arxiv.org/abs/2503.20783)'s constant token denominator and no group-standard-deviation scaling, but keeps a nonzero KL penalty to the initial policy. The reward is `R = C·(1 + λ·A·S)`:
+**For experts.** The policy uses [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) as a BF16 base model with [LoRA adapters](https://arxiv.org/abs/2106.09685) and a group-relative objective. It adopts [Dr. GRPO](https://arxiv.org/abs/2503.20783)'s constant token denominator and no group-standard-deviation scaling, but keeps a nonzero KL penalty to the initial policy. The reward is `R = C·(1 + λ·A·S)`.
 - `C` is deterministic verified correctness;
 - `A` is a binary adequacy verdict;
 - `S ∈ [0,1]` is a four-dimension rubric score.
@@ -572,7 +572,7 @@ Exact versions are in [uv.lock](uv.lock). The license and reuse notes are in [do
 ## Models and hardware
 
 **Policy and training judge.**
-- The policy is [Qwen/Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B), trained as BF16 LoRA.
+- [Policy loading](src/occam_rl/models.py) requests a BF16 [Qwen/Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) base. The [inspected Chain Sum initialization](reports/reviews/2026-12-29-review.md#was-the-first-update-driven-by-reward-differences) stores the LoRA factors in FP32.
 - The initial Qwen3.5-2B NF4 judge failed qualification. [Amendment 001](reports/amendment-001-judge-capacity.md) selected the current [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) NF4 training judge. Its GPU profile passed, but its revised quality audit also failed.
 - [Amendment 002](reports/amendment-002-judge-decoding.md) records the rating and decoder corrections, a corrected end-token mismatch, and the explicit training-only waiver.
 - The completed revised audit remains a failure, in [its raw artifact](results/judge-audits/qwen-2026-11-17T05-28-33.902+00-00.json) and the [generated audit table](reports/readiness.md). The waiver authorized exploratory training. It does not qualify the judge or waive independent evaluation.
