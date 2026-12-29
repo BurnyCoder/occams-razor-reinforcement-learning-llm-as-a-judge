@@ -244,8 +244,10 @@ def build_pdf(markdown: str, paths: list[Path]) -> None:
         return f'<link href="{url}" color="#245f49">{url}</link>' + original[len(url):]
 
     def linked(text):
-        """Preserve compact link labels in the new evidence tables and prose."""
-        return re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)|https?://[^\s<]+", link_url, text)
+        """Format escaped text using https://docs.reportlab.com/reportlab/userguide/ch6_paragraphs/."""
+        text = re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)|https?://[^\s<]+", link_url, text)
+        text = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", text)
+        return re.sub(r"`([^`]+)`", r'<font name="Courier" size="8">\1</font>', text)
 
     def flush_table():
         if table_rows:
@@ -301,7 +303,7 @@ def build_pdf(markdown: str, paths: list[Path]) -> None:
         story.append(Image(str(path), width=6.3*inch, height=6.3*inch*height/width))
     if ai_statement:
         story.append(KeepTogether([Spacer(1, 12), Paragraph("AI statement", styles["Heading2"]),
-                                   Paragraph(escape(ai_statement.strip()), styles["BodyText"])]))
+                                   Paragraph(linked(escape(ai_statement.strip())), styles["BodyText"])]))
     destination = ROOT / "output/pdf/paper.pdf"
     destination.parent.mkdir(parents=True, exist_ok=True)
     def footer(canvas, document):
