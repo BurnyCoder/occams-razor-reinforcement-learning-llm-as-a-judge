@@ -27,7 +27,7 @@ def evaluate(cfg: dict, log, commit: str, arm: str, seed: int, split: str, limit
     suffix = f"-limit{limit}" if limit is not None else ""
     disputed = unresolved(tasks)
     if disputed:
-        raise ValueError(f"Unresolved scientific references in requested population: {disputed}")
+        raise ValueError(f"Unresolved reference or split conflicts in requested population: {disputed}")
     protocol = evaluation_protocol(cfg, arm, seed, ROOT, runs_dir())
     output = runs_dir() / f"{arm}-seed{seed}" / f"eval-{split}{suffix}"
     output.mkdir(parents=True, exist_ok=True)

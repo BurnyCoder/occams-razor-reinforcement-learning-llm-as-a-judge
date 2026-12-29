@@ -30,6 +30,15 @@ def test_mbpp_order_uses_set_equivalence():
     assert not verify(task, "<code>def common_in_nested_lists(xs): return []</code>").correct
 
 
+def test_disputed_programming_population_is_held_before_scoring():
+    """A native pass cannot resolve a contradictory oracle or a split conflict."""
+    from occam_rl.scoring import unresolved
+    held = [frozen_task(f"Mbpp/{n}") for n in (468, 67, 563, 130, 439)]
+    assert unresolved([frozen_task("Mbpp/111"), *held]) == [t.id for t in held]
+    with pytest.raises(RuntimeError, match="Mbpp/468"):
+        verify(held[0], "<code>def max_product(arr): return 3000</code>")
+
+
 def test_hypothesis_boundaries_and_negative_result():
     from occam_rl.inference import interval_decision
     assert interval_decision([-.02, .10], -.02) == "inconclusive"
