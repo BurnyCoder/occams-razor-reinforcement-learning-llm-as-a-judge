@@ -76,10 +76,12 @@ def train(cfg: dict, log, commit: str, arm: str, seed: int, *, pilot=False, resu
     preflight = read_json(ROOT / "manifests/preflight.json")
     if not preflight["passed"] or preflight["config_hash"] != digest(cfg):
         raise RuntimeError("GPU profile and state-preservation checks must pass for this configuration")
+    # Bind calibration to the published configuration before applying the pilot budget.
+    from .protocol import require_normalizers
+    normalizers = require_normalizers(cfg, ROOT, runs_dir()) if arm in ("token", "formal") else {}
     if not pilot:
         budget = read_json(ROOT / "manifests/budget.json")
         cfg = cfg | {"updates": budget["updates"]}
-    normalizers = read_json(ROOT / "manifests/normalizers.json") if arm in ("token", "formal") else {}
     name = f"{arm}-seed{seed}" + ("-pilot" if pilot else "")
     output = runs_dir() / name
     fingerprint = {"config": cfg, "arm": arm, "seed": seed, "pilot": pilot,

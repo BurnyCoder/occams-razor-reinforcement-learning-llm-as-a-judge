@@ -1,16 +1,13 @@
 """Two-stage local evaluation: save complete policy outputs, then load Gemma."""
 
-import statistics
-from pathlib import Path
-
 from .data import load_tasks
-from .io import ROOT, data_dir, digest, file_hash, read_json, read_jsonl, runs_dir, write_json
+from .io import ROOT, data_dir, digest, read_json, read_jsonl, runs_dir, write_json
 from .models import GemmaJudge, clear_gpu, generate, load_policy
 from .prompts import policy_messages
 from .publication import require_data_manifest, require_first_occam
 from .rewards import code_structure, formal_length
 from .schema import DOMAINS, PROMPT_ARMS
-from .protocol import evaluation_protocol
+from .protocol import calibration_record, evaluation_manifest
 from .scoring import unresolved
 from .verify import verify
 
@@ -28,15 +25,10 @@ def evaluate(cfg: dict, log, commit: str, arm: str, seed: int, split: str, limit
     disputed = unresolved(tasks)
     if disputed:
         raise ValueError(f"Unresolved reference or split conflicts in requested population: {disputed}")
-    protocol = evaluation_protocol(cfg, arm, seed, ROOT, runs_dir())
     output = runs_dir() / f"{arm}-seed{seed}" / f"eval-{split}{suffix}"
+    manifest = evaluation_manifest(cfg, commit, arm, seed, split, limit, [t.id for t in tasks], ROOT, runs_dir())
+    manifest_hash = digest(manifest)
     output.mkdir(parents=True, exist_ok=True)
-    manifest = {"arm": arm, "seed": seed, "split": split, "limit_per_domain": limit, "tasks": [t.id for t in tasks],
-                "git_commit": commit, "protocol": protocol, "provenance": {
-                    "policy_revision": protocol["base"], "judge_hash": protocol["evaluator"],
-                    "adapter_sha256": protocol["adapter"]},
-                "exploratory_judge_override": protocol["waiver"],
-                "config_hash": digest(cfg), "data": read_json(ROOT / "manifests/data.json")["files"][f"{split}.jsonl"]}
     if (output / "manifest.json").exists() and read_json(output / "manifest.json") != manifest:
         raise RuntimeError("Evaluation resume mismatch")
     write_json(output / "manifest.json", manifest)
@@ -55,7 +47,7 @@ def evaluate(cfg: dict, log, commit: str, arm: str, seed: int, split: str, limit
                 result = generate(model, tokenizer, policy_messages(task, arm), cfg, log)
                 verified = verify(task, result["trace"], cfg["docker_image"])
                 saved[task.id] = generations_log.emit("generation", task_id=task.id, domain=task.domain,
-                    family=task.family, source=task.source, arm=arm, seed=seed, git_commit=commit,
+                    family=task.family, source=task.source, arm=arm, seed=seed, git_commit=commit, manifest_hash=manifest_hash,
                     correct=int(verified.correct), verifier=verified.model_dump(), **result,
                     formal_length=formal_length(result["trace"]), **code_structure(result["trace"]))
         finally:
@@ -83,16 +75,12 @@ def evaluate(cfg: dict, log, commit: str, arm: str, seed: int, split: str, limit
 def calibrate(cfg: dict, log) -> None:
     """Freeze positive median lengths from ordinary prompting on calibration only."""
     require_first_occam()
-    path = runs_dir() / "prompt_ordinary-seed17/eval-calibration/generations.jsonl"
-    rows = read_jsonl(path)
-    expected = {t.id for t in load_tasks("calibration")}
-    if {r["task_id"] for r in rows} != expected:
-        raise RuntimeError("Run the complete ordinary prompt calibration before freezing normalizers")
-    result = {}
-    for domain in DOMAINS:
-        subset = [r for r in rows if r["domain"] == domain]
-        result[domain] = {arm: statistics.median(values) if values else 1 for arm, values in
-                          (("token", [r["tokens"] for r in subset if r["tokens"] > 0]),
-                           ("formal", [r["formal_length"] for r in subset if r["formal_length"] > 0]))}
-    write_json(ROOT / "manifests/normalizers.json", result)
-    log.emit("normalizers_frozen", normalizers=result, source_hash=digest(rows))
+    require_data_manifest(data_dir() / "calibration.jsonl")
+    result = calibration_record(cfg, ROOT, runs_dir())
+    path = ROOT / "manifests/normalizers.json"
+    if path.exists():
+        if digest(read_json(path)) != digest(result):
+            raise ValueError("Calibration drift. Preserve existing normalizers and review the source.")
+    else:
+        write_json(path, result)
+    log.emit("normalizers_frozen", normalizers={d: result[d] for d in DOMAINS}, **result["_calibration"])
