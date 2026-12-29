@@ -352,7 +352,7 @@ Judge output parsed for only one version in 4/30 matched pairs that differed by 
 
 Across completed nonpilot Chain Sum runs, the [training cache](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/fd3919c19931a6700dd16429540007beaf4cf037/src/occam_rl/chain/study.py) served 1400 judged samples from 394 calls. Of 81 invalid calls, 81 ended inside a JSON string after starting the rationale and before an adequacy field. A failed parse withheld the bonus.
 
-This post hoc check pairs the same task and exact text with and without a blank line before the answer tag. Judge output validity differed in 4/30 distinct pairs. Only the blank-line version parsed in 3 pairs. Only the other version parsed in 1 pairs. Each pair counts once at its closest match.
+This post hoc check pairs the same task and exact text with and without a blank line before the answer tag. Judge output validity differed in 4/30 distinct pairs. Only the blank-line version parsed in 3 of these pairs. The other version alone parsed in 1 of them. Each pair counts once at its closest match.
 
 | Closest match | Pairs | Different validity |
 |---|---:|---:|

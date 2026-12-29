@@ -8,7 +8,7 @@ The [December review](reviews/2026-12-27-evidence.md) distinguishes the two stud
 
 ## Recomputed evidence
 
-Reviewed inventory: 440 files mapped to 46 deduplicated substantive claim groups. Mapping is a coverage aid, not proof of semantic correctness.
+Reviewed inventory: 443 files mapped to 46 deduplicated substantive claim groups. Mapping is a coverage aid, not proof of semantic correctness.
 
 | Frozen split | Records | SHA-256 |
 |---|---:|---|

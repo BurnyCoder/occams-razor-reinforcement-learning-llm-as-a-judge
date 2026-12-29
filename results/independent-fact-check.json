@@ -781,6 +781,13 @@
       "C39",
       "C40"
     ],
+    "reports/reviews/2026-12-29-review.md": [
+      "C46",
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
     "reports/reviews/current-scoring.md": [
       "C46",
       "C44",
@@ -815,6 +822,10 @@
     "reports/summary.md": [
       "C39",
       "C40"
+    ],
+    "results/audit/2026-12-29.json": [
+      "C46",
+      "C44"
     ],
     "results/audit/chain.json": [
       "C46",
@@ -1506,6 +1517,9 @@
     "scripts/check_original_archive.py": [
       "C33"
     ],
+    "scripts/check_review_release.py": [
+      "C33"
+    ],
     "scripts/install_llama.py": [
       "C33"
     ],
@@ -2004,5 +2018,5 @@
     ]
   },
   "claims": 46,
-  "generated_at": "2026-12-29T15:38:39.566+00:00"
+  "generated_at": "2026-12-29T15:49:28.007+00:00"
 }
