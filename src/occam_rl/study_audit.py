@@ -152,6 +152,7 @@ def audit_summary(data):
     return (f"The frozen MBPP+ prompts contain assertions in {n['with_assert']}/{n['mbpp_tasks']} tasks. "
             f"Examples share scored input values in {n['with_overlap']} tasks, including {n['exact_overlap']} matches with the same argument types. "
             f"The physics reference review flags {n['blocked']}/{n['physics']} public targets for adjudication. "
+            "The public code split also has overlapping operations and a conflicting subsequence reference. "
             f"Choosing the candidate with fewer characters selects the designated preference on {n['shorter']}/{n['pairs']} constructed pairs. "
             f"Qualification passed in {n['qualified']}/{n['completed']} completed sets. "
             + " ".join(f"{h} is {r['status']}." for h,r in data["hypotheses"].items()))
@@ -164,7 +165,8 @@ def write_audit(data):
     n = data["counts"]
     # Preserve the dated review. A new ruling must never appear to predate its evidence.
     lines = ["# Current scoring checks for the original study", "", f"Scoring version {VERSION}. "
-        "[Correction record](2026-12-27-evidence.md) · [November snapshot](2026-11-26-scientific-audit.md)", "",
+        "[Code and physics holds](2026-12-29-review.md) · [Correction record](2026-12-27-evidence.md) · "
+        "[November snapshot](2026-11-26-scientific-audit.md)", "",
         audit_summary(data), "", "## What the pilot measured", "",
         f"The trace and token records reproduce {data['pilot']['correct']}/{data['pilot']['rollouts']} verifier acceptances "
         f"on {data['pilot']['distinct_tasks']} distinct training tasks, with {data['pilot']['reward_judgments']} semantic judgments. "

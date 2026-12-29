@@ -167,7 +167,9 @@ Completion denotes finished scheduled updates, not successful learning. Paramete
         from .study_audit import audit_summary
         audit_text = audit_summary(read_json(result))
     if audit_text:
-        text += (f"\n{audit_text} [Current evidence and original results]"
+        text += (f"\n{audit_text} [Public task conflicts and scoring holds]"
+                 f"(https://github.com/{cfg['github_repo']}/blob/main/reports/reviews/2026-12-29-review.md) · "
+                 "[Current evidence and original results]"
                  f"(https://github.com/{cfg['github_repo']}/blob/main/reports/reviews/2026-12-27-evidence.md)\n")
     return text
 
@@ -233,11 +235,17 @@ def build_pdf(markdown: str, paths: list[Path]) -> None:
 
     def link_url(match):
         """Keep sentence punctuation outside PDF links; retain balanced URL parentheses."""
+        if match[1]:
+            return f'<link href="{match[2]}" color="#245f49">{match[1]}</link>'
         original = match[0]
         url = original.rstrip(".,;")
         while url.endswith(")") and url.count(")") > url.count("("):
             url = url[:-1]
         return f'<link href="{url}" color="#245f49">{url}</link>' + original[len(url):]
+
+    def linked(text):
+        """Preserve compact link labels in the new evidence tables and prose."""
+        return re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)|https?://[^\s<]+", link_url, text)
 
     def flush_table():
         if table_rows:
@@ -260,7 +268,10 @@ def build_pdf(markdown: str, paths: list[Path]) -> None:
                 widths = [120, 47, 53, 42, 63, 53, 51, 45]
             if widths is None and len(table_rows[0]) == 8:
                 widths = [110, 55, 30, 55, 55, 60, 55, 65]
-            table = Table([[Paragraph(escape(cell.strip()).replace("—", "-"), styles["BodyText"]) for cell in row] for row in table_rows], repeatRows=1, colWidths=widths)
+            if heading == "Policy" and table_rows[0][1].strip() == "Original":
+                widths = [77, 52, 50, 56, 57, 110, 110]
+            table = Table([[Paragraph(linked(escape(cell.strip()).replace("—", "-")), styles["BodyText"])
+                            for cell in row] for row in table_rows], repeatRows=1, colWidths=widths)
             table.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#e5eee8")),
                                       ("VALIGN", (0,0), (-1,-1), "TOP"), ("GRID", (0,0), (-1,-1), .3, colors.lightgrey)]))
             story.extend([table, Spacer(1, 10)])
@@ -276,7 +287,7 @@ def build_pdf(markdown: str, paths: list[Path]) -> None:
             continue
         style = "Title" if line.startswith("# ") else "Heading2" if line.startswith("## ") else "Heading3" if line.startswith("### ") else "BodyText"
         text = escape(line.lstrip("# ")).replace("“", '"').replace("”", '"').replace("’", "'").replace("—", " - ").replace("×", " x ")
-        text = re.sub(r"https?://[^\s<]+", link_url, text)
+        text = linked(text)
         # Carry a heading through its following spacer so its table/text stays attached.
         gap = Spacer(1, 5)
         gap.keepWithNext = style.startswith("Heading") or style == "Title"

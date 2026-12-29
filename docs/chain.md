@@ -1,5 +1,7 @@
 # Reproduce the arithmetic comparison
 
+**Interpretation.** The [independent review](../reports/reviews/2026-12-29-review.md) compares identical arithmetic with different whitespace, checks initial gradients and tests the equation matcher on whole lines. It also reports an alternative exact notation for correct reductions. These are retrospective diagnostics. Preserve the registered grade when reproducing the run. A changed reward requires a fresh experiment.
+
 **Model work is paused.** The [checkpoint record](../reports/resume.md#chain-sum) describes the saved working state. The training commands below document the protocol. No restart is scheduled.
 
 Follow the [project installation and WSL setup](../README.md) with the locked uv environment and ignored local paths. Keep the pinned Qwen revisions from [the revision manifest](../manifests/revisions.json). The [protocol](../reports/amendment-005-chain-sum.md) explains why this benchmark is separate. The [configuration](../configs/chain.json) overlays the original model and optimizer settings. The training-only judge waiver remains in force. No semantic evaluation is performed.

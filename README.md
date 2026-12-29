@@ -1,5 +1,9 @@
 # Occam RL: rewarding simple *and* complete reasoning with a local LLM judge
 
+**What can we conclude?** We tried rewarding a small language model for clear, complete reasoning. The unchanged model already solved every problem on the main arithmetic test. The trained model did better on a separate test with randomly sampled answers, but formatting affects that comparison. The [independent review](reports/reviews/2026-12-29-review.md) found that even a blank line could coincide with a different training reward for identical arithmetic. The original study has yet to test whether a judge teaches simpler reasoning.
+
+**Before any future training**, resolve the [overlapping programming tasks and disputed references](docs/data.md), qualify a judge on fresh formatting controls, test complete equations and compare the starting policy with its reference. The [first update](reports/reviews/2026-12-29-review.md#was-the-first-update-driven-by-reward-differences) had a nonzero gradient without a reward difference. Its cause is unresolved. A revised reward needs a fresh matched comparison. Keep the saved partial run separate and paused.
+
 <!-- PHASES:START -->
 
 **Chain Sum progress** · Paused · 32/44 model phases complete (73%), 12 remaining. Training and each evaluation count separately. Durations vary.
@@ -469,7 +473,7 @@ The order is fixed:
 | Dr. GRPO | The same token weight applies across answers of different lengths. | The [normalization change](https://arxiv.org/abs/2503.20783) removes division by individual response length and group reward standard deviation. This project also retains a KL penalty. |
 | KL penalty | Discourages the trained policy from moving far from the reference. | The implementation estimates a Kullback–Leibler penalty on sampled tokens relative to the frozen initial reference. See the [estimator and sampling limits](reports/reviews/2026-12-27-training.md). |
 | LoRA | Trains small add-on matrices while keeping the base weights fixed. | Low-rank adaptation uses a scaled update `W + (alpha/r) BA` with rank `r` under [standard PEFT scaling](https://huggingface.co/docs/peft/package_reference/lora) ([paper](https://arxiv.org/abs/2106.09685)). |
-| BF16 / NF4 | Number formats: 16-bit for the trained model, 4-bit compression so the judge fits in memory. | bfloat16 training weights; 4-bit NormalFloat judge quantization via bitsandbytes ([QLoRA](https://arxiv.org/abs/2305.14314), [docs](https://huggingface.co/docs/transformers/quantization/bitsandbytes)). |
+| BF16 / NF4 | The base model, trainable changes and judge can store numbers at different precision. | BF16 policy base with mixed-precision training, [FP32 in the inspected initial LoRA tensors](reports/reviews/2026-12-29-review.md#was-the-first-update-driven-by-reward-differences) and four-bit NormalFloat judge quantization via bitsandbytes ([QLoRA](https://arxiv.org/abs/2305.14314), [docs](https://huggingface.co/docs/transformers/quantization/bitsandbytes)). |
 | GGUF / Q4_0 | The file format and 4-bit compression used to run Gemma locally. | llama.cpp's model format with block-wise 4-bit weights; Google publishes quantization-aware-trained Q4_0 Gemma 4 files ([llama.cpp](https://github.com/ggml-org/llama.cpp)). |
 | LLM-as-a-judge | Another language model grades the answer. | A model scores outputs against a rubric; such judges can show position and verbosity biases ([MT-Bench, §3.3](https://arxiv.org/abs/2306.05685)). |
 | Verifier | A program checks the answer against a reference. | [Original verifier](src/occam_rl/verify.py) uses exact fractions where possible, numerical tolerances for rounded or converted quantities, Pint for units and isolated finite code tests. [Chain Sum](src/occam_rl/chain/data.py) uses integer arithmetic. |

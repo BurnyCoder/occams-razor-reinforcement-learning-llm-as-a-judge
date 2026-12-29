@@ -1,5 +1,7 @@
 # Project working instructions
 
+**2026-12-29 review.** Preserve the pause. The [independent review](reports/reviews/2026-12-29-review.md) documents new prospective holds on public tasks. Before a revised study, resolve the split conflicts and references, qualify a fresh judge with formatting controls, and check initial policy and reference log probabilities. Never mix a changed reward with an existing run. Historical analyses require their original scorer and snapshots.
+
 **2026-12-27 pause.** The user postponed all remaining model work. Do not start or resume training or evaluation until the user asks to continue. There is no scheduled restart. Keep the [saved checkpoint and unfinished log](reports/resume.md#chain-sum) separate from completed evidence.
 
 The [December audit](reports/reviews/2026-12-27-evidence.md) uses saved records and CPU checks only. Keep the original preregistration, raw data, prior reviews and model states intact. Link corrections to the original version. Distinguish the [current scoring checks](reports/reviews/current-scoring.md) from the dated November review.

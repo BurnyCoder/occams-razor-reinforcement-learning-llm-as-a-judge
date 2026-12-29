@@ -36,3 +36,9 @@ def test_paired_counts_stay_intact_in_the_printed_paper(tmp_path, monkeypatch):
     pdf = tmp_path / "output/pdf/paper.pdf"
     text = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], text=True)
     assert text.count("/2048") == 6 and text.count("/512") == 5
+
+
+def test_paper_keeps_named_evidence_links_in_table_cells(tmp_path, monkeypatch):
+    monkeypatch.setattr(reporting, "ROOT", tmp_path)
+    reporting.build_pdf("| Run | Result |\n| [Evidence](https://example.org/log) | Pending |\n", [])
+    assert b"/URI (https://example.org/log)" in (tmp_path / "output/pdf/paper.pdf").read_bytes()
