@@ -138,7 +138,11 @@ for repo, paths in {
 PY
 ~~~
 
-For the [December review](../reports/reviews/2026-12-27-evidence.md), use a checkout with the starting Git revision available. Run the report first on a clean published commit, then check the archived responses without model execution. Supply the original archive root as described in the [original study review](../reports/reviews/2026-12-27-original-study.md).
+After rebuilding the December 29 release, run `uv run --no-sync python scripts/check_review_release.py`. The [release check](../scripts/check_review_release.py) compares the original files, visible image references, committed panels, review counts and publication surfaces with the [pre-review commit](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/tree/fd3919c19931a6700dd16429540007beaf4cf037). Keep the old physics counts in the historical reconstruction.
+
+### Historical December 27 reproduction
+
+Use the [December 27 release](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/tree/fd3919c19931a6700dd16429540007beaf4cf037) in an isolated checkout for the following checks. The original archive script writes the dated review and the old disputed-target count. Running it with newer scoring rules mixes releases. Supply the original archive root as described in the [original study review](../reports/reviews/2026-12-27-original-study.md).
 
 ~~~sh
 export CUDA_VISIBLE_DEVICES=-1 NVIDIA_VISIBLE_DEVICES=none HF_HUB_OFFLINE=1

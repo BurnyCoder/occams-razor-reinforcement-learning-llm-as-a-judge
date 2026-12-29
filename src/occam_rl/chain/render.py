@@ -633,7 +633,8 @@ def render(cfg, data):
     # Keep rebuilds stable for a given evidence snapshot. ReportLab honors the
     # reproducible build convention at https://reproducible-builds.org/specs/source-date-epoch/
     stamp = state.get("paused_at") or max((r["finished"] for r in data["resources"]), default=now())
-    lines[4] = max("2026-12-29", stamp[:10]) + ". Living research report with preserved preregistration and dated amendments."
+    stamp = max("2026-12-29T00:00:00+00:00", stamp)
+    lines[4] = stamp[:10] + ". Living research report with preserved preregistration and dated amendments."
     content = "\n".join(lines) + "\n"
     paper.write_text(content, encoding="utf-8")
     original = [ROOT / "site/figures" / name for name in ("architecture.png", "occam-seed17-pilot.png", "judge-comparison.png")]

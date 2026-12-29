@@ -58,7 +58,7 @@ def collect(results: Path) -> dict:
     variants = defaultdict(lambda: {False: {}, True: {}})
     for status in sorted(results.glob("*/status.json")):
         run = read_json(status)
-        if not run["complete"] or run["pilot"]:
+        if not run["complete"] or run["pilot"] or status.parent.name.startswith("long_"):
             continue
         for line, row, group in _calls(status.with_name("events.jsonl"), data):
             match = _pair_key(row)
@@ -116,8 +116,8 @@ def markdown(data: dict) -> str:
         "after starting the rationale and before an adequacy field. A failed parse withheld the bonus.",
         "This post hoc check pairs the same task and exact text with and without a blank line before "
         f"the answer tag. Judge output validity differed in {data['discordant']}/{data['pairs']} distinct pairs. "
-        f"Only the blank-line version parsed in {data['only_blank_valid']} pairs. Only the other version "
-        f"parsed in {data['only_plain_valid']} pairs. Each pair counts once at its closest match.",
+        f"Only the blank-line version parsed in {data['only_blank_valid']} of these pairs. The other version "
+        f"alone parsed in {data['only_plain_valid']} of them. Each pair counts once at its closest match.",
         "| Closest match | Pairs | Different validity |\n|---|---:|---:|\n" + "\n".join(
             f"| {name} | {data['strata'][scope]['pairs']} | {data['strata'][scope]['discordant']} |"
             for scope, name in labels.items()),
