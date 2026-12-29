@@ -39,6 +39,13 @@ def test_disputed_programming_population_is_held_before_scoring():
         verify(held[0], "<code>def max_product(arr): return 3000</code>")
 
 
+@pytest.mark.parametrize("number", [196, 367])
+def test_judge_reference_conflict_holds_even_a_matching_scalar(number):
+    task = frozen_task(f"ugphysics/ClassicalElectromagnetism/{number}")
+    with pytest.raises(RuntimeError, match="Unresolved scientific reference"):
+        verify(task, f"<answer>{task.answer}</answer>")
+
+
 def test_hypothesis_boundaries_and_negative_result():
     from occam_rl.inference import interval_decision
     assert interval_decision([-.02, .10], -.02) == "inconclusive"
