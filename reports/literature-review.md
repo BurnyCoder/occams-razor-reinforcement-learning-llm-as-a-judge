@@ -1,5 +1,9 @@
 # Literature review
 
+## What can a judge comparison establish? · 2026-12-29
+
+[Zheng et al.](https://arxiv.org/abs/2306.05685) document biases in LLM judgments, including sensitivity to verbosity. A preference for concise answers can also be a shortcut when the preferred response is always shorter. The [qualification examples and recorded judgments](reviews/2026-12-29-review.md#can-the-judge-measure-the-intended-preference) motivate separately varying length, formatting and adequacy. Agreement with human judgments on this task remains unmeasured.
+
 ## Chain Sum follow-up · 2026-12-26
 
 The [Reasoning Gym paper](https://arxiv.org/pdf/2505.24760) describes procedural generation and task-specific difficulty controls. Its [Chain Sum generator](https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py) exposes the number of terms separately from operand size. This makes it possible to increase the number of transitions while keeping the same range of inputs and the same benchmark family. [Lightman et al.](https://arxiv.org/pdf/2305.20050) distinguish process from final outcome. In this experiment a deterministic check can verify the specific binary transitions the prompt requires. It cannot certify arbitrary surrounding reasoning.

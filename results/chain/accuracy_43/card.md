@@ -14,6 +14,8 @@ Exploratory seed 43 adapter. Correctness 43 completed 64 updates in 4.9 training
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Correctness 43 | 245/256 | 0/256 | 8/64 | 0/64 | 0/64 | 64/64 | 192 |
 
+**Study-wide limitations.** Judge output parsed for only one version in 4/30 matched pairs that differed by a blank line. The judge could therefore change training credit for identical arithmetic. On the sampled panel, accepting two additional exact ways of writing the steps narrows Occam’s lead over correctness-only training from 18.21 to 10.60 percentage points for a correct tagged answer with steps. These post hoc checks leave the registered scores unchanged. [Checks and limits](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-29-review.md)
+
 Four-term strict accuracy was 255/256.
 
 ## First held-out example

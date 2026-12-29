@@ -429,6 +429,9 @@ def run_progress(cfg, data):
 
 def render(cfg, data):
     """Update just the separate study section while preserving historical visualizations."""
+    from ..independent import LINK, publish
+    finding, evidence = publish(cfg, data)
+    review = f"{finding} [Checks and limits]({LINK})"
     training = data["training"]
     base = f"https://github.com/{cfg['github_repo']}/blob/main/"
     paths = figures(data)
@@ -489,7 +492,8 @@ def render(cfg, data):
     paths_table = trajectory_table(data)
     audit = reward_audit(data)
     extra = "\n\n".join(part for part in (additional_operations(data), error_table(data)) if part)
-    section = "\n\n".join(part for part in [*details, audit, paths_table, sensitivity, sample_check, longer, extra] if part)
+    section = "\n\n".join(part for part in [*details, audit, paths_table, sensitivity, sample_check, longer,
+                                            extra, "### Independent checks", review, *evidence] if part)
     url = base + "reports/amendment-005-chain-sum.md"
     long_url = base + "reports/amendment-008-longer-chains.md"
     report = ROOT / "reports/experiments/chain"
@@ -529,7 +533,8 @@ def render(cfg, data):
                 f"[Protocol]({long_url if arm in LONG else url}) · [All comparisons]({base}reports/experiments/chain/experiment.md) · "
                 f"[Records for this adapter]({base.replace('/blob/', '/tree/')}results/chain/{arm}) · "
                 f"[Independent checks and limitations]({base}reports/reviews/2026-12-27-evidence.md)\n\n"
-                f"{training_table({arm:r})}\n\n")
+                f"{training_table({arm:r})}\n\n"
+                f"**Study-wide limitations.** {review}\n\n")
         if rows and arm not in LONG:
             card += f"Four-term strict accuracy was {sum(e['correct'] for e in rows)}/{len(rows)}.\n\n"
         sampled = data["panels"]["sampled"].get(arm)
@@ -547,7 +552,7 @@ def render(cfg, data):
         "\n\n### Run progress and resources\n\n" + progress +
         f"\n\n[Protocol]({url}) · [Raw records](../../../results/chain)\n\n## First held-out example per arm\n\n"
         + ("\n\n".join(samples) or "Pending evaluation.") + "\n", encoding="utf-8")
-    (report / "learnings.md").write_text("# What the experiment shows\n\n" + short +
+    (report / "learnings.md").write_text("# What the experiment shows\n\n" + short + "\n\n" + review +
         "\n\n[Group counts and examples](experiment.md) · "
         "[Interpretation](../../reviews/2026-12-26-chain-signal.md) · "
         "[Design and limitations](../../reviews/2026-12-26-chain-design.md)\n\n"
@@ -559,7 +564,7 @@ def render(cfg, data):
                   front + "\n\n[Timings and hardware](reports/progress.md#generated-results) · "
                   "[Run matrix](reports/runs.md) · [Latest results](#can-the-model-learn-to-show-its-arithmetic)"
                   + (" · [Saved checkpoint](reports/resume.md#chain-sum)" if state.get("paused_at") else ""))
-    compact = "\n\n".join(part for part in (short, extensions) if part)
+    compact = "\n\n".join(part for part in (short, extensions, review) if part)
     if "steps_43" in data["panels"]["test"]:
         compact += ("\n\n![Occam scores and differences from the unchanged, correctness-only and step-only "
                     "baselines by seed and question panel](site/figures/chain-matched.png)")
@@ -579,7 +584,7 @@ def render(cfg, data):
     if sensitivity:
         compact += "\n\n" + sensitivity
     if sample_check:
-        compact += "\n\n" + sample_check
+        compact += "\n\n" + sample_check + "\n\n" + evidence[2]
     if longer:
         compact += "\n\n" + longer
     for path in reversed(paths):
@@ -594,7 +599,7 @@ def render(cfg, data):
     for name in ("summary", "experiments", "progress", "runs"):
         replace_block(ROOT / f"reports/{name}.md", "<!-- CHAIN:START -->", "<!-- CHAIN:END -->",
                       "### Chain Sum\n\n" + "\n\n".join(part for part in
-                      (front, short, extensions, summary, training_table(training)) if part) + "\n\n"
+                      (front, short, extensions, review, summary, training_table(training)) if part) + "\n\n"
                       + "\n\n".join(more) + "\n\n" + progress +
                       "\n\n[Paired comparisons](experiments/chain/experiment.md)")
     paper = ROOT / "paper/paper.md"
@@ -628,6 +633,7 @@ def render(cfg, data):
     # Keep rebuilds stable for a given evidence snapshot. ReportLab honors the
     # reproducible build convention at https://reproducible-builds.org/specs/source-date-epoch/
     stamp = state.get("paused_at") or max((r["finished"] for r in data["resources"]), default=now())
+    stamp = max("2026-12-29T00:00:00+00:00", stamp)
     lines[4] = stamp[:10] + ". Living research report with preserved preregistration and dated amendments."
     content = "\n".join(lines) + "\n"
     paper.write_text(content, encoding="utf-8")

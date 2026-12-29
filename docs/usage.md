@@ -111,6 +111,12 @@ The generated PDF is `output/pdf/paper.pdf`; the editable report and template ar
 
 ## CPU-only scientific reporting
 
+For the [December 29 review](../reports/reviews/2026-12-29-review.md), use a clean published checkout with Git history and the pinned inputs below. Run `CUDA_VISIBLE_DEVICES=-1 NVIDIA_VISIBLE_DEVICES=none MPLBACKEND=Agg HF_HUB_OFFLINE=1 uv run --no-sync occam report` under Linux or WSL. The [review generator](../src/occam_rl/independent.py) reads policy tokens and uses only the local tokenizer. It compares all four sampled arms and requires their completed files. It writes [diagnostics](../results/audit/2026-12-29.json) separately from the original scores. Keep new analyses in separate revisions.
+
+To reproduce the optional initialization check, place the [original initialization](https://huggingface.co/BurnyCoder/occam-rl-chain-occam-seed17/blob/aec17996a9c842b187a1a288e6dd0e90e6f2e466/training-state/initial.safetensors) at `$OCCAM_DATA/../pause-20261227/chain-long-occam-seed17/initial.safetensors` in a fresh reconstruction. The local pause archive contains identical starting bytes. Only this file is read there. A missing file limits verification to the logged identities and first-update metrics. No policy weights are executed.
+
+Future length controls in the original study also require the frozen ordinary-prompt calibration manifest and generation rows. [Calibration](../src/occam_rl/protocol.py) checks identities, task multiplicity and measured lengths, records empty-positive fallback cases and refuses changed medians. This leaves arithmetic calibration unchanged.
+
 From the published WSL checkout, build the existing CPU verifier image and then run `docker build -f docker/EvalPlus.Dockerfile -t occam-evalplus:0.3.1 docker`. Use the artifact paths in the project configuration. The report needs the frozen splits, operations logs, pilot checkpoint, pinned upstream dataset caches and policy tokenizer files. EvalPlus uses its v0.2.0 data release cache. With these available, `CUDA_VISIBLE_DEVICES=-1 HF_HUB_OFFLINE=1 uv run --no-sync occam report` regenerates both audit reports, per-task evidence, tables, figures, cards, PDF and explorer. The CPU replay executes public reference programs in the isolated container and tokenizes prompts without loading model weights. [Scoring amendment](../reports/amendment-004-scoring.md)
 
 If the public dataset caches are absent, [download only the source files](https://huggingface.co/docs/huggingface_hub/guides/download#filter-files-to-download) at the [recorded revisions](../manifests/revisions.json). Use the same `HF_HOME` as the report process. The [comparison code](../src/occam_rl/audit_data.py) reads these snapshots directly.
@@ -132,7 +138,11 @@ for repo, paths in {
 PY
 ~~~
 
-For the [December review](../reports/reviews/2026-12-27-evidence.md), use a checkout with the starting Git revision available. Run the report first on a clean published commit, then check the archived responses without model execution. Supply the original archive root as described in the [original study review](../reports/reviews/2026-12-27-original-study.md).
+After rebuilding the December 29 release, run `uv run --no-sync python scripts/check_review_release.py`. The [release check](../scripts/check_review_release.py) compares the original files, visible image references, committed panels, review counts and publication surfaces with the [pre-review commit](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/tree/fd3919c19931a6700dd16429540007beaf4cf037). Keep the old physics counts in the historical reconstruction.
+
+### Historical December 27 reproduction
+
+Use the [December 27 release](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/tree/fd3919c19931a6700dd16429540007beaf4cf037) in an isolated checkout for the following checks. The original archive script writes the dated review and the old disputed-target count. Running it with newer scoring rules mixes releases. Supply the original archive root as described in the [original study review](../reports/reviews/2026-12-27-original-study.md).
 
 ~~~sh
 export CUDA_VISIBLE_DEVICES=-1 NVIDIA_VISIBLE_DEVICES=none HF_HUB_OFFLINE=1

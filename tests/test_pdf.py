@@ -36,3 +36,20 @@ def test_paired_counts_stay_intact_in_the_printed_paper(tmp_path, monkeypatch):
     pdf = tmp_path / "output/pdf/paper.pdf"
     text = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], text=True)
     assert text.count("/2048") == 6 and text.count("/512") == 5
+
+
+def test_paper_keeps_named_evidence_links_in_table_cells(tmp_path, monkeypatch):
+    monkeypatch.setattr(reporting, "ROOT", tmp_path)
+    reporting.build_pdf("| Run | Result |\n| [Evidence](https://example.org/log) | Pending |\n", [])
+    assert b"/URI (https://example.org/log)" in (tmp_path / "output/pdf/paper.pdf").read_bytes()
+
+
+@pytest.mark.skipif(not shutil.which("pdftotext"), reason="Poppler is needed to read rendered text")
+def test_paper_prints_literal_answer_tags_without_markdown(tmp_path, monkeypatch):
+    """Keep the original tags and visually separate synthetic examples from observations."""
+    monkeypatch.setattr(reporting, "ROOT", tmp_path)
+    reporting.build_pdf("**Synthetic example.** `<answer>-66</answer>`\n## AI statement\n`src/path.py`", [])
+    pdf = tmp_path / "output/pdf/paper.pdf"
+    text = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
+    assert "Synthetic example." in text and "<answer>-66</answer>" in text and "src/path.py" in text
+    assert "**" not in text and "`" not in text

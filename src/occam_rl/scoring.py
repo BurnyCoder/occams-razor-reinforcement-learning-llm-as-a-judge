@@ -7,8 +7,12 @@ from pathlib import Path
 
 from .io import ROOT, digest, file_hash
 
-# Prospective reference holds only. See reports/reviews/2026-12-27-original-study.md.
-VERSION = "2026-12-27.1"
+# Holds change eligibility for future execution, never the frozen population.
+# Evidence and matched training IDs in reports/reviews/2026-12-29-review.md.
+VERSION = "2026-12-29.1"
+CODE_HOLDS = {"Mbpp/468": "inconsistent subsequence reference",
+              "Mbpp/67": "mbpp/608", "Mbpp/563": "mbpp/725",
+              "Mbpp/130": "mbpp/658", "Mbpp/439": "mbpp/673"}
 MBPP = "evalplus/mbppplus-v0.2.0"
 UG = "UGPhysics/ugphysics"
 EVAL_IMAGE = "occam-evalplus:0.3.1"
@@ -30,8 +34,8 @@ def physics_review():
 def unresolved(tasks):
     """A missing or disputed reference blocks that evaluation before any policy generation."""
     reviews = physics_review()
-    return [t.id for t in tasks if t.source == UG and
-            (t.id not in reviews or reviews[t.id]["review"].startswith("!"))]
+    return [t.id for t in tasks if (t.source == MBPP and t.id in CODE_HOLDS) or
+            (t.source == UG and (t.id not in reviews or reviews[t.id]["review"].startswith("!")))]
 
 
 def analysis_family(task_id, recorded):

@@ -117,7 +117,7 @@ def run_code(code: str, *, entrypoint: str = "", inputs: list | None = None,
 
 def verify(task: Task, trace: str, image: str = "occam-verifier:1") -> Verification:
     """Correctness cannot be supplied by the LLM judge or a number in the reasoning."""
-    if task.source == UG and unresolved([task]):
+    if task.source in (UG, MBPP) and unresolved([task]):
         raise RuntimeError(f"Unresolved scientific reference: {task.id}")
     extracted = ""
     try:

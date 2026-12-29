@@ -46,7 +46,10 @@ def assert_gpu_model(model) -> None:
 
 
 def load_policy(cfg: dict, seed: int, adapter: Path | None = None, *, base_only=False):
-    """Use documented BF16 LoRA with local Transformers generation, no vLLM."""
+    """Request a BF16 base for local generation. PEFT controls adapter precision.
+
+    https://huggingface.co/docs/peft/developer_guides/troubleshooting#selecting-the-dtype-of-the-adapter
+    """
     from unsloth import FastLanguageModel
     import torch
 

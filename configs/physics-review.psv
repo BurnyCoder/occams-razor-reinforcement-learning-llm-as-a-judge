@@ -9,7 +9,7 @@ E27|V/m|0|.|Electrostatic field inside conducting material.
 M2306|1|0|.|Ratio of final and initial energies.
 E451|A|0.001|.|!Terminal resistance and emf used in the solution require the omitted network arrangement.
 E165|J|1e-10|pulse-line|Total of electric and magnetic pulse energies.
-E196|s|0.001|solenoid-step|Time constant L/R; the requested time dependence belongs in the explanation.
+E196|s|0.001|solenoid-step|!Scalar L/R is plausible but the supplied transient uses i(0) as the prefactor instead of the steady current. Resolve the judge reference.
 E298|J|0.01|image-charge|Work against the grounded plane from the initial separation to infinity, reported to hundredths of a joule.
 M1553|m/s|1|.|Ground-frame speed from the two velocity projections.
 M2100|rad/s^2|0.1|.|!Angular lever arm orientation unspecified. Even the tangential calculation gives 16.666… rather than the reported rounded value.
@@ -71,7 +71,7 @@ E23|T|0.001|.|!Prompt asks for magnetic flux; solution computes flux density.
 M1643|Hz|0|wave-equation|Frequency from angular frequency.
 E21|C|1e-13|soap-bubble|!The substitution in the stated sphere-capacitance formula gives ten times the recorded charge to reported precision.
 M1637|N*s/m|0|.|Viscous damping coefficient in force per velocity.
-E367|C|0|.|Net charge from total flux at infinity.
+E367|C|0|.|!Zero total for nonzero A requires positive b. The alternate density and point charge do not follow from the stated field.
 M1573|m/s|0|.|Fundamental longitudinal resonance.
 M1650|1|10|piano-decay|Dimensionless oscillator quality factor.
 E456|C|1e-5|cloud-dipole|Charge magnitude inferred by method of images.

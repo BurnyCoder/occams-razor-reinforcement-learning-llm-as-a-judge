@@ -1,5 +1,7 @@
 # Implementation and experiment plan
 
+**Independent review · 2026-12-29.** Reconstruct the registered decisions, check the frozen data against upstream references, replay archived outputs and paired statistics on CPU, and challenge the reward with matched formatting variants and whole equations. Preserve the originally submitted scores alongside the [retrospective diagnostics](../results/audit/2026-12-29.json). The [review](reviews/2026-12-29-review.md) records the limits of these checks and work that requires a new study. The [release check](../scripts/check_review_release.py) compares publication files with the starting revision. No model work is authorized by this review.
+
 The [December evidence review](reviews/2026-12-27-evidence.md) checks both studies from their saved records. It adds a post hoc comparison of sampled equations, corrects the judge pass count description and flags additional unresolved references for future scoring. It preserves the original study plan and all model work remains paused.
 
 **Paused at the user's request on 2026-12-27.** The initial matrix, seed checks and single-draw comparison are complete. The [current progress](progress.md#generated-results) gives the measured totals. The [eight-term experiment](amendment-008-longer-chains.md) stopped during its first training phase. Its held-out panel remains unused. All remaining model work is postponed without a scheduled restart. See the [checkpoint record](resume.md#chain-sum) before any later continuation.

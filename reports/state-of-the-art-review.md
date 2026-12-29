@@ -1,5 +1,9 @@
 # State of the art and gap
 
+## Validity of arithmetic credit · 2026-12-29
+
+[Reasoning Gym](https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py) supplies the task generator. The [project-specific grading code](../src/occam_rl/chain/data.py) adds answer tags and a prescribed derivation. The [alternative-notation comparison](reviews/2026-12-29-review.md#post-hoc-check-of-equivalent-arithmetic) shows why scores under this rule cannot be ranked directly against published final-answer results.
+
 ## Bounded arithmetic follow-up · 2026-12-26
 
 The [initial measured comparison](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/tree/04bc95d/results/chain) exhibits a ceiling for greedy questions with four operands and a formatting effect on longer questions. To address both limitations the [longer follow-up](amendment-008-longer-chains.md) changes chain length and separately verifies all required equations without using the final tag. It reuses the same [generator](https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/chain_sum.py) and [training algorithm](https://huggingface.co/docs/trl/grpo_trainer).

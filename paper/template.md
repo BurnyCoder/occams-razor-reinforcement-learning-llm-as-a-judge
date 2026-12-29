@@ -62,6 +62,8 @@ No claim should be inferred from an unfilled cell. Complete comparisons, when av
 
 ## Claims, implications, and discussion
 
+Public task identities alone did not prevent overlap in the underlying programming operations. The increasing-subsequence example in Mbpp/468 conflicts with the stated optimization problem. Additional electromagnetic explanations require review before a judge relies on them. See the [case-level calculations and scoring holds](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-29-review.md). No retained three-domain comparison is available to correct.
+
 The primary claim under test is higher independently judged C*A*S than each matched length baseline while retaining verified accuracy within the registered margin. Samplewise reward separation does not guarantee aggregate accuracy retention. If the intervals are broad or the effect absent, the registered claim is not established. Shorter outputs alone do not establish greater explanatory power or better generalization.
 
 ## Limitations

@@ -1,5 +1,7 @@
 # Data design and licenses
 
+**Prospective hold on public code tasks.** Distinct IDs and question hashes can hide the same programming problem. The [December 29 review](../reports/reviews/2026-12-29-review.md) identifies cross-split matches and an increasing-subsequence example that contradicts its specification. The [scoring gate](../src/occam_rl/scoring.py) blocks the requested population before generation. The original task bodies and scores stay frozen. Native reference replay remains useful for compatibility, but a passing program can reproduce a bad answer.
+
 | Source | Role | License / source |
 |---|---|---|
 | Original procedural math, mechanics, circuits and pure functions | Train/dev/calibration/test with separate seeds; separate held-out families | Project Apache-2.0; analytic references and hidden tests |

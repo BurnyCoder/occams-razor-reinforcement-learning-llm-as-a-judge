@@ -295,6 +295,7 @@
       "C29"
     ],
     "README.md": [
+      "C46",
       "C45",
       "C44",
       "C39",
@@ -344,9 +345,11 @@
       "C37"
     ],
     "docs/chain.md": [
+      "C46",
       "C41"
     ],
     "docs/data.md": [
+      "C46",
       "C38",
       "C14",
       "C15",
@@ -355,10 +358,12 @@
       "C19"
     ],
     "docs/examples.md": [
+      "C46",
       "C39",
       "C02"
     ],
     "docs/hf-artifacts.md": [
+      "C46",
       "C44",
       "C15",
       "C16",
@@ -370,6 +375,7 @@
       "C24"
     ],
     "docs/rubric.md": [
+      "C46",
       "C39",
       "C07",
       "C08",
@@ -377,10 +383,12 @@
       "C28"
     ],
     "docs/sources.md": [
+      "C46",
       "C16",
       "C33"
     ],
     "docs/usage.md": [
+      "C46",
       "C13",
       "C29",
       "C30",
@@ -502,6 +510,7 @@
       "C24"
     ],
     "paper/paper.md": [
+      "C46",
       "C45",
       "C44",
       "C01",
@@ -522,6 +531,7 @@
       "C28"
     ],
     "paper/template.md": [
+      "C46",
       "C45",
       "C44",
       "C01",
@@ -578,6 +588,7 @@
       "C29"
     ],
     "reports/claim-register.json": [
+      "C46",
       "C44",
       "C36"
     ],
@@ -672,72 +683,84 @@
       "C29"
     ],
     "reports/reviews/2026-11-26-scientific-audit.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/2026-12-26-chain-controls.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/2026-12-26-chain-design.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/2026-12-26-chain-pilot.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/2026-12-26-chain-results.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/2026-12-26-chain-runtime.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/2026-12-26-chain-sampling.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/2026-12-26-chain-signal.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/2026-12-26-longer-chains.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/2026-12-27-chain-pause.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/2026-12-27-evidence.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/2026-12-27-followup.md": [
+      "C46",
       "C45",
       "C44",
       "C38",
@@ -745,18 +768,35 @@
       "C40"
     ],
     "reports/reviews/2026-12-27-original-study.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/2026-12-27-training.md": [
+      "C46",
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/2026-12-29-review.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
       "C40"
     ],
     "reports/reviews/current-scoring.md": [
+      "C46",
+      "C44",
+      "C38",
+      "C39",
+      "C40"
+    ],
+    "reports/reviews/independent.template.md": [
+      "C46",
       "C44",
       "C38",
       "C39",
@@ -783,21 +823,30 @@
       "C39",
       "C40"
     ],
+    "results/audit/2026-12-29.json": [
+      "C46",
+      "C44"
+    ],
     "results/audit/chain.json": [
+      "C46",
       "C45",
       "C41",
       "C44"
     ],
     "results/audit/hub-before.json": [
+      "C46",
       "C44"
     ],
     "results/audit/original.json": [
+      "C46",
       "C44"
     ],
     "results/audit/site-before.json": [
+      "C46",
       "C44"
     ],
     "results/audit/training.json": [
+      "C46",
       "C42",
       "C44"
     ],
@@ -1468,6 +1517,9 @@
     "scripts/check_original_archive.py": [
       "C33"
     ],
+    "scripts/check_review_release.py": [
+      "C33"
+    ],
     "scripts/install_llama.py": [
       "C33"
     ],
@@ -1577,6 +1629,7 @@
       "C23"
     ],
     "site/index.html": [
+      "C46",
       "C01",
       "C23"
     ],
@@ -1590,106 +1643,151 @@
       "C37"
     ],
     "src/occam_rl/chain/__init__.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/__main__.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/analysis.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/data.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/design.py": [
+      "C46",
+      "C45",
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/equation_review.py": [
+      "C46",
+      "C45",
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/equivalence.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/errors.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/evidence.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/graphics.py": [
+      "C46",
+      "C45",
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/initial_review.py": [
+      "C46",
+      "C45",
+      "C41",
+      "C42"
+    ],
+    "src/occam_rl/chain/judge_review.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/live.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/longer.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/overview.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/plots.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/progress.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/publish.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/render.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/report.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/resources.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/runtime.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/sampling.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/study.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
     ],
     "src/occam_rl/chain/validation.py": [
+      "C46",
       "C45",
       "C41",
       "C42"
@@ -1722,6 +1820,9 @@
       "C12",
       "C13"
     ],
+    "src/occam_rl/independent.py": [
+      "C46"
+    ],
     "src/occam_rl/inference.py": [
       "C40"
     ],
@@ -1732,6 +1833,9 @@
     "src/occam_rl/models.py": [
       "C06",
       "C13"
+    ],
+    "src/occam_rl/oracle_review.py": [
+      "C46"
     ],
     "src/occam_rl/preflight.py": [
       "C12"
@@ -1804,6 +1908,9 @@
       "C30",
       "C34"
     ],
+    "tests/test_calibration.py": [
+      "C34"
+    ],
     "tests/test_chain.py": [
       "C34"
     ],
@@ -1850,6 +1957,12 @@
       "C17",
       "C34"
     ],
+    "tests/test_equation_review.py": [
+      "C34"
+    ],
+    "tests/test_equivalence.py": [
+      "C34"
+    ],
     "tests/test_evidence.py": [
       "C20",
       "C26",
@@ -1861,9 +1974,21 @@
     "tests/test_gpu.py": [
       "C34"
     ],
+    "tests/test_independent_review.py": [
+      "C34"
+    ],
+    "tests/test_initial_review.py": [
+      "C34"
+    ],
     "tests/test_io_resume.py": [
       "C34",
       "C35"
+    ],
+    "tests/test_judge_review.py": [
+      "C34"
+    ],
+    "tests/test_oracle_review.py": [
+      "C34"
     ],
     "tests/test_pdf.py": [
       "C34"
@@ -1892,6 +2017,6 @@
       "C34"
     ]
   },
-  "claims": 45,
-  "generated_at": "2026-12-27T22:22:01.598+00:00"
+  "claims": 46,
+  "generated_at": "2026-12-29T15:49:28.007+00:00"
 }

@@ -14,6 +14,8 @@ Exploratory seed 17 adapter. Pilot completed 8 updates in 10.6 training minutes.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Pilot | 29/32 | 24/32 | 3/8 | 3/8 | 1/8 | 8/8 | 192 |
 
+**Study-wide limitations.** Judge output parsed for only one version in 4/30 matched pairs that differed by a blank line. The judge could therefore change training credit for identical arithmetic. On the sampled panel, accepting two additional exact ways of writing the steps narrows Occam’s lead over correctness-only training from 18.21 to 10.60 percentage points for a correct tagged answer with steps. These post hoc checks leave the registered scores unchanged. [Checks and limits](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-29-review.md)
+
 ## First training example
 
 Input: 24 + 29 - 66 + 98
