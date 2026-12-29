@@ -52,6 +52,8 @@ Post hoc, accepting the exact equations followed by a separate dollar-delimited 
 
 Against correctness-only training, the control submitted a wrong number in 190 of 191 Occam wins and Occam submitted a wrong number in 59 of 62 Occam losses. Against the deterministic step bonus, the control submitted a wrong number in 78 of 78 Occam wins and Occam submitted a wrong number in 24 of 27 Occam losses. The remaining disagreements involved a missing or invalid submission. These comparisons use one training seed.
 
+Judge output parsed for only one version in 4/30 matched pairs that differed by a blank line. The judge could therefore change training credit for identical arithmetic. On the sampled panel, accepting two additional exact ways of writing the steps narrows Occam’s lead over correctness-only training from 18.21 to 10.60 percentage points for a correct tagged answer with steps. These post hoc checks leave the registered scores unchanged. [Checks and limits](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-29-review.md)
+
 ![Occam scores and differences from the unchanged, correctness-only and step-only baselines by seed and question panel](site/figures/chain-matched.png)
 
 ![First-seed arithmetic scores against unchanged and correctness-only Qwen, with paired differences and group reward variation](site/figures/chain-summary.png)
@@ -170,6 +172,23 @@ After inspecting failures, we kept every strict success and also counted one obs
 
 See the archived counts and paired intervals at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/chain/summary.json and the independent reconstruction at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/audit/chain.json. The formatting example and original publication are at https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-27-followup.md.
 
+### Post hoc check of equivalent arithmetic
+
+The [original rule](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md) requires a correct tagged answer and separate binary equations for the “with steps” score. Some answers instead evaluate the leftmost operation and carry the rest of the expression forward. We also counted exact chains of equalities in one dollar-delimited line or in separate dollar-delimited lines starting each continuation with `=`. Every substitution, the correct tagged total and a normal stop are required.
+
+All counts use the same 2,048 sampled questions. Gaps are Occam minus each comparator in percentage points. Brackets give descriptive 95% normal intervals from [paired batches](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-007-sampled-accuracy.md) of 8.
+
+| Policy | Original | Added on one line | Added on multiple lines | Expanded | Original gap | Expanded gap |
+|---|---:|---:|---:|---:|---:|---:|
+| Occam | 1976 | 0 | 0 | 1976 | — | — |
+| Unchanged | 1838 | 0 | 0 | 1838 | +6.74 [+5.22, +8.25] | +6.74 [+5.22, +8.25] |
+| Correctness only | 1603 | 135 | 21 | 1759 | +18.21 [+16.31, +20.12] | +10.60 [+8.97, +12.22] |
+| Step bonus | 1920 | 0 | 0 | 1920 | +2.73 [+1.79, +3.68] | +2.73 [+1.79, +3.68] |
+
+The first added correctness-only response, [chain/sampled/0001](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/chain/accuracy/sampled.jsonl#L2), shows `$33 - 75 + 11 - 35$ $= -42 + 11 - 35$ $= -31 - 35$ $= -66$` and ends with `<answer>-66</answer>`.
+
+Part of the observed gap reflects the required notation. We chose these [layouts](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/src/occam_rl/chain/equivalence.py) after seeing the responses. Other valid derivations may still be missed. The intervals omit uncertainty from that choice and from retraining. The original scores and rewards are unchanged.
+
 ![Chain Sum examples](site/figures/chain-examples.png)
 
 ![Chain Sum paired](site/figures/chain-paired.png)
@@ -250,7 +269,7 @@ What does not work yet (negative results):
 - **The exploratory pilot produced no learning signal.** 0/16 sampled training traces on 4 distinct tasks passed verification; 16/16 stopped at the 2048-token completion cap; 16/16 earned zero reward; the training judge scored 0 traces, so the semantic reward was never exercised. In occam-seed17-pilot, 0/4 rollout groups had any reward spread and 0 trainable tensors changed.
 - **Training judge qualification.** 0/3 completed sets passed the constructed checks.
 - **The constructed judge audit is confounded with length.** Always picking the shorter candidate matches the designated preference in 36/36 pairs, so these pairs cannot show whether a judge tracks semantic simplicity rather than length.
-- **Public-task scoring caveats.** The frozen MBPP+ prompts contain assertions in 150/150 tasks, and their examples share scored input values in 149 tasks (146 with the same argument types). The physics reference review flags 52/150 public targets for adjudication.
+- **Public-task scoring caveats.** The frozen MBPP+ prompts contain assertions in 150/150 tasks, and their examples share scored input values in 149 tasks (146 with the same argument types). The physics reference review flags 54/150 public targets for adjudication.
 - **Original three-domain hypotheses.** H1 is untested. H2 is untested. H3 is untested.
 
 What works (infrastructure checks, not method results):

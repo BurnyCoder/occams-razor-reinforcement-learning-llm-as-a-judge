@@ -344,6 +344,80 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 | Correctness | 198 | 1 | 0 | 110 | 13 | 7 | 67 |
 | Step bonus | 120 | 0 | 0 | 103 | 0 | 1 | 16 |
 
+### Independent checks
+
+Judge output parsed for only one version in 4/30 matched pairs that differed by a blank line. The judge could therefore change training credit for identical arithmetic. On the sampled panel, accepting two additional exact ways of writing the steps narrows Occam’s lead over correctness-only training from 18.21 to 10.60 percentage points for a correct tagged answer with steps. These post hoc checks leave the registered scores unchanged. [Checks and limits](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-29-review.md)
+
+### Did a blank line coincide with a different training reward?
+
+Across completed nonpilot Chain Sum runs, the [training cache](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/fd3919c19931a6700dd16429540007beaf4cf037/src/occam_rl/chain/study.py) served 1400 judged samples from 394 calls. Of 81 invalid calls, 81 ended inside a JSON string after starting the rationale and before an adequacy field. A failed parse withheld the bonus.
+
+This post hoc check pairs the same task and exact text with and without a blank line before the answer tag. Judge output validity differed in 4/30 distinct pairs. Only the blank-line version parsed in 3 pairs. Only the other version parsed in 1 pairs. Each pair counts once at its closest match.
+
+| Closest match | Pairs | Different validity |
+|---|---:|---:|
+| Same training group | 4 | 1 |
+| Same arm across runs | 25 | 3 |
+| Different arms only | 1 | 0 |
+
+In [Occam seed 29, chain/train/0174](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/fd3919c19931a6700dd16429540007beaf4cf037/results/chain/occam_29/events.jsonl#L26), every sample had the same correct arithmetic and answer. In sampling order, the blank-line flags were yes, no, no, no. Token counts were 49, 49, 49, 49. Rewards were 1.2, 1, 1, 1. [Subtracting the group mean](https://huggingface.co/docs/trl/grpo_trainer) gave advantages of +0.15, -0.05, -0.05, -0.05. This reward difference carried no distinction in arithmetic.
+
+These variants occurred naturally. They show a risk of rewarding formatting through judge failures. They cannot establish deliberate gaming, a population failure rate or the effect of retraining. Test matched formatting variants in a fresh judge qualification before attributing gains to simplicity.
+
+### Was the first update driven by reward differences?
+
+At seed 17, the first group had identical prompt and completion token IDs across the retained four-term arms. In 6/6 runs the rewards were constant within the group, yet both the logged KL estimate and the gradient norm were positive. Constant rewards give zero advantage after group centering.
+
+The [recorded hash](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/fd3919c19931a6700dd16429540007beaf4cf037/results/chain/occam/status.json) matched the [saved initialization](https://huggingface.co/BurnyCoder/occam-rl-chain-occam-seed17/blob/aec17996a9c842b187a1a288e6dd0e90e6f2e466/training-state/initial.safetensors) by SHA-256. Its 192 FP32 tensors contain 6,389,760 LoRA parameters across 72 feed-forward and 24 self-attention projections. The base uses BF16. [PEFT documents this precision distinction](https://huggingface.co/docs/peft/developer_guides/troubleshooting#selecting-the-dtype-of-the-adapter). 96/96 B matrices contained only zero bytes.
+
+With zero B, the [LoRA update](https://arxiv.org/abs/2106.09685) BA vanishes. Identical policy and reference probabilities in exact arithmetic would give zero [sampled KL penalty](https://arxiv.org/pdf/2402.03300#page=14) before the first update.
+
+| Arm and log | Reward range width | Sampled KL | Gradient norm |
+|---|---:|---:|---:|
+| [accuracy](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/fd3919c19931a6700dd16429540007beaf4cf037/results/chain/accuracy/events.jsonl) | 0 | 1.888e-05 | 1.5058e-05 |
+| [formal](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/fd3919c19931a6700dd16429540007beaf4cf037/results/chain/formal/events.jsonl) | 0 | 1.1666e-05 | 1.5552e-05 |
+| [occam](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/fd3919c19931a6700dd16429540007beaf4cf037/results/chain/occam/events.jsonl) | 0 | 9.5907e-06 | 1.5181e-05 |
+| [shuffled](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/fd3919c19931a6700dd16429540007beaf4cf037/results/chain/shuffled/events.jsonl) | 0 | 9.5907e-06 | 1.5196e-05 |
+| [steps](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/fd3919c19931a6700dd16429540007beaf4cf037/results/chain/steps/events.jsonl) | 0 | 9.5907e-06 | 1.5174e-05 |
+| [token](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/fd3919c19931a6700dd16429540007beaf4cf037/results/chain/token/events.jsonl) | 0 | 1.1666e-05 | 1.5549e-05 |
+
+The logs cannot separate [floating-point differences](https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html) from other implementation effects. A gradient alone cannot establish that the simplicity bonus taught the model. Before future training, compare token log probabilities with adapters enabled and disabled on identical inputs and repeat each calculation to measure numerical variation.
+
+### Post hoc check of equivalent arithmetic
+
+The [original rule](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-005-chain-sum.md) requires a correct tagged answer and separate binary equations for the “with steps” score. Some answers instead evaluate the leftmost operation and carry the rest of the expression forward. We also counted exact chains of equalities in one dollar-delimited line or in separate dollar-delimited lines starting each continuation with `=`. Every substitution, the correct tagged total and a normal stop are required.
+
+All counts use the same 2,048 sampled questions. Gaps are Occam minus each comparator in percentage points. Brackets give descriptive 95% normal intervals from [paired batches](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/amendment-007-sampled-accuracy.md) of 8.
+
+| Policy | Original | Added on one line | Added on multiple lines | Expanded | Original gap | Expanded gap |
+|---|---:|---:|---:|---:|---:|---:|
+| Occam | 1976 | 0 | 0 | 1976 | — | — |
+| Unchanged | 1838 | 0 | 0 | 1838 | +6.74 [+5.22, +8.25] | +6.74 [+5.22, +8.25] |
+| Correctness only | 1603 | 135 | 21 | 1759 | +18.21 [+16.31, +20.12] | +10.60 [+8.97, +12.22] |
+| Step bonus | 1920 | 0 | 0 | 1920 | +2.73 [+1.79, +3.68] | +2.73 [+1.79, +3.68] |
+
+The first added correctness-only response, [chain/sampled/0001](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/chain/accuracy/sampled.jsonl#L2), shows `$33 - 75 + 11 - 35$ $= -42 + 11 - 35$ $= -31 - 35$ $= -66$` and ends with `<answer>-66</answer>`.
+
+Part of the observed gap reflects the required notation. We chose these [layouts](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/src/occam_rl/chain/equivalence.py) after seeing the responses. Other valid derivations may still be missed. The intervals omit uncertainty from that choice and from retraining. The original scores and rewards are unchanged.
+
+### Can a false equality pass the equation check?
+
+**Synthetic example.** The [equation checker](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/src/occam_rl/chain/data.py) accepts a response that starts with `1 + 51 - 11 = 40` followed by the remaining reference equations and correct tagged answer for [`chain/test/0000`](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/manifests/chain/test.jsonl#L1). The expected binary equation is a substring of a false equality. This example tests the equation gate alone. It is excluded from all counts below.
+
+The [independent check](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/src/occam_rl/chain/equation_review.py) inspects every credited response, including pilot training. It compares whole lines containing an equal sign with the ordered reference, ignoring surrounding dollar signs and spacing. It flags a false equality only when both sides parse as integer sums or differences and disagree. Unsupported lines require inspection. Counts include repeated responses.
+
+| Panel | Responses | Credited with steps | Matched | False | Unsupported |
+|---|---:|---:|---:|---:|---:|
+| Training | 3104 | 2861 | 2861 | 0 | 0 |
+| Calibration | 32 | 31 | 31 | 0 | 0 |
+| Test | 3840 | 3698 | 3698 | 0 | 0 |
+| Transfer | 960 | 904 | 904 | 0 | 0 |
+| Sampled | 8192 | 7337 | 7336 | 0 | 1 |
+
+- Unsupported in [accuracy `chain/sampled/1352`](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/results/chain/accuracy/sampled.jsonl#L1353). The dollar-delimited equations match the reference exactly.
+
+The check does not evaluate arbitrary prose or verify delimiter placement. Before future runs, specify how to isolate complete equations and test extra terms on both sides. A change to the reward rule would require a separately identified run. The paused protocol and historical scores are unchanged.
+
 Pilot completed 8 updates in 10.6 training minutes. Minimum sampled free GPU memory was 3848 MiB. 0 responses exhausted context. 1/8 judge calls were invalid, affecting 4/28 eligible candidate samples after reusing identical judgments within a question. Of 2 groups with both a success and a strict failure, 1 included a wrong tagged integer alongside a correct one. 31/32 responses had a valid submission and 30/32 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/8 groups. Among eligible responses, the paid scores differed in 0/8 groups.
 
 Occam completed 64 updates in 60.2 training minutes. Minimum sampled free GPU memory was 4124 MiB. 0 responses exhausted context. 15/63 judge calls were invalid, affecting 52/226 eligible candidate samples after reusing identical judgments within a question. Of 11 groups with both a success and a strict failure, 9 included a wrong tagged integer alongside a correct one. 253/256 responses had a valid submission and 231/256 ended with the right last integer under the loose diagnostic. Eligibility for a bonus differed among correct responses in 1/64 groups. Among eligible responses, the paid scores differed in 0/64 groups.

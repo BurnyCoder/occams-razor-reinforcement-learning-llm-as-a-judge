@@ -1,8 +1,8 @@
 # Current scoring checks for the original study
 
-Scoring version 2026-12-27.1. [Correction record](2026-12-27-evidence.md) · [November snapshot](2026-11-26-scientific-audit.md)
+Scoring version 2026-12-29.1. [Code and physics holds](2026-12-29-review.md) · [Correction record](2026-12-27-evidence.md) · [November snapshot](2026-11-26-scientific-audit.md)
 
-The frozen MBPP+ prompts contain assertions in 150/150 tasks. Examples share scored input values in 149 tasks, including 146 matches with the same argument types. The physics reference review flags 52/150 public targets for adjudication. Choosing the candidate with fewer characters selects the designated preference on 36/36 constructed pairs. Qualification passed in 0/3 completed sets. H1 is untested. H2 is untested. H3 is untested.
+The frozen MBPP+ prompts contain assertions in 150/150 tasks. Examples share scored input values in 149 tasks, including 146 matches with the same argument types. The physics reference review flags 54/150 public targets for adjudication. The public code split also has overlapping operations and a conflicting subsequence reference. Choosing the candidate with fewer characters selects the designated preference on 36/36 constructed pairs. Qualification passed in 0/3 completed sets. H1 is untested. H2 is untested. H3 is untested.
 
 ## What the pilot measured
 
