@@ -26,14 +26,30 @@ def require_qualification(role: str, cfg: dict, *, allow_unqualified=False) -> d
     """Bind the audit to this judge; an explicit training-only waiver keeps its failure."""
     from .prompts import JUDGE
     from .models import revision
+    from .readiness import recount_audit
+
     result = read_json(ROOT / f"manifests/judge-{role}.json")
     expected = cfg["judge"] if role == "qwen" else read_json(ROOT / "manifests/gemma-selection.json")["model"]
     audit_path = ROOT / cfg.get(f"{role}_audit", "configs/judge-audit.json")
-    if (result["model"] != expected or result["prompt_hash"] != digest(JUDGE)
-            or result["revision"] != revision(expected) or result["audit_hash"] != digest(read_json(audit_path))):
-        raise RuntimeError(f"{role} judge is not qualified for the current prompt/model")
-    if not result["passed"] and not (role == "qwen" and allow_unqualified):
-        raise RuntimeError(f"{role} judge is not qualified for the current prompt/model")
+    audit = read_json(audit_path)
+    failure = f"{role} judge is not qualified for the current prompt/model"
+    if (result.get("role") != role or result.get("model") != expected
+            or result.get("prompt_hash") != digest(JUDGE) or result.get("revision") != revision(expected)
+            or result.get("audit_hash") != digest(audit)):
+        raise RuntimeError(failure)
+    # preflight.qualify emits one ordered row per locked case. Even a failed
+    # panel must be complete and internally consistent to use the training waiver.
+    cases = [f"audit/pair/{i}" for i in range(len(audit["pairs"]))]
+    cases += [f"audit/omission/{i}" for i in range(len(audit["omissions"]))]
+    try:
+        if [row["id"] for row in result["rows"]] != cases:
+            raise ValueError("Unexpected qualification cases")
+        passed = recount_audit(result)["passed"]
+    except (KeyError, TypeError, ValueError) as exc:
+        raise RuntimeError(f"{failure}: inconsistent qualification evidence") from exc
+    if not passed and not (role == "qwen" and allow_unqualified):
+        raise RuntimeError(failure)
+    # Preserve the original manifest, including its exact contents for resume hashes.
     return result
 
 
