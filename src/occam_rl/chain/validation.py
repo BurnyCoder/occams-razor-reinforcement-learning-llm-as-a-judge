@@ -22,14 +22,14 @@ def check_response(row, eos, width, window):
         raise ValueError("Invalid stop, padding, repetition or sequence length")
 
 
-def check_group(task, arm, rows, group, cfg, scales, seed=SEED):
+def check_group(task, arm, rows, group, cfg, scales, seed=SEED, *, rule=None):
     """Reconstruct every assigned reward from the saved evidence, including shuffles."""
     step = group["step"]
     if len(rows) != cfg["group_size"] or group["task_id"] != task.id:
         raise ValueError("Incomplete or mismatched reward group")
     judges = []
     for i, row in enumerate(rows):
-        grade = score(task, row["trace"], row["stop"])
+        grade = score(task, row["trace"], row["stop"], rule=rule)
         expected = dict(step=step, sample=i, arm=arm, seed=seed, task_id=task.id,
                         question=task.question, target=task.answer, **grade,
                         formal_length=formal_length(row["trace"]),

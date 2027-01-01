@@ -11,6 +11,7 @@ from .longer import SPECS
 from .sampling import SPEC
 
 MANIFEST = ROOT / "manifests/chain"
+EQUATION_RULE = "binary-lines-v2"
 INSTRUCTION = """Calculate from left to right. Show one equation per operation, using the previous
 result for the next operation. Put each equation between dollar signs. End with exactly
 one <answer>integer</answer> tag. For example, for 21 - 38 + 12 write:
@@ -143,9 +144,28 @@ def tasks_for(cfg, split):
     return rows
 
 
-def complete_equations(expression, text, stop):
-    """Apply the original ordered-equation rule independently of the final answer."""
+def complete_equations(expression, text, stop, *, rule=None):
+    """An absent version identifies the frozen substring scorer in archived records."""
     text = text.replace("−", "-")
+    if rule == EQUATION_RULE:
+        # Compare whole lines, never a suffix of a longer, false expression.
+        # Plain lines and a single enclosing dollar pair are both accepted.
+        # https://docs.python.org/3/library/re.html#re.fullmatch
+        observed = []
+        for line in text.split("<answer>", 1)[0].splitlines():
+            if "=" not in line:
+                continue
+            line = line.strip()
+            if line.startswith("$") and line.endswith("$"):
+                line = line[1:-1]
+            match = re.fullmatch(r"\s*([+-]?[0-9]+)\s*([+-])\s*([0-9]+)\s*=\s*([+-]?[0-9]+)\s*", line)
+            if not match:
+                return False
+            a, op, b, result = match.groups()
+            observed.append((int(a), op, int(b), int(result)))
+        return stop == "eos" and text.count("=") == len(observed) and observed == equations(expression)
+    if rule is not None:
+        raise ValueError(f"Unknown equation rule {rule}")
     # A sign, decimal point or earlier digit cannot be consumed as a spurious prefix.
     found = re.findall(r"(?<![\d.+-])([+-]?\d+)\s*([+-])\s*(\d+)\s*=\s*([+-]?\d+)(?!\d|\.\d)", text)
     observed = [(int(a), op, int(b), int(c)) for a, op, b, c in found]
@@ -153,7 +173,7 @@ def complete_equations(expression, text, stop):
     return stop == "eos" and text.count("=") == len(expected) and observed == expected
 
 
-def score(task, trace, stop):
+def score(task, trace, stop, *, rule=None):
     """Check a unique terminal integer and independently check every required equation."""
     text = re.sub(r"(?:<\|im_end\|>|<\|endoftext\|>)\s*$", "", trace.strip()).replace("−", "-")
     match = re.search(r"<answer>\s*([+-]?[0-9]+)\s*</answer>\s*$", text)
@@ -161,7 +181,7 @@ def score(task, trace, stop):
              and len(re.findall(r"</?answer\b", text, re.I)) == 2)
     answer = match[1] if valid else ""
     correct = bool(answer) and int(answer) == int(task.answer)
-    complete = complete_equations(task.question, text, stop)
+    complete = complete_equations(task.question, text, stop, rule=rule)
     proof = correct and complete
     integers = re.findall(r"(?<![\d.])[+-]?[0-9]+(?!\d|\.\d)", text)
     # Preserve the archived row schema and hashes on all earlier tasks.

@@ -188,7 +188,7 @@ def panel(cfg, arm, split):
         if sampled and any(row[k] != v for row in [prompt, *batch] for k, v in draw_settings(cfg, i).items()):
             raise ValueError("Wrong batch seed or sampler parameters")
     for t, r in zip(tasks, rows, strict=True):
-        grade = score(t, r["trace"], r["stop"])
+        grade = score(t, r["trace"], r["stop"], rule=manifest.get("equation_rule"))
         if ((r["task_id"], r["arm"], r["question"], r["target"], r["split"]) !=
                 (t.id, arm, t.question, t.answer, split) or r["formal_length"] != formal_length(r["trace"])
                 or any(r[k] != v for k, v in grade.items())):
@@ -238,7 +238,7 @@ def summarize_training(cfg, arm):
         if any(s[k] != r[k] for s, r in zip(rows, raw, strict=True)
                for k in ("trace", "tokens", "repeated", "stop")):
             raise ValueError("Graded sample differs from generated text")
-        check_group(task, actual, rows, group, cfg, scales, seed)
+        check_group(task, actual, rows, group, cfg, scales, seed, rule=identity.get("equation_rule"))
     stats = dict(status=status, groups=groups, metrics=metrics, n=len(samples),
                  correct=sum(r["correct"] for r in samples), proof=sum(r["proof"] for r in samples),
                  judged=sum(r["judged"] for r in samples), invalid=sum(r["judged"] and not r["judgment"] for r in samples),
@@ -346,9 +346,13 @@ def snapshot(cfg):
     for split in ("test", "transfer", "sampled", "long_test"):
         sampled, longer = split == "sampled", split == "long_test"
         records, summaries, comparisons = {}, {}, {}
+        rules = set()
         for arm in ORDER if longer else NAMES:
             if not (RESULTS / arm / f"{split}.json").exists():
                 continue
+            rules.add(read_json(RESULTS / arm / f"{split}.json").get("equation_rule"))
+            if len(rules) > 1:
+                raise ValueError(f"Mixed equation rules on {split}")
             rows = records[arm] = panel(cfg, arm, split)
             counts = {k: sum(r[k] for r in rows) for k in ("correct", "proof", "submitted", "last_integer", "repeated")}
             interval = (batch_interval([r["correct"] for r in rows], cfg["eval_batch"]) if sampled
