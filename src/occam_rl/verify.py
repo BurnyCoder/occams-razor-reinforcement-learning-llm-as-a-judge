@@ -23,7 +23,8 @@ from .schema import Task, Verification
 from .scoring import MBPP, UG, mbpp_spec, physics_review, unresolved, verified_eval_image
 
 UNITS = pint.UnitRegistry()
-NUMBER = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+# Only complete groups of three may be separated by commas in the integer part.
+NUMBER = r"[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
 
 # The runner reads only candidate code, function arguments, or benchmark assertions.
 # Resource limits and the read-only filesystem are imposed by Docker, outside Python.
@@ -49,11 +50,11 @@ print(json.dumps(result, allow_nan=False))
 
 def numeric(answer: str) -> tuple[Fraction, str]:
     """Accept only a finite numeric literal or ratio followed by a unit string."""
-    cleaned = answer.strip().replace(",", "").replace("−", "-")
+    cleaned = answer.strip().replace("−", "-")
     if len(cleaned) > 256:
         raise ValueError("Answer too long")
     match = re.fullmatch(fr"({NUMBER})(?:\s*/\s*({NUMBER}))?\s*(.*)", cleaned)
-    if not match:
+    if not match or "," in match[3]:
         raise ValueError("Expected a numeric final answer")
     # Bound exponent parsing before Fraction allocates an enormous integer. This
     # is a declared parser limit, independent of any model's observed answers.
@@ -62,9 +63,9 @@ def numeric(answer: str) -> tuple[Fraction, str]:
         if exponent and abs(int(exponent[1])) > 1000:
             raise ValueError("Numeric exponent exceeds parser limit")
     try:
-        value = Fraction(match[1])
+        value = Fraction(match[1].replace(",", ""))
         if match[2]:
-            value /= Fraction(match[2])
+            value /= Fraction(match[2].replace(",", ""))
         if not math.isfinite(float(value)):
             raise ValueError("Non-finite answer")
     except ArithmeticError as exc:
@@ -148,17 +149,27 @@ def verify(task: Task, trace: str, image: str = "occam-verifier:1") -> Verificat
             target_unit = ruling["unit"] if ruling["unit"] not in ("1", "coordinate") else ""
             # Half the declared last reporting increment, in target units. Never apply
             # the legacy universal 1e-8 tolerance to tiny physical quantities.
-            rtol, atol = 0.0, float(ruling["rounding_increment"]) / 2
+            rtol, atol = 0.0, Fraction(ruling["rounding_increment"]) / 2
         if target_unit:
             if not unit:
                 return Verification(correct=False, reason="Missing units", extracted=extracted)
-            converted = UNITS.Quantity(float(value), unit).to(target_unit).magnitude
-            if task.source == UG and target_unit == "rad" and "modulo" in ruling["review"]:
-                converted = float(expected) + math.remainder(converted - float(expected), math.tau)
-            correct = math.isclose(converted, float(expected), rel_tol=max(rtol, 1e-12), abs_tol=atol)
+            # Pint 0.26.2 coerce_scalar preserves Fraction magnitudes for scale
+            # conversions. Unit factors can still be approximate (pint/compat.py).
+            value = UNITS.Quantity(value, unit).to(target_unit).magnitude
+            if (task.source == UG and target_unit == "rad" and "modulo" in ruling["review"]
+                    and abs(value - expected) > math.pi):
+                value = expected + math.remainder(value - expected, math.tau)
+            rtol = max(rtol, 1e-12)
+        elif unit:
+            return Verification(correct=False, reason="mismatch", extracted=extracted)
+        if task.source == UG:
+            # Apply https://docs.python.org/3.12/library/math.html#math.isclose
+            # without rounding the submitted decimal or the inclusive endpoints.
+            tolerance = max(atol, Fraction(str(rtol)) * max(abs(value), abs(expected)))
+            correct = abs(value - expected) <= tolerance
         else:
-            correct = not unit and (math.isclose(float(value), float(expected), rel_tol=rtol, abs_tol=atol)
-                                    if rtol or atol else value == expected)
+            correct = (math.isclose(float(value), float(expected), rel_tol=rtol, abs_tol=atol)
+                       if rtol or atol else value == expected)
         return Verification(correct=bool(correct), reason="matched" if correct else "mismatch", extracted=extracted)
     # Pint uses Python's tokenizer, which also raises TokenError on malformed
     # expressions: https://docs.python.org/3.12/library/tokenize.html
