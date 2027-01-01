@@ -186,13 +186,41 @@ def panels():
     return dict(counts=counts, paired=paired)
 
 
+def step_sensitivity():
+    """Apply the proposed equation grammar to the same stopped historical texts."""
+    from .chain.data import EQUATION_RULE, complete_equations
+    result = {}
+    for split in ("events", "calibration", "test", "transfer", "sampled"):
+        counts = result[split] = dict(rows=0, old=0, new=0, lost=0, gained=0, proof_flips=0)
+        for path in sorted(CHAIN.glob(f"*/{split}.jsonl")):
+            for row in read_jsonl(path):
+                if split == "events" and row["event"] != "rollout":
+                    continue
+                args = row["question"], row["trace"], row["stop"]
+                old = complete_equations(*args)
+                new = complete_equations(*args, rule=EQUATION_RULE)
+                require(row["proof"] == (old and bool(row["correct"])), path)
+                counts["rows"] += 1
+                counts["old"] += old
+                counts["new"] += new
+                counts["lost"] += old and not new
+                counts["gained"] += new and not old
+                counts["proof_flips"] += int(old != new) * row["correct"]
+    return result
+
+
+def reconstruct():
+    """Evaluate the frozen snapshot without using any previous review as an input."""
+    evidence = dict(original=original(), training=first_updates(), equations=step_sensitivity(), **panels())
+    write_json(ROOT / "results/record-checks.json", evidence)
+
+
 def main():
     """Save machine-readable evidence for the dated review."""
     from .publication import assert_published
     config()
     assert_published()
-    evidence = dict(original=original(), training=first_updates(), **panels())
-    write_json(ROOT / "results/record-checks.json", evidence)
+    reconstruct()
 
 
 if __name__ == "__main__":
