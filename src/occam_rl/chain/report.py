@@ -302,10 +302,10 @@ def displayed_total_check(records, size):
                         for a, rows in by_arm.items() if a != "occam"})
 
 
-def sampled_equations(records, size):
+def sampled_equations(records, size, *, rule=None):
     """Post hoc diagnostic only. Retain the same pairs and batch seeds as amendment 007."""
     by_arm = {arm: [dict(task_id=r["task_id"], draw_seed=r["draw_seed"],
-                         correct=int(complete_equations(r["question"], r["trace"], r["stop"])))
+                         correct=int(complete_equations(r["question"], r["trace"], r["stop"], rule=rule)))
                     for r in rows] for arm, rows in records.items()}
     return dict(counts={arm: sum(r["correct"] for r in rows) for arm, rows in by_arm.items()},
                 paired={arm: paired_draws(by_arm["occam"], rows, size)
@@ -380,7 +380,7 @@ def snapshot(cfg):
             data["extra_pairs"][split] = extra_pairs(records)
         data["panels"][split], data["comparisons"][split] = summaries, comparisons
         if sampled and "occam" in records:
-            data["post_hoc_sampled_equations"] = sampled_equations(records, cfg["eval_batch"])
+            data["post_hoc_sampled_equations"] = sampled_equations(records, cfg["eval_batch"], rule=next(iter(rules)))
             data["post_hoc_displayed_total"] = displayed_total_check(records, cfg["eval_batch"])
         fields = ("task_id", "question", "target", "trace", "correct", "proof", "submitted", "stop", "tokens")
         if longer:

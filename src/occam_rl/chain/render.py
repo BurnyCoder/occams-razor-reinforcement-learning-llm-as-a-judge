@@ -78,6 +78,11 @@ def score_table(data, split):
         lines.append(f"| {name} | {r['correct']}/{n} | {r['correct']/n:.1%} | "
                      f"{bounds} | {r['proof']}/{n} | {r['submitted']}/{n} | "
                      f"{r['last_integer']}/{n} | {r['tokens']:.1f} |")
+    if not sampled and data["panels"][split]:
+        stops = [f"{NAMES[a]} {r['exhausted']}/{r['n']}" for a, r in data["panels"][split].items()
+                 if r.get("exhausted")]
+        lines += ["", "Context exhaustion across evaluated policies, including additional seeds, "
+                  + (", ".join(stops) + ". All others had zero." if stops else "was zero.")]
     return "\n".join(lines)
 
 
@@ -274,6 +279,14 @@ def sampled_results(data):
         "in percentage points. The greedy and sampled panels use different questions. This descriptive "
         "check cannot isolate the effect of decoding. Context exhaustion counts are " + exhausted + ".",
         score_table(data, "sampled"), contrasts(data, "sampled"), error_breakdown(data, "sampled")]
+    if "prompt_ordinary" in scores and "occam" in scores:
+        a, b = scores["occam"], scores["prompt_ordinary"]
+        valid = a["submitted"] - b["submitted"]
+        correct = a["correct"] - b["correct"]
+        sections.append(f"Across all {a['n']} sampled items, Occam minus unchanged Qwen gave "
+                        f"{valid:+d} valid submissions and {valid-correct:+d} wrong submitted integers. "
+                        f"Subtracting the second difference from the first gives {correct:+d} strict successes. "
+                        "This identity cannot separate a change in formatting from a change in arithmetic skill.")
     # Keep this diagnostic out of the registered comparisons and the abstract.
     for key, column in (("post_hoc_sampled_equations", "Equations"), ("post_hoc_displayed_total", "Either form")):
         check = data.get(key)
@@ -434,6 +447,12 @@ def render(cfg, data):
     review = f"{finding} [Checks and limits]({LINK})"
     training = data["training"]
     base = f"https://github.com/{cfg['github_repo']}/blob/main/"
+    from ..record_review import render_review
+    render_review()
+    review += (" The original checker could accept part of a longer equation. The proposed whole-line "
+               "rule also rejects some valid arithmetic in other formats. Keep these scores on their original "
+               "rule. A revised reward needs fresh matched training after checking initial policy and reference "
+               f"log probabilities. Training remains paused. [Evidence and next steps]({base}reports/reviews/2027-01-01.md)")
     paths = figures(data)
     short = headline(data)
     progress = run_progress(cfg, data)
@@ -633,7 +652,7 @@ def render(cfg, data):
     # Keep rebuilds stable for a given evidence snapshot. ReportLab honors the
     # reproducible build convention at https://reproducible-builds.org/specs/source-date-epoch/
     stamp = state.get("paused_at") or max((r["finished"] for r in data["resources"]), default=now())
-    stamp = max("2026-12-29T00:00:00+00:00", stamp)
+    stamp = max("2027-01-01T00:00:00+00:00", stamp)
     lines[4] = stamp[:10] + ". Living research report with preserved preregistration and dated amendments."
     content = "\n".join(lines) + "\n"
     paper.write_text(content, encoding="utf-8")

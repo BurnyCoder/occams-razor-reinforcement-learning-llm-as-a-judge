@@ -52,6 +52,9 @@ def test_new_step_rule_consumes_the_entire_equation(expression, extra):
     valid = "$22 - 39 = -17$\n$-17 + 14 = -3$\n$-3 - 11 = -14$\n<answer>-14</answer>"
     bad = valid.replace("22 - 39 = -17", extra.format("22 - 39 = -17"))
     assert score(expression, valid, "eos", rule=EQUATION_RULE)["proof"]
+    from occam_rl.chain.data import complete_equations
+    raw = valid.split("<answer>")[0].strip() + "<|im_end|>"
+    assert complete_equations(expression.question, raw, "eos", rule=EQUATION_RULE)
     assert score(expression, valid.replace("$", ""), "eos", rule=EQUATION_RULE)["proof"]
     assert score(expression, bad, "eos")["proof"]  # Frozen historical behavior.
     fixed = score(expression, bad, "eos", rule=EQUATION_RULE)

@@ -45,7 +45,15 @@
       out.textContent+=' Post hoc, '+description+' gives '+result.counts[ref]+'/'+n+
         ' versus '+result.counts[key]+'/'+n+' ('+(100*pair.difference).toFixed(2)+' pp, '+range+').';
     }
-    if (split==='sampled') out.textContent+=' The filters still use the original scores.';
+    if (split==='sampled') {
+      const a=study.panels[split][ref], b=study.panels[split][key];
+      const valid=a.submitted-b.submitted, correct=a.correct-b.correct;
+      if (Number.isFinite(valid) && Number.isFinite(correct) && a.n===b.n)
+        out.textContent+=' Across all '+a.n+' questions, differences in counts (first minus second) are '+
+          valid+' valid submissions, '+(valid-correct)+' wrong submitted integers and '+correct+
+          ' correct answers. These counts cannot separate arithmetic skill from formatting.';
+      out.textContent+=' The filters still use the original scores.';
+    }
     // Resampling observed pairs cannot create discordance in the absent direction.
     if (split==='test' && d.ci && d.wins+d.losses>0 && (!d.wins || !d.losses))
       out.textContent+=' All disagreements favored one policy. The paired bootstrap cannot sample a reversal. Use the exact test for the decision.';

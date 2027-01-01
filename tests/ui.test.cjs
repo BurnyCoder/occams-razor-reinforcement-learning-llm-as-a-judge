@@ -187,6 +187,7 @@ test('one-draw comparisons use the separate panel and paired batch uncertainty',
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(get('rows').children.length,2);
   assert.match(get('contrast').text,/batch standard error/);
+  assert.match(get('contrast').text,/0 valid submissions.*0 wrong.*0 correct/);
   assert.match(get('contrast').text,/dollar-delimited.*1\/1 versus 1\/1.*no observed spread/);
   assert.doesNotMatch(get('contrast').text,/Exact p/);
   assert.match(get('interval').text,/batch/);

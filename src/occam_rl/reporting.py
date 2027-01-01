@@ -149,6 +149,8 @@ tags:
 ---
 # {name}
 
+The [January review](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2027-01-01.md) documents split conflicts and prospective changes to numeric scoring. Training is paused. Preserve the original scorer with this pilot.
+
 Research author: Libor “Burny” Burian. This LoRA artifact has no demonstrated advantage over the base model or baselines.
 
 Pilot: {status.get('pilot')}. Training judge qualified: {status.get('judge_qualified')}.
@@ -379,6 +381,8 @@ def report(cfg: dict, log) -> None:
     from .factcheck import build_factcheck
     build_factcheck(data)
     if (ROOT / "configs/chain.json").exists():
+        from .record_checks import reconstruct
+        reconstruct()
         from .chain.data import settings
         from .chain.report import report as chain_report
         chain_report(settings())

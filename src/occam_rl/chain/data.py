@@ -148,6 +148,8 @@ def complete_equations(expression, text, stop, *, rule=None):
     """An absent version identifies the frozen substring scorer in archived records."""
     text = text.replace("−", "-")
     if rule == EQUATION_RULE:
+        # Equation-only diagnostics also receive raw traces without an answer tag.
+        text = re.sub(r"(?:<\|im_end\|>|<\|endoftext\|>)\s*$", "", text.strip())
         # Compare whole lines, never a suffix of a longer, false expression.
         # Plain lines and a single enclosing dollar pair are both accepted.
         # https://docs.python.org/3/library/re.html#re.fullmatch
