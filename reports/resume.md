@@ -2,6 +2,8 @@
 
 ## Chain Sum
 
+**Version boundary for any later agent.** The [original code](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/tree/37d02d07fcf18324d25af6e0bc065b815b39598a) and the original scorer must stay together if the user requests a historical continuation. The commands below refer to that version. The current [training entry point](../src/occam_rl/chain/study.py) rejects its checkpoint under the new equation rule. Do not edit the fingerprint to force a resume. See the [January handoff](reviews/2027-01-01.md) for a separate revised study.
+
 **Paused at the user's request on 2026-12-27.** There is no automatic restart or scheduled continuation. The [progress report](progress.md#generated-results) and [checkpoint manifest](../results/chain/milestones/train-long_occam-0030-paused.json) record the exact stopping point. [Completed comparisons](experiments/chain/experiment.md) remain published. The partial eight-term adapter has no held-out score and no completion receipt.
 
 The local run is `$OCCAM_RUNS/chain/chain-long-occam-seed17` in the [original WSL environment](../docs/chain.md). The last optimizer step and the trainer state agree. The original log ends during a judge response in the following group. That group never produced a recorded update. Appending a retry directly to this log would leave unmatched prompts in the [replay check](../src/occam_rl/chain/evidence.py).

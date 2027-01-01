@@ -68,7 +68,11 @@ def paired_figure(plt, data, folder):
                xlabel="Occam minus comparator (percentage points)")
         ax.grid(axis="x", alpha=.15)
     axes[0].set_yticks([-i for i in range(len(arms))], [data["names"][a] for a in arms])
-    fig.suptitle("Strict accuracy  /  paired 95% bootstrap intervals  /  Occam wins and losses")
+    title = "Strict accuracy  /  pointwise paired 95% bootstrap intervals  /  Occam wins and losses"
+    p = panels["test"].get("prompt_ordinary", {}).get("p")
+    if p is not None:
+        title += f"\nPrimary comparison with unchanged Qwen · exact McNemar p = {p:.3g}"
+    fig.suptitle(title)
     path = folder / "chain-paired.png"
     fig.savefig(path, dpi=160)
     plt.close(fig)

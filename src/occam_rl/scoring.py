@@ -9,10 +9,15 @@ from .io import ROOT, digest, file_hash
 
 # Holds change eligibility for future execution, never the frozen population.
 # Evidence and matched training IDs in reports/reviews/2026-12-29-review.md.
-VERSION = "2026-12-29.1"
+# Prospective numeric parsing and rounding. Recover the previous verifier and
+# its own identity together at Git revision 37d02d07fcf18324d25af6e0bc065b815b39598a.
+VERSION = "2027-01-01.1"
 CODE_HOLDS = {"Mbpp/468": "inconsistent subsequence reference",
               "Mbpp/67": "mbpp/608", "Mbpp/563": "mbpp/725",
-              "Mbpp/130": "mbpp/658", "Mbpp/439": "mbpp/673"}
+              "Mbpp/130": "mbpp/658", "Mbpp/439": "mbpp/673",
+              # reports/reviews/2027-01-01.md distinguishes shared operations
+              # from identical tasks. These require explicit split adjudication.
+              "Mbpp/296": "mbpp/841", "Mbpp/141": "mbpp/635", "Mbpp/447": "mbpp/623"}
 MBPP = "evalplus/mbppplus-v0.2.0"
 UG = "UGPhysics/ugphysics"
 EVAL_IMAGE = "occam-evalplus:0.3.1"
@@ -47,6 +52,7 @@ def analysis_family(task_id, recorded):
 def scoring_identity():
     """Include actual scorer and adjudication bytes in each prospective evaluation."""
     paths = [REVIEW, ROOT / "src/occam_rl/verify.py", ROOT / "src/occam_rl/scoring.py",
+             ROOT / "src/occam_rl/rewards.py", ROOT / "src/occam_rl/schema.py",
              ROOT / "docker/evalplus_runner.py", ROOT / "docker/EvalPlus.Dockerfile"]
     return digest([VERSION, *(file_hash(path) for path in paths)])
 

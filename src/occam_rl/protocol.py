@@ -106,7 +106,9 @@ def evaluation_protocol(cfg, arm, seed, root, runs):
         protocol["calibration"] = digest(require_normalizers(cfg, root, runs))
         if digest(run["normalizers"]) != protocol["calibration"]:
             raise ValueError("Training used different length normalizers")
-    fingerprint = {k: run[k] for k in ("config", "arm", "seed", "pilot", "data", "revisions", "normalizers", "judge")}
+    if run.get("scorer") != protocol["scorer"]:
+        raise ValueError("Training used a missing or different scorer revision")
+    fingerprint = {k: run[k] for k in ("config", "arm", "seed", "pilot", "data", "revisions", "normalizers", "judge", "scorer")}
     if (any((r["arm"], r["seed"], r["pilot"]) != (arm, seed, False) for r in (run, status))
             or not status["complete"] or status["steps"] != status["target_steps"]
             or digest(fingerprint) != status["fingerprint"] or status["fingerprint"] != run["fingerprint"]
@@ -121,6 +123,6 @@ def evaluation_protocol(cfg, arm, seed, root, runs):
     model_digest = file_hash(directory / "adapter/adapter_model.safetensors")
     protocol.update(adapter=model_digest, training=digest([run, status]),
                     waiver=bool(status["exploratory_judge_override"] or not status["judge_qualified"]),
-                    matched_training=digest([{k: fingerprint[k] for k in ("config", "data", "revisions", "judge")},
+                    matched_training=digest([{k: fingerprint[k] for k in ("config", "data", "revisions", "judge", "scorer")},
                                              status["target_steps"]]))
     return protocol

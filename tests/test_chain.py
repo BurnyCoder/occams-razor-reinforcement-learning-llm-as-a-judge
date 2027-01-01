@@ -45,6 +45,24 @@ def test_repetition_is_only_diagnostic():
     assert completion([1, 2, 3], [100, 101]) == ([1, 2, 3], "context", False)
 
 
+@pytest.mark.parametrize("extra", ["1 + {}","{} + 1","2 * {}","{} / 3","- ({})"])
+def test_new_step_rule_consumes_the_entire_equation(expression, extra):
+    """A correct arithmetic substring can be part of a false equation."""
+    from occam_rl.chain.data import EQUATION_RULE
+    valid = "$22 - 39 = -17$\n$-17 + 14 = -3$\n$-3 - 11 = -14$\n<answer>-14</answer>"
+    bad = valid.replace("22 - 39 = -17", extra.format("22 - 39 = -17"))
+    assert score(expression, valid, "eos", rule=EQUATION_RULE)["proof"]
+    from occam_rl.chain.data import complete_equations
+    raw = valid.split("<answer>")[0].strip() + "<|im_end|>"
+    assert complete_equations(expression.question, raw, "eos", rule=EQUATION_RULE)
+    assert score(expression, valid.replace("$", ""), "eos", rule=EQUATION_RULE)["proof"]
+    assert score(expression, bad, "eos")["proof"]  # Frozen historical behavior.
+    fixed = score(expression, bad, "eos", rule=EQUATION_RULE)
+    assert fixed["correct"] and not fixed["proof"]
+    with pytest.raises(ValueError, match="equation rule"):
+        score(expression, valid, "eos", rule="unknown")
+
+
 def test_signal_requires_coincident_gradient_and_parameters():
     groups = [{"step": 0, "reward_spread": .5}, {"step": 1, "reward_spread": 0}]
     logs = [{"step": 1, "grad_norm": 0}, {"step": 2, "grad_norm": 1}]

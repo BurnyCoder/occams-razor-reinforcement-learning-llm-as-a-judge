@@ -1,5 +1,7 @@
 # Benchmark progress
 
+**2027-01-01.** Replayed saved responses, checked the paused backup and tested prospective changes on CPU. [Findings and future work](reviews/2027-01-01.md). Training and evaluation remain paused. No run advanced and there is no restart estimate.
+
 **2026-12-29.** The [independent review](reviews/2026-12-29-review.md) reproduces the archived arithmetic scores and identifies formatting sensitivity in the reward. The [CPU reconstruction](../docs/usage.md#cpu-only-scientific-reporting) involved no training, model inference or GPU use. It did not advance the run matrix. Resolve the scoring and initialization issues before new model work.
 
 The [CPU review and correction record](reviews/2026-12-27-evidence.md) covers the stored training and evaluation records. No phase advanced during the review. The [equation comparison](experiments/chain/experiment.md#post-hoc-check-of-sampled-equations) is a new analysis of existing answers.
@@ -30,7 +32,7 @@ Post hoc, accepting the exact equations followed by a separate dollar-delimited 
 
 Against correctness-only training, the control submitted a wrong number in 190 of 191 Occam wins and Occam submitted a wrong number in 59 of 62 Occam losses. Against the deterministic step bonus, the control submitted a wrong number in 78 of 78 Occam wins and Occam submitted a wrong number in 24 of 27 Occam losses. The remaining disagreements involved a missing or invalid submission. These comparisons use one training seed.
 
-Judge output parsed for only one version in 4/30 matched pairs that differed by a blank line. The judge could therefore change training credit for identical arithmetic. On the sampled panel, accepting two additional exact ways of writing the steps narrows Occam’s lead over correctness-only training from 18.21 to 10.60 percentage points for a correct tagged answer with steps. These post hoc checks leave the registered scores unchanged. [Checks and limits](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-29-review.md)
+Judge output parsed for only one version in 4/30 matched pairs that differed by a blank line. The judge could therefore change training credit for identical arithmetic. On the sampled panel, accepting two additional exact ways of writing the steps narrows Occam’s lead over correctness-only training from 18.21 to 10.60 percentage points for a correct tagged answer with steps. These post hoc checks leave the registered scores unchanged. [Checks and limits](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-29-review.md) The original checker could accept part of a longer equation. The proposed whole-line rule also rejects some valid arithmetic in other formats. Keep these scores on their original rule. A revised reward needs fresh matched training after checking initial policy and reference log probabilities. Training remains paused. [Evidence and next steps](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2027-01-01.md)
 
 | Policy | Train min | Four | Six | Four, sampled | Eight | Eight, equations |
 |---|---:|---:|---:|---:|---:|---:|

@@ -12,7 +12,7 @@ from ..publication import require_hf_publication
 from ..rewards import formal_length
 from ..schema import Task, PROMPT_ARMS
 from ..training import fit_grpo, require_qualification
-from .data import MANIFEST, manifest_path, messages, normalizers, tasks_for, score
+from .data import EQUATION_RULE, MANIFEST, manifest_path, messages, normalizers, tasks_for, score
 from .design import SEED, assignment, chain_reward, label_for, needs_judge, training_split
 from .longer import LONG, ORDER
 from .runtime import SerializedJudge, generate_batch
@@ -96,6 +96,7 @@ def train(cfg, log, commit, label, resume=False):
     if scales and scales["config_hash"] != digest(cfg):
         raise RuntimeError("Stale calibration")
     identity = dict(config=cfg, arm=arm, pilot=pilot, seed=seed, budget=budget, scales=scales,
+                    equation_rule=EQUATION_RULE,
                     judge=digest(audit), data=read_json(manifest_path(split))["files"][split],
                     revisions=read_json(ROOT / "manifests/revisions.json"),
                     prompts=digest([messages(t, arm) for t in tasks]))
@@ -138,7 +139,8 @@ def train(cfg, log, commit, label, resume=False):
         if trainer_state is None:
             raise RuntimeError("The TRL reward hook must supply its global step")
         step = trainer_state.global_step
-        grades = [score(task, trace, stop) for trace, stop in zip(full_trace, termination, strict=True)]
+        grades = [score(task, trace, stop, rule=identity["equation_rule"])
+                  for trace, stop in zip(full_trace, termination, strict=True)]
         judgments = [None] * len(grades)
         eligible = [i for i, g in enumerate(grades) if g["proof"] and needs_judge(arm)]
         if eligible:
@@ -206,6 +208,7 @@ def evaluate(cfg, log, commit, arm, *, sampled=False, longer=False):
         for split, tasks in panels.items():
             path = directory(arm) / f"eval-{split}"
             identity = dict(arm=arm, seed=seed, split=split, config_hash=digest(cfg),
+                            equation_rule=EQUATION_RULE,
                             data=file_hash(MANIFEST / f"{split}.jsonl"),
                             model=file_hash(adapter / "adapter_model.safetensors") if adapter else cfg["policy"],
                             prompt_hash=digest([messages(t, arm) for t in tasks]),
@@ -226,7 +229,7 @@ def evaluate(cfg, log, commit, arm, *, sampled=False, longer=False):
                                              cfg, log, sample=sampled, draw=draw)
                 rows = []
                 for task, result in zip(group, generations, strict=True):
-                    grade = score(task, result["trace"], result["stop"])
+                    grade = score(task, result["trace"], result["stop"], rule=identity["equation_rule"])
                     rows.append(log.emit("evaluation", task_id=task.id, question=task.question,
                         target=task.answer, arm=arm, split=split, git_commit=commit,
                         formal_length=formal_length(result["trace"]), **result, **grade, **(draw or {})))
