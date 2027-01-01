@@ -9,6 +9,8 @@ tags:
 ---
 # occam-seed17-pilot
 
+The [January review](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2027-01-01.md) documents split conflicts and prospective changes to numeric scoring. Training is paused. Preserve the original scorer with this pilot.
+
 Research author: Libor “Burny” Burian. This LoRA artifact has no demonstrated advantage over the base model or baselines.
 
 Pilot: True. Training judge qualified: False.

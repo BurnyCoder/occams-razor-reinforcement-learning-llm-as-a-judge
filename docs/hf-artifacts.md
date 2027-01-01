@@ -12,6 +12,8 @@ tags:
 ---
 # Occam RL research artifacts
 
+**Training is paused.** The [January review](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2027-01-01.md) separates wrong integers from missing submissions and documents shared programming examples. The stricter equation grammar was tested on stored responses only. Applying it to training requires a fresh comparison.
+
 The [December 29 independent review](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-29-review.md) finds cross-split programming task overlap, inconsistent references and different reward credit for identical arithmetic. Accepting additional exact derivations narrows the sampled gap against correctness-only training. All original scores and weights are preserved. The alternate calculation is post hoc.
 
 **2026-12-27 pause.** The [arithmetic comparisons](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge#can-the-model-learn-to-show-its-arithmetic) include all initial, seed and single-draw results. Eight-term training stopped at a [local checkpoint](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/resume.md#chain-sum). There is no completed eight-term adapter or evaluation in this release.

@@ -111,6 +111,8 @@ The generated PDF is `output/pdf/paper.pdf`; the editable report and template ar
 
 ## CPU-only scientific reporting
 
+The full report command below also builds the [January evidence](../results/record-checks.json) and [review](../reports/reviews/2027-01-01.md). To regenerate only the counts in a clean checkout with the same frozen splits and pilot log, use `CUDA_VISIBLE_DEVICES=-1 HF_HUB_OFFLINE=1 uv run --no-sync python -m occam_rl.record_checks`. The arithmetic report renders the committed January counts.
+
 For the [December 29 review](../reports/reviews/2026-12-29-review.md), use a clean published checkout with Git history and the pinned inputs below. Run `CUDA_VISIBLE_DEVICES=-1 NVIDIA_VISIBLE_DEVICES=none MPLBACKEND=Agg HF_HUB_OFFLINE=1 uv run --no-sync occam report` under Linux or WSL. The [review generator](../src/occam_rl/independent.py) reads policy tokens and uses only the local tokenizer. It compares all four sampled arms and requires their completed files. It writes [diagnostics](../results/audit/2026-12-29.json) separately from the original scores. Keep new analyses in separate revisions.
 
 To reproduce the optional initialization check, place the [original initialization](https://huggingface.co/BurnyCoder/occam-rl-chain-occam-seed17/blob/aec17996a9c842b187a1a288e6dd0e90e6f2e466/training-state/initial.safetensors) at `$OCCAM_DATA/../pause-20261227/chain-long-occam-seed17/initial.safetensors` in a fresh reconstruction. The local pause archive contains identical starting bytes. Only this file is read there. A missing file limits verification to the logged identities and first-update metrics. No policy weights are executed.

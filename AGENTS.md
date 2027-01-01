@@ -1,5 +1,7 @@
 # Project working instructions
 
+**2027-01-01.** Preserve the pause and [original run identities](reports/resume.md#chain-sum). The [CPU review](reports/reviews/2027-01-01.md) adds prospective checks for split overlap, numeric tolerances and complete equation lines. New Chain Sum runs carry an equation rule in their identity. Keep archived runs on their original version. A revised study needs fresh matched runs, explicit authorization, a reviewed split and reward, and token-level diagnosis of the initial reference discrepancy. A zero rounded KL metric alone cannot establish equal token probabilities.
+
 **2026-12-29 review.** Preserve the pause. The [independent review](reports/reviews/2026-12-29-review.md) documents new prospective holds on public tasks. Before a revised study, resolve the split conflicts and references, qualify a fresh judge with formatting controls, and check initial policy and reference log probabilities. Never mix a changed reward with an existing run. Historical analyses require their original scorer and snapshots.
 
 **2026-12-27 pause.** The user postponed all remaining model work. Do not start or resume training or evaluation until the user asks to continue. There is no scheduled restart. Keep the [saved checkpoint and unfinished log](reports/resume.md#chain-sum) separate from completed evidence.

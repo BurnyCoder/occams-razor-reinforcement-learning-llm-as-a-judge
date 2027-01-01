@@ -1,5 +1,7 @@
 # Benchmark progress
 
+**2027-01-01.** Replayed saved responses, checked the paused backup and tested prospective changes on CPU. [Findings and future work](reviews/2027-01-01.md). Training and evaluation remain paused. No run advanced and there is no restart estimate.
+
 **2026-12-29.** The [independent review](reviews/2026-12-29-review.md) reproduces the archived arithmetic scores and identifies formatting sensitivity in the reward. The [CPU reconstruction](../docs/usage.md#cpu-only-scientific-reporting) involved no training, model inference or GPU use. It did not advance the run matrix. Resolve the scoring and initialization issues before new model work.
 
 The [CPU review and correction record](reviews/2026-12-27-evidence.md) covers the stored training and evaluation records. No phase advanced during the review. The [equation comparison](experiments/chain/experiment.md#post-hoc-check-of-sampled-equations) is a new analysis of existing answers.

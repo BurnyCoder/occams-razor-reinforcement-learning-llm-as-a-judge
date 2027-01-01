@@ -122,6 +122,48 @@
       "grad_norm": 1.5548836017842405e-05
     }
   },
+  "equations": {
+    "events": {
+      "rows": 3104,
+      "old": 2883,
+      "new": 2878,
+      "lost": 5,
+      "gained": 0,
+      "proof_flips": 5
+    },
+    "calibration": {
+      "rows": 32,
+      "old": 32,
+      "new": 32,
+      "lost": 0,
+      "gained": 0,
+      "proof_flips": 0
+    },
+    "test": {
+      "rows": 3840,
+      "old": 3698,
+      "new": 3698,
+      "lost": 0,
+      "gained": 0,
+      "proof_flips": 0
+    },
+    "transfer": {
+      "rows": 960,
+      "old": 908,
+      "new": 908,
+      "lost": 0,
+      "gained": 0,
+      "proof_flips": 0
+    },
+    "sampled": {
+      "rows": 8192,
+      "old": 7459,
+      "new": 7455,
+      "lost": 4,
+      "gained": 0,
+      "proof_flips": 3
+    }
+  },
   "counts": {
     "calibration": {
       "prompt_ordinary": {
