@@ -2,7 +2,7 @@
 
 Libor “Burny” Burian · Hypercurious Lab · burian.lib@gmail.com
 
-2026-12-29. Living research report with preserved preregistration and dated amendments.
+2027-01-01. Living research report with preserved preregistration and dated amendments.
 
 ## Abstract
 
@@ -143,6 +143,8 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Formal length | 236/256 | 92.2% | 88.2% to 94.9% | 236/256 | 256/256 | 236/256 | 50.3 |
 | Shuffled | 250/256 | 97.7% | 95.0% to 98.9% | 250/256 | 256/256 | 250/256 | 50.2 |
 
+Context exhaustion across evaluated policies, including additional seeds, was zero.
+
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
 | Unchanged | 0 | 4 | -1.6 | -3.1 to -0.4 | 0.125 | — |
@@ -182,6 +184,8 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Token length | 62/64 | 96.9% | 89.3% to 99.1% | 62/64 | 63/64 | 62/64 | 132.1 |
 | Formal length | 57/64 | 89.1% | 79.1% to 94.6% | 57/64 | 64/64 | 57/64 | 82.2 |
 | Shuffled | 59/64 | 92.2% | 83.0% to 96.6% | 59/64 | 64/64 | 59/64 | 79.5 |
+
+Context exhaustion across evaluated policies, including additional seeds, Token length 1/64. All others had zero.
 
 | Comparator | Wins | Losses | Difference (pp) | 95% paired interval (pp) | Exact p | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
@@ -354,6 +358,8 @@ Each policy gets one draw using the training sampler on each new question. The p
 | 17 | Correctness | 1541/2048 | 191 | 190 | 1 | 0 | 62 | 59 | 3 | 1 |
 | 17 | Step bonus | 1922/2048 | 78 | 78 | 0 | 0 | 27 | 24 | 3 | 1 |
 
+Across all 2048 sampled items, Occam minus unchanged Qwen gave +130 valid submissions and +29 wrong submitted integers. Subtracting the second difference from the first gives +101 strict successes. This identity cannot separate a change in formatting from a change in arithmetic skill.
+
 ### Post hoc check of sampled equations
 
 Occam wrote all expected equations in order and stopped normally on 1977/2048 responses. This check ignores the final answer and its tags. It counts equal signs and matches binary equations, without judging prose or requiring dollar signs. Gaps subtract the comparator from Occam. The same batch method gives descriptive intervals for these fixed policies. This additional check cannot isolate the cause of an error or change the registered strict result.
@@ -447,7 +453,7 @@ Post hoc after inspecting the third Occam seed. Count each strict answer failure
 
 ### Independent checks
 
-Judge output parsed for only one version in 4/30 matched pairs that differed by a blank line. The judge could therefore change training credit for identical arithmetic. On the sampled panel, accepting two additional exact ways of writing the steps narrows Occam’s lead over correctness-only training from 18.21 to 10.60 percentage points for a correct tagged answer with steps. These post hoc checks leave the registered scores unchanged. [Checks and limits](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-29-review.md)
+Judge output parsed for only one version in 4/30 matched pairs that differed by a blank line. The judge could therefore change training credit for identical arithmetic. On the sampled panel, accepting two additional exact ways of writing the steps narrows Occam’s lead over correctness-only training from 18.21 to 10.60 percentage points for a correct tagged answer with steps. These post hoc checks leave the registered scores unchanged. [Checks and limits](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-29-review.md) The original checker could accept part of a longer equation. The proposed whole-line rule also rejects some valid arithmetic in other formats. Keep these scores on their original rule. A revised reward needs fresh matched training after checking initial policy and reference log probabilities. Training remains paused. [Evidence and next steps](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2027-01-01.md)
 
 ### Did a blank line coincide with a different training reward?
 

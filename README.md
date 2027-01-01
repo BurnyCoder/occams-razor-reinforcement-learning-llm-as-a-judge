@@ -54,7 +54,7 @@ Post hoc, accepting the exact equations followed by a separate dollar-delimited 
 
 Against correctness-only training, the control submitted a wrong number in 190 of 191 Occam wins and Occam submitted a wrong number in 59 of 62 Occam losses. Against the deterministic step bonus, the control submitted a wrong number in 78 of 78 Occam wins and Occam submitted a wrong number in 24 of 27 Occam losses. The remaining disagreements involved a missing or invalid submission. These comparisons use one training seed.
 
-Judge output parsed for only one version in 4/30 matched pairs that differed by a blank line. The judge could therefore change training credit for identical arithmetic. On the sampled panel, accepting two additional exact ways of writing the steps narrows Occam’s lead over correctness-only training from 18.21 to 10.60 percentage points for a correct tagged answer with steps. These post hoc checks leave the registered scores unchanged. [Checks and limits](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-29-review.md)
+Judge output parsed for only one version in 4/30 matched pairs that differed by a blank line. The judge could therefore change training credit for identical arithmetic. On the sampled panel, accepting two additional exact ways of writing the steps narrows Occam’s lead over correctness-only training from 18.21 to 10.60 percentage points for a correct tagged answer with steps. These post hoc checks leave the registered scores unchanged. [Checks and limits](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2026-12-29-review.md) The original checker could accept part of a longer equation. The proposed whole-line rule also rejects some valid arithmetic in other formats. Keep these scores on their original rule. A revised reward needs fresh matched training after checking initial policy and reference log probabilities. Training remains paused. [Evidence and next steps](https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/main/reports/reviews/2027-01-01.md)
 
 ![Occam scores and differences from the unchanged, correctness-only and step-only baselines by seed and question panel](site/figures/chain-matched.png)
 
@@ -89,6 +89,8 @@ Counts show correct tagged answers unless labeled equations. Columns give the nu
 | Token length | 255/256 | 99.6% | 97.8% to 99.9% | 253/256 | 256/256 | 255/256 | 50.6 |
 | Formal length | 236/256 | 92.2% | 88.2% to 94.9% | 236/256 | 256/256 | 236/256 | 50.3 |
 | Shuffled | 250/256 | 97.7% | 95.0% to 98.9% | 250/256 | 256/256 | 250/256 | 50.2 |
+
+Context exhaustion across evaluated policies, including additional seeds, was zero.
 
 **Four-term paired comparison.** A win means only Occam got the question right. Positive gaps favor Occam. The unchanged model is the primary comparison. [Holm](https://www.jstor.org/stable/4615733) adjusts the secondary tests. The [exact test](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html) governs the primary decision. When all observed disagreements favor one side, a paired bootstrap cannot sample a disagreement in the other direction. Its interval can therefore exclude zero even when the exact test is inconclusive.
 
@@ -151,6 +153,8 @@ Each policy gets one draw using the training sampler on each new question. The p
 | 17 | Unchanged | 1391/2048 | 162 | 33 | 129 | 122 | 61 | 60 | 1 | 0 |
 | 17 | Correctness | 1541/2048 | 191 | 190 | 1 | 0 | 62 | 59 | 3 | 1 |
 | 17 | Step bonus | 1922/2048 | 78 | 78 | 0 | 0 | 27 | 24 | 3 | 1 |
+
+Across all 2048 sampled items, Occam minus unchanged Qwen gave +130 valid submissions and +29 wrong submitted integers. Subtracting the second difference from the first gives +101 strict successes. This identity cannot separate a change in formatting from a change in arithmetic skill.
 
 ### Post hoc check of sampled equations
 
