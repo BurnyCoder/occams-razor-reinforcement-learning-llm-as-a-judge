@@ -27,6 +27,7 @@ def test_changed_verifier_blocks_public_resume(tmp_path, monkeypatch, scorer):
     write_json(tmp_path / "manifests/preflight.json", dict(passed=True, config_hash=digest(config)))
     write_json(tmp_path / "manifests/data.json", {"files": {"train.jsonl": "input"}})
     write_json(tmp_path / "manifests/revisions.json", {})
+    write_json(tmp_path / "manifests/judge-qwen.json", judge)
     with pytest.raises(RuntimeError, match="unchanged scientific configuration"):
         training.train(config, None, "revision", "occam", 17, pilot=True, resume=True)
 
