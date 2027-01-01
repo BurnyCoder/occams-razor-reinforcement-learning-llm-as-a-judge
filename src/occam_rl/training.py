@@ -1,4 +1,4 @@
-"""Orchestrate documented TRL GRPO, leaving its loss and optimizer machinery intact.
+"""Orchestrate TRL GRPO with Unsloth's patched loss and runtime.
 
 Sources: https://huggingface.co/docs/trl/grpo_trainer and
 https://unsloth.ai/docs/models/qwen3.5/fine-tune . The rollout hook serializes
@@ -19,6 +19,7 @@ from .prompts import policy_messages
 from .publication import require_data_manifest, require_first_occam, require_hf_publication
 from .rewards import formal_length, reward
 from .schema import DOMAINS, Task
+from .scoring import scoring_identity
 from .verify import verify
 
 
@@ -84,7 +85,8 @@ def train(cfg: dict, log, commit: str, arm: str, seed: int, *, pilot=False, resu
         cfg = cfg | {"updates": budget["updates"]}
     name = f"{arm}-seed{seed}" + ("-pilot" if pilot else "")
     output = runs_dir() / name
-    fingerprint = {"config": cfg, "arm": arm, "seed": seed, "pilot": pilot,
+    # A verifier change alters the reward even with identical tasks and configuration.
+    fingerprint = {"config": cfg, "arm": arm, "seed": seed, "pilot": pilot, "scorer": scoring_identity(),
                    "data": read_json(ROOT / "manifests/data.json")["files"]["train.jsonl"],
                    "revisions": read_json(ROOT / "manifests/revisions.json"), "normalizers": normalizers,
                    "judge": read_json(ROOT / "manifests/judge-qwen.json")}
@@ -162,6 +164,40 @@ def train(cfg: dict, log, commit: str, arm: str, seed: int, *, pilot=False, resu
                     judge_audit, model, tokenizer, dataset, rollout, occam_reward)
 
 
+def check_initial_adapter(model):
+    """Check the additive LoRA update before loading any saved checkpoint.
+
+    Unsloth 2026.11.5 removes TRL's ref adapter creation in models/rl.py.
+    The registered reference disables adapters. At initialization BA must be
+    zero under PEFT's default zero-B initialization. This does not test kernels.
+    https://huggingface.co/docs/peft/package_reference/lora
+    """
+    weights = [p for name, p in model.named_parameters() if name.endswith(".lora_B.default.weight")]
+    if (set(model.peft_config) != {"default"} or not weights
+            or any(not p.requires_grad or p.count_nonzero() for p in weights)):
+        raise RuntimeError("Check adapter initialization and disabled-adapter reference")
+
+
+def check_initial_kl(trainer, group_size, log):
+    """Provisional safety check on KL as measured in the loss path, before any update.
+
+    A nonzero value can reflect numerical differences. Zero after reduction and
+    rounding cannot prove tokenwise equality. Investigate discrepancies on GPU
+    before allowing a fresh run, without silently changing the training rule.
+    """
+    kl = trainer._metrics.get("train", {}).get("kl", [])
+    # Unsloth 2026.11.5 defers scalar reads until logging. Read only the entries
+    # destined for this exact list and leave its pending queue intact.
+    # https://github.com/unslothai/unsloth/blob/main/unsloth/models/rl_replacements.py
+    pending = getattr(trainer, "_unsloth_pending_metrics", ())
+    values = [float(v) for v in kl] + [float(v) for target, v in pending if target is kl]
+    passed = len(values) == group_size and all(v == 0 for v in values)
+    log.emit("initial_reference_check", passed=passed, expected_microbatches=group_size,
+             kl_by_microbatch=[v if math.isfinite(v) else str(v) for v in values])
+    if not passed:
+        raise RuntimeError("Missing or nonzero initial KL. Compare policy and reference token log probabilities before training.")
+
+
 def fit_grpo(cfg, log, commit, arm, seed, pilot, resume, output, fingerprint,
              judge_audit, model, tokenizer, dataset, rollout, occam_reward):
     """Share the upstream TRL optimizer, checkpoints and logging across study designs."""
@@ -182,6 +218,12 @@ def fit_grpo(cfg, log, commit, arm, seed, pilot, resume, output, fingerprint,
 
     class LogCallback(TrainerCallback):
         """Live metrics and clean-interruption checkpointing at optimizer boundaries."""
+
+        def on_pre_optimizer_step(self, args, state, control, **kwargs):
+            # https://huggingface.co/docs/transformers/main_classes/callback#transformers.TrainerCallback.on_pre_optimizer_step
+            # At a resumed positive step, nonzero KL is expected.
+            if state.global_step == 0 and args.beta != 0:
+                check_initial_kl(trainer, cfg["group_size"], log)
 
         def on_log(self, args, state, control, logs=None, **kwargs):
             log.emit("training_metrics", run=name, step=state.global_step, **(logs or {}))
@@ -213,6 +255,8 @@ def fit_grpo(cfg, log, commit, arm, seed, pilot, resume, output, fingerprint,
         dataloader_num_workers=0, mask_truncated_completions=False)
     trainer = GRPOTrainer(model=model, processing_class=tokenizer, args=args, train_dataset=dataset,
                           reward_funcs=occam_reward, rollout_func=rollout, callbacks=[LogCallback()])
+    if args.beta != 0:
+        check_initial_adapter(model)
     checkpoint = get_last_checkpoint(str(output)) if resume else None
     if resume and checkpoint is None:
         assert_unstarted_run(output)
