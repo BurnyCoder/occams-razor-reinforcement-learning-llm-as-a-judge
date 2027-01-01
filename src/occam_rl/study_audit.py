@@ -165,7 +165,7 @@ def write_audit(data):
     n = data["counts"]
     # Preserve the dated review. A new ruling must never appear to predate its evidence.
     lines = ["# Current scoring checks for the original study", "", f"Scoring version {VERSION}. "
-        "[Code and physics holds](2026-12-29-review.md) · [Correction record](2026-12-27-evidence.md) · "
+        "[Numeric boundaries and split holds](2027-01-01.md) · [Code and physics holds](2026-12-29-review.md) · [Correction record](2026-12-27-evidence.md) · "
         "[November snapshot](2026-11-26-scientific-audit.md)", "",
         audit_summary(data), "", "## What the pilot measured", "",
         f"The trace and token records reproduce {data['pilot']['correct']}/{data['pilot']['rollouts']} verifier acceptances "
